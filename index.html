@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>نظام متابعة الاعتمادات والتكاليف والمخازن</title>
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="theme-color" content="#0f172a" />
+<meta name="description" content="نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — القطاع الصناعي" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="الاعتمادات والمخازن" />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#f3f5f9; --card:#fff; --ink:#1e293b; --mut:#64748b; --line:#e2e8f0;
+    --pri:#0f172a; --acc:#2563eb; --ok:#16a34a; --warn:#d97706; --bad:#dc2626;
+  }
+  *{box-sizing:border-box}
+  body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);margin:0;color:var(--ink);font-size:14px}
+  header{background:var(--pri);color:#fff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  header h1{margin:0;font-size:18px}
+  .wrap{max-width:1400px;margin:auto;padding:16px}
+  .card{background:var(--card);border-radius:10px;box-shadow:0 1px 8px rgba(0,0,0,.06);padding:16px;margin-bottom:16px}
+  .card h2{margin:0 0 12px;font-size:16px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+  input,select,button,textarea{padding:8px 11px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
+  button{background:var(--pri);color:#fff;border:none;cursor:pointer}
+  button:hover{opacity:.9}
+  button.sec{background:#475569} button.ok{background:var(--ok)} button.bad{background:var(--bad)} button.ghost{background:#e2e8f0;color:var(--ink)}
+  button.sm{padding:4px 9px;font-size:12px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{background:#e2e8f0;color:var(--ink);padding:9px 18px;border-radius:8px;cursor:pointer}
+  .tab.active{background:var(--acc);color:#fff}
+  .panel{display:none} .panel.active{display:block}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{background:var(--card);border-radius:10px;padding:14px;box-shadow:0 1px 8px rgba(0,0,0,.06);border-right:4px solid var(--acc)}
+  .kpi .l{color:var(--mut);font-size:12px}
+  .kpi .v{font-size:21px;font-weight:bold;margin-top:4px}
+  .kpi.warn{border-color:var(--warn)} .kpi.bad{border-color:var(--bad)} .kpi.ok{border-color:var(--ok)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+  .chartbox{position:relative;height:280px}
+  .tblwrap{overflow:auto;max-height:560px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 8px;text-align:right;white-space:nowrap}
+  th{background:#f8fafc;position:sticky;top:0;cursor:pointer;user-select:none}
+  tbody tr:hover{background:#f8fafc}
+  tfoot td{background:#f1f5f9;font-weight:bold}
+  .msg{padding:10px;border-radius:6px;background:#f1f5f9;font-size:13px;white-space:pre-line;margin-bottom:12px}
+  .muted{font-size:12px;color:var(--mut)}
+  .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;color:#fff}
+  .b-in{background:var(--ok)} .b-out{background:var(--bad)} .b-adj{background:var(--warn)} .b-open{background:#0284c7}
+  .low{color:var(--bad);font-weight:bold}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal.show{display:flex}
+  .modal .box{background:#fff;border-radius:12px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}
+  dt{color:var(--mut)} dd{margin:0;font-weight:bold}
+  #toast{position:fixed;bottom:20px;left:20px;background:var(--pri);color:#fff;padding:10px 16px;border-radius:8px;display:none;z-index:99;white-space:pre-line;max-width:min(520px,85vw);line-height:1.6}
+  .hide{display:none!important}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{height:44px;max-width:170px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
+  #logoFallback{background:#fff;color:var(--pri);font-weight:bold;border-radius:8px;padding:8px 14px;font-size:16px}
+  .ticker{display:flex;align-items:stretch;background:#0b3d2e;color:#fff;overflow:hidden;font-size:13px}
+  .tk-label{background:#b91c1c;padding:9px 14px;font-weight:bold;white-space:nowrap;z-index:2}
+  .tk-view{flex:1;overflow:hidden;direction:ltr;position:relative}
+  .tk-track{display:inline-flex;white-space:nowrap;padding:9px 0;animation:tkmove 80s linear infinite}
+  .tk-view:hover .tk-track{animation-play-state:paused}
+  .tk-seg{display:inline-flex;align-items:center;gap:26px;padding:0 13px}
+  .tk{direction:rtl;display:inline-flex;gap:6px;align-items:center}
+  .tk .up{color:#fca5a5} .tk .dn{color:#86efac}
+  .tk-hl{color:#fde68a;font-weight:bold}
+  @keyframes tkmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .layout{display:flex;gap:16px;align-items:flex-start;padding:0 16px}
+  .layout .wrap{flex:1;min-width:0;max-width:none;margin:0;padding:16px 0}
+  .side{width:300px;flex:none;position:sticky;top:12px;margin-top:16px}
+  .customs{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px;margin-bottom:12px}
+  .customs .v{font-size:24px;font-weight:bold}
+  .fxtbl td{padding:6px 4px;border:none;border-bottom:1px solid var(--line);white-space:normal}
+  .fxtbl td.n{font-weight:bold;direction:ltr;text-align:left}
+  .up{color:var(--bad)} .dn{color:var(--ok)}
+  @media(max-width:1000px){.layout{flex-direction:column}.side{width:100%;position:static}}
+  @media print{header,.ticker,.side,.tabs,.row,button,.msg{display:none!important} .panel{display:block!important}}
+  .rolechip{background:#2563eb;color:#fff;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:bold}
+  body.role-viewer .w-only{display:none!important}
+  body.role-viewer .tab[data-tab="import"],body.role-viewer #p-import{display:none!important}
+  body:not(.role-manager) .tab[data-tab="users"],body:not(.role-manager) #p-users{display:none!important}
+  body:not(.role-manager) .tab[data-tab="control"],body:not(.role-manager) #p-control{display:none!important}
+
+  /* ===== الجولة 2: وضع ليلي / كلمة مرور / سلايدشو / إشعارات / دعم / تحكم ===== */
+  body.dark{--bg:#0f172a;--card:#1e293b;--ink:#e2e8f0;--mut:#94a3b8;--line:#334155;--pri:#020617;--acc:#3b82f6}
+  body.dark input,body.dark select,body.dark textarea{background:#0f172a;color:#e2e8f0;border-color:#475569}
+  body.dark th{background:#1e293b} body.dark tfoot td{background:#1e293b}
+  body.dark tbody tr:hover{background:#243449}
+  body.dark .tab{background:#334155;color:#e2e8f0}
+  body.dark .modal .box{background:#1e293b}
+  body.dark .msg{background:#243449}
+  body.dark .customs{background:#422006;border-color:#78350f}
+  body.dark button.ghost{background:#475569;color:#fff}
+  body.dark .kpi{background:#1e293b}
+  body.dark .side{background:#1e293b}
+  body.dark .fxtbl td{border-color:#334155}
+  .pw-wrap{position:relative;display:inline-flex;align-items:center}
+  .pw-wrap input{padding-left:38px}
+  .eye-btn{position:absolute;left:4px;top:50%;transform:translateY(-50%);background:transparent;color:var(--ink);padding:4px 6px;font-size:15px;border:none}
+  .eye-btn:hover{opacity:.7}
+  .slide-card img{width:100%;height:220px;object-fit:cover;border-radius:8px;display:block}
+  .slide-cap{margin-top:8px;font-weight:bold}
+  .slide-dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
+  .slide-dots span{width:10px;height:10px;border-radius:50%;background:#cbd5e1;cursor:pointer}
+  .slide-dots span.on{background:var(--acc)}
+  #notifBtn{position:relative}
+  #notifBadge{position:absolute;top:-6px;left:-6px;background:#dc2626;color:#fff;border-radius:99px;font-size:10px;padding:1px 6px;font-weight:bold}
+  #notifPanel{position:fixed;top:60px;left:16px;width:min(360px,90vw);max-height:60vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 24px rgba(0,0,0,.25);z-index:80;padding:12px;display:none}
+  #notifPanel.show{display:block}
+  #notifPanel .ni{padding:8px;border-bottom:1px solid var(--line);cursor:pointer}
+  #notifPanel .ni.unread{background:#eff6ff}
+  body.dark #notifPanel .ni.unread{background:#1e3a5f}
+  #floatMsgBtn{position:fixed;bottom:20px;left:20px;width:56px;height:56px;border-radius:50%;background:var(--acc);color:#fff;font-size:26px;z-index:90;box-shadow:0 4px 16px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;cursor:grab}
+  #chatPanel{position:fixed;bottom:88px;left:20px;width:min(420px,94vw);height:min(560px,80vh);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.3);z-index:91;display:none;flex-direction:column;overflow:hidden}
+  #chatPanel.show{display:flex}
+  #chatPanel .chead{padding:10px 12px;border-bottom:1px solid var(--line);font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+  #chatBody{flex:1;display:flex;min-height:0}
+  #chatUsers{width:150px;border-left:1px solid var(--line);overflow:auto}
+  #chatUsers .cu{padding:9px 10px;cursor:pointer;border-bottom:1px solid var(--line);font-size:13px}
+  #chatUsers .cu.on{background:#eff6ff}
+  body.dark #chatUsers .cu.on{background:#1e3a5f}
+  #chatMain{flex:1;display:flex;flex-direction:column;min-width:0}
+  #chatMsgs{flex:1;overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+  .mrow{max-width:85%;padding:7px 10px;border-radius:10px;background:#f1f5f9;white-space:pre-line;word-break:break-word}
+  body.dark .mrow{background:#334155}
+  .mrow.me{align-self:flex-start;background:#dbeafe}
+  body.dark .mrow.me{background:#1e40af}
+  .mrow img{max-width:100%;border-radius:6px}
+  .perm-tbl td,.perm-tbl th{white-space:normal;font-size:12px}
+  .bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--acc)}
+  body.dark .bar{background:#334155}
+  #demoBanner{background:#fef3c7;color:#92400e}
+  body.dark #demoBanner{background:#422006;color:#fde68a}
+
+  @media(max-width:600px){
+    header{padding:10px 12px;gap:8px}
+    header h1{font-size:15px;line-height:1.3}
+    .brand{flex:1;min-width:0}
+    .brand h1{overflow-wrap:anywhere}
+    .tk-label{padding:9px 8px;font-size:12px}
+    .logo{height:36px;max-width:110px}
+    #logoFallback{padding:6px 10px;font-size:14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img id="logoImg" class="logo hide" alt="شعار سيجما" />
+    <span id="logoFallback">سيجما</span>
+    <h1>نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — القطاع الصناعي</h1>
+  </div>
+  <div class="row" style="margin:0">
+    <button class="ghost sm" onclick="document.getElementById('logoFile').click()">تغيير الشعار</button>
+    <input type="file" id="logoFile" accept="image/*" class="hide" onchange="onLogoPick(event)" />
+    <button class="ghost sm" id="themeBtn" onclick="toggleTheme()" title="فاتح / غامق">🌙</button>
+    <button class="ghost sm" id="notifBtn" onclick="toggleNotifPanel(event)" title="الإشعارات">🔔<span id="notifBadge" class="hide">0</span></button>
+    <span id="roleBadge" class="rolechip hide"></span>
+    <span id="userBadge" class="muted" style="color:#cbd5e1">غير مسجّل</span>
+    <button class="ghost sm hide" id="logoutBtn" onclick="logout()">خروج</button>
+  </div>
+</header>
+<div id="notifPanel"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔔 الإشعارات</b><button class="sm ghost" onclick="markAllRead()">تعليم الكل كمقروء</button></div><div id="notifList" style="margin-top:8px"></div><div class="muted" style="margin-top:8px">تظهر الإشعارات أثناء فتح الصفحة فقط (تنبيهات سجل التعديلات + الأعضاء الجدد + نقص المخزون).</div></div>
+
+<div class="ticker">
+  <div class="tk-label">📈 أسعار الصرف</div>
+  <div class="tk-view"><div class="tk-track" id="tkTrack"><div class="tk-seg"><span class="tk">جاري تحميل الأسعار...</span></div></div></div>
+</div>
+
+<div class="layout">
+<main class="wrap">
+
+  <!-- تسجيل الدخول -->
+  <div class="card" id="loginCard">
+    <h2>تسجيل الدخول</h2>
+    <div class="row">
+      <form id="loginForm" method="post" action="#" onsubmit="event.preventDefault();login();" style="display:contents">
+        <input id="email" name="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username" required />
+        <span class="pw-wrap"><input id="password" name="password" type="password" placeholder="كلمة المرور" autocomplete="current-password" required /><button type="button" class="eye-btn" onclick="togglePw('password',this)" title="إظهار / إخفاء">👁️</button></span>
+        <button type="submit">دخول</button>
+      </form>
+    </div>
+    <div class="row" style="margin-bottom:0"><a href="#" onclick="event.preventDefault();forgotPassword()" style="font-size:13px">نسيت كلمة المرور؟</a></div>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="ok" onclick="enterDemo()">🧪 جرّب الوضع التجريبي</button>
+      <a href="#" onclick="event.preventDefault();document.getElementById('signupBox').classList.toggle('hide')" style="font-size:13px">تسجيل عضو جديد</a>
+    </div>
+    <div id="signupBox" class="hide" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+      <h2 style="font-size:15px">تسجيل عضو جديد</h2>
+      <div class="row"><input id="suName" placeholder="الاسم الكامل" style="flex:1" /></div>
+      <div class="row"><input id="suEmail" type="email" placeholder="البريد الإلكتروني" style="flex:1" /></div>
+      <div class="row"><span class="pw-wrap" style="flex:1"><input id="suPass" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="new-password" style="width:100%" /><button type="button" class="eye-btn" onclick="togglePw('suPass',this)" title="إظهار / إخفاء">👁️</button></span></div>
+      <div class="row"><select id="suRole"><option value="accountant">محاسب</option><option value="viewer">مشاهد</option></select><button class="ok" onclick="registerMember()">تسجيل</button></div>
+      <div class="muted">بعد التسجيل يراجع المدير طلبك ويفعّله من شاشة المستخدمين — لن ترى البيانات قبل الموافقة.</div>
+    </div>
+    <div id="pendingMsg" class="msg hide" style="margin-top:12px;background:#fef3c7">⏳ حسابك بانتظار موافقة المدير — لن تظهر البيانات قبل التفعيل من شاشة المستخدمين.</div>
+    <div class="muted">الاتصال بـ Supabase مُعدّ مسبقاً. استخدم حساب Supabase Auth الخاص بك.</div>
+  </div>
+
+  <div id="statusMsg" class="msg">جاهز. سجّل الدخول للبدء.</div>
+
+  <div id="app" class="hide">
+    <div id="demoBanner" class="msg hide">🧪 <b>وضع تجريبي</b> — بيانات تجريبية للعرض فقط، ولا يُحفظ أي تعديل. <button class="sm bad" onclick="exitDemo()">خروج من الوضع التجريبي</button></div>
+    <div class="tabs">
+      <div class="tab active" data-tab="dash">لوحة المراقبة</div>
+      <div class="tab" data-tab="lc">الاعتمادات والتكاليف</div>
+      <div class="tab" data-tab="stock">أرصدة المخازن</div>
+      <div class="tab" data-tab="moves">حركة الأصناف</div>
+      <div class="tab" data-tab="items">دليل الأصناف</div>
+      <div class="tab" data-tab="partners">الموردين والمخازن</div>
+      <div class="tab" data-tab="import">استيراد من Excel</div>
+      <div class="tab" data-tab="audit">سجل التعديلات</div>
+      <div class="tab" data-tab="users">المستخدمين</div>
+      <div class="tab" data-tab="control">لوحة التحكم</div>
+      <div class="tab" data-tab="logistics">تقرير لوجستي</div>
+    </div>
+
+    <!-- ========== لوحة المراقبة ========== -->
+    <div id="p-dash" class="panel active">
+      <div id="totalsNotice" class="msg hide" style="background:#fef3c7">الإجماليات تقديرية — تعذّر حسابها من السيرفر</div>
+      <div class="card slide-card">
+        <h2>📸 من عالم الاعتمادات والجمارك</h2>
+        <img id="slideImg" src="images/slide-1.webp" alt="شرائح الحسابات والجمارك" onerror="this.style.display='none'" />
+        <div class="slide-cap" id="slideCap">ميناء الحاويات — بداية رحلة كل اعتماد مستندي</div>
+        <div class="slide-dots" id="slideDots"></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2">
+        <div class="card"><h2>إجمالي التكلفة الشهرية (ج.م)</h2><div class="chartbox"><canvas id="chMonthly"></canvas></div></div>
+        <div class="card"><h2>توزيع عناصر التكلفة الإضافية</h2><div class="chartbox"><canvas id="chBreak"></canvas></div></div>
+        <div class="card"><h2>حركة المخازن الشهرية (وارد / منصرف)</h2><div class="chartbox"><canvas id="chMoves"></canvas></div></div>
+        <div class="card"><h2>أعلى 8 اعتمادات تكلفة</h2><div class="chartbox"><canvas id="chTop"></canvas></div></div>
+      </div>
+      <div class="card">
+        <h2>⚠️ أصناف تحت حد الطلب</h2>
+        <div class="tblwrap" style="max-height:300px"><table><thead><tr><th>الكود</th><th>الصنف</th><th>الرصيد</th><th>حد الطلب</th><th>العجز</th></tr></thead><tbody id="lowBody"></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ========== الاعتمادات ========== -->
+    <div id="p-lc" class="panel">
+      <div class="card">
+        <h2>استيراد من ملف إكسل (شيت 2026)</h2>
+        <div class="row">
+          <input id="excelFile" type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelUpload(event)" />
+          <span class="muted">الأعمدة بنفس ترتيب الملف الحالي (A:T). يتم تحديث الصف إن وُجد مسبقاً (upsert).</span>
+        </div>
+      </div>
+      <div class="card">
+        <h2>تقرير الاعتمادات وتكلفتها</h2>
+        <div class="row">
+          <input id="lcSearch" placeholder="بحث: اعتماد / شهادة إفراج / ملاحظات" oninput="debouncedLcReload()" style="min-width:260px" />
+          <label class="muted">من <input type="date" id="lcFrom" onchange="loadLCs(0).then(renderLC)" /></label>
+          <label class="muted">إلى <input type="date" id="lcTo" onchange="loadLCs(0).then(renderLC)" /></label>
+          <select id="lcCur" onchange="loadLCs(0).then(renderLC)"><option value="">كل العملات</option></select>
+          <select id="lcMode" onchange="renderLC()">
+            <option value="detail">عرض تفصيلي (كل فاتورة)</option>
+            <option value="group">عرض مجمّع حسب الاعتماد</option>
+          </select>
+          <button class="sec" onclick="loadLCs().then(renderAll)">تحديث</button>
+          <button class="ok" onclick="exportLC()">تصدير Excel</button>
+          <button class="ghost" onclick="window.print()">طباعة</button>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead id="lcHead"></thead>
+            <tbody id="lcBody"></tbody>
+            <tfoot id="lcFoot"></tfoot>
+          </table>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <span id="lcPageInfo" class="muted"></span>
+          <span id="lcTotalsNote" class="muted"></span>
+          <button class="ghost sm" onclick="lcPage(-1)">◀ السابق</button>
+          <button class="ghost sm" onclick="lcPage(1)">التالي ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== أرصدة المخازن ========== -->
+    <div id="p-stock" class="panel">
+      <div class="card">
+        <h2>أرصدة الأصناف</h2>
+        <div class="row">
+          <input id="stSearch" placeholder="بحث بالكود أو الاسم" oninput="renderStock()" style="min-width:240px" />
+          <select id="stWh" onchange="renderStock()"><option value="">كل المخازن</option></select>
+          <label class="muted"><input type="checkbox" id="stLow" onchange="renderStock()" /> الأصناف تحت حد الطلب فقط</label>
+          <button class="ok" onclick="exportStock()">تصدير Excel</button>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>الكود</th><th>الصنف</th><th>الوحدة</th><th>إجمالي وارد</th><th>إجمالي منصرف</th><th>تسويات</th><th>الرصيد</th><th>متوسط التكلفة</th><th>قيمة المخزون</th><th>حد الطلب</th><th></th></tr></thead>
+            <tbody id="stBody"></tbody>
+            <tfoot id="stFoot"></tfoot>
+          </table>
+        </div>
+        <div class="row" style="margin-top:10px"><span id="stTotalsNote" class="muted"></span></div>
+      </div>
+    </div>
+
+    <!-- ========== حركة الأصناف ========== -->
+    <div id="p-moves" class="panel">
+      <div class="card w-only">
+        <h2>تسجيل حركة مخزنية</h2>
+        <div class="row">
+          <select id="mvItem" style="min-width:240px"></select>
+          <select id="mvType">
+            <option value="in">وارد (إضافة)</option>
+            <option value="out">منصرف (صرف)</option>
+            <option value="adjust">تسوية (+/-)</option>
+            <option value="open">رصيد افتتاحي</option>
+          </select>
+          <input id="mvDate" type="date" />
+          <input id="mvQty" type="number" step="any" placeholder="الكمية" style="width:110px" />
+          <input id="mvCost" type="number" step="any" placeholder="تكلفة الوحدة (ج.م)" style="width:150px" />
+          <input id="mvWh" placeholder="المخزن" list="whList" style="width:130px" />
+          <datalist id="whList"></datalist>
+          <input id="mvLc" placeholder="رقم الاعتماد (اختياري)" list="lcList" style="width:170px" />
+          <datalist id="lcList"></datalist>
+          <input id="mvRef" placeholder="مرجع / إذن" style="width:130px" />
+          <input id="mvNotes" placeholder="ملاحظات" style="min-width:160px" />
+          <button class="ok" onclick="addMovement()">حفظ الحركة</button>
+        </div>
+        <div class="muted">في التسوية: أدخل كمية موجبة للزيادة أو سالبة للعجز.</div>
+      </div>
+      <div class="card">
+        <h2>سجل الحركات</h2>
+        <div class="row">
+          <select id="mfItem" onchange="renderMoves()"><option value="">كل الأصناف</option></select>
+          <select id="mfType" onchange="renderMoves()">
+            <option value="">كل الأنواع</option><option value="in">وارد</option><option value="out">منصرف</option><option value="adjust">تسوية</option><option value="open">افتتاحي</option>
+          </select>
+          <input id="mfLc" placeholder="فلتر برقم اعتماد" oninput="renderMoves()" />
+          <label class="muted">من <input type="date" id="mfFrom" onchange="renderMoves()" /></label>
+          <label class="muted">إلى <input type="date" id="mfTo" onchange="renderMoves()" /></label>
+          <button class="ok" onclick="exportMoves()">تصدير Excel</button>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>التاريخ</th><th>الكود</th><th>الصنف</th><th>النوع</th><th>الكمية</th><th>تكلفة الوحدة</th><th>القيمة</th><th>المخزن</th><th>الاعتماد</th><th>المرجع</th><th>ملاحظات</th><th></th></tr></thead>
+            <tbody id="mvBody"></tbody>
+          </table>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <span id="mvPageInfo" class="muted"></span>
+          <button class="ghost sm" onclick="mvPage(-1)">◀ السابق</button>
+          <button class="ghost sm" onclick="mvPage(1)">التالي ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== دليل الأصناف ========== -->
+    <div id="p-items" class="panel">
+      <div class="card w-only">
+        <h2>إضافة / تعديل صنف</h2>
+        <div class="row">
+          <input type="hidden" id="itId" />
+          <input id="itCode" placeholder="كود الصنف" style="width:130px" />
+          <input id="itName" placeholder="اسم الصنف" style="min-width:240px" />
+          <input id="itUnit" placeholder="الوحدة (طن/قطعة/كجم)" style="width:150px" />
+          <input id="itCat" placeholder="التصنيف (خامات/قطع غيار/تام)" list="catList" style="width:210px" />
+          <datalist id="catList"></datalist>
+          <input id="itMin" type="number" step="any" placeholder="حد الطلب" style="width:110px" />
+          <button class="ok" onclick="saveItem()">حفظ</button>
+          <button class="ghost" onclick="resetItemForm()">جديد</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>الأصناف</h2>
+        <div class="row"><input id="itSearch" placeholder="بحث" oninput="renderItems()" /></div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>الكود</th><th>الصنف</th><th>الوحدة</th><th>التصنيف</th><th>حد الطلب</th><th></th></tr></thead>
+            <tbody id="itBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- ========== الموردين والمخازن ========== -->
+    <div id="p-partners" class="panel">
+      <div class="row"><input id="ptSearch" placeholder="بحث في المخازن والموردين" oninput="renderPartners()" style="min-width:260px" /></div>
+      <div class="grid2">
+        <div class="card">
+          <h2>🏭 المخازن</h2>
+          <div class="row w-only">
+            <input id="wCode" placeholder="الكود" style="width:90px" />
+            <input id="wName" placeholder="اسم المخزن" />
+            <input id="wLoc" placeholder="الموقع" style="width:120px" />
+            <button class="ok sm" onclick="addPartner('warehouses')">إضافة</button>
+          </div>
+          <div class="tblwrap"><table><thead><tr><th>الكود</th><th>المخزن</th><th>الموقع</th><th></th></tr></thead><tbody id="whBody"></tbody></table></div>
+        </div>
+        <div class="card">
+          <h2>🤝 الموردين</h2>
+          <div class="row w-only">
+            <input id="sCode" placeholder="الكود" style="width:90px" />
+            <input id="sName" placeholder="اسم المورد" />
+            <input id="sCountry" placeholder="الدولة" style="width:100px" />
+            <input id="sPhone" placeholder="الهاتف" style="width:110px" />
+            <button class="ok sm" onclick="addPartner('suppliers')">إضافة</button>
+          </div>
+          <div class="tblwrap"><table><thead><tr><th>الكود</th><th>المورد</th><th>الدولة</th><th>الهاتف</th><th></th></tr></thead><tbody id="spBody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== استيراد Excel (مخازن / أصناف / موردين) ========== -->
+    <div id="p-import" class="panel">
+      <div class="card">
+        <h2>استيراد المخازن والأصناف والموردين من ملف Excel</h2>
+        <p class="muted">ملف واحد فيه شيتات بأسماء: <b>المخازن</b> و<b>الأصناف</b> و<b>الموردين</b> (أو أي منها). الصف الأول عناوين الأعمدة. الصف الذي كوده موجود مسبقاً يتم تحديثه، والجديد يُضاف. <b>احذف صف المثال من القالب قبل الرفع.</b></p>
+        <div class="row">
+          <button class="sec" onclick="downloadTemplate()">⬇ تحميل القالب</button>
+          <select id="impType">
+            <option value="auto">تلقائي (حسب أسماء الشيتات)</option>
+            <option value="warehouses">الملف يحتوي مخازن فقط (أول شيت)</option>
+            <option value="items">الملف يحتوي أصناف فقط (أول شيت)</option>
+            <option value="suppliers">الملف يحتوي موردين فقط (أول شيت)</option>
+          </select>
+          <input id="impFile" type="file" accept=".xlsx,.xls,.csv" onchange="importWorkbook(event)" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📊 كشف أرصدة المخازن (رصيد افتتاحي / وارد / صادر / ختامي)</h2>
+        <p class="muted">الشكل: كود، الاسم، وحدة القياس، الوحدة التجارية، ثم الرصيد الافتتاحي ووارد وصادر ورصيد ختامي (كمية وقيمة لكل منها). يُنشئ/يحدّث الأصناف ويُسجّل الحركات. إعادة رفع نفس المخزن ونفس الفترة تستبدل الحركات السابقة ولا تكررها. <b>الرصيد الختامي في الملف يُستخدم للمطابقة فقط.</b> ارفع الرصيد الافتتاحي مرة واحدة فقط (ألغِ التعليم عند رفع الفترات التالية).</p>
+        <div class="row">
+          <input id="stWhName" list="whList" placeholder="اسم المخزن" style="width:160px" />
+          <label class="muted">من <input type="date" id="stFrom" /></label>
+          <label class="muted">إلى <input type="date" id="stTo" /></label>
+          <label class="muted"><input type="checkbox" id="stOpen" checked /> تضمين الرصيد الافتتاحي</label>
+        </div>
+        <div class="row">
+          <button class="sec" onclick="downloadStockTemplate()">⬇ تحميل القالب</button>
+          <input id="stFile" type="file" accept=".xlsx,.xls" onchange="importStockSheet(event)" />
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2>🔁 حركات مخزنية تفصيلية</h2>
+          <p class="muted">كود الصنف، النوع (وارد/منصرف/تسوية)، التاريخ، الكمية، تكلفة الوحدة، المخزن، رقم الاعتماد، المرجع، ملاحظات. إعادة الرفع تُضيف الحركات مرة أخرى.</p>
+          <div class="row">
+            <button class="sec" onclick="downloadMovesTemplate()">⬇ القالب</button>
+            <input type="file" accept=".xlsx,.xls,.csv" onchange="importMovesXlsx(event)" />
+          </div>
+        </div>
+        <div class="card">
+          <h2>💵 سعر الدولار الجمركي</h2>
+          <p class="muted">عمودان: التاريخ، سعر الدولار الجمركي. السعر الأحدث يظهر في الشريط والشاشة الجانبية.</p>
+          <div class="row">
+            <button class="sec" onclick="downloadCustomsTemplate()">⬇ القالب</button>
+            <input type="file" accept=".xlsx,.xls,.csv" onchange="importCustomsXlsx(event)" />
+          </div>
+        </div>
+        <div class="card">
+          <h2>📑 الاعتمادات المستندية</h2>
+          <p class="muted">نفس ملف الإكسل المعتاد (شيت 2026، الأعمدة A:T).</p>
+          <div class="row"><input type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelUpload(event)" /></div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ========== لوحة التحكم (المدير) ========== -->
+    <div id="p-control" class="panel">
+      <div class="card">
+        <h2>⚙️ لوحة التحكم — صلاحيات الصفحات والأدوار</h2>
+        <div class="muted">تحكم في كل صفحة في التطبيق: من يراها، ومن يكتب فيها، ومن يحذف، ومن يصدّر. تُحفظ في جدول page_permissions (المدير فقط). الصلاحيات الأساسية (مدير/محاسب/مشاهد) تظل سارية دائماً ولا تُلغيها هذه اللوحة.</div>
+        <div class="tblwrap" style="margin-top:12px"><table class="perm-tbl"><thead><tr><th>الشاشة</th><th>مدير</th><th>محاسب</th><th>مشاهد</th></tr></thead><tbody id="permBody"><tr><td colspan="4" class="muted">جاري التحميل...</td></tr></tbody></table></div>
+      </div>
+      <div class="card">
+        <h2>👥 تفعيل الأعضاء المعلّقين</h2>
+        <div class="muted">الأعضاء الجدد المسجلين ذاتياً يظهرون هنا بانتظار الموافقة — فعّلهم من شاشة المستخدمين (زر «تفعيل») ويمكنك تغيير دورهم من نفس الشاشة.</div>
+        <div class="tblwrap" style="margin-top:12px"><table><thead><tr><th>العضو</th><th>الدور المطلوب</th><th>تاريخ التسجيل</th><th>الحالة</th></tr></thead><tbody id="pendingBody"><tr><td colspan="4" class="muted">—</td></tr></tbody></table></div>
+      </div>
+    </div>
+
+    <!-- ========== تقرير لوجستي ========== -->
+    <div id="p-logistics" class="panel">
+      <div class="card">
+        <h2>🚚 تقرير لوجستي — شركات الشحن والتأمين ووسائل الشحن</h2>
+        <div class="muted" id="logNote">يُحسب من الشحنات السابقة المسجلة في الاعتمادات. أضف شركة الشحن وشركة التأمين ووسيلة الشحن من «تعديل» أي اعتماد لتظهر المقارنة هنا.</div>
+        <div id="logBody" style="margin-top:12px">جاري التحميل...</div>
+      </div>
+      <div class="card">
+        <h2>🧮 تقدير تكلفة شحنة قادمة</h2>
+        <div class="row">
+          <input id="lgGoods" type="number" step="any" placeholder="قيمة البضاعة (ج.م)" style="min-width:180px" />
+          <select id="lgMethod"><option value="">أي وسيلة (المتوسط العام)</option><option value="بحري">بحري</option><option value="جوي">جوي</option><option value="بري">بري</option></select>
+          <select id="lgCompany"><option value="">أي شركة شحن (المتوسط العام)</option></select>
+          <button class="ok" onclick="estimateShipment()">احسب التقدير</button>
+        </div>
+        <div id="lgResult" class="msg" style="margin-top:10px">أدخل قيمة البضاعة لعرض التقدير.</div>
+      </div>
+      <div class="card">
+        <h2>⚠️ تنبيهات لوجستية</h2>
+        <div id="logAlerts">—</div>
+      </div>
+    </div>
+
+    <!-- ========== المستخدمين ========== -->
+    <div id="p-users" class="panel">
+      <div class="card">
+        <h2>👥 المستخدمون</h2>
+        <div class="row">
+          <input id="usEmail" type="email" placeholder="البريد الإلكتروني" style="min-width:240px" />
+          <span class="pw-wrap"><input id="usPass" type="password" placeholder="كلمة المرور الأولية (6 أحرف على الأقل)" autocomplete="new-password" style="min-width:220px" /><button type="button" class="eye-btn" onclick="togglePw('usPass',this)" title="إظهار / إخفاء">👁️</button></span>
+          <select id="usRole"><option value="accountant">محاسب</option><option value="viewer">مشاهد</option><option value="manager">مدير</option></select>
+          <button class="ok" onclick="addUser()">إضافة مستخدم</button>
+        </div>
+        <div class="muted">يُنشأ المستخدم من هنا (المدير فقط) عبر Edge Function — كلمة المرور الأولية يغيّرها المستخدم بعد أول دخول. التعطيل يمنع الدخول فوراً.</div>
+        <div class="tblwrap" style="margin-top:12px">
+          <table>
+            <thead><tr><th>المستخدم</th><th>الدور</th><th>تاريخ الإضافة</th><th>الحالة</th><th></th></tr></thead>
+            <tbody id="usBody"><tr><td colspan="5" class="muted">—</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== سجل التعديلات ========== -->
+    <div id="p-audit" class="panel">
+      <div class="card">
+        <h2>🕘 سجل التعديلات</h2>
+        <div class="row">
+          <button class="sec sm" onclick="loadAudit()">تحديث</button>
+          <span class="muted">آخر 200 حركة: مين عدّل، ومتى، وإيه اللي اتغيّر.</span>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>التاريخ والوقت</th><th>المستخدم</th><th>العملية</th><th>الجدول</th><th>التفاصيل</th></tr></thead>
+            <tbody id="auBody"><tr><td colspan="5" class="muted">—</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<aside class="card side">
+  <h2>💱 أسعار الصرف مقابل الجنيه</h2>
+  <div class="customs">
+    <div class="muted">سعر الدولار الجمركي</div>
+    <div class="v" id="customsVal">—</div>
+    <div class="muted" id="customsMeta"></div>
+    <div class="row w-only" style="margin:8px 0 0">
+      <input type="date" id="cuDate" style="width:135px" />
+      <input type="number" step="any" id="cuRate" placeholder="السعر" style="width:90px" />
+      <button class="ok sm" onclick="saveCustoms()">حفظ</button>
+    </div>
+  </div>
+  <table class="fxtbl"><tbody id="fxList"></tbody></table>
+  <div class="muted" id="fxMeta" style="margin:8px 0"></div>
+  <button class="sec sm" onclick="fetchFx()">تحديث الآن</button>
+  <div class="muted" style="margin-top:8px">الأسعار سعر السوق الوسيط للاسترشاد، وليست سعر البنك المركزي أو البنوك. الين مقابل 100 وحدة.</div>
+</aside>
+</div>
+
+<!-- نافذة تفاصيل الاعتماد -->
+<div class="modal" id="detailModal" onclick="if(event.target===this)closeModal()">
+  <div class="box">
+    <h2 id="mdTitle" style="margin-top:0"></h2>
+    <dl id="mdBody"></dl>
+    <div class="row" style="margin-top:16px"><button class="ghost" onclick="closeModal()">إغلاق</button></div>
+  </div>
+</div>
+<div class="modal" id="lcEditModal" onclick="if(event.target===this)closeLcEdit()">
+  <div class="box">
+    <h2 style="margin-top:0">تعديل سطر اعتماد</h2>
+    <input type="hidden" id="leId" />
+    <div class="row"><input id="leLc" placeholder="رقم الاعتماد" style="flex:1" /><input id="leCert" placeholder="شهادة الإفراج" style="flex:1" /></div>
+    <div class="row"><label class="muted">التاريخ <input id="leDate" type="date" /></label><input id="leCur" placeholder="العملة" style="width:130px" /></div>
+    <div class="row"><input id="leForeign" type="number" step="any" placeholder="القيمة الأجنبية" style="flex:1" /><input id="leFx" type="number" step="any" placeholder="سعر التحويل" style="flex:1" /><input id="leEgp" type="number" step="any" placeholder="القيمة بالجنيه" style="flex:1" /></div>
+    <div class="row"><input id="leDuty" type="number" step="any" placeholder="رسوم الاستيراد" style="flex:1" /><input id="leFreight" type="number" step="any" placeholder="الشحن" style="flex:1" /><input id="leIns" type="number" step="any" placeholder="التأمين" style="flex:1" /></div>
+    <div class="row"><input id="leBank" type="number" step="any" placeholder="مصاريف بنكية وإدارية" style="flex:1" /><input id="leClear" type="number" step="any" placeholder="التخليص" style="flex:1" /><input id="leMisc" type="number" step="any" placeholder="متنوعة" style="flex:1" /></div>
+    <div class="row"><input id="leOther" type="number" step="any" placeholder="مصاريف أخرى (الإجمالي)" style="flex:1" /><input id="leTotal" type="number" step="any" placeholder="إجمالي التكلفة" style="flex:1" /></div>
+    <div class="row"><input id="leInputVat" type="number" step="any" placeholder="ضريبة المدخلات" style="flex:1" /><input id="leVat" type="number" step="any" placeholder="ضريبة القيمة المضافة" style="flex:1" /><input id="leWht" type="number" step="any" placeholder="خصم وإضافة (WHT)" style="flex:1" /></div>
+    <div class="row"><input id="leShipCo" placeholder="شركة الشحن" style="flex:1" /><input id="leInsCo" placeholder="شركة التأمين" style="flex:1" /><select id="leMethod" style="flex:1"><option value="">وسيلة الشحن — غير محددة</option><option value="بحري">بحري</option><option value="جوي">جوي</option><option value="بري">بري</option></select></div>
+    <div class="row"><input id="leNotes" placeholder="ملاحظات" style="flex:1" /></div>
+    <div class="row" style="margin-top:16px"><button class="ok" onclick="saveLCRow()">حفظ التعديل</button><button class="ghost" onclick="closeLcEdit()">إلغاء</button></div>
+    <div class="muted">التعديل يُسجَّل تلقائياً في سجل التعديلات.</div>
+  </div>
+</div>
+<button id="floatMsgBtn" title="الدعم والرسائل" onclick="toggleChatPanel()">💬</button>
+<div id="chatPanel">
+  <div class="chead"><span>💬 رسائل الدعم</span><button class="sm ghost" onclick="toggleChatPanel()">✕</button></div>
+  <div id="chatBody">
+    <div id="chatUsers"><div class="muted" style="padding:10px">سجّل الدخول أولاً.</div></div>
+    <div id="chatMain">
+      <div id="chatMsgs"><div class="muted">اختر مستخدماً من القائمة لبدء المحادثة.</div></div>
+      <div style="padding:8px;border-top:1px solid var(--line)">
+        <div class="row" style="margin-bottom:6px"><input id="chatText" placeholder="اكتب رسالة..." style="flex:1" onkeydown="if(event.key==='Enter')sendChatText()" /></div>
+        <div class="row" style="margin-bottom:0">
+          <button class="sm ok" onclick="sendChatText()">إرسال</button>
+          <label class="sm ghost" style="cursor:pointer;padding:4px 9px;border-radius:6px">🖼️ صورة<input type="file" id="chatImg" accept="image/*" class="hide" onchange="sendChatFile(this,'image')" /></label>
+          <button class="sm sec" id="voiceBtn" onclick="toggleVoice()">🎙️ تسجيل صوتي</button>
+          <label class="sm ghost" style="cursor:pointer;padding:4px 9px;border-radius:6px">📎 ملف<input type="file" id="chatFile" class="hide" onchange="sendChatFile(this,'file')" /></label>
+        </div>
+        <div class="muted" id="chatHint">رفع الملفات يحتاج حاوية chat-files في Supabase (ملف schema-fix-round2.sql).</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+/* ============ الإعدادات ============ */
+const SUPABASE_URL = 'https://wagbtaqcosozyeoktbtn.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_W7QMFZOo8MmCKS_fYkJREQ_YszddBm2'; // مفتاح عام (publishable) آمن للاستخدام في المتصفح بشرط تفعيل RLS
+const DEFAULT_ORG_NAME = 'اعتمادات 2026';
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const state = { org: '', lcs: [], items: [], moves: [], stockReady: true, sort: { key: 'invoice_date', dir: -1 }, charts: {}, lcPage: 0, lcTotal: 0, mvPage: 0, movesTotal: 0, serverTotals: null, totalsEstimated: false, users: [], demo: false, pending: false, pagePerms: {}, pagePermsLoaded: false, notifs: [], chatWith: null, chatUsers: [], chatMsgs: [], soundOn: false, slideIdx: 0 };
+
+/* ============ أدوات مساعدة ============ */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v) => {
+  if (v === null || v === undefined || v === '') return 0;
+  const n = Number(typeof v === 'string' ? v.replace(/,/g, '').trim() : v);
+  return Number.isFinite(n) ? n : 0;
+};
+const intOrNull = (v) => { const n = num(v); return n > 0 ? Math.trunc(n) : null; };
+const fmt = (v, d = 2) => num(v).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: d });
+const today = () => new Date().toISOString().slice(0, 10);
+const monthOf = (d) => (d || '').slice(0, 7);
+function setMsg(t) { $('statusMsg').textContent = t; if (t && !/^جاري/.test(t)) toast(t, 12000); }
+let toastT;
+function toast(t, ms = 2600) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => el.style.display = 'none', ms); }
+function uniq(arr) { return [...new Set(arr.filter(Boolean))].sort(); }
+function fillSelect(el, values, first) {
+  const cur = el.value;
+  el.innerHTML = (first ? `<option value="">${first}</option>` : '') + values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  el.value = cur;
+}
+const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' || /does not exist|schema cache/i.test(e.message || ''));
+
+/* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
+const ROLE_LBL = { manager: 'مدير', accountant: 'محاسب', viewer: 'مشاهد' };
+state.role = null;          // 'manager' | 'accountant' | 'viewer'
+state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
+function canWrite() { if (state.demo) return false; return state.roleReady && state.role !== 'viewer'; }
+function canDelete() { if (state.demo) return false; return state.roleReady && state.role === 'manager'; }
+function guardWrite() {
+  if (state.demo) { toast('هذه نسخة تجريبية — سجّل الدخول للتعديل.'); return false; }
+  if (canWrite()) return true;
+  toast('صلاحيتك (مشاهد) للعرض فقط، مش للتعديل.'); return false;
+}
+function guardDelete() {
+  if (canDelete()) return true;
+  toast('الحذف متاح للمدير فقط.'); return false;
+}
+function renderRoleUI() {
+  const b = $('roleBadge');
+  if (!b) return;
+  if (state.roleReady && state.role) {
+    b.textContent = ROLE_LBL[state.role] || state.role;
+    b.classList.remove('hide');
+  } else {
+    b.classList.add('hide');
+  }
+  document.body.classList.toggle('role-viewer', state.roleReady && state.role === 'viewer');
+  document.body.classList.toggle('role-accountant', state.roleReady && state.role === 'accountant');
+  document.body.classList.toggle('role-manager', state.roleReady && state.role === 'manager');
+  applyPagePerms();
+}
+async function loadRole() {
+  state.role = null; state.roleReady = false;
+  try {
+    const { data: { user } } = await db.auth.getUser();
+    if (!user || !state.org) return;
+    const { data, error } = await db.from('org_members').select('role,is_active').eq('org_id', state.org).eq('user_id', user.id).maybeSingle();
+    if (error || !data || !data.role) { state.role = 'viewer'; state.roleReady = true; return; }
+    if (data.is_active === false) { state.pending = true; state.role = 'viewer'; state.roleReady = true; return; }
+    state.role = data.role; state.roleReady = true;
+  } catch (e) { state.role = 'viewer'; state.roleReady = true; }
+}
+
+/* ============ نسيت كلمة المرور ============ */
+function forgotPassword() {
+  const email = $('email').value.trim();
+  if (!email) { setMsg('اكتب بريدك الإلكتروني في خانة الدخول أولاً، ثم اضغط «نسيت كلمة المرور؟».'); return; }
+  db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname }).then(({ error }) => {
+    if (error) setMsg('تعذّر إرسال رابط إعادة التعيين: ' + error.message);
+    else setMsg('تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك. افتح الرابط من بريدك واكتب كلمة مرور جديدة.');
+  });
+}
+
+/* ============ المستخدمون (المدير فقط — الإنشاء عبر Edge Function) ============ */
+async function loadUsers() {
+  const tb = $('usBody'); if (!tb) return;
+  if (state.demo) { tb.innerHTML = '<tr><td colspan="5" class="muted">الوضع التجريبي — قائمة المستخدمين غير متاحة.</td></tr>'; return; }
+  const { data, error } = await db.from('org_members').select('id,user_id,role,created_at,is_active,display_name').eq('org_id', state.org).order('created_at');
+  if (error) { tb.innerHTML = '<tr><td colspan="5" class="muted">تعذّر تحميل المستخدمين: ' + esc(error.message) + '</td></tr>'; return; }
+  state.users = data || [];
+  state.users.forEach(u => { if (u.display_name) u._name = u.display_name; });
+  tb.innerHTML = state.users.map(u => `<tr><td>${esc(u.display_name || String(u.user_id || '').slice(0, 8) + '…')}</td><td>${state.role === 'manager' ? `<select onchange="changeUserRole('${u.id}',this.value)">${['manager', 'accountant', 'viewer'].map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${ROLE_LBL[r]}</option>`).join('')}</select>` : esc(ROLE_LBL[u.role] || u.role || '')}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>${u.is_active === false ? '⏳ بانتظار الموافقة / معطّل' : 'نشط'}</td><td>${state.role === 'manager' ? `<button class="sm ${u.is_active === false ? 'ok' : 'bad'}" onclick="toggleUser('${u.id}', ${u.is_active === false})">${u.is_active === false ? 'تفعيل' : 'تعطيل'}</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">لا يوجد مستخدمون.</td></tr>';
+}
+async function addUser() {
+  if (state.role !== 'manager') { toast('إضافة المستخدمين للمدير فقط.'); return; }
+  const email = $('usEmail').value.trim(), password = $('usPass').value, role = $('usRole').value;
+  if (!email || !password || password.length < 6) { setMsg('أدخل بريداً صحيحاً وكلمة مرور أولية 6 أحرف على الأقل.'); return; }
+  setMsg('جاري إنشاء المستخدم...');
+  const { data, error } = await db.functions.invoke('create-user', { body: { email, password, role, org_id: state.org } });
+  if (error) { setMsg('تعذّر إنشاء المستخدم: ' + (error.message || error) + ' — تأكد من تفعيل Edge Function create-user.'); return; }
+  toast('تم إنشاء المستخدم'); $('usEmail').value = ''; $('usPass').value = '';
+  await loadUsers();
+}
+async function toggleUser(id, activate) {
+  if (state.role !== 'manager') return;
+  if (!confirm(activate ? 'تفعيل هذا المستخدم؟' : 'تعطيل هذا المستخدم؟ لن يستطيع الدخول بعد التعطيل.')) return;
+  const { error } = await db.from('org_members').update({ is_active: activate }).eq('id', id);
+  if (error) { setMsg('خطأ: ' + error.message); return; }
+  await loadUsers();
+}
+
+/* ============ سجل التعديلات ============ */
+const AUDIT_TBL = {
+  foreign_purchases_2026: 'الاعتمادات', warehouse_items: 'الأصناف', stock_movements: 'حركة المخازن',
+  warehouses: 'المخازن', suppliers: 'الموردين', fx_rates: 'أسعار الصرف', customs_rates: 'الدولار الجمركي',
+  org_members: 'المستخدمون', organizations: 'المنشأة'
+};
+const AUDIT_ACT = { insert: 'إضافة', update: 'تعديل', delete: 'حذف' };
+function auditSummary(a) {
+  const d = a.new_data || a.old_data || {};
+  const pick = (k) => (d[k] === null || d[k] === undefined || d[k] === '') ? '' : String(d[k]);
+  const label = pick('name') || pick('code') || pick('lc_number') || pick('invoice_no') || pick('invoice_number') || pick('ref_no') || '';
+  let out = label;
+  if (a.action === 'update' && a.old_data && a.new_data) {
+    const ch = Object.keys(a.new_data).filter(k => JSON.stringify(a.new_data[k]) !== JSON.stringify(a.old_data[k]) && !['updated_at', 'created_at'].includes(k));
+    if (ch.length) out += (out ? ' — ' : '') + 'تغيّر: ' + ch.slice(0, 6).join(', ');
+  }
+  return out || ('#' + String(a.row_id || '').slice(0, 8));
+}
+async function loadAudit() {
+  const tb = $('auBody');
+  if (!tb) return;
+  if (state.demo) { tb.innerHTML = '<tr><td colspan="5" class="muted">الوضع التجريبي — سجل التعديلات غير متاح.</td></tr>'; return; }
+  tb.innerHTML = '<tr><td colspan="5" class="muted">جاري التحميل...</td></tr>';
+  const { data, error } = await db.from('audit_log').select('*').eq('org_id', state.org).order('changed_at', { ascending: false }).limit(200);
+  if (error) {
+    tb.innerHTML = '<tr><td colspan="5" class="muted">البيانات غير متاحة حالياً، تواصل مع المدير</td></tr>';
+    return;
+  }
+  tb.innerHTML = (data || []).map(a => {
+    let when = a.changed_at || '';
+    try { when = new Date(a.changed_at).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) {}
+    return `<tr><td style="white-space:nowrap">${esc(when)}</td><td>${esc(a.changed_by_email || '—')}</td><td>${esc(AUDIT_ACT[a.action] || a.action)}</td><td>${esc(AUDIT_TBL[a.table_name] || a.table_name)}</td><td class="muted">${esc(auditSummary(a))}</td></tr>`;
+  }).join('') || '<tr><td colspan="5" class="muted">لا توجد حركات مسجّلة بعد.</td></tr>';
+}
+
+/* ============ التبويبات ============ */
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  $('p-' + t.dataset.tab).classList.add('active');
+  if (t.dataset.tab === 'dash') renderDash();
+  if (t.dataset.tab === 'audit') loadAudit();
+  if (t.dataset.tab === 'users') loadUsers();
+  if (t.dataset.tab === 'control') renderControl();
+  if (t.dataset.tab === 'logistics') renderLogistics();
+}));
+
+/* ============ الدخول ============ */
+async function login() {
+  const email = $('email').value.trim(), password = $('password').value;
+  if (!email || !password) { setMsg('أدخل البريد وكلمة المرور.'); return; }
+  const { error } = await db.auth.signInWithPassword({ email, password });
+  if (error) { setMsg('خطأ في الدخول: ' + error.message); return; }
+  try { if (window.PasswordCredential && navigator.credentials) await navigator.credentials.store(new PasswordCredential({ id: email, password, name: email })); } catch (e) {}
+  await afterLogin();
+}
+async function logout() {
+  if (state._notifChan) { try { state._notifChan.unsubscribe(); } catch (e) {} }
+  if (state._chatChan) { try { state._chatChan.unsubscribe(); } catch (e) {} }
+  state.demo = false; state.pending = false;
+  const dbn = $('demoBanner'); if (dbn) dbn.classList.add('hide');
+  await db.auth.signOut();
+  state.org = ''; localStorage.removeItem('lc_active_org_id');
+  $('app').classList.add('hide'); $('loginCard').classList.remove('hide'); $('logoutBtn').classList.add('hide');
+  $('userBadge').textContent = 'غير مسجّل';
+  state.role = null; state.roleReady = false; renderRoleUI();
+  setMsg('تم تسجيل الخروج.');
+}
+async function ensureOrg() {
+  const { data, error } = await db.rpc('ensure_default_org', { p_org_name: DEFAULT_ORG_NAME });
+  if (error) throw error;
+  state.org = data; localStorage.setItem('lc_active_org_id', data);
+  return data;
+}
+async function afterLogin() {
+  try {
+    const { data: { user } } = await db.auth.getUser();
+    $('userBadge').textContent = user?.email || '';
+    await ensureOrg();
+    await loadRole(); renderRoleUI();
+    if (state.pending) {
+      $('pendingMsg').classList.remove('hide');
+      setMsg('حسابك بانتظار موافقة المدير — لن تظهر البيانات قبل التفعيل من شاشة المستخدمين.');
+      return;
+    }
+    $('loginCard').classList.add('hide'); $('app').classList.remove('hide'); $('logoutBtn').classList.remove('hide');
+    $('mvDate').value = today();
+    setMsg('جاري تحميل البيانات...');
+    await loadPagePerms(); applyPagePerms();
+    await loadAll();
+    setMsg('تم تحميل البيانات.');
+    initNotifs(); initChat(); loadChatUsers();
+    saveFxSnapshot();
+  } catch (e) { setMsg('تعذر تجهيز المنشأة: ' + (e.message || e)); }
+}
+
+/* ============ تحميل البيانات ============ */
+async function loadLCs(page) {
+  if (page === undefined || page === null) page = state.lcPage || 0;
+  state.lcPage = page;
+  const PAGE = 1000;
+  let q = db.from('foreign_purchases_2026').select('*', { count: 'exact' }).eq('org_id', state.org).order('invoice_date', { ascending: false });
+  const f = $('lcFrom') ? $('lcFrom').value : '', t = $('lcTo') ? $('lcTo').value : '', c = $('lcCur') ? $('lcCur').value : '', s = $('lcSearch') ? $('lcSearch').value.trim().replace(/[% ,]/g, ' ') : '';
+  if (f) q = q.gte('invoice_date', f);
+  if (t) q = q.lte('invoice_date', t);
+  if (c) q = q.eq('currency', c);
+  if (s) q = q.or(`lc_number.ilike.%${s}%,release_cert_no.ilike.%${s}%,notes.ilike.%${s}%`);
+  const { data, error, count } = await q.range(page * PAGE, page * PAGE + PAGE - 1);
+  if (error) { setMsg('خطأ في جلب الاعتمادات: ' + error.message); return; }
+  state.lcs = data || []; state.lcTotal = (count === null || count === undefined) ? state.lcs.length : count;
+}
+let lcReloadT;
+function debouncedLcReload() { clearTimeout(lcReloadT); lcReloadT = setTimeout(() => { loadLCs(0).then(renderLC); }, 400); }
+function lcPage(d) {
+  const maxPage = Math.max(0, Math.ceil((state.lcTotal || 0) / 1000) - 1);
+  const np = Math.min(maxPage, Math.max(0, (state.lcPage || 0) + d));
+  if (np === state.lcPage) return;
+  loadLCs(np).then(renderLC);
+}
+async function loadItems() {
+  const { data, error } = await db.from('warehouse_items').select('*').eq('org_id', state.org).order('code');
+  if (error) { if (MISSING_TABLE(error)) state.stockReady = false; else setMsg('خطأ في جلب الأصناف: ' + error.message); state.items = []; return; }
+  state.items = data || [];
+}
+async function loadMoves() {
+  const { data, error, count } = await db.from('stock_movements').select('*', { count: 'exact' }).eq('org_id', state.org).order('movement_date', { ascending: false }).order('created_at', { ascending: false }).limit(10000);
+  if (error) { if (MISSING_TABLE(error)) state.stockReady = false; else setMsg('خطأ في جلب الحركات: ' + error.message); state.moves = []; return; }
+  state.moves = data || []; state.movesTotal = (count === null || count === undefined) ? state.moves.length : count;
+}
+async function fetchServerTotals() {
+  if (!state.org) return;
+  try {
+    const [lc, st] = await Promise.all([
+      db.rpc('lc_totals', { p_org_id: state.org }),
+      db.rpc('stock_totals', { p_org_id: state.org })
+    ]);
+    if (lc.error || st.error) throw lc.error || st.error;
+    state.serverTotals = { lc: (lc.data && lc.data[0]) || null, stock: st.data || [], lcOk: true, stockOk: true };
+    state.totalsEstimated = false;
+  } catch (e) { state.serverTotals = null; state.totalsEstimated = true; }
+}
+async function loadAll() {
+  state.stockReady = true;
+  await Promise.all([loadLCs(), loadItems(), loadMoves(), loadPartners(), loadCustoms()]);
+  await fetchServerTotals();
+  if (!state.stockReady) setMsg('البيانات غير متاحة حالياً، تواصل مع المدير');
+  renderAll();
+}
+function renderAll() { renderDash(); renderLC(); renderStock(); renderMoves(); renderItems(); renderPartners(); refreshLists(); renderTicker(); }
+
+/* ============ حسابات المخزون ============ */
+function computeBalances(wh) {
+  const map = new Map();
+  state.items.forEach(it => map.set(it.id, { item: it, openQ: 0, openVal: 0, inQ: 0, outQ: 0, adj: 0, adjVal: 0, inVal: 0, outVal: 0, wh: new Set() }));
+  state.moves.forEach(m => {
+    if (wh && m.warehouse !== wh) return;
+    const b = map.get(m.item_id); if (!b) return;
+    const q = num(m.qty), v = q * num(m.unit_cost);
+    if (m.movement_type === 'open') { b.openQ += q; b.openVal += v; }
+    else if (m.movement_type === 'in') { b.inQ += q; b.inVal += v; }
+    else if (m.movement_type === 'out') { b.outQ += q; b.outVal += v; }
+    else { b.adj += q; b.adjVal += (q === 0 ? num(m.unit_cost) : v); } // تسوية بكمية صفر: تكلفة الوحدة هي فرق القيمة بالجنيه
+    if (m.warehouse) b.wh.add(m.warehouse);
+  });
+  return [...map.values()].map(b => {
+    b.bal = b.openQ + b.inQ - b.outQ + b.adj;
+    const totQ = b.openQ + b.inQ + b.adj;
+    const totV = b.openVal + b.inVal + b.adjVal;
+    b.avg = totQ > 0 ? totV / totQ : 0;
+    b.value = b.openVal + b.inVal - b.outVal + b.adjVal;
+    b.min = num(b.item.min_qty);
+    b.low = b.min > 0 && b.bal < b.min;
+    return b;
+  });
+}
+
+/* ============ لوحة المراقبة ============ */
+function costParts(r) {
+  return {
+    'رسوم الاستيراد': num(r.import_duty), 'الشحن': num(r.freight_cost), 'التأمين': num(r.insurance_cost),
+    'مصاريف بنكية وإدارية': num(r.admin_bank_fees), 'التخليص': num(r.clearance_cost), 'متنوعة': num(r.misc_cost)
+  };
+}
+function mkChart(id, cfg) {
+  if (typeof Chart === 'undefined') return;
+  if (state.charts[id]) state.charts[id].destroy();
+  state.charts[id] = new Chart($(id), cfg);
+}
+function renderDash() {
+  const lcs = state.lcs;
+  const srvLc = state.serverTotals && state.serverTotals.lcOk ? state.serverTotals.lc : null;
+  const lcCount = srvLc ? num(srvLc.lc_count) : new Set(lcs.map(r => r.lc_number)).size;
+  const totEgp = srvLc ? num(srvLc.tot_egp) : lcs.reduce((s, r) => s + num(r.amount_egp), 0);
+  const totOther = srvLc ? num(srvLc.tot_other) : lcs.reduce((s, r) => s + num(r.other_costs_total), 0);
+  const totCost = srvLc ? num(srvLc.tot_cost) : lcs.reduce((s, r) => s + num(r.total_cost), 0);
+  const overhead = totEgp > 0 ? ((totCost - totEgp) / totEgp) * 100 : 0;
+  const bal = computeBalances();
+  let stockVal, lowCnt;
+  if (state.serverTotals && state.serverTotals.stockOk && state.serverTotals.stock) {
+    const byId = Object.fromEntries(state.serverTotals.stock.map(x => [x.item_id, x]));
+    stockVal = state.serverTotals.stock.reduce((s, x) => s + Math.max(num(x.stock_value), 0), 0);
+    lowCnt = bal.filter(b => { const x = byId[b.item.id]; const q = x ? num(x.bal_q) : b.bal; return b.min > 0 && q < b.min; }).length;
+  } else {
+    stockVal = bal.reduce((s, b) => s + Math.max(b.value, 0), 0);
+    lowCnt = bal.filter(b => b.low).length;
+  }
+  const tn = $('totalsNotice');
+  if (tn) tn.classList.toggle('hide', !state.totalsEstimated);
+  const mon = new Date().toISOString().slice(0, 7);
+  const monMoves = state.moves.filter(m => monthOf(m.movement_date) === mon).length;
+
+  $('kpis').innerHTML = [
+    ['عدد الاعتمادات', fmt(lcCount, 0), ''],
+    ['عدد الفواتير', fmt(lcs.length, 0), ''],
+    ['إجمالي القيمة بالجنيه', fmt(totEgp, 0), ''],
+    ['إجمالي المصاريف الأخرى', fmt(totOther, 0), 'warn'],
+    ['إجمالي التكلفة', fmt(totCost, 0), 'ok'],
+    ['نسبة تحميل التكاليف', fmt(overhead, 1) + '%', overhead > 25 ? 'bad' : 'warn'],
+    ['قيمة المخزون', fmt(stockVal, 0), 'ok'],
+    ['أصناف تحت حد الطلب', fmt(lowCnt, 0), lowCnt ? 'bad' : 'ok'],
+    ['حركات هذا الشهر', fmt(monMoves, 0), '']
+  ].map(([l, v, c]) => `<div class="kpi ${c}"><div class="l">${l}</div><div class="v">${v}</div></div>`).join('');
+
+  // شهري
+  const byM = {};
+  lcs.forEach(r => { const m = monthOf(r.invoice_date); if (m) byM[m] = (byM[m] || 0) + num(r.total_cost); });
+  const ms = Object.keys(byM).sort();
+  mkChart('chMonthly', { type: 'bar', data: { labels: ms, datasets: [{ label: 'إجمالي التكلفة', data: ms.map(m => byM[m]), backgroundColor: '#2563eb' }] }, options: { maintainAspectRatio: false } });
+
+  // عناصر التكلفة
+  const parts = {};
+  lcs.forEach(r => Object.entries(costParts(r)).forEach(([k, v]) => parts[k] = (parts[k] || 0) + v));
+  mkChart('chBreak', { type: 'doughnut', data: { labels: Object.keys(parts), datasets: [{ data: Object.values(parts), backgroundColor: ['#2563eb', '#16a34a', '#d97706', '#dc2626', '#7c3aed', '#0891b2'] }] }, options: { maintainAspectRatio: false } });
+
+  // حركة المخازن
+  const mi = {}, mo = {};
+  state.moves.forEach(m => {
+    const k = monthOf(m.movement_date); if (!k) return;
+    const v = num(m.qty) * num(m.unit_cost);
+    if (m.movement_type === 'in') mi[k] = (mi[k] || 0) + v;
+    else if (m.movement_type === 'out') mo[k] = (mo[k] || 0) + v;
+  });
+  const mm = uniq([...Object.keys(mi), ...Object.keys(mo)]);
+  mkChart('chMoves', { type: 'line', data: { labels: mm, datasets: [
+    { label: 'وارد (قيمة)', data: mm.map(k => mi[k] || 0), borderColor: '#16a34a', tension: .3 },
+    { label: 'منصرف (قيمة)', data: mm.map(k => mo[k] || 0), borderColor: '#dc2626', tension: .3 } ] }, options: { maintainAspectRatio: false } });
+
+  // أعلى اعتمادات
+  const g = groupByLC(lcs).sort((a, b) => b.total_cost - a.total_cost).slice(0, 8);
+  mkChart('chTop', { type: 'bar', data: { labels: g.map(x => x.lc_number), datasets: [{ label: 'التكلفة', data: g.map(x => x.total_cost), backgroundColor: '#0f172a' }] }, options: { indexAxis: 'y', maintainAspectRatio: false } });
+
+  // نواقص
+  const low = bal.filter(b => b.low).sort((a, b) => (a.bal - a.min) - (b.bal - b.min));
+  if (lowCnt > 0) maybeNotifyLowStock(lowCnt);
+  $('lowBody').innerHTML = low.length ? low.map(b => `<tr><td>${esc(b.item.code)}</td><td>${esc(b.item.name)}</td><td class="low">${fmt(b.bal, 3)}</td><td>${fmt(b.min, 3)}</td><td>${fmt(b.min - b.bal, 3)}</td></tr>`).join('') : '<tr><td colspan="5" class="muted">لا توجد أصناف تحت حد الطلب.</td></tr>';
+}
+
+/* ============ الاعتمادات ============ */
+const LC_COLS = [
+  ['lc_number', 'الاعتماد'], ['release_cert_no', 'شهادة الإفراج'], ['invoice_date', 'التاريخ'], ['currency', 'العملة'],
+  ['foreign_amount', 'قيمة أجنبية', 1], ['fx_rate', 'سعر التحويل', 1], ['amount_egp', 'القيمة بالجنيه', 1],
+  ['other_costs_total', 'مصاريف أخرى', 1], ['total_cost', 'إجمالي التكلفة', 1], ['overhead', 'نسبة التحميل %', 1]
+];
+function groupByLC(rows) {
+  const m = new Map();
+  rows.forEach(r => {
+    const k = r.lc_number || '—';
+    if (!m.has(k)) m.set(k, { lc_number: k, release_cert_no: new Set(), invoice_date: r.invoice_date, currency: r.currency, foreign_amount: 0, fx_rate: 0, amount_egp: 0, other_costs_total: 0, total_cost: 0, count: 0, rows: [] });
+    const g = m.get(k);
+    g.release_cert_no.add(r.release_cert_no);
+    if ((r.invoice_date || '') > (g.invoice_date || '')) g.invoice_date = r.invoice_date;
+    g.foreign_amount += num(r.foreign_amount); g.amount_egp += num(r.amount_egp);
+    g.other_costs_total += num(r.other_costs_total); g.total_cost += num(r.total_cost); g.count++; g.rows.push(r);
+  });
+  return [...m.values()].map(g => ({ ...g, release_cert_no: [...g.release_cert_no].filter(Boolean).join(' ، '), fx_rate: g.foreign_amount ? g.amount_egp / g.foreign_amount : 0 }));
+}
+function filteredLCs() {
+  return state.lcs.slice(); // الفلاتر (تاريخ/عملة/بحث) تُطبَّق على السيرفر في loadLCs — الصفحة الحالية جاهزة هنا
+}
+function renderLC() {
+  fillSelect($('lcCur'), uniq(state.lcs.map(r => r.currency)), 'كل العملات');
+  let rows = filteredLCs();
+  const grouped = $('lcMode').value === 'group';
+  if (grouped) rows = groupByLC(rows);
+  rows = rows.map(r => ({ ...r, overhead: num(r.amount_egp) > 0 ? ((num(r.total_cost) - num(r.amount_egp)) / num(r.amount_egp)) * 100 : 0 }));
+  const { key, dir } = state.sort;
+  rows.sort((a, b) => {
+    const x = a[key], y = b[key];
+    return (typeof x === 'number' || typeof y === 'number') ? (num(x) - num(y)) * dir : String(x ?? '').localeCompare(String(y ?? '')) * dir;
+  });
+  state.lcView = rows;
+  $('lcHead').innerHTML = '<tr>' + LC_COLS.map(c => `<th onclick="sortLC('${c[0]}')">${c[1]}${state.sort.key === c[0] ? (state.sort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('') + '<th></th></tr>';
+  $('lcBody').innerHTML = rows.map((r, i) => `<tr>
+    <td>${esc(r.lc_number)}</td><td>${esc(r.release_cert_no)}</td><td>${esc(r.invoice_date)}</td><td>${esc(r.currency)}</td>
+    <td>${fmt(r.foreign_amount)}</td><td>${fmt(r.fx_rate, 4)}</td><td>${fmt(r.amount_egp)}</td>
+    <td>${fmt(r.other_costs_total)}</td><td>${fmt(r.total_cost)}</td>
+    <td class="${r.overhead > 25 ? 'low' : ''}">${fmt(r.overhead, 1)}%</td>
+    <td><button class="sm ghost" onclick="showDetail(${i})">تفاصيل</button>${!grouped && r.id && canWrite() ? ` <button class="sm ghost" onclick="editLCRow('${r.id}')">تعديل</button>` : ''}${!grouped && r.id && canDelete() ? ` <button class="sm bad" onclick="deleteLCRow('${r.id}')">حذف</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="11" class="muted">لا توجد بيانات.</td></tr>';
+  const s = (k) => rows.reduce((a, r) => a + num(r[k]), 0);
+  $('lcFoot').innerHTML = `<tr><td colspan="6">إجمالي الصفحة (${rows.length} صف)</td><td>${fmt(s('amount_egp'))}</td><td>${fmt(s('other_costs_total'))}</td><td>${fmt(s('total_cost'))}</td><td>${fmt(s('amount_egp') ? ((s('total_cost') - s('amount_egp')) / s('amount_egp')) * 100 : 0, 1)}%</td><td></td></tr>`;
+  const pi = $('lcPageInfo');
+  if (pi) {
+    const total = state.lcTotal || rows.length, fromN = total ? (state.lcPage || 0) * 1000 + 1 : 0, toN = Math.min(total, ((state.lcPage || 0) + 1) * 1000);
+    pi.textContent = total ? `عرض ${fromN}–${toN} من ${total}` : 'لا توجد بيانات.';
+  }
+  const ltn = $('lcTotalsNote');
+  if (ltn) {
+    const srvLc = state.serverTotals && state.serverTotals.lcOk ? state.serverTotals.lc : null;
+    ltn.textContent = srvLc ? `الإجمالي الكلي من السيرفر — القيمة بالجنيه: ${fmt(srvLc.tot_egp)} — إجمالي التكلفة: ${fmt(srvLc.tot_cost)}` : (state.totalsEstimated ? 'الإجماليات تقديرية — تعذّر حسابها من السيرفر' : '');
+  }
+}
+function sortLC(k) { state.sort = { key: k, dir: state.sort.key === k ? -state.sort.dir : 1 }; renderLC(); }
+function showDetail(i) {
+  const r = state.lcView[i]; if (!r) return;
+  $('mdTitle').textContent = 'اعتماد رقم ' + r.lc_number;
+  const src = r.rows ? r.rows.reduce((a, x) => { Object.keys(costParts(x)).forEach(k => a[k] = (a[k] || 0) + costParts(x)[k]); a.vat = (a.vat || 0) + num(x.vat_amount); a.input = (a.input || 0) + num(x.input_vat); a.wht = (a.wht || 0) + num(x.wht_amount); return a; }, {}) : { ...costParts(r), vat: num(r.vat_amount), input: num(r.input_vat), wht: num(r.wht_amount) };
+  const lines = [
+    ['شهادة الإفراج', r.release_cert_no], ['التاريخ', r.invoice_date], ['العملة', r.currency],
+    ['القيمة الأجنبية', fmt(r.foreign_amount)], ['سعر التحويل', fmt(r.fx_rate, 4)], ['القيمة بالجنيه', fmt(r.amount_egp)],
+    ...Object.keys(costParts({})).map(k => [k, fmt(src[k])]),
+    ['ضريبة المدخلات', fmt(src.input)], ['ضريبة القيمة المضافة', fmt(src.vat)], ['خصم وإضافة (WHT)', fmt(src.wht)],
+    ['المصاريف الأخرى', fmt(r.other_costs_total)], ['إجمالي التكلفة', fmt(r.total_cost)], ['نسبة التحميل', fmt(r.overhead, 1) + '%'],
+    ['شركة الشحن', r.shipping_company || '—'], ['شركة التأمين', r.insurance_company || '—'], ['وسيلة الشحن', r.shipping_method || '—']
+  ];
+  const recv = state.moves.filter(m => m.lc_number === r.lc_number && m.movement_type === 'in');
+  if (recv.length) lines.push(['أصناف مستلمة على هذا الاعتماد', recv.length + ' حركة — قيمة ' + fmt(recv.reduce((s, m) => s + num(m.qty) * num(m.unit_cost), 0))]);
+  let extra = '';
+  if (r.rows && r.rows.length) {
+    extra = `<dt>فواتير الاعتماد</dt><dd>` + r.rows.map(x => `<div style="margin-bottom:6px">${esc(x.invoice_date || '')} — ${fmt(x.total_cost)} ج.م${canWrite() ? ` <button class="sm ghost" onclick="editLCRow('${x.id}')">تعديل</button>` : ''}${canDelete() ? ` <button class="sm bad" onclick="deleteLCRow('${x.id}')">حذف</button>` : ''}</div>`).join('') + `</dd>`;
+  }
+  $('mdBody').innerHTML = lines.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v ?? '')}</dd>`).join('') + extra;
+  $('detailModal').classList.add('show');
+}
+function closeModal() { $('detailModal').classList.remove('show'); }
+function findLcRow(id) {
+  for (const r of state.lcs || []) {
+    if (r.id === id) return r;
+    if (r.rows) { const x = r.rows.find(y => y.id === id); if (x) return x; }
+  }
+  return null;
+}
+function editLCRow(id) {
+  if (!guardWrite()) return;
+  const r = findLcRow(id); if (!r) { setMsg('سطر الاعتماد غير موجود في الصفحة الحالية.'); return; }
+  closeModal();
+  $('leId').value = r.id;
+  $('leLc').value = r.lc_number || ''; $('leCert').value = r.release_cert_no || ''; $('leDate').value = r.invoice_date || ''; $('leCur').value = r.currency || '';
+  $('leForeign').value = r.foreign_amount ?? ''; $('leFx').value = r.fx_rate ?? ''; $('leEgp').value = r.amount_egp ?? '';
+  $('leDuty').value = r.import_duty ?? ''; $('leFreight').value = r.freight_cost ?? ''; $('leIns').value = r.insurance_cost ?? '';
+  $('leBank').value = r.admin_bank_fees ?? ''; $('leClear').value = r.clearance_cost ?? ''; $('leMisc').value = r.misc_cost ?? '';
+  $('leOther').value = r.other_costs_total ?? ''; $('leTotal').value = r.total_cost ?? '';
+  $('leInputVat').value = r.input_vat ?? ''; $('leVat').value = r.vat_amount ?? ''; $('leWht').value = r.wht_amount ?? '';
+  $('leNotes').value = r.notes || '';
+  $('leShipCo').value = r.shipping_company || ''; $('leInsCo').value = r.insurance_company || ''; $('leMethod').value = r.shipping_method || '';
+  $('lcEditModal').classList.add('show');
+}
+function closeLcEdit() { $('lcEditModal').classList.remove('show'); }
+async function saveLCRow() {
+  if (!guardWrite()) return;
+  const id = $('leId').value; if (!id) return;
+  const rec = {
+    lc_number: $('leLc').value.trim(), release_cert_no: $('leCert').value.trim(), invoice_date: $('leDate').value || null,
+    currency: $('leCur').value.trim() || null, foreign_amount: num($('leForeign').value), fx_rate: num($('leFx').value) || 1,
+    amount_egp: num($('leEgp').value), import_duty: num($('leDuty').value), freight_cost: num($('leFreight').value),
+    insurance_cost: num($('leIns').value), admin_bank_fees: num($('leBank').value), clearance_cost: num($('leClear').value),
+    misc_cost: num($('leMisc').value), other_costs_total: num($('leOther').value), total_cost: num($('leTotal').value),
+    input_vat: num($('leInputVat').value), vat_amount: num($('leVat').value), wht_amount: num($('leWht').value),
+    notes: $('leNotes').value.trim() || null,
+    shipping_company: $('leShipCo').value.trim() || null,
+    insurance_company: $('leInsCo').value.trim() || null,
+    shipping_method: $('leMethod').value || null
+  };
+  if (!rec.lc_number || !rec.release_cert_no) { setMsg('رقم الاعتماد وشهادة الإفراج مطلوبان.'); return; }
+  if (!rec.total_cost) rec.total_cost = rec.amount_egp + rec.other_costs_total;
+  const { error } = await db.from('foreign_purchases_2026').update(rec).eq('id', id);
+  if (error) { setMsg('خطأ في تعديل الاعتماد: ' + error.message); return; }
+  closeLcEdit(); toast('تم تعديل الاعتماد');
+  await loadLCs(); await fetchServerTotals(); renderAll();
+}
+async function deleteLCRow(id) {
+  if (!guardDelete()) return;
+  if (!confirm('حذف سطر الاعتماد هذا؟ سيظهر الحذف في سجل التعديلات.')) return;
+  const { error } = await db.from('foreign_purchases_2026').delete().eq('id', id);
+  if (error) { setMsg('خطأ في حذف الاعتماد: ' + error.message); return; }
+  closeModal(); toast('تم حذف الاعتماد');
+  await loadLCs(); await fetchServerTotals(); renderAll();
+}
+function exportLC() {
+  if (!canExport('lc')) { toast('التصدير غير مسموح لدورك.'); return; }
+  const rows = (state.lcView || []).map(r => Object.fromEntries(LC_COLS.map(c => [c[1], r[c[0]] ?? ''])));
+  downloadXlsx(rows, 'الاعتمادات', 'letters_of_credit.xlsx');
+}
+
+/* ============ استيراد الإكسل ============ */
+function parseExcelDate(val) {
+  if (!val) return null;
+  if (val instanceof Date && !isNaN(val.getTime())) return val.toISOString().slice(0, 10);
+  if (typeof val === 'number' && window.XLSX?.SSF?.parse_date_code) {
+    const dt = XLSX.SSF.parse_date_code(val);
+    if (dt && dt.y && dt.m && dt.d) return `${dt.y}-${String(dt.m).padStart(2, '0')}-${String(dt.d).padStart(2, '0')}`;
+  }
+  const d = new Date(val);
+  return isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
+}
+async function handleExcelUpload(e) {
+  if (!guardWrite()) { if (e && e.target) e.target.value = ''; return; }
+  const inputEl = e.target, file = inputEl?.files?.[0];
+  if (!file) return;
+  try {
+    if (!window.XLSX) throw new Error('مكتبة XLSX لم تُحمّل، تأكد من الاتصال بالإنترنت.');
+    const orgId = state.org || await ensureOrg();
+    setMsg('جاري قراءة الملف...');
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', sheetRows: 5000, cellStyles: false, cellHTML: false, cellFormula: false });
+    const sheetName = wb.SheetNames.includes('2026') ? '2026' : wb.SheetNames[0];
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, range: 'A4:T5000', blankrows: true });
+    let ok = 0; const failed = [], skipped = [], totals = [], toSend = [];
+    for (let idx = 0; idx < rows.length; idx++) {
+      const r = rows[idx] || [], rowNo = 4 + idx;
+      const cert = String(r[1] ?? '').trim(), date = parseExcelDate(r[2]), lc = String(r[18] ?? '').trim();
+      const money = num(r[13]) || num(r[5]) || num(r[3]);
+      const dateOk = date && date >= '2020-01-01';
+      if (!cert && !dateOk && !lc) {
+        if (money > 0) totals.push({ row: rowNo, money });
+        continue;
+      }
+      if (!cert || !dateOk || !lc) {
+        if (money > 0) skipped.push({ row: rowNo, lc, money, why: !cert ? 'بدون رقم شهادة إفراج' : (!dateOk ? 'بدون تاريخ صحيح' : 'بدون رقم اعتماد') });
+        continue;
+      }
+      toSend.push({
+        p_seq_no: intOrNull(r[0]), p_release_cert_no: cert, p_invoice_date: date,
+        p_foreign_amount: num(r[3]), p_fx_rate: num(r[4]) || 1, p_amount_egp: num(r[5]), p_import_duty: num(r[6]),
+        p_freight_cost: num(r[7]), p_insurance_cost: num(r[8]), p_admin_bank_fees: num(r[9]), p_clearance_cost: num(r[10]),
+        p_misc_cost: num(r[11]), p_other_costs_total: num(r[12]), p_total_cost: num(r[13]), p_input_vat: num(r[14]),
+        p_vat_amount: num(r[15]), p_wht_amount: num(r[16]), p_currency: String(r[17] || 'US Dollars').trim(),
+        p_lc_number: lc, p_notes: r[19] != null ? String(r[19]).trim() : null, _rowNo: rowNo, _lc: lc
+      });
+    }
+    // رفع دفعات (200 صف في الطلب) عبر RPC واحد لكل دفعة — لا طلب لكل صف
+    for (let i = 0; i < toSend.length; i += 200) {
+      const batch = toSend.slice(i, i + 200);
+      setMsg(`جاري الرفع... ${Math.min(i + 200, toSend.length)} من ${toSend.length} صف`);
+      const { data, error } = await db.rpc('upsert_foreign_purchases', { p_org_id: orgId, p_rows: batch });
+      if (error) { failed.push(`الدفعة ${Math.floor(i / 200) + 1}: ${error.message}`); continue; }
+      const res = data || {};
+      ok += num(res.ok) || 0;
+      (res.failed || []).forEach(f => failed.push(`اعتماد ${f.lc || ''} (صف ${f.row || ''}): ${f.error || 'خطأ غير معروف'}`));
+    }
+    let s = `تم تحديث ${ok} صف من شيت ${sheetName}.`;
+    if (skipped.length) {
+      const tot = skipped.reduce((a, x) => a + x.money, 0);
+      s += `
+⚠️ ${skipped.length} صف فيها مبالغ ولم تُرفع (إجمالي ${fmt(tot)} ج.م):
+` +
+        skipped.slice(0, 10).map(x => `• صف ${x.row}: ${x.why}${x.lc ? ' — اعتماد ' + x.lc : ''} — ${fmt(x.money)} ج.م`).join('\\n') +
+        (skipped.length > 10 ? `
+… و${skipped.length - 10} صف آخر` : '');
+    }
+    if (totals.length) {
+      const tt = totals.reduce((a, x) => a + x.money, 0);
+      s += `
+تم تجاهل ${totals.length} صف إجمالي/حسابي (مش حركة) بإجمالي ${fmt(tt)} ج.م.`;
+    }
+    if (failed.length) s += `
+تعذر رفع ${failed.length} صف:
+` + failed.slice(0, 5).join('\\n');
+    if (rows.length >= 5000) s += '\\n⚠️ الملف أكبر من 5000 صف، ارفع الباقي في ملف منفصل.';
+    setMsg(s);
+    await loadLCs(); renderAll();
+  } catch (err) { setMsg('خطأ أثناء الرفع: ' + (err?.message || err)); }
+  finally { inputEl.value = ''; }
+}
+
+/* ============ دليل الأصناف ============ */
+function resetItemForm() { ['itId', 'itCode', 'itName', 'itUnit', 'itCat', 'itMin'].forEach(id => $(id).value = ''); }
+async function saveItem() {
+  if (!guardWrite()) return;
+  if (!state.stockReady) { setMsg('البيانات غير متاحة حالياً، تواصل مع المدير.'); return; }
+  const rec = { org_id: state.org, code: $('itCode').value.trim(), name: $('itName').value.trim(), unit: $('itUnit').value.trim() || null, category: $('itCat').value.trim() || null, min_qty: num($('itMin').value) };
+  if (!rec.code || !rec.name) { setMsg('الكود والاسم مطلوبان.'); return; }
+  const id = $('itId').value;
+  const { error } = id ? await db.from('warehouse_items').update(rec).eq('id', id) : await db.from('warehouse_items').insert(rec);
+  if (error) { setMsg('خطأ في حفظ الصنف: ' + error.message); return; }
+  toast('تم حفظ الصنف'); resetItemForm(); await loadItems(); renderAll();
+}
+function editItem(id) {
+  const it = state.items.find(x => x.id === id); if (!it) return;
+  $('itId').value = it.id; $('itCode').value = it.code; $('itName').value = it.name; $('itUnit').value = it.unit || ''; $('itCat').value = it.category || ''; $('itMin').value = it.min_qty || '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+async function deleteItem(id) {
+  if (!guardDelete()) return;
+  if (state.moves.some(m => m.item_id === id)) { alert('لا يمكن حذف صنف له حركات.'); return; }
+  if (!confirm('حذف هذا الصنف؟')) return;
+  const { error } = await db.from('warehouse_items').delete().eq('id', id);
+  if (error) { setMsg('خطأ في الحذف: ' + error.message); return; }
+  await loadItems(); renderAll();
+}
+function renderItems() {
+  const q = $('itSearch').value.trim().toLowerCase();
+  const rows = state.items.filter(i => !q || `${i.code} ${i.name} ${i.category || ''}`.toLowerCase().includes(q));
+  $('itBody').innerHTML = rows.map(i => `<tr><td>${esc(i.code)}</td><td>${esc(i.name)}</td><td>${esc(i.unit)}</td><td>${esc(i.category)}</td><td>${fmt(i.min_qty, 3)}</td>
+    <td>${canWrite() ? `<button class="sm ghost" onclick="editItem('${i.id}')">تعديل</button> ` : ''}${canDelete() ? `<button class="sm bad" onclick="deleteItem('${i.id}')">حذف</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">لا توجد أصناف.</td></tr>';
+}
+
+/* ============ الحركات ============ */
+async function addMovement() {
+  if (!guardWrite()) return;
+  if (!state.stockReady) { setMsg('البيانات غير متاحة حالياً، تواصل مع المدير.'); return; }
+  const item_id = $('mvItem').value, type = $('mvType').value, qty = num($('mvQty').value);
+  if (!item_id) { setMsg('اختر الصنف.'); return; }
+  if (!qty || (type !== 'adjust' && qty < 0)) { setMsg('أدخل كمية صحيحة.'); return; }
+  if (type === 'out') {
+    const b = computeBalances().find(x => x.item.id === item_id);
+    if (b && qty > b.bal && !confirm(`الكمية المنصرفة (${fmt(qty, 3)}) أكبر من الرصيد (${fmt(b.bal, 3)}). متابعة؟`)) return;
+  }
+  const rec = {
+    org_id: state.org, item_id, movement_type: type, movement_date: $('mvDate').value || today(), qty,
+    unit_cost: num($('mvCost').value), warehouse: $('mvWh').value.trim() || null,
+    lc_number: $('mvLc').value.trim() || null, ref_no: $('mvRef').value.trim() || null, notes: $('mvNotes').value.trim() || null
+  };
+  const { error } = await db.from('stock_movements').insert(rec);
+  if (error) { setMsg('خطأ في حفظ الحركة: ' + error.message); return; }
+  toast('تم حفظ الحركة'); ['mvQty', 'mvCost', 'mvRef', 'mvNotes'].forEach(id => $(id).value = '');
+  await loadMoves(); renderAll();
+}
+async function deleteMove(id) {
+  if (!guardDelete()) return;
+  if (!confirm('حذف هذه الحركة؟')) return;
+  const { error } = await db.from('stock_movements').delete().eq('id', id);
+  if (error) { setMsg('خطأ في الحذف: ' + error.message); return; }
+  await loadMoves(); renderAll();
+}
+const TYPE_LBL = { in: ['وارد', 'b-in'], out: ['منصرف', 'b-out'], adjust: ['تسوية', 'b-adj'], open: ['افتتاحي', 'b-open'] };
+function filteredMoves() {
+  const it = $('mfItem').value, ty = $('mfType').value, lc = $('mfLc').value.trim().toLowerCase(), f = $('mfFrom').value, t = $('mfTo').value;
+  return state.moves.filter(m => (!it || m.item_id === it) && (!ty || m.movement_type === ty) && (!lc || (m.lc_number || '').toLowerCase().includes(lc)) && (!f || m.movement_date >= f) && (!t || m.movement_date <= t));
+}
+function mvPage(d) {
+  const rows = filteredMoves();
+  const maxPage = Math.max(0, Math.ceil(rows.length / 1000) - 1);
+  state.mvPage = Math.min(maxPage, Math.max(0, (state.mvPage || 0) + d));
+  renderMoves();
+}
+function renderMoves() {
+  const idx = Object.fromEntries(state.items.map(i => [i.id, i]));
+  const all = filteredMoves();
+  const page = Math.min(state.mvPage || 0, Math.max(0, Math.ceil(all.length / 1000) - 1));
+  state.mvPage = page;
+  const rows = all.slice(page * 1000, page * 1000 + 1000);
+  $('mvBody').innerHTML = rows.map(m => {
+    const it = idx[m.item_id] || {}, [lbl, cls] = TYPE_LBL[m.movement_type] || ['', ''];
+    return `<tr><td>${esc(m.movement_date)}</td><td>${esc(it.code)}</td><td>${esc(it.name)}</td><td><span class="badge ${cls}">${lbl}</span></td>
+      <td>${fmt(m.qty, 3)}</td><td>${fmt(m.unit_cost)}</td><td>${fmt(num(m.qty) * num(m.unit_cost))}</td><td>${esc(m.warehouse)}</td><td>${esc(m.lc_number)}</td><td>${esc(m.ref_no)}</td><td>${esc(m.notes)}</td>
+      <td>${canDelete() ? `<button class="sm bad" onclick="deleteMove('${m.id}')">حذف</button>` : ''}</td></tr>`;
+  }).join('') || '<tr><td colspan="12" class="muted">لا توجد حركات.</td></tr>';
+  const pi = $('mvPageInfo');
+  if (pi) {
+    const fromN = all.length ? page * 1000 + 1 : 0, toN = Math.min(all.length, (page + 1) * 1000);
+    let t = all.length ? `عرض ${fromN}–${toN} من ${all.length}` : 'لا توجد حركات.';
+    if ((state.movesTotal || 0) > state.moves.length) t += ` — تم تحميل أول ${state.moves.length} حركة فقط من ${state.movesTotal} (الإجماليات من السيرفر)`;
+    pi.textContent = t;
+  }
+}
+function exportMoves() {
+  if (!canExport('moves')) { toast('التصدير غير مسموح لدورك.'); return; }
+  const idx = Object.fromEntries(state.items.map(i => [i.id, i]));
+  const rows = filteredMoves().map(m => ({ 'التاريخ': m.movement_date, 'الكود': idx[m.item_id]?.code, 'الصنف': idx[m.item_id]?.name, 'النوع': (TYPE_LBL[m.movement_type] || [''])[0], 'الكمية': num(m.qty), 'تكلفة الوحدة': num(m.unit_cost), 'القيمة': num(m.qty) * num(m.unit_cost), 'المخزن': m.warehouse, 'الاعتماد': m.lc_number, 'المرجع': m.ref_no, 'ملاحظات': m.notes }));
+  downloadXlsx(rows, 'الحركات', 'stock_movements.xlsx');
+}
+
+/* ============ الأرصدة ============ */
+function filteredBalances() {
+  const q = $('stSearch').value.trim().toLowerCase(), low = $('stLow').checked, wh = $('stWh').value;
+  return computeBalances(wh).filter(b => (!q || `${b.item.code} ${b.item.name}`.toLowerCase().includes(q)) && (!low || b.low) && (!wh || b.wh.has(wh)));
+}
+function renderStock() {
+  const sel = $('stWh');
+  const whNames = (state.warehouses || []).map(w => w.name).filter(Boolean);
+  const extra = uniq(state.moves.map(m => m.warehouse)).filter(w => w && !whNames.includes(w));
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">كل المخازن</option>' + whNames.map(n => {
+    const w = (state.warehouses || []).find(x => x.name === n);
+    return `<option value="${esc(n)}">${esc(w && w.code ? w.code + ' — ' + n : n)}</option>`;
+  }).join('') + extra.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+  sel.value = cur;
+  const rows = filteredBalances();
+  $('stBody').innerHTML = rows.map(b => `<tr><td>${esc(b.item.code)}</td><td>${esc(b.item.name)}</td><td>${esc(b.item.unit)}</td>
+    <td>${fmt(b.inQ, 3)}</td><td>${fmt(b.outQ, 3)}</td><td>${fmt(b.adj, 3)}</td><td class="${b.low ? 'low' : ''}">${fmt(b.bal, 3)}</td>
+    <td>${fmt(b.avg)}</td><td>${fmt(b.value)}</td><td>${fmt(b.min, 3)}</td>
+    <td><button class="sm ghost" onclick="viewLedger('${b.item.id}')">كارت الصنف</button></td></tr>`).join('') || '<tr><td colspan="11" class="muted">لا توجد أصناف.</td></tr>';
+  const srvVal = (state.serverTotals && state.serverTotals.stockOk && state.serverTotals.stock) ? state.serverTotals.stock.reduce((s, x) => s + Math.max(num(x.stock_value), 0), 0) : null;
+  const wh = $('stWh').value;
+  $('stFoot').innerHTML = `<tr><td colspan="8">إجمالي قيمة المخزون${wh ? ' — ' + esc(wh) : ''}</td><td>${fmt(srvVal !== null && !wh ? srvVal : rows.reduce((s, b) => s + b.value, 0))}</td><td colspan="2"></td></tr>`;
+  const sn = $('stTotalsNote');
+  if (sn) sn.textContent = state.totalsEstimated ? 'الإجماليات تقديرية — تعذّر حسابها من السيرفر' : (srvVal !== null && !wh ? 'إجمالي قيمة المخزون محسوب من السيرفر (كل المخازن)' : '');
+}
+function viewLedger(id) {
+  $('mfItem').value = id;
+  document.querySelector('.tab[data-tab="moves"]').click();
+  renderMoves();
+}
+function exportStock() {
+  if (!canExport('stock')) { toast('التصدير غير مسموح لدورك.'); return; }
+  const rows = filteredBalances().map(b => ({ 'الكود': b.item.code, 'الصنف': b.item.name, 'الوحدة': b.item.unit, 'وارد': b.inQ, 'منصرف': b.outQ, 'تسويات': b.adj, 'الرصيد': b.bal, 'متوسط التكلفة': b.avg, 'قيمة المخزون': b.value, 'حد الطلب': b.min }));
+  downloadXlsx(rows, 'الأرصدة', 'stock_balances.xlsx');
+}
+
+/* ============ قوائم مساعدة ============ */
+function refreshLists() {
+  const opts = state.items.map(i => `<option value="${esc(i.id)}">${esc(i.code)} — ${esc(i.name)}</option>`).join('');
+  const cur = $('mvItem').value; $('mvItem').innerHTML = '<option value="">— اختر الصنف —</option>' + opts; $('mvItem').value = cur;
+  const cf = $('mfItem').value; $('mfItem').innerHTML = '<option value="">كل الأصناف</option>' + opts; $('mfItem').value = cf;
+  $('whList').innerHTML = uniq([...state.moves.map(m => m.warehouse), ...(state.warehouses || []).map(w => w.name)]).map(w => `<option value="${esc(w)}">`).join('');
+  $('lcList').innerHTML = uniq(state.lcs.map(r => r.lc_number)).map(l => `<option value="${esc(l)}">`).join('');
+  $('catList').innerHTML = uniq(state.items.map(i => i.category)).map(c => `<option value="${esc(c)}">`).join('');
+}
+
+/* ============ تصدير ============ */
+function downloadXlsx(rows, sheet, filename) {
+  if (!window.XLSX) { setMsg('مكتبة XLSX لم تُحمّل.'); return; }
+  if (!rows.length) { toast('لا توجد بيانات للتصدير'); return; }
+  const ws = XLSX.utils.json_to_sheet(rows), wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, sheet);
+  XLSX.writeFile(wb, filename);
+}
+
+/* ============ الشعار ============ */
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+function initLogo() {
+  const img = $('logoImg'), fb = $('logoFallback');
+  img.onload = () => { img.classList.remove('hide'); fb.classList.add('hide'); };
+  img.onerror = () => { img.classList.add('hide'); fb.classList.remove('hide'); };
+  img.src = lsGet('sigma_logo') || 'logo.png'; // ضع ملف logo.png بجانب index.html ليظهر على كل الأجهزة
+}
+function onLogoPick(e) {
+  const f = e.target.files?.[0]; if (!f) return;
+  if (f.size > 700 * 1024) { toast('حجم الصورة كبير (أقل من 700KB)'); return; }
+  const rd = new FileReader();
+  rd.onload = () => { lsSet('sigma_logo', rd.result); $('logoImg').src = rd.result; toast('تم تغيير الشعار على هذا المتصفح'); };
+  rd.readAsDataURL(f);
+}
+
+/* ============ أسعار الصرف ============ */
+const FX_LIST = [['USD', 'دولار أمريكي', 1], ['EUR', 'يورو', 1], ['GBP', 'جنيه إسترليني', 1], ['SAR', 'ريال سعودي', 1], ['AED', 'درهم إماراتي', 1], ['KWD', 'دينار كويتي', 1], ['QAR', 'ريال قطري', 1], ['CNY', 'يوان صيني', 1], ['JPY', 'ين ياباني', 100], ['CHF', 'فرنك سويسري', 1], ['TRY', 'ليرة تركية', 1], ['CAD', 'دولار كندي', 1]];
+state.fx = { rates: {}, prev: {}, date: '', src: '', fetched: null };
+state.customs = []; state.warehouses = []; state.suppliers = []; state.partnersReady = true; state.customsReady = true;
+
+async function fetchFx() {
+  let map = null, date = '', src = '';
+  try {
+    const r = await fetch('https://open.er-api.com/v6/latest/EGP', { cache: 'no-store' });
+    const j = await r.json();
+    if (j.result === 'success' && j.rates) {
+      map = {}; FX_LIST.forEach(([c]) => { if (j.rates[c]) map[c] = 1 / j.rates[c]; });
+      date = j.time_last_update_utc ? new Date(j.time_last_update_utc).toISOString().slice(0, 10) : today();
+      src = 'open.er-api.com';
+    }
+  } catch (e) {}
+  if (!map || !Object.keys(map).length) {
+    try {
+      const r = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/egp.json', { cache: 'no-store' });
+      const j = await r.json();
+      map = {}; FX_LIST.forEach(([c]) => { const v = j.egp?.[c.toLowerCase()]; if (v) map[c] = 1 / v; });
+      date = j.date || today(); src = 'currency-api';
+    } catch (e) { map = null; }
+  }
+  if (!map || !Object.keys(map).length) { $('fxMeta').textContent = 'تعذر جلب الأسعار الآن، سيُعاد المحاولة تلقائياً.'; return; }
+  FX_LIST.forEach(([c, , mult]) => { if (map[c]) map[c] *= mult; });
+  let prev = {}; try { prev = JSON.parse(lsGet('fx_prev') || '{}'); } catch (e) {}
+  let store = null; try { store = JSON.parse(lsGet('fx_store') || 'null'); } catch (e) {}
+  if (store && store.date && store.date !== date) { prev = store.rates || {}; lsSet('fx_prev', JSON.stringify(prev)); }
+  lsSet('fx_store', JSON.stringify({ date, rates: map }));
+  state.fx = { rates: map, prev, date, src, fetched: new Date() };
+  renderFx(); renderTicker(); saveFxSnapshot();
+}
+async function saveFxSnapshot() {
+  if (!canWrite()) return;
+  if (!state.org || !state.fx.date || state.fxSaved === state.fx.date) return;
+  const rows = Object.entries(state.fx.rates).map(([currency, egp_rate]) => ({ org_id: state.org, rate_date: state.fx.date, currency, egp_rate, source: state.fx.src }));
+  const { error } = await db.from('fx_rates').upsert(rows, { onConflict: 'org_id,rate_date,currency' });
+  if (!error) state.fxSaved = state.fx.date;
+}
+async function loadCustoms() {
+  const { data, error } = await db.from('customs_rates').select('*').eq('org_id', state.org).order('rate_date', { ascending: false }).limit(30);
+  if (error) { if (MISSING_TABLE(error)) state.customsReady = false; state.customs = []; renderFx(); return; }
+  state.customsReady = true; state.customs = data || []; renderFx(); renderTicker();
+}
+async function saveCustoms() {
+  if (!guardWrite()) return;
+  if (!state.org) { setMsg('سجّل الدخول أولاً.'); return; }
+  const d = $('cuDate').value || today(), r = num($('cuRate').value);
+  if (!r) { setMsg('أدخل سعر الدولار الجمركي.'); return; }
+  const { error } = await db.from('customs_rates').upsert({ org_id: state.org, rate_date: d, usd_rate: r }, { onConflict: 'org_id,rate_date' });
+  if (error) { setMsg('خطأ في حفظ السعر الجمركي: ' + error.message); return; }
+  toast('تم حفظ السعر الجمركي'); $('cuRate').value = ''; await loadCustoms();
+}
+function fxArrow(c) {
+  const cur = state.fx.rates[c], pr = state.fx.prev[c];
+  if (!cur || !pr) return '';
+  const d = cur - pr; if (Math.abs(d) < 1e-9) return '';
+  return `<span class="${d > 0 ? 'up' : 'dn'}">${d > 0 ? '▲' : '▼'} ${fmt(Math.abs(d), 4)}</span>`;
+}
+function renderFx() {
+  const r = state.fx.rates;
+  $('fxList').innerHTML = FX_LIST.filter(([c]) => r[c]).map(([c, n]) => `<tr><td><b>${c}</b><div class="muted">${n}</div></td><td class="n">${fmt(r[c], 4)}</td><td>${fxArrow(c)}</td></tr>`).join('') || '<tr><td class="muted">جاري تحميل الأسعار...</td></tr>';
+  $('fxMeta').textContent = state.fx.date ? `تاريخ المصدر: ${state.fx.date} — آخر جلب ${state.fx.fetched.toLocaleTimeString('ar-EG')}` : '';
+  const c = state.customs[0], p = state.customs[1];
+  if (c) { $('customsVal').textContent = fmt(c.usd_rate, 4) + ' ج.م'; $('customsMeta').textContent = 'ساري من ' + c.rate_date + (p ? ` (السابق ${fmt(p.usd_rate, 4)})` : ''); }
+  else { $('customsVal').textContent = '—'; $('customsMeta').textContent = state.org ? (state.customsReady ? 'لم يُدخل بعد' : 'البيانات غير متاحة حالياً، تواصل مع المدير') : 'سجّل الدخول لعرضه'; }
+}
+function renderTicker() {
+  const parts = [];
+  const c = state.customs[0];
+  if (c) parts.push(`<span class="tk tk-hl">الدولار الجمركي: ${fmt(c.usd_rate, 4)} <small>(${esc(c.rate_date)})</small></span>`);
+  FX_LIST.forEach(([code, name]) => { const v = state.fx.rates[code]; if (v) parts.push(`<span class="tk"><b>${code}</b> ${name} ${fmt(v, 4)} ${fxArrow(code)}</span>`); });
+  if (state.org && state.items.length) { const low = computeBalances().filter(b => b.low).length; if (low) parts.push(`<span class="tk tk-hl">⚠️ ${low} صنف تحت حد الطلب</span>`); }
+  if (!parts.length) return;
+  const html = parts.join('<span>◆</span>');
+  const tr = $('tkTrack');
+  tr.innerHTML = `<div class="tk-seg">${html}</div><div class="tk-seg">${html}</div>`;
+  requestAnimationFrame(() => { tr.style.animationDuration = Math.max(25, tr.scrollWidth / 2 / 60) + 's'; });
+}
+function initFx() { $('cuDate').value = today(); fetchFx(); setInterval(fetchFx, 30 * 60 * 1000); }
+
+/* ============ الموردين والمخازن ============ */
+async function loadPartners() {
+  const [w, s] = await Promise.all([
+    db.from('warehouses').select('*').eq('org_id', state.org).order('code'),
+    db.from('suppliers').select('*').eq('org_id', state.org).order('code')
+  ]);
+  state.partnersReady = !(w.error && MISSING_TABLE(w.error)) && !(s.error && MISSING_TABLE(s.error));
+  state.warehouses = w.data || []; state.suppliers = s.data || [];
+}
+function renderPartners() {
+  const q = $('ptSearch').value.trim().toLowerCase();
+  const f = (a) => a.filter(x => !q || JSON.stringify(x).toLowerCase().includes(q));
+  $('whBody').innerHTML = f(state.warehouses).map(w => `<tr><td>${esc(w.code)}</td><td>${esc(w.name)}</td><td>${esc(w.location)}</td><td>${canDelete() ? `<button class="sm bad" onclick="delPartner('warehouses','${w.id}')">حذف</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">لا توجد مخازن.</td></tr>';
+  $('spBody').innerHTML = f(state.suppliers).map(s => `<tr><td>${esc(s.code)}</td><td>${esc(s.name)}</td><td>${esc(s.country)}</td><td>${esc(s.phone)}</td><td>${canDelete() ? `<button class="sm bad" onclick="delPartner('suppliers','${s.id}')">حذف</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">لا يوجد موردين.</td></tr>';
+}
+async function addPartner(kind) {
+  if (!guardWrite()) return;
+  if (!state.partnersReady) { setMsg('البيانات غير متاحة حالياً، تواصل مع المدير.'); return; }
+  const rec = kind === 'warehouses'
+    ? { org_id: state.org, code: $('wCode').value.trim(), name: $('wName').value.trim(), location: $('wLoc').value.trim() || null }
+    : { org_id: state.org, code: $('sCode').value.trim(), name: $('sName').value.trim(), country: $('sCountry').value.trim() || null, phone: $('sPhone').value.trim() || null };
+  if (!rec.code || !rec.name) { setMsg('الكود والاسم مطلوبان.'); return; }
+  const { error } = await db.from(kind).upsert(rec, { onConflict: 'org_id,code' });
+  if (error) { setMsg('خطأ في الحفظ: ' + error.message); return; }
+  ['wCode', 'wName', 'wLoc', 'sCode', 'sName', 'sCountry', 'sPhone'].forEach(id => $(id).value = '');
+  toast('تم الحفظ'); await loadPartners(); renderAll();
+}
+async function delPartner(kind, id) {
+  if (!guardDelete()) return;
+  if (!confirm('تأكيد الحذف؟')) return;
+  const { error } = await db.from(kind).delete().eq('id', id);
+  if (error) { setMsg('خطأ في الحذف: ' + error.message); return; }
+  await loadPartners(); renderAll();
+}
+
+/* ============ استيراد Excel: مخازن / أصناف / موردين ============ */
+const IMPORT_CFG = {
+  warehouses: { table: 'warehouses', label: 'المخازن', hints: ['مخزن', 'مخاز', 'warehouse'],
+    fields: { code: ['كود المخزن', 'الكود', 'كود', 'code'], name: ['اسم المخزن', 'الاسم', 'اسم', 'name'], location: ['الموقع', 'location'], notes: ['ملاحظات', 'notes'] } },
+  items: { table: 'warehouse_items', label: 'الأصناف', hints: ['صناف', 'صنف', 'item'], num: ['min_qty'],
+    fields: { code: ['كود الصنف', 'الكود', 'كود', 'code'], name: ['اسم الصنف', 'الاسم', 'اسم', 'name'], unit: ['الوحدة', 'وحدة', 'unit'], category: ['التصنيف', 'الفئة', 'category'], min_qty: ['حد الطلب', 'الحد الأدنى', 'min_qty'] } },
+  suppliers: { table: 'suppliers', label: 'الموردين', hints: ['مورد', 'supplier', 'vendor'],
+    fields: { code: ['كود المورد', 'الكود', 'كود', 'code'], name: ['اسم المورد', 'الاسم', 'اسم', 'name'], country: ['الدولة', 'country'], phone: ['الهاتف', 'التليفون', 'phone'], email: ['البريد', 'البريد الإلكتروني', 'email'], address: ['العنوان', 'address'], tax_no: ['الرقم الضريبي', 'tax_no'] } }
+};
+const normH = (s) => String(s ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+function downloadTemplate() {
+  const wb = XLSX.utils.book_new();
+  const add = (n, head, sample) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([head, sample]), n);
+  add('المخازن', ['كود المخزن', 'اسم المخزن', 'الموقع', 'ملاحظات'], ['WH-01', 'المخزن الرئيسي', 'المصنع', '']);
+  add('الأصناف', ['كود الصنف', 'اسم الصنف', 'الوحدة', 'التصنيف', 'حد الطلب'], ['RM-001', 'صنف مثال', 'طن', 'خامات', 50]);
+  add('الموردين', ['كود المورد', 'اسم المورد', 'الدولة', 'الهاتف', 'البريد', 'العنوان', 'الرقم الضريبي'], ['SUP-001', 'مورد مثال', 'الصين', '', '', '', '']);
+  XLSX.writeFile(wb, 'قالب_استيراد_البيانات.xlsx');
+}
+async function importWorkbook(e) {
+  if (!guardWrite()) { if (e && e.target) e.target.value = ''; return; }
+  const inp = e.target, file = inp.files?.[0]; if (!file) return;
+  try {
+    if (!window.XLSX) throw new Error('مكتبة XLSX لم تُحمّل.');
+    if (!state.org) throw new Error('سجّل الدخول أولاً.');
+    if (!state.partnersReady || !state.stockReady) throw new Error('البيانات غير متاحة حالياً، تواصل مع المدير.');
+    setMsg('جاري قراءة الملف...');
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    const forced = $('impType').value, out = [];
+    for (const [key, cfg] of Object.entries(IMPORT_CFG)) {
+      let sn;
+      if (forced !== 'auto') sn = forced === key ? wb.SheetNames[0] : null;
+      else sn = wb.SheetNames.find(n => cfg.hints.some(h => n.toLowerCase().includes(h)));
+      if (!sn) continue;
+      const ws = wb.Sheets[sn];
+      const head = (XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' })[0] || []).map(String);
+      const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+      const keyOf = {};
+      for (const [f, al] of Object.entries(cfg.fields)) { const a = al.map(normH); keyOf[f] = head.find(h => a.includes(normH(h))); }
+      if (!keyOf.code || !keyOf.name) { out.push(`${cfg.label}: لم أجد عمودي الكود والاسم في الشيت "${sn}".`); continue; }
+      const map = new Map(); let skipped = 0;
+      rows.forEach(r => {
+        const code = String(r[keyOf.code] ?? '').trim(), name = String(r[keyOf.name] ?? '').trim();
+        if (!code || !name) { skipped++; return; }
+        const rec = { org_id: state.org, code, name };
+        Object.keys(cfg.fields).forEach(f => {
+          if (f === 'code' || f === 'name' || !keyOf[f]) return;
+          const v = r[keyOf[f]];
+          rec[f] = cfg.num?.includes(f) ? num(v) : (String(v ?? '').trim() || null);
+        });
+        map.set(code, rec);
+      });
+      const list = [...map.values()]; let ok = 0; const errs = [];
+      for (let i = 0; i < list.length; i += 200) {
+        const sl = list.slice(i, i + 200);
+        const { error } = await db.from(cfg.table).upsert(sl, { onConflict: 'org_id,code' });
+        if (error) errs.push(error.message); else ok += sl.length;
+      }
+      out.push(`${cfg.label} (شيت "${sn}"): تم رفع ${ok} من ${rows.length}` + (skipped ? ` — تخطي ${skipped} صف ناقص` : '') + (errs.length ? ` — خطأ: ${errs[0]}` : ''));
+    }
+    setMsg(out.join('\n') || 'لم أجد شيتات بأسماء المخازن أو الأصناف أو الموردين. غيّر أسماء الشيتات أو اختر نوع الملف يدوياً.');
+    await Promise.all([loadItems(), loadPartners()]); renderAll();
+  } catch (err) { setMsg('خطأ أثناء الاستيراد: ' + (err?.message || err)); }
+  finally { inp.value = ''; }
+}
+
+/* ============ قوالب واستيراد إضافية ============ */
+function saveTemplate(filename, sheetName, aoa, merges, widths) {
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  if (merges) ws['!merges'] = merges;
+  if (widths) ws['!cols'] = widths.map(w => ({ wch: w }));
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, sheetName);
+  wb.Workbook = { Views: [{ RTL: true }] };
+  XLSX.writeFile(wb, filename);
+}
+function downloadStockTemplate() {
+  const mg = (r1, c1, r2, c2) => ({ s: { r: r1, c: c1 }, e: { r: r2, c: c2 } });
+  saveTemplate('قالب_كشف_أرصدة_المخازن.xlsx', 'أرصدة المخازن', [
+    ['كود', 'الاسم', 'وحدة القياس', 'الوحدة التجارية', 'الرصيد الافتتاحي', '', 'وارد', '', 'صادر', '', 'رصيد ختامي', ''],
+    ['', '', '', '', 'كمية', 'قيمة', 'كمية', 'قيمة', 'كمية', 'قيمة', 'كمية', 'قيمة'],
+    ['RM-001 (احذف هذا الصف)', 'صنف مثال', 'طن', 'شيكارة', 10, 5000, 20, 11000, 15, 8000, 15, 8000]
+  ], [mg(0, 0, 1, 0), mg(0, 1, 1, 1), mg(0, 2, 1, 2), mg(0, 3, 1, 3), mg(0, 4, 0, 5), mg(0, 6, 0, 7), mg(0, 8, 0, 9), mg(0, 10, 0, 11)], [18, 28, 14, 16, 9, 11, 9, 11, 9, 11, 9, 11]);
+}
+function downloadMovesTemplate() {
+  saveTemplate('قالب_حركات_المخازن.xlsx', 'الحركات', [
+    ['كود الصنف', 'النوع', 'التاريخ', 'الكمية', 'تكلفة الوحدة', 'المخزن', 'رقم الاعتماد', 'المرجع', 'ملاحظات'],
+    ['RM-001', 'وارد', '2026-12-01', 10, 500, 'المخزن الرئيسي', '', 'إذن 123', 'احذف صف المثال']
+  ], null, [14, 10, 12, 10, 12, 18, 14, 12, 20]);
+}
+function downloadCustomsTemplate() {
+  saveTemplate('قالب_الدولار_الجمركي.xlsx', 'الدولار الجمركي', [['التاريخ', 'سعر الدولار الجمركي'], ['2026-12-01', 49.5]], null, [14, 22]);
+}
+function headerMap(head, spec) {
+  const keyOf = {};
+  for (const [f, al] of Object.entries(spec)) { const a = al.map(normH); keyOf[f] = head.find(h => a.includes(normH(h))); }
+  return keyOf;
+}
+async function readObjects(file, spec) {
+  if (!window.XLSX) throw new Error('مكتبة XLSX لم تُحمّل.');
+  if (!state.org) throw new Error('سجّل الدخول أولاً.');
+  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+  const ws = wb.Sheets[wb.SheetNames[0]];
+  const head = (XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' })[0] || []).map(String);
+  return { rows: XLSX.utils.sheet_to_json(ws, { defval: '' }), keyOf: headerMap(head, spec) };
+}
+async function insertBatches(table, list, size = 500) {
+  let ok = 0; const errs = [];
+  for (let i = 0; i < list.length; i += size) {
+    const sl = list.slice(i, i + size);
+    const { error } = await db.from(table).insert(sl);
+    if (error) errs.push(error.message); else ok += sl.length;
+  }
+  return { ok, errs };
+}
+
+/* ---- كشف أرصدة المخازن ---- */
+async function importStockSheet(e) {
+  if (!guardWrite()) { if (e && e.target) e.target.value = ''; return; }
+  const inp = e.target, file = inp.files?.[0]; if (!file) return;
+  try {
+    if (!window.XLSX) throw new Error('مكتبة XLSX لم تُحمّل.');
+    if (!state.org) throw new Error('سجّل الدخول أولاً.');
+    if (!state.stockReady) throw new Error('البيانات غير متاحة حالياً، تواصل مع المدير.');
+    const wh = $('stWhName').value.trim(), from = $('stFrom').value, to = $('stTo').value;
+    if (!wh || !from || !to) throw new Error('اكتب اسم المخزن وتاريخ بداية ونهاية الفترة أولاً.');
+    setMsg('جاري قراءة الكشف...');
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+    const isCode = (c) => { const t = normH(c); return t === 'كود' || t === 'الكود' || t === 'كود الصنف'; };
+    const hr = aoa.findIndex((r, i) => i < 25 && r.some(isCode));
+    if (hr < 0) throw new Error('لم أجد صف العناوين (عمود "كود"). أول صف فيه بيانات في الملف: ' + (aoa.find(r => r.some(c => c !== '')) || []).filter(c => c !== '').slice(0, 8).join(' | '));
+    const h1 = aoa[hr], h2 = aoa[hr + 1] || [], cols = {}; let grp = '';
+    h1.forEach((c, i) => {
+      const t = normH(c), sub = normH(h2[i]);
+      if (t) grp = t;
+      if (isCode(c)) cols.code = i;
+      else if (t === 'الاسم' || t === 'اسم' || t === 'اسم الصنف' || t === 'البيان') cols.name = i;
+      else if (t.includes('وحدة القياس')) cols.unit = i;
+      else if (t.includes('التجارية')) cols.cunit = i;
+      else if (sub === 'كمية' || sub === 'قيمة') {
+        const g = grp.includes('افتتاح') ? 'open' : grp.includes('وارد') ? 'in' : (grp.includes('صادر') || grp.includes('منصرف')) ? 'out' : grp.includes('ختام') ? 'close' : null;
+        if (g) cols[g + (sub === 'كمية' ? 'Q' : 'V')] = i;
+      }
+    });
+    if (cols.code === undefined || cols.name === undefined) throw new Error('لم أجد عمودي "كود" و"الاسم".');
+    const get = (r, k) => (cols[k] === undefined ? undefined : r[cols[k]]);
+    const items = new Map(); const mism = [];
+    aoa.slice(hr + 2).forEach(r => {
+      const code = String(get(r, 'code') ?? '').trim(), name = String(get(r, 'name') ?? '').trim();
+      if (!code || !name || /^(اجمالي|إجمالي|الاجمالي|الإجمالي)/.test(name) || /^(اجمالي|إجمالي)/.test(code)) return;
+      const it = { code, name, unit: String(get(r, 'unit') ?? '').trim() || null, cunit: String(get(r, 'cunit') ?? '').trim() || null,
+        oQ: num(get(r, 'openQ')), oV: num(get(r, 'openV')), iQ: num(get(r, 'inQ')), iV: num(get(r, 'inV')), xQ: num(get(r, 'outQ')), xV: num(get(r, 'outV')) };
+      if (cols.closeQ !== undefined && Math.abs(it.oQ + it.iQ - it.xQ - num(get(r, 'closeQ'))) > 0.001) mism.push(code);
+      items.set(code, it);
+    });
+    const list = [...items.values()];
+    if (!list.length) throw new Error('لا توجد صفوف أصناف في الكشف.');
+    // 1) الأصناف
+    const idByCode = {}; const errs = [];
+    for (let i = 0; i < list.length; i += 200) {
+      const sl = list.slice(i, i + 200).map(x => ({ org_id: state.org, code: x.code, name: x.name, unit: x.unit, commercial_unit: x.cunit }));
+      const { data, error } = await db.from('warehouse_items').upsert(sl, { onConflict: 'org_id,code' }).select('id,code');
+      if (error) { errs.push(error.message); continue; }
+      (data || []).forEach(d => idByCode[d.code] = d.id);
+    }
+    if (errs.length) throw new Error('الأصناف: ' + errs[0]);
+    // 2) الحركات (استبدال رفع سابق لنفس المخزن والفترة)
+    const tag = (t) => `XL|${wh}|${from}|${to}|${t}`;
+    const del = await db.from('stock_movements').delete().eq('org_id', state.org).in('ref_no', ['open', 'in', 'out'].map(tag));
+    if (del.error) throw new Error('تعذر استبدال الحركات السابقة: ' + del.error.message);
+    const inc = $('stOpen').checked, mv = [];
+    const mk = (id, type, date, q, v, t, note) => ({ org_id: state.org, item_id: id, movement_type: type, movement_date: date, qty: q, unit_cost: q ? v / q : 0, warehouse: wh, ref_no: tag(t), notes: note });
+    list.forEach(x => {
+      const id = idByCode[x.code]; if (!id) return;
+      if (inc && x.oQ) mv.push(mk(id, 'open', from, x.oQ, x.oV, 'open', 'رصيد افتتاحي (استيراد Excel)'));
+      if (x.iQ) mv.push(mk(id, 'in', to, x.iQ, x.iV, 'in', 'وارد الفترة (استيراد Excel)'));
+      if (x.xQ) mv.push(mk(id, 'out', to, x.xQ, x.xV, 'out', 'صادر الفترة (استيراد Excel)'));
+    });
+    const r = await insertBatches('stock_movements', mv);
+    let s = `كشف ${wh} (${from} → ${to}): ${list.length} صنف، ${r.ok} حركة.`;
+    if (mism.length) s += `\n⚠️ ${mism.length} صنف الرصيد الختامي في الملف لا يساوي (افتتاحي + وارد − صادر): ${mism.slice(0, 8).join('، ')}`;
+    if (r.errs.length) s += '\nأخطاء: ' + r.errs[0];
+    setMsg(s);
+    await Promise.all([loadItems(), loadMoves()]); renderAll();
+  } catch (err) { setMsg('خطأ أثناء رفع الكشف: ' + (err?.message || err)); }
+  finally { inp.value = ''; }
+}
+
+/* ---- حركات تفصيلية ---- */
+async function importMovesXlsx(e) {
+  if (!guardWrite()) { if (e && e.target) e.target.value = ''; return; }
+  const inp = e.target, file = inp.files?.[0]; if (!file) return;
+  try {
+    if (!state.stockReady) throw new Error('البيانات غير متاحة حالياً، تواصل مع المدير.');
+    const { rows, keyOf } = await readObjects(file, { code: ['كود الصنف', 'الكود', 'كود', 'code'], type: ['النوع', 'نوع الحركة', 'type'], date: ['التاريخ', 'date'], qty: ['الكمية', 'كمية', 'qty'], cost: ['تكلفة الوحدة', 'سعر الوحدة', 'التكلفة', 'unit_cost'], wh: ['المخزن', 'warehouse'], lc: ['رقم الاعتماد', 'الاعتماد', 'lc'], ref: ['المرجع', 'رقم الإذن', 'ref'], notes: ['ملاحظات', 'notes'] });
+    if (!keyOf.code || !keyOf.type || !keyOf.qty) throw new Error('الأعمدة المطلوبة: كود الصنف، النوع، الكمية.');
+    await loadItems();
+    const idBy = Object.fromEntries(state.items.map(i => [i.code, i.id]));
+    const tmap = (t) => { t = normH(t); if (['in', 'وارد', 'إضافة', 'اضافة', 'استلام'].includes(t)) return 'in'; if (['out', 'منصرف', 'صرف', 'صادر'].includes(t)) return 'out'; if (['adjust', 'تسوية'].includes(t)) return 'adjust'; return null; };
+    const list = [], unknown = new Set(); let skipped = 0;
+    rows.forEach(r => {
+      const code = String(r[keyOf.code] ?? '').trim(), type = tmap(r[keyOf.type]), qty = num(r[keyOf.qty]);
+      if (!code || !type || !qty) { skipped++; return; }
+      if (!idBy[code]) { unknown.add(code); return; }
+      const g = (k) => keyOf[k] ? (String(r[keyOf[k]] ?? '').trim() || null) : null;
+      list.push({ org_id: state.org, item_id: idBy[code], movement_type: type, movement_date: (keyOf.date && parseExcelDate(r[keyOf.date])) || today(), qty, unit_cost: keyOf.cost ? num(r[keyOf.cost]) : 0, warehouse: g('wh'), lc_number: g('lc'), ref_no: g('ref'), notes: g('notes') });
+    });
+    const res = await insertBatches('stock_movements', list);
+    let s = `الحركات: تم رفع ${res.ok} من ${rows.length}` + (skipped ? ` — تخطي ${skipped} صف ناقص أو نوع غير معروف` : '');
+    if (unknown.size) s += `\nأكواد غير موجودة في دليل الأصناف (ارفعها أولاً): ${[...unknown].slice(0, 8).join('، ')}`;
+    if (res.errs.length) s += '\nأخطاء: ' + res.errs[0];
+    setMsg(s);
+    await loadMoves(); renderAll();
+  } catch (err) { setMsg('خطأ أثناء رفع الحركات: ' + (err?.message || err)); }
+  finally { inp.value = ''; }
+}
+
+/* ---- الدولار الجمركي ---- */
+async function importCustomsXlsx(e) {
+  if (!guardWrite()) { if (e && e.target) e.target.value = ''; return; }
+  const inp = e.target, file = inp.files?.[0]; if (!file) return;
+  try {
+    const { rows, keyOf } = await readObjects(file, { date: ['التاريخ', 'date'], rate: ['سعر الدولار الجمركي', 'السعر', 'سعر', 'usd_rate'] });
+    if (!keyOf.date || !keyOf.rate) throw new Error('الأعمدة المطلوبة: التاريخ، سعر الدولار الجمركي.');
+    const map = new Map();
+    rows.forEach(r => { const d = parseExcelDate(r[keyOf.date]), v = num(r[keyOf.rate]); if (d && v) map.set(d, { org_id: state.org, rate_date: d, usd_rate: v }); });
+    const list = [...map.values()];
+    if (!list.length) throw new Error('لا توجد صفوف صالحة.');
+    const { error } = await db.from('customs_rates').upsert(list, { onConflict: 'org_id,rate_date' });
+    if (error) throw new Error(error.message);
+    setMsg(`تم رفع ${list.length} سعر جمركي.`);
+    await loadCustoms();
+  } catch (err) { setMsg('خطأ أثناء رفع السعر الجمركي: ' + (err?.message || err)); }
+  finally { inp.value = ''; }
+}
+
+
+/* ================= الجولة 2 ================= */
+
+/* (أ) إظهار / إخفاء كلمة المرور — كل حقول كلمة المرور */
+function togglePw(id, btn) {
+  const el = $(id); if (!el) return;
+  const show = el.type === 'password';
+  el.type = show ? 'text' : 'password';
+  if (btn) btn.textContent = show ? '🙈' : '👁️';
+}
+
+/* (ط) فاتح / غامق */
+function applyTheme() {
+  const t = lsGet('sigma-lc-theme') || 'light';
+  document.body.classList.toggle('dark', t === 'dark');
+  const b = $('themeBtn'); if (b) b.textContent = t === 'dark' ? '☀️' : '🌙';
+}
+function toggleTheme() {
+  const dark = !document.body.classList.contains('dark');
+  lsSet('sigma-lc-theme', dark ? 'dark' : 'light');
+  applyTheme();
+}
+
+/* (ب) الوضع التجريبي — بيانات في الذاكرة فقط، بلا أي كتابة على Supabase */
+const DEMO_DATA = {
+  lcs: [
+    { id: 'd-lc-1', lc_number: 'LC-2026-001', release_cert_no: 'CERT-101', invoice_date: '2026-01-15', currency: 'US Dollars', foreign_amount: 50000, fx_rate: 48.5, amount_egp: 2425000, import_duty: 120000, freight_cost: 95000, insurance_cost: 30000, admin_bank_fees: 15000, clearance_cost: 20000, misc_cost: 5000, other_costs_total: 285000, total_cost: 2710000, input_vat: 0, vat_amount: 0, wht_amount: 0, notes: 'شحنة تجريبية', shipping_company: 'شركة النيل للشحن', insurance_company: 'مصر للتأمين', shipping_method: 'بحري' },
+    { id: 'd-lc-2', lc_number: 'LC-2026-002', release_cert_no: 'CERT-102', invoice_date: '2026-03-02', currency: 'US Dollars', foreign_amount: 20000, fx_rate: 49.0, amount_egp: 980000, import_duty: 50000, freight_cost: 60000, insurance_cost: 0, admin_bank_fees: 8000, clearance_cost: 12000, misc_cost: 2000, other_costs_total: 132000, total_cost: 1112000, input_vat: 0, vat_amount: 0, wht_amount: 0, notes: 'شحنة تجريبية', shipping_company: 'شركة النيل للشحن', insurance_company: 'مصر للتأمين', shipping_method: 'بحري' },
+    { id: 'd-lc-3', lc_number: 'LC-2026-003', release_cert_no: 'CERT-103', invoice_date: '2026-05-20', currency: 'US Dollars', foreign_amount: 12000, fx_rate: 50.0, amount_egp: 600000, import_duty: 30000, freight_cost: 45000, insurance_cost: 18000, admin_bank_fees: 6000, clearance_cost: 9000, misc_cost: 1000, other_costs_total: 99000, total_cost: 699000, input_vat: 0, vat_amount: 0, wht_amount: 0, notes: 'شحنة تجريبية', shipping_company: 'الخليج للطيران', insurance_company: 'الشرق للتأمين', shipping_method: 'جوي' }
+  ],
+  items: [
+    { id: 'd-it-1', code: 'RM-001', name: 'خامة تجريبية أ', unit: 'طن', category: 'خامات', min_qty: 5 },
+    { id: 'd-it-2', code: 'RM-002', name: 'خامة تجريبية ب', unit: 'كجم', category: 'خامات', min_qty: 10 },
+    { id: 'd-it-3', code: 'FG-001', name: 'منتج تجريبي', unit: 'قطعة', category: 'منتجات', min_qty: 2 }
+  ],
+  warehouses: [
+    { id: 'd-wh-1', code: 'WH-01', name: 'المخزن الرئيسي', location: 'المصنع' },
+    { id: 'd-wh-2', code: 'WH-02', name: 'منتج نهائى', location: 'المصنع' }
+  ],
+  suppliers: [ { id: 'd-sp-1', code: 'SUP-001', name: 'مورد تجريبي', country: 'الصين', phone: '' } ],
+  moves: [
+    { id: 'd-mv-1', item_id: 'd-it-1', movement_type: 'open', movement_date: '2026-01-01', qty: 10, unit_cost: 100, warehouse: 'المخزن الرئيسي', lc_number: '', ref_no: 'open', notes: 'رصيد افتتاحي' },
+    { id: 'd-mv-2', item_id: 'd-it-1', movement_type: 'in', movement_date: '2026-01-15', qty: 20, unit_cost: 110, warehouse: 'المخزن الرئيسي', lc_number: 'LC-2026-001', ref_no: '', notes: '' },
+    { id: 'd-mv-3', item_id: 'd-it-1', movement_type: 'out', movement_date: '2026-02-01', qty: 5, unit_cost: 110, warehouse: 'المخزن الرئيسي', lc_number: '', ref_no: '', notes: '' },
+    { id: 'd-mv-4', item_id: 'd-it-1', movement_type: 'adjust', movement_date: '2026-02-10', qty: 2, unit_cost: 120, warehouse: 'المخزن الرئيسي', lc_number: '', ref_no: '', notes: 'تسوية' },
+    { id: 'd-mv-5', item_id: 'd-it-2', movement_type: 'in', movement_date: '2026-03-02', qty: 100, unit_cost: 50, warehouse: 'منتج نهائى', lc_number: 'LC-2026-002', ref_no: '', notes: '' },
+    { id: 'd-mv-6', item_id: 'd-it-3', movement_type: 'in', movement_date: '2026-05-20', qty: 8, unit_cost: 500, warehouse: 'المخزن الرئيسي', lc_number: 'LC-2026-003', ref_no: '', notes: '' }
+  ]
+};
+function enterDemo() {
+  state.demo = true; state.org = 'demo'; state.role = 'viewer'; state.roleReady = true; state.pending = false;
+  state.lcs = DEMO_DATA.lcs.map(x => ({ ...x })); state.items = DEMO_DATA.items.map(x => ({ ...x }));
+  state.moves = DEMO_DATA.moves.map(x => ({ ...x })); state.warehouses = DEMO_DATA.warehouses.map(x => ({ ...x }));
+  state.suppliers = DEMO_DATA.suppliers.map(x => ({ ...x }));
+  state.lcTotal = state.lcs.length; state.movesTotal = state.moves.length;
+  state.serverTotals = null; state.totalsEstimated = true; state.users = [];
+  $('loginCard').classList.add('hide'); $('app').classList.remove('hide'); $('logoutBtn').classList.remove('hide');
+  $('demoBanner').classList.remove('hide'); $('userBadge').textContent = 'وضع تجريبي';
+  renderRoleUI(); renderAll(); initSlideshow();
+  setMsg('أنت في الوضع التجريبي — بيانات للعرض فقط، ولا يُحفظ أي تعديل.');
+}
+function exitDemo() { location.reload(); }
+
+/* (ج) تسجيل عضو جديد ذاتياً — signUp للشخص نفسه (الاستخدام الصحيح)، ثم طلب موافقة */
+async function registerMember() {
+  const name = $('suName').value.trim(), email = $('suEmail').value.trim(), pass = $('suPass').value, role = $('suRole').value;
+  if (!name || !email || !pass || pass.length < 6) { setMsg('أدخل الاسم والبريد وكلمة مرور 6 أحرف على الأقل.'); return; }
+  setMsg('جاري إنشاء الحساب...');
+  const { data, error } = await db.auth.signUp({ email, password: pass, options: { data: { display_name: name, requested_role: role } } });
+  if (error) { setMsg('تعذّر التسجيل: ' + error.message); return; }
+  const user = data.user;
+  if (!user) { setMsg('تم إرسال رابط تأكيد إلى بريدك — أكّد بريدك ثم سجّل الدخول، وستظهر حالة «بانتظار موافقة المدير».'); return; }
+  try {
+    await ensureOrg();
+    const { error: e2 } = await db.from('org_members').insert({ org_id: state.org, user_id: user.id, role, is_active: false, display_name: name });
+    if (e2) { setMsg('تم إنشاء الحساب، لكن تعذّر تسجيل طلب العضوية: ' + e2.message + ' — تواصل مع المدير.'); return; }
+  } catch (e) { setMsg('تم إنشاء الحساب، لكن تعذّر تسجيل طلب العضوية: ' + (e.message || e)); return; }
+  await db.auth.signOut();
+  $('signupBox').classList.add('hide');
+  $('pendingMsg').classList.remove('hide');
+  setMsg('تم تسجيلك بنجاح ✅ — حسابك الآن بانتظار موافقة المدير قبل رؤية البيانات.');
+  if (state.notifs) pushNotif('member-pending-' + user.id, 'عضو جديد بانتظار الموافقة', name + ' (' + (ROLE_LBL[role] || role) + ') سجّل وينتظر التفعيل.');
+}
+async function changeUserRole(id, role) {
+  if (state.role !== 'manager') return;
+  const { error } = await db.from('org_members').update({ role }).eq('id', id);
+  if (error) { setMsg('خطأ في تغيير الدور: ' + error.message); await loadUsers(); return; }
+  toast('تم تغيير الدور'); await loadUsers();
+}
+
+/* (د) لوحة التحكم — صلاحيات الصفحات */
+const SCREENS = [
+  ['dash', 'لوحة المراقبة'], ['lc', 'الاعتمادات والتكاليف'], ['stock', 'أرصدة المخازن'],
+  ['moves', 'حركة الأصناف'], ['items', 'دليل الأصناف'], ['partners', 'الموردين والمخازن'],
+  ['import', 'استيراد من Excel'], ['audit', 'سجل التعديلات'], ['users', 'المستخدمين'],
+  ['logistics', 'تقرير لوجستي'], ['control', 'لوحة التحكم']
+];
+const PERM_DEFAULTS = {
+  manager: { view: true, write: true, del: true, exp: true },
+  accountant: { view: true, write: true, del: false, exp: true },
+  viewer: { view: false, write: false, del: false, exp: false }
+};
+function permFor(role, screen) {
+  const p = (state.pagePerms || {})[role + '|' + screen];
+  if (p) return { view: !!p.can_view, write: !!p.can_write, del: !!p.can_delete, exp: !!p.can_export };
+  if (role === 'accountant' && (screen === 'users' || screen === 'control')) return { view: false, write: false, del: false, exp: false };
+  if (role === 'viewer') return { view: ['dash', 'lc', 'stock', 'moves', 'items'].includes(screen), write: false, del: false, exp: false };
+  return PERM_DEFAULTS[role] || PERM_DEFAULTS.viewer;
+}
+function canView(screen) { if (state.demo) return true; return permFor(state.role, screen).view; }
+function canExport(screen) { if (state.demo) return true; if (!state.roleReady) return false; return permFor(state.role, screen).exp; }
+async function loadPagePerms() {
+  state.pagePerms = {}; state.pagePermsLoaded = false;
+  if (state.demo || !state.org) return;
+  try {
+    const { data, error } = await db.from('page_permissions').select('*').eq('org_id', state.org);
+    if (error) return; // جدول غير موجود بعد — الرجوع للسلوك الافتراضي حسب الدور
+    (data || []).forEach(r => { state.pagePerms[r.role + '|' + r.screen] = r; });
+    state.pagePermsLoaded = true;
+  } catch (e) { /* fallback to defaults */ }
+}
+function applyPagePerms() {
+  if (!state.roleReady || state.demo) return;
+  document.querySelectorAll('.tab').forEach(t => {
+    const ok = canView(t.dataset.tab);
+    t.style.display = ok ? '' : 'none';
+    const p = $('p-' + t.dataset.tab); if (p && !ok) p.classList.remove('active');
+  });
+  const active = document.querySelector('.tab.active');
+  if (active && active.style.display === 'none') document.querySelector('.tab[data-tab="dash"]').click();
+}
+async function savePerm(role, screen, field, value) {
+  if (state.role !== 'manager') return;
+  const rec = { org_id: state.org, role, screen, can_view: permFor(role, screen).view, can_write: permFor(role, screen).write, can_delete: permFor(role, screen).del, can_export: permFor(role, screen).exp };
+  rec[field] = value;
+  const { error } = await db.from('page_permissions').upsert(rec, { onConflict: 'org_id,role,screen' });
+  if (error) { setMsg('خطأ في حفظ الصلاحية: ' + error.message); renderControl(); return; }
+  state.pagePerms[role + '|' + screen] = rec;
+  applyPagePerms(); toast('تم حفظ الصلاحية');
+}
+function renderControl() {
+  const tb = $('permBody'); if (!tb) return;
+  const roles = [['manager', 'مدير'], ['accountant', 'محاسب'], ['viewer', 'مشاهد']];
+  const fields = [['can_view', 'عرض'], ['can_write', 'كتابة'], ['can_delete', 'حذف'], ['can_export', 'تصدير']];
+  tb.innerHTML = SCREENS.map(([key, label]) => `<tr><td><b>${esc(label)}</b></td>` + roles.map(([r]) => {
+    const p = permFor(r, key);
+    return `<td>${fields.map(([f, fl]) => `<label style="display:inline-block;margin:2px 6px 2px 0;white-space:nowrap"><input type="checkbox" ${p[{ can_view: 'view', can_write: 'write', can_delete: 'del', can_export: 'exp' }[f]] ? 'checked' : ''} onchange="savePerm('${r}','${key}','${f}',this.checked)" /> ${fl}</label>`).join('')}</td>`;
+  }).join('') + `</tr>`).join('');
+  const pb = $('pendingBody'); if (pb) {
+    const pend = (state.users || []).filter(u => u.is_active === false);
+    pb.innerHTML = pend.length ? pend.map(u => `<tr><td>${esc(u.display_name || String(u.user_id || '').slice(0, 8))}</td><td>${esc(ROLE_LBL[u.role] || u.role || '')}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>⏳ بانتظار الموافقة</td></tr>`).join('') : '<tr><td colspan="4" class="muted">لا يوجد أعضاء بانتظار الموافقة.</td></tr>';
+  }
+  loadUsers().catch(() => {});
+}
+
+/* (هـ) سلايدشو الحسابات والجمارك */
+const SLIDES = [
+  { src: 'images/slide-1.webp', cap: 'ميناء الحاويات — بداية رحلة كل اعتماد مستندي' },
+  { src: 'images/slide-2.webp', cap: 'مستندات الجمارك — الأوراق قبل البضاعة' },
+  { src: 'images/slide-3.webp', cap: 'الحسابات — كل جنيه له قيد وله أثر' },
+  { src: 'images/slide-4.webp', cap: 'المخازن — الرصيد الصحيح يبدأ من العدّ الصحيح' }
+];
+let slideTimer = null;
+function showSlide(i) {
+  state.slideIdx = (i + SLIDES.length) % SLIDES.length;
+  const img = $('slideImg'), cap = $('slideCap'), dots = $('slideDots');
+  if (!img) return;
+  img.src = SLIDES[state.slideIdx].src; img.style.display = '';
+  if (cap) cap.textContent = SLIDES[state.slideIdx].cap;
+  if (dots) dots.innerHTML = SLIDES.map((s, j) => `<span class="${j === state.slideIdx ? 'on' : ''}" onclick="showSlide(${j})"></span>`).join('');
+}
+function initSlideshow() {
+  showSlide(state.slideIdx || 0);
+  if (!slideTimer) slideTimer = setInterval(() => showSlide((state.slideIdx || 0) + 1), 6000);
+}
+
+/* (و) الإشعارات — Realtime + استطلاع كل 30 ثانية */
+const NOTIF_READ_KEY = 'sigma-lc-read-notifs';
+function readNotifIds() { try { return JSON.parse(lsGet(NOTIF_READ_KEY) || '[]'); } catch (e) { return []; } }
+function beep() {
+  if (!state.soundOn) return;
+  try {
+    const ctx = window._audioCtx || (window._audioCtx = new (window.AudioContext || window.webkitAudioContext)());
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = 880; o.type = 'sine'; g.gain.value = 0.08;
+    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.18);
+  } catch (e) {}
+}
+function pushNotif(key, title, body) {
+  if (state.notifs.some(n => n.key === key)) return;
+  const n = { key, title, body, ts: new Date().toISOString(), read: readNotifIds().includes(key) };
+  state.notifs.unshift(n); state.notifs = state.notifs.slice(0, 50);
+  renderNotifs(); beep();
+  try { if (window.Notification && Notification.permission === 'granted') new Notification(title, { body }); } catch (e) {}
+}
+function renderNotifs() {
+  const badge = $('notifBadge'), list = $('notifList');
+  const unread = state.notifs.filter(n => !n.read).length;
+  if (badge) { badge.textContent = unread; badge.classList.toggle('hide', unread === 0); }
+  if (list) list.innerHTML = state.notifs.length ? state.notifs.slice(0, 20).map(n => `<div class="ni ${n.read ? '' : 'unread'}" onclick="markNotifRead('${esc(n.key)}')"><b>${esc(n.title)}</b><div class="muted">${esc(n.body)}</div><div class="muted">${esc(new Date(n.ts).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }))}</div></div>`).join('') : '<div class="muted">لا توجد إشعارات بعد.</div>';
+}
+function markNotifRead(key) {
+  const ids = readNotifIds(); if (!ids.includes(key)) ids.push(key);
+  lsSet(NOTIF_READ_KEY, JSON.stringify(ids));
+  state.notifs.forEach(n => { if (n.key === key) n.read = true; });
+  renderNotifs();
+}
+function markAllRead() { lsSet(NOTIF_READ_KEY, JSON.stringify(state.notifs.map(n => n.key))); state.notifs.forEach(n => n.read = true); renderNotifs(); }
+function toggleNotifPanel(e) {
+  if (e) e.stopPropagation();
+  const p = $('notifPanel'); if (!p) return;
+  p.classList.toggle('show');
+  if (p.classList.contains('show') && window.Notification && Notification.permission === 'default') { try { Notification.requestPermission(); } catch (err) {} }
+}
+function maybeNotifyLowStock(lowCnt) {
+  if (!lowCnt) return;
+  const key = 'low-stock-' + new Date().toISOString().slice(0, 10);
+  pushNotif(key, '⚠️ أصناف تحت حد الطلب', lowCnt + ' صنف تحت حد الطلب — راجع لوحة المراقبة.');
+}
+let notifTimer = null;
+async function checkPendingUsers() {
+  if (state.demo || !state.org || state.role !== 'manager') return;
+  try {
+    const { data } = await db.from('org_members').select('id,display_name,role').eq('org_id', state.org).eq('is_active', false);
+    (data || []).forEach(u => pushNotif('pending-' + u.id, '👤 عضو جديد بانتظار الموافقة', (u.display_name || 'عضو جديد') + ' (' + (ROLE_LBL[u.role] || u.role) + ') — فعّله من شاشة المستخدمين.'));
+  } catch (e) {}
+}
+function initNotifs() {
+  if (state.demo || !state.org) return;
+  renderNotifs();
+  try {
+    if (state._notifChan) state._notifChan.unsubscribe();
+    state._notifChan = db.channel('lc-notifs-' + state.org)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'audit_log', filter: 'org_id=eq.' + state.org }, (payload) => {
+        const a = payload.new || {};
+        pushNotif('audit-' + (a.id || a.changed_at), '📝 تعديل جديد', (AUDIT_ACT[a.action] || a.action || '') + ' — ' + (AUDIT_TBL[a.table_name] || a.table_name || ''));
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'org_members', filter: 'org_id=eq.' + state.org }, (payload) => {
+        const m = payload.new || {};
+        if (m.is_active === false) pushNotif('pending-' + m.id, '👤 عضو جديد بانتظار الموافقة', 'عضو جديد سجّل وينتظر التفعيل من شاشة المستخدمين.');
+        else pushNotif('member-' + (m.id || '') + '-' + Date.now(), '👤 تحديث عضو', 'تم تحديث بيانات عضو في المنشأة.');
+      })
+      .subscribe();
+  } catch (e) { /* Realtime غير متاح — الاستطلاع يكفي */ }
+  checkPendingUsers();
+  if (!notifTimer) notifTimer = setInterval(() => { checkPendingUsers(); if (state.role === 'manager') loadUsers(); }, 30000);
+}
+
+/* (ز) أيقونة الدعم العائمة + المحادثات */
+let voiceRecorder = null, voiceChunks = [];
+function toggleChatPanel() {
+  const p = $('chatPanel'); if (!p) return;
+  p.classList.toggle('show');
+  if (p.classList.contains('show')) loadChatUsers();
+}
+async function loadChatUsers() {
+  const el = $('chatUsers'); if (!el) return;
+  if (state.demo) { el.innerHTML = '<div class="muted" style="padding:10px">الوضع التجريبي — الرسائل غير متاحة.</div>'; return; }
+  if (!state.org) { el.innerHTML = '<div class="muted" style="padding:10px">سجّل الدخول أولاً.</div>'; return; }
+  let data = null;
+  try {
+    const r = await db.from('org_members').select('id,user_id,role,display_name,is_active').eq('org_id', state.org).order('created_at');
+    if (r.error) throw r.error; data = r.data;
+  } catch (e) {
+    try { const r2 = await db.from('org_members').select('id,user_id,role,is_active').eq('org_id', state.org).order('created_at'); data = r2.data || []; } catch (e2) { data = []; }
+  }
+  const { data: { user } } = await db.auth.getUser().catch(() => ({ data: {} }));
+  state.chatUsers = (data || []).filter(u => user && u.user_id !== user.id);
+  el.innerHTML = state.chatUsers.length ? state.chatUsers.map(u => `<div class="cu ${state.chatWith === u.user_id ? 'on' : ''}" onclick="selectChatUser('${u.user_id}')">${esc(u.display_name || String(u.user_id || '').slice(0, 8))}<div class="muted">${esc(ROLE_LBL[u.role] || u.role || '')}${u.is_active === false ? ' — معطّل' : ''}</div></div>`).join('') : '<div class="muted" style="padding:10px">لا يوجد مستخدمون آخرون بعد.</div>';
+}
+async function selectChatUser(userId) {
+  state.chatWith = userId; loadChatUsers(); await loadChatMessages();
+}
+async function loadChatMessages() {
+  const box = $('chatMsgs'); if (!box) return;
+  if (!state.chatWith) { box.innerHTML = '<div class="muted">اختر مستخدماً من القائمة لبدء المحادثة.</div>'; return; }
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) return;
+  const { data, error } = await db.from('messages').select('*').eq('org_id', state.org)
+    .or(`and(sender_id.eq.${user.id},receiver_id.eq.${state.chatWith}),and(sender_id.eq.${state.chatWith},receiver_id.eq.${user.id})`)
+    .order('created_at', { ascending: true }).limit(100);
+  if (error) { box.innerHTML = '<div class="muted">تعذّر تحميل الرسائل: ' + esc(error.message) + '</div>'; return; }
+  state.chatMsgs = data || [];
+  renderChatMsgs(user.id);
+}
+function renderChatMsgs(myId) {
+  const box = $('chatMsgs'); if (!box) return;
+  box.innerHTML = state.chatMsgs.length ? state.chatMsgs.map(m => {
+    const me = m.sender_id === myId;
+    let inner = '';
+    if (m.kind === 'image' && m.file_url) inner = `<img src="${esc(m.file_url)}" alt="صورة" />`;
+    else if (m.kind === 'voice' && m.file_url) inner = `<audio controls src="${esc(m.file_url)}" style="max-width:100%"></audio>`;
+    else if (m.kind === 'file' && m.file_url) inner = `<a href="${esc(m.file_url)}" target="_blank">📎 ${esc(m.file_name || 'ملف')}</a>`;
+    else inner = esc(m.body || '');
+    return `<div class="mrow ${me ? 'me' : ''}">${inner}<div class="muted" style="font-size:10px">${esc((m.created_at || '').slice(11, 16))}</div></div>`;
+  }).join('') : '<div class="muted">لا توجد رسائل بعد — ابدأ المحادثة.</div>';
+  box.scrollTop = box.scrollHeight;
+}
+async function sendChatMessage(kind, body, fileUrl, fileName) {
+  if (state.demo) { toast('هذه نسخة تجريبية — سجّل الدخول للتعديل.'); return; }
+  if (!state.chatWith) { toast('اختر مستخدماً أولاً.'); return; }
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) return;
+  const { error } = await db.from('messages').insert({ org_id: state.org, sender_id: user.id, receiver_id: state.chatWith, kind, body: body || null, file_url: fileUrl || null, file_name: fileName || null });
+  if (error) { toast('تعذّر إرسال الرسالة: ' + error.message); return; }
+  await loadChatMessages();
+}
+async function sendChatText() {
+  const t = $('chatText').value.trim(); if (!t) return;
+  $('chatText').value = '';
+  await sendChatMessage('text', t, null, null);
+}
+async function uploadChatFile(file) {
+  const path = state.org + '/' + Date.now() + '-' + file.name.replace(/[^\w.\-]/g, '_');
+  const { error } = await db.storage.from('chat-files').upload(path, file);
+  if (error) throw error;
+  const { data } = db.storage.from('chat-files').getPublicUrl(path);
+  return data.publicUrl;
+}
+async function sendChatFile(input, kind) {
+  const file = input.files && input.files[0]; input.value = '';
+  if (!file) return;
+  try {
+    const url = await uploadChatFile(file);
+    await sendChatMessage(kind, null, url, file.name);
+  } catch (e) {
+    toast('رفع الملفات يحتاج إنشاء حاوية chat-files من لوحة Supabase — ' + (e.message || e));
+  }
+}
+async function toggleVoice() {
+  const btn = $('voiceBtn');
+  if (voiceRecorder && voiceRecorder.state === 'recording') {
+    voiceRecorder.stop(); return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    voiceChunks = [];
+    voiceRecorder = new MediaRecorder(stream);
+    voiceRecorder.ondataavailable = (e) => { if (e.data.size) voiceChunks.push(e.data); };
+    voiceRecorder.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      if (btn) btn.textContent = '🎙️ تسجيل صوتي';
+      const blob = new Blob(voiceChunks, { type: voiceRecorder.mimeType || 'audio/webm' });
+      if (!blob.size) return;
+      try {
+        const url = await uploadChatFile(new File([blob], 'voice-' + Date.now() + '.webm', { type: blob.type }));
+        await sendChatMessage('voice', null, url, 'رسالة صوتية');
+      } catch (e) { toast('رفع الملفات يحتاج إنشاء حاوية chat-files من لوحة Supabase — ' + (e.message || e)); }
+    };
+    voiceRecorder.start();
+    if (btn) btn.textContent = '⏹️ إيقاف التسجيل';
+    toast('جارٍ التسجيل... اضغط إيقاف للإرسال');
+  } catch (e) { toast('تعذّر الوصول إلى الميكروفون: ' + (e.message || e)); }
+}
+function initChat() {
+  if (state.demo || !state.org) return;
+  try {
+    if (state._chatChan) state._chatChan.unsubscribe();
+    state._chatChan = db.channel('lc-chat-' + state.org)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter: 'org_id=eq.' + state.org }, async (payload) => {
+        const m = payload.new || {};
+        const { data: { user } } = await db.auth.getUser().catch(() => ({ data: {} }));
+        if (user && (m.receiver_id === user.id || m.sender_id === user.id)) {
+          if (m.sender_id === state.chatWith || m.receiver_id === state.chatWith) loadChatMessages();
+          if (m.receiver_id === user.id && m.sender_id !== user.id) pushNotif('msg-' + m.id, '💬 رسالة جديدة', m.kind === 'text' ? (m.body || '') : (m.kind === 'image' ? 'أرسل صورة' : m.kind === 'voice' ? 'أرسل رسالة صوتية' : 'أرسل ملفاً'));
+        }
+      })
+      .subscribe();
+  } catch (e) { /* Realtime غير متاح */ }
+}
+
+/* (ح) تقرير لوجستي */
+function logStats(rows) {
+  const by = (key) => {
+    const m = new Map();
+    rows.forEach(r => {
+      const k = (r[key] || '').trim() || null; if (!k) return;
+      if (!m.has(k)) m.set(k, { name: k, n: 0, freight: 0, ins: 0, total: 0, goods: 0 });
+      const g = m.get(k); g.n++; g.freight += num(r.freight_cost); g.ins += num(r.insurance_cost); g.total += num(r.total_cost); g.goods += num(r.amount_egp);
+    });
+    return [...m.values()];
+  };
+  return { ship: by('shipping_company'), ins: by('insurance_company'), method: by('shipping_method') };
+}
+function renderLogistics() {
+  const body = $('logBody'); if (!body) return;
+  const rows = state.lcs || [];
+  const withShip = rows.filter(r => (r.shipping_company || '').trim() || (r.shipping_method || '').trim());
+  const totalGoods = rows.reduce((s, r) => s + num(r.amount_egp), 0);
+  const totalFreight = rows.reduce((s, r) => s + num(r.freight_cost), 0);
+  const totalIns = rows.reduce((s, r) => s + num(r.insurance_cost), 0);
+  const totalCost = rows.reduce((s, r) => s + num(r.total_cost), 0);
+  const st = logStats(rows);
+  const pct = (v) => totalGoods > 0 ? (v / totalGoods * 100) : 0;
+  const note = $('logNote');
+  if (note) note.textContent = withShip.length === 0
+    ? 'لا توجد شحنات مسجلة فيها شركة شحن أو وسيلة شحن بعد — أضف شركة الشحن ووسيلة الشحن من «تعديل» أي اعتماد لتظهر المقارنة هنا.'
+    : `محسوب من ${rows.length} شحنة — منها ${withShip.length} فيها شركة شحن أو وسيلة مسجلة. الشحنات بلا شركة/وسيلة تُحسب في المتوسط العام فقط.`;
+  const sel = $('lgCompany');
+  if (sel) { const cur = sel.value; sel.innerHTML = '<option value="">أي شركة شحن (المتوسط العام)</option>' + st.ship.map(g => `<option value="${esc(g.name)}">${esc(g.name)}</option>`).join(''); sel.value = cur; }
+  const table = (title, arr, cols) => arr.length ? `<h3 style="margin:14px 0 6px">${title}</h3><div class="tblwrap"><table><thead><tr><th>${cols[0]}</th><th>عدد الشحنات</th><th>${cols[1]}</th><th>${cols[2]}</th><th>متوسط الإجمالي</th></tr></thead><tbody>${arr.map(g => `<tr><td>${esc(g.name)}</td><td>${g.n}</td><td>${fmt(g.n ? g.freight / g.n : 0)}</td><td>${fmt(g.n ? g.ins / g.n : 0)}</td><td>${fmt(g.n ? g.total / g.n : 0)}</td></tr>`).join('')}</tbody></table></div>` : `<h3 style="margin:14px 0 6px">${title}</h3><div class="muted">لا توجد بيانات بعد — أدخل الشركة من تعديل الاعتماد.</div>`;
+  const dist = (title, arr) => {
+    const tot = arr.reduce((s, g) => s + g.n, 0) || 1;
+    return `<h3 style="margin:14px 0 6px">${title}</h3>` + arr.map(g => `<div style="margin:4px 0"><div style="display:flex;justify-content:space-between"><span>${esc(g.name)}</span><span>${g.n} (${fmt(g.n / tot * 100, 1)}%)</span></div><div class="bar"><i style="width:${Math.max(2, g.n / tot * 100)}%"></i></div></div>`).join('') || '<div class="muted">لا توجد بيانات بعد.</div>';
+  };
+  body.innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><div class="l">عدد الشحنات</div><div class="v">${fmt(rows.length, 0)}</div></div>
+      <div class="kpi"><div class="l">متوسط الشحن / شحنة</div><div class="v">${fmt(rows.length ? totalFreight / rows.length : 0)}</div></div>
+      <div class="kpi"><div class="l">الشحن % من قيمة البضاعة</div><div class="v">${fmt(pct(totalFreight), 1)}%</div></div>
+      <div class="kpi"><div class="l">متوسط التأمين / شحنة</div><div class="v">${fmt(rows.length ? totalIns / rows.length : 0)}</div></div>
+      <div class="kpi"><div class="l">التأمين % من قيمة البضاعة</div><div class="v">${fmt(pct(totalIns), 1)}%</div></div>
+      <div class="kpi"><div class="l">متوسط إجمالي التكلفة / شحنة</div><div class="v">${fmt(rows.length ? totalCost / rows.length : 0)}</div></div>
+    </div>
+    ${table('🚚 حسب شركة الشحن', st.ship, ['شركة الشحن', 'متوسط الشحن', 'متوسط التأمين'])}
+    ${table('🛡️ حسب شركة التأمين', st.ins, ['شركة التأمين', 'متوسط الشحن', 'متوسط التأمين'])}
+    ${table('✈️ حسب وسيلة الشحن', st.method, ['وسيلة الشحن', 'متوسط الشحن', 'متوسط التأمين'])}
+    ${dist('📊 توزيع الشحنات حسب الوسيلة', st.method)}
+    ${dist('📊 توزيع الشحنات حسب شركة الشحن', st.ship)}`;
+  // التنبيهات
+  const alerts = [];
+  rows.forEach(r => {
+    if (num(r.amount_egp) > 0 && num(r.freight_cost) / num(r.amount_egp) > 0.25) alerts.push(`شحن اعتماد ${r.lc_number} يتجاوز 25% من قيمة البضاعة (${fmt(num(r.freight_cost) / num(r.amount_egp) * 100, 1)}%).`);
+    if (num(r.total_cost) > 0 && num(r.insurance_cost) === 0) alerts.push(`اعتماد ${r.lc_number} بلا تأمين (تكلفة التأمين = صفر).`);
+  });
+  const avgFreight = rows.length ? totalFreight / rows.length : 0;
+  st.ship.forEach(g => { if (avgFreight > 0 && (g.freight / g.n) > avgFreight * 1.2) alerts.push(`متوسط شحن «${g.name}» أعلى من المتوسط العام بنسبة ${fmt(((g.freight / g.n) / avgFreight - 1) * 100, 0)}%.`); });
+  const lastDate = rows.map(r => r.invoice_date || '').filter(Boolean).sort().pop();
+  if (lastDate) {
+    const days = Math.floor((Date.now() - new Date(lastDate).getTime()) / 86400000);
+    if (days > 30) alerts.push(`لا توجد شحنات منذ ${days} يوماً (آخر شحنة ${lastDate}).`);
+  }
+  const al = $('logAlerts');
+  if (al) al.innerHTML = alerts.length ? '<ul>' + alerts.map(a => `<li>${esc(a)}</li>`).join('') + '</ul>' : '<div class="muted">لا توجد تنبيهات حالياً ✅</div>';
+}
+function estimateShipment() {
+  const goods = num($('lgGoods').value);
+  const method = $('lgMethod').value, company = $('lgCompany').value;
+  const res = $('lgResult');
+  if (!goods || goods <= 0) { res.textContent = 'أدخل قيمة بضاعة صحيحة أولاً.'; return; }
+  const rows = (state.lcs || []).filter(r => (!method || r.shipping_method === method) && (!company || r.shipping_company === company));
+  if (rows.length < 3) {
+    res.textContent = 'لا توجد بيانات كافية لهذا الاختيار (شحنات مسجلة: ' + rows.length + ' — يلزم 3 على الأقل). جرّب اختياراً أوسع، أو سجّل المزيد من الشحنات مع شركة الشحن ووسيلة الشحن.';
+    return;
+  }
+  const goodsSum = rows.reduce((s, r) => s + num(r.amount_egp), 0) || 1;
+  const fPct = rows.reduce((s, r) => s + num(r.freight_cost), 0) / goodsSum;
+  const iPct = rows.reduce((s, r) => s + num(r.insurance_cost), 0) / goodsSum;
+  const freight = goods * fPct, ins = goods * iPct;
+  res.innerHTML = `تقدير بناءً على ${rows.length} شحنة سابقة${method ? ' — وسيلة: ' + esc(method) : ''}${company ? ' — شركة: ' + esc(company) : ''}:<br>` +
+    `الشحن المتوقع: <b>${fmt(freight)} ج.م</b> (${fmt(fPct * 100, 1)}% من قيمة البضاعة)<br>` +
+    `التأمين المتوقع: <b>${fmt(ins)} ج.م</b> (${fmt(iPct * 100, 1)}% من قيمة البضاعة)<br>` +
+    `الإجمالي التقديري (بضاعة + شحن + تأمين): <b>${fmt(goods + freight + ins)} ج.م</b><br><span class="muted">تقدير تقريبي من متوسطات الشحنات السابقة — الرسوم الجمركية والمصاريف البنكية غير مشمولة.</span>`;
+}
+
+/* ============ بدء التشغيل ============ */
+(function initFloatDrag() {
+  const btn = document.getElementById('floatMsgBtn'); if (!btn) return;
+  let sx, sy, ox, oy, dragging = false;
+  btn.addEventListener('pointerdown', (e) => { dragging = true; sx = e.clientX; sy = e.clientY; const r = btn.getBoundingClientRect(); ox = r.left; oy = r.top; btn.setPointerCapture(e.pointerId); });
+  btn.addEventListener('pointermove', (e) => { if (!dragging) return; btn.style.left = Math.max(8, Math.min(innerWidth - 64, ox + e.clientX - sx)) + 'px'; btn.style.top = Math.max(8, Math.min(innerHeight - 64, oy + e.clientY - sy)) + 'px'; btn.style.bottom = 'auto'; });
+  btn.addEventListener('pointerup', () => { dragging = false; });
+})();
+(async function init() {
+  applyTheme(); initLogo(); initFx(); initSlideshow();
+  document.addEventListener('pointerdown', () => { state.soundOn = true; }, { once: true });
+  document.addEventListener('click', (e) => { const p = $('notifPanel'); if (p && p.classList.contains('show') && !p.contains(e.target) && e.target.id !== 'notifBtn') p.classList.remove('show'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  const { data: { session } } = await db.auth.getSession();
+  if (session) await afterLogin();
+})();
+</script>
+<script>
+/* PWA: register the service worker (app shell cache only) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
