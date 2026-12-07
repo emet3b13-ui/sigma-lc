@@ -1,16 +1,18 @@
-/* سيجما — Service Worker بسيط (v5.4)
+/* SigmaFlow — Service Worker بسيط (v5.5)
    النطاق: نفس مجلد التطبيق (يُسجَّل بمسار نسبي ./sw.js من index.html).
    - التنقل (الصفحات): الأحدث من الشبكة أولاً، والكاش احتياطياً عند انقطاع الاتصال.
    - الملفات الثابتة (الشعار/الأيقونات/المانيفست): من الكاش أولاً.
    - أي إصدار جديد يمسح الكاش القديم عند التفعيل. */
-const CACHE = 'sigma-lc-v5.4';
+const CACHE = 'sigma-lc-v5.5';
 const SHELL = [
   './index.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
   './icon-180.png',
-  './images/logo.jpg'
+  './images/logo.jpg',
+  './images/sigmaflow-icon.png',
+  './images/sigmaflow-lockup.png'
 ];
 
 self.addEventListener('install', (e) => {

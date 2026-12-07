@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>نظام متابعة الاعتمادات والتكاليف والمخازن</title>
+<title>SigmaFlow — متابعة الاعتمادات المستندية والتكاليف والمخازن</title>
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#1d4ed8" />
-<meta name="description" content="نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — القطاع الصناعي" />
+<meta name="theme-color" content="#0F3560" />
+<meta name="description" content="SigmaFlow — نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="الاعتمادات والمخازن" />
+<meta name="apple-mobile-web-app-title" content="SigmaFlow" />
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -32,6 +32,12 @@
   header::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 120px at 20% 0,rgba(255,255,255,.35),transparent 70%);animation:headerGlow 16s ease-in-out infinite;pointer-events:none}
   header>*{position:relative;z-index:1}
   @media (prefers-reduced-motion:reduce){header,header::before{animation:none}}
+  .app-sub{font-size:11px;color:#bfdbfe;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* v5.5: سفينة شحن تبحر براحة عبر الهيدر مرة كل دقيقة (دورة 60 ثانية، إبحار ~25 ثانية مع تمايل، ثم اختفاء) */
+  .hdr-ship{position:absolute;left:100%;bottom:2px;width:104px;height:34px;pointer-events:none;z-index:0;opacity:0;animation:shipSail 60s linear infinite}
+  .hdr-ship svg{width:100%;height:100%;display:block}
+  @keyframes shipSail{0%{transform:translateX(0) translateY(0);opacity:0}2%{opacity:.8}10%{transform:translateX(calc(-25vw - 26px)) translateY(-3px);opacity:.8}20%{transform:translateX(calc(-50vw - 52px)) translateY(1px);opacity:.8}30%{transform:translateX(calc(-75vw - 78px)) translateY(-3px);opacity:.8}41%{transform:translateX(calc(-100vw - 104px)) translateY(0);opacity:.8}43%{opacity:0}100%{transform:translateX(calc(-100vw - 104px)) translateY(0);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.hdr-ship{animation:none!important;display:none}}
   header h1{margin:0;font-size:18px}
   .app-title{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .wrap{max-width:1400px;margin:auto;padding:16px}
@@ -68,6 +74,13 @@
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
   .modal.show{display:flex}
   .modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+  /* v5.6: زرار إغلاق ✕ موحّد لكل النوافذ واللوحات */
+  .modal .box{position:relative}
+  .modal .box h2{padding-left:52px}
+  .x-close{position:absolute;top:12px;left:12px;width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:#f1f5f9;color:#334155;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;padding:0;flex:none}
+  .x-close:hover,.x-close:focus-visible{background:#1d4ed8;color:#fff;border-color:#1d4ed8;outline:none}
+  .x-close.inline{position:static}
+  body.dark .x-close{background:#26303f;color:#e2e8f0;border-color:#3b4a5f}
   dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}
   dt{color:var(--mut)} dd{margin:0;font-weight:bold}
   #toast{position:fixed;bottom:20px;left:20px;background:var(--pri);color:#fff;padding:10px 16px;border-radius:12px;border:1px solid var(--line);display:none;z-index:99;white-space:pre-line;max-width:min(520px,85vw);line-height:1.6}
@@ -99,7 +112,7 @@
   .up{color:var(--bad)} .dn{color:var(--ok)}
   @media(max-width:1000px){.layout{flex-direction:column;align-items:stretch}.side{width:100%;position:static}}
   @media print{
-    header,.ticker,.side,.tabs,.row,button,.msg,#chatPanel,#floatMsgBtn,#supportDock,#unifiedBar,#notifPanel,#profileMenu,.slide-card,.helpq,.ac-list,#splash,.crumbs,.no-print{display:none!important}
+    header,.ticker,.side,.tabs,.row,button,.msg,#chatPanel,#floatMsgBtn,#supportDock,#unifiedBar,#notifPanel,#profileMenu,.slide-card,.helpq,.ac-list,#splash,.crumbs,.no-print,.hdr-ship{display:none!important}
     .panel{display:none!important} .panel.active{display:block!important} /* v5.4: الطباعة للتبويب المفتوح فقط */
     body{background:#fff!important;color:#000}
     .card{border:1px solid #999;box-shadow:none;break-inside:avoid}
@@ -357,13 +370,13 @@
 </head>
 <body>
 <div id="splash">
-  <img src="images/logo.jpg" alt="شعار سيجما" onerror="this.style.display='none'" />
-  <div class="splash-title">سيجما — متابعة الاعتمادات</div>
+  <img src="images/sigmaflow-icon.png" alt="SigmaFlow" onerror="this.style.display='none'" />
+  <div class="splash-title">SigmaFlow</div>
   <div class="splash-bar"><i></i></div>
   <div class="muted">جاري تحميل البيانات...</div>
 </div>
 <div id="printHeader" class="print-only">
-  <img src="images/logo.jpg" alt="شعار سيجما" onerror="this.style.display='none'" />
+  <img src="images/sigmaflow-icon.png" alt="SigmaFlow" onerror="this.style.display='none'" />
   <div style="flex:1">
     <b style="font-size:16px">سيجما للهندسة المتطورة</b>
     <div id="printTitle" style="font-size:14px">تقرير</div>
@@ -375,11 +388,13 @@
 <div id="printFooter" class="print-only">أُعدّ بواسطة نظام متابعة الاعتمادات المستندية — سيجما<span class="page-num"></span></div>
 
 <header>
+  <div class="hdr-ship" aria-hidden="true"><svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg"><path d="M6 26h100l-7 8H13z" fill="#1E9BD7"/><rect x="20" y="14" width="18" height="11" fill="#1E9BD7"/><rect x="42" y="14" width="18" height="11" fill="#1E9BD7"/><rect x="64" y="11" width="18" height="14" fill="#1E9BD7"/><rect x="86" y="8" width="11" height="17" fill="#1E9BD7"/><path d="M2 37q10-4 20 0t20 0 20 0 20 0 20 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
   <div class="brand clickable" onclick="openCompanyModal()" title="بيانات الشركة — اضغط لعرضها">
-    <img id="logoImg" class="logo" src="images/logo.jpg" alt="شعار سيجما" onerror="this.classList.add('hide');document.getElementById('logoFallback').classList.remove('hide')" />
+    <img id="logoImg" class="logo" src="images/sigmaflow-icon.png" alt="SigmaFlow" onerror="this.classList.add('hide');document.getElementById('logoFallback').classList.remove('hide')" />
     <span id="logoFallback" class="hide">سيجما</span>
     <div>
-      <h1 class="app-title">سيجما — متابعة الاعتمادات المستندية</h1>
+      <h1 class="app-title">SigmaFlow</h1>
+      <div class="app-sub">متابعة الاعتمادات المستندية والتكاليف والمخازن</div>
       <div id="orgNameLine" class="org-name">اعتمادات 2026</div>
       <div id="orgInfoLine" class="org-line hide"></div>
     </div>
@@ -400,8 +415,9 @@
     <button class="ghost sm hide" id="logoutBtn" onclick="logout()">خروج</button>
   </div>
 </header>
-<div id="notifPanel"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔔 الإشعارات</b><button class="sm ghost" onclick="markAllRead()">تعليم الكل كمقروء</button></div><div id="notifList" style="margin-top:8px"></div><div class="muted" style="margin-top:8px">تظهر الإشعارات أثناء فتح الصفحة فقط (تنبيهات سجل التعديلات + الأعضاء الجدد + نقص المخزون).</div></div>
+<div id="notifPanel"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔔 الإشعارات</b><button class="sm ghost" onclick="markAllRead()">تعليم الكل كمقروء</button><button type="button" class="x-close inline" aria-label="إغلاق" title="إغلاق" onclick="document.getElementById('notifPanel').classList.remove('show')">✕</button></div><div id="notifList" style="margin-top:8px"></div><div class="muted" style="margin-top:8px">تظهر الإشعارات أثناء فتح الصفحة فقط (تنبيهات سجل التعديلات + الأعضاء الجدد + نقص المخزون).</div></div>
 <div id="profileMenu" class="hide" style="position:fixed;top:60px;left:16px;width:min(340px,92vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.25);z-index:80;padding:14px">
+  <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="document.getElementById('profileMenu').classList.add('hide')">✕</button>
   <b>👤 الملف الشخصي</b>
   <div style="text-align:center;margin:10px 0">
     <img id="profilePhoto" class="hide" alt="صورتك" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--line)" />
@@ -451,7 +467,7 @@
 
   <!-- تسجيل الدخول -->
   <div class="card" id="loginCard">
-    <div style="text-align:center"><img src="images/logo.jpg" class="login-logo" alt="شعار سيجما" onerror="this.style.display='none'" /></div>
+    <div style="text-align:center"><img src="images/sigmaflow-lockup.png" class="login-logo" alt="SigmaFlow" onerror="this.style.display='none'" /></div>
     <div class="muted" style="text-align:center;margin-bottom:12px">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن</div>
     <div id="loginOrgInfo" class="muted" style="text-align:center;margin-bottom:12px"></div>
     <h2>تسجيل الدخول</h2>
@@ -830,7 +846,7 @@
         <div class="row"><button class="ok" onclick="saveOrgSettings()">💾 حفظ بيانات الشركة</button><span class="muted" id="orgSaveMsg"></span></div>
         <h3 style="margin:14px 0 6px;font-size:14px">🖼️ شعار الشركة</h3>
         <div class="row">
-          <img id="logoPreview" src="images/logo.jpg" alt="الشعار الحالي" style="height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px" onerror="this.style.display='none'" />
+          <img id="logoPreview" src="images/sigmaflow-icon.png" alt="الشعار الحالي" style="height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px" onerror="this.style.display='none'" />
           <button class="sec" onclick="document.getElementById('logoFile2').click()">تغيير الشعار</button>
           <input type="file" id="logoFile2" accept="image/*" class="hide" onchange="onLogoPick(event)" />
           <button class="ghost" onclick="resetLogo()">استعادة شعار سيجما الأصلي</button>
@@ -977,6 +993,7 @@
 <!-- v5: جولة تعريفية في التقرير -->
 <div class="modal" id="tourModal" onclick="if(event.target===this)closeV5Modal('tourModal')">
   <div class="box" style="max-width:640px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('tourModal')">✕</button>
     <h2 style="margin-top:0">🧭 جولة تعريفية في التقرير</h2>
     <div id="tourBody"></div>
     <div class="row" style="margin-top:14px">
@@ -988,6 +1005,7 @@
 <!-- v5: دليل استخدام البرنامج -->
 <div class="modal" id="helpModal" onclick="if(event.target===this)closeV5Modal('helpModal')">
   <div class="box" style="max-width:680px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('helpModal')">✕</button>
     <h2 style="margin-top:0">📖 دليل استخدام البرنامج</h2>
     <div class="muted" style="margin-bottom:10px">خطوات قصيرة لكل شاشة — مبنية على مميزات التطبيق الحقيقية فقط.</div>
     <div id="helpBody">
@@ -1014,6 +1032,7 @@
 <!-- v5: خبر شحن -->
 <div class="modal" id="newsModal" onclick="if(event.target===this)closeV5Modal('newsModal')">
   <div class="box" style="max-width:480px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('newsModal')">✕</button>
     <h2 style="margin-top:0">📰 خبر شحن</h2>
     <div id="newsBody"></div>
     <div class="row" style="margin-top:14px"><button class="ghost" onclick="closeV5Modal('newsModal')">إغلاق</button></div>
@@ -1022,6 +1041,7 @@
 <!-- v5: بيانات الشركة -->
 <div class="modal" id="companyModal" onclick="if(event.target===this)closeV5Modal('companyModal')">
   <div class="box" style="max-width:520px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('companyModal')">✕</button>
     <h2 style="margin-top:0">🏢 بيانات الشركة</h2>
     <div id="companyBody"></div>
     <div class="row" style="margin-top:14px">
@@ -1033,6 +1053,7 @@
 <!-- نافذة تفاصيل الاعتماد -->
 <div class="modal" id="detailModal" onclick="if(event.target===this)closeModal()">
   <div class="box">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeModal()">✕</button>
     <h2 id="mdTitle" style="margin-top:0"></h2>
     <dl id="mdBody"></dl>
     <div class="row" style="margin-top:16px"><button class="ghost" onclick="closeModal()">إغلاق</button></div>
@@ -1040,6 +1061,7 @@
 </div>
 <div class="modal" id="lcEditModal" onclick="if(event.target===this)closeLcEdit()">
   <div class="box">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeLcEdit()">✕</button>
     <h2 style="margin-top:0">تعديل سطر اعتماد</h2>
     <input type="hidden" id="leId" />
     <div class="row"><input id="leLc" placeholder="رقم الاعتماد" style="flex:1" /><input id="leCert" placeholder="شهادة الإفراج" style="flex:1" /></div>
@@ -1058,7 +1080,7 @@
 <div id="supportDock"><button id="floatMsgBtn" title="الدعم والرسائل" aria-label="الدعم والرسائل">💬</button><button id="supportMinBtn" title="تصغير زر الدعم" aria-label="تصغير زر الدعم">−</button></div>
 <!-- v5.2: حبة التنقل العائمة أُلغيت — الشريط الموحّد #unifiedBar هو التنقل الوحيد -->
 <div id="chatPanel">
-  <div class="chead"><span>💬 رسائل الدعم</span><button class="sm ghost" onclick="toggleChatPanel()">✕</button></div>
+  <div class="chead"><span>💬 رسائل الدعم</span><button type="button" class="x-close inline" aria-label="إغلاق" title="إغلاق" onclick="toggleChatPanel()">✕</button></div>
   <div id="chatBody">
     <div id="chatUsers"><div class="muted" style="padding:10px">سجّل الدخول أولاً.</div></div>
     <div id="chatMain">
@@ -2192,7 +2214,7 @@ function initLogo() {
   const img = $('logoImg'), fb = $('logoFallback');
   img.onload = () => { img.classList.remove('hide'); fb.classList.add('hide'); };
   img.onerror = () => { img.classList.add('hide'); fb.classList.remove('hide'); };
-  img.src = lsGet('sigma_logo') || 'images/logo.jpg'; // الشعار الرسمي لسيجما — أو شعار مخصص من المتصفح
+  img.src = lsGet('sigma_logo') || 'images/sigmaflow-icon.png'; // شعار SigmaFlow الافتراضي — أو شعار مخصص من المتصفح
 }
 function onLogoPick(e) {
   const f = e.target.files?.[0]; if (!f) return;
@@ -3329,7 +3351,7 @@ function fillOrgSettings() {
   const o = state.orgInfo || {}; if (!o.name && !o.tax_registration_no) return;
   const set = (id, v) => { const el = $(id); if (el) el.value = v || ''; };
   set('orgNameInput', o.name); set('orgTaxInput', o.tax_registration_no); set('orgCrInput', o.commercial_register_no); set('orgImpInput', o.import_card_no); set('orgAddrInput', o.main_address);
-  const pv = $('logoPreview'); if (pv) pv.src = lsGet('sigma_logo') || 'images/logo.jpg';
+  const pv = $('logoPreview'); if (pv) pv.src = lsGet('sigma_logo') || 'images/sigmaflow-icon.png';
 }
 async function saveOrgSettings() {
   const m = $('orgSaveMsg');
@@ -3342,7 +3364,7 @@ async function saveOrgSettings() {
   state.orgInfo = Object.assign({}, state.orgInfo, patch); renderOrgInfo();
   if (m) m.textContent = 'تم الحفظ ✅'; toast('تم حفظ بيانات الشركة ✅');
 }
-function resetLogo() { try { localStorage.removeItem('sigma_logo'); } catch (e) {} initLogo(); const pv = $('logoPreview'); if (pv) pv.src = 'images/logo.jpg'; toast('تمت استعادة شعار سيجما الأصلي'); }
+function resetLogo() { try { localStorage.setItem('sigma_logo', 'images/logo.jpg'); } catch (e) {} initLogo(); const pv = $('logoPreview'); if (pv) pv.src = 'images/logo.jpg'; toast('تمت استعادة شعار سيجما الأصلي'); }
 function openCompanyModal() {
   const o = state.orgInfo;
   const b = $('companyBody');
@@ -3357,7 +3379,7 @@ function openCompanyModal() {
       return;
     }
   } else {
-    const img = lsGet('sigma_logo') || 'images/logo.jpg';
+    const img = lsGet('sigma_logo') || 'images/sigmaflow-icon.png';
     b.innerHTML = `<div style="text-align:center;margin-bottom:10px"><img src="${esc(img)}" alt="شعار الشركة" style="height:72px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px" onerror="this.style.display='none'" /></div><dl>` +
       row('اسم الشركة', o.name) + row('رقم التسجيل الضريبي', o.tax_registration_no) + row('رقم السجل التجاري', o.commercial_register_no) + row('رقم البطاقة الاستيرادية', o.import_card_no) + row('عنوان النشاط الرئيسي', o.main_address) + row('العملة', o.currency) + row('تاريخ الإنشاء', (o.created_at || '').slice(0, 10)) + '</dl>';
   }
@@ -3884,7 +3906,8 @@ showDetail = function (i) { state.lcDrill = 3; renderLcCrumbs(); _showDetail_v5(
   applyTheme(); initLogo(); loadRemembered(); initFx(); initSlideshow(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, 2500);
   document.addEventListener('pointerdown', () => { state.soundOn = true; }, { once: true });
   document.addEventListener('click', (e) => { const p = $('notifPanel'); if (p && p.classList.contains('show') && !p.contains(e.target) && e.target.id !== 'notifBtn') p.classList.remove('show'); const pm = $('profileMenu'); if (pm && !pm.classList.contains('hide') && !pm.contains(e.target) && !(e.target.closest && e.target.closest('#userChip'))) pm.classList.add('hide'); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  // v5.6: Escape يغلق أي نافذة/لوحة مفتوحة (النوافذ أولاً ثم الشات والإشعارات والملف الشخصي)
+  document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show')); const cp = $('chatPanel'); if (cp) cp.classList.remove('show'); const np = $('notifPanel'); if (np) np.classList.remove('show'); const pm = $('profileMenu'); if (pm) pm.classList.add('hide'); });
   const { data: { session } } = await db.auth.getSession();
   if (session) await afterLogin();
 })();
