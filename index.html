@@ -231,6 +231,42 @@
   #notifSendBox{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
   #notifSendBox input,#notifSendBox textarea,#notifSendBox select{width:100%;margin-bottom:6px;box-sizing:border-box}
   .ni-kind{font-size:11px;color:var(--mut)}
+  /* ===== v5.16: أقسام المراقبة حسب الإدارة + العملاء ===== */
+  .dash-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:16px}
+  .dash-chip{display:inline-flex;gap:6px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;white-space:nowrap}
+  .dash-chip.alert{background:#fef2f2;border-color:#fecaca;color:#991b1b;font-weight:bold}
+  body.dark .dash-chip.alert{background:#3a1414;border-color:#7f1d1d;color:#fecaca}
+  .dept-sec{padding:0;overflow:hidden}
+  .dept-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 18px;color:#fff}
+  .dept-head h2{margin:0;font-size:17px;flex:1;min-width:140px}
+  .dept-head .dept-sub{font-size:12px;opacity:.88;width:100%}
+  .dept-head button{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.45)}
+  .dept-lc .dept-head{background:linear-gradient(120deg,#0F3560,#17569F)}
+  .dept-sup .dept-head{background:linear-gradient(120deg,#065f46,#0d9488)}
+  .dept-wh .dept-head{background:linear-gradient(120deg,#4c1d95,#7c3aed)}
+  .dept-cust .dept-head{background:linear-gradient(120deg,#9a3412,#ea580c)}
+  .dept-act .dept-head{background:linear-gradient(120deg,#334155,#64748b)}
+  .dept-body{padding:16px 18px 6px}
+  .dept-body .kpis{grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));margin-bottom:12px}
+  .dept-body .kpi{padding:12px 14px}
+  .dept-body .kpi .v{font-size:20px;overflow-wrap:anywhere}
+  .mini-list{margin:4px 0 12px}
+  .mini-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13px}
+  .mini-row:last-child{border-bottom:none}
+  .mini-row .grow{flex:1;min-width:140px}
+  .mini-bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;min-width:90px;flex:0 1 160px}
+  .mini-bar i{display:block;height:100%;background:var(--acc)}
+  body.dark .mini-bar{background:#232a38}
+  .cust-bal-debit{color:var(--bad);font-weight:bold}
+  .cust-bal-credit{color:var(--ok);font-weight:bold}
+  .kind-badge{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:bold;color:#fff;vertical-align:middle}
+  .kind-advance{background:#0369a1}.kind-insurance{background:#0f766e}.kind-dummy{background:#dc2626}
+  .cust-special-row{background:rgba(234,88,12,.06)}
+  .cust-group-row td{background:var(--card2);font-weight:bold}
+  .cust-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
+  .cust-form-grid label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+  .cust-form-grid input,.cust-form-grid select,.cust-form-grid textarea{width:100%;box-sizing:border-box}
+  @media print{.dept-sec{break-inside:avoid}.dept-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
   /* ===== v5.14: أرشيف النسخ الاحتياطية + نافذة الفروق ===== */
   .bk-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
   #bkDiffModal .box{max-width:860px}
@@ -477,6 +513,11 @@
   <div class="row"><span class="pw-wrap" style="flex:1"><input id="newPass" type="password" placeholder="كلمة المرور الجديدة (6 أحرف على الأقل)" autocomplete="new-password" style="width:100%" /><button type="button" class="eye-btn" onclick="togglePw('newPass',this)" title="إظهار / إخفاء">👁️</button></span></div>
   <div class="row"><span class="pw-wrap" style="flex:1"><input id="newPass2" type="password" placeholder="تأكيد كلمة المرور الجديدة" autocomplete="new-password" style="width:100%" /><button type="button" class="eye-btn" onclick="togglePw('newPass2',this)" title="إظهار / إخفاء">👁️</button></span></div>
   <div class="row"><button class="ok" onclick="changeMyPassword()">حفظ كلمة المرور الجديدة</button><span class="muted" id="passMsg"></span></div>
+  <div id="installProfileBox" class="hide" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+    <h3 style="margin:0 0 6px;font-size:14px">📲 تثبيت التطبيق</h3>
+    <div class="muted" style="margin-bottom:8px">ثبّت SigmaFlow على الشاشة الرئيسية عشان يفتح زي أي تطبيق، من غير ما تدور على الرابط كل مرة.</div>
+    <div class="row"><button class="ok" onclick="installApp('profile')">📲 تثبيت التطبيق</button></div>
+  </div>
 </div>
 
 <div class="ticker">
@@ -494,6 +535,7 @@
     <button class="ubar-item" data-tab="moves" onclick="switchTab('moves')"><span class="ic">🔁</span>الحركات</button>
     <button class="ubar-item" data-tab="items" onclick="switchTab('items')"><span class="ic">🏷️</span>الأصناف</button>
     <button class="ubar-item" data-tab="partners" onclick="switchTab('partners')"><span class="ic">🤝</span>الموردون</button>
+    <button class="ubar-item" data-tab="customers" onclick="switchTab('customers')"><span class="ic">👥</span>العملاء</button>
     <button class="ubar-item" data-tab="import" onclick="switchTab('import')"><span class="ic">⬆️</span>الاستيراد</button>
     <button class="ubar-item" data-tab="audit" onclick="switchTab('audit')"><span class="ic">🕘</span>السجل</button>
     <button class="ubar-item" data-tab="archive" onclick="switchTab('archive')"><span class="ic">🗄️</span>الأرشيف</button>
@@ -529,6 +571,14 @@
       <button type="button" class="ok" onclick="enterDemo()">🧪 جرّب الوضع التجريبي</button>
       <a href="#" onclick="event.preventDefault();document.getElementById('signupBox').classList.toggle('hide')" style="font-size:13px">تسجيل عضو جديد</a>
     </div>
+    <div id="installLoginBox" class="hide" style="margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:12px;text-align:center">
+      <div style="font-weight:bold;margin-bottom:4px">📲 ثبّت SigmaFlow على جهازك</div>
+      <div class="muted" style="font-size:13px">هيفتح من الشاشة الرئيسية زي أي تطبيق، وبعدين سجّل دخولك عادي.</div>
+      <div class="row" style="justify-content:center;margin-top:8px">
+        <button type="button" class="ok" onclick="installApp('login')">📲 تثبيت التطبيق</button>
+        <button type="button" class="ghost sm" onclick="snoozeInstall()">مش دلوقتي</button>
+      </div>
+    </div>
     <div id="signupBox" class="hide" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
       <h2 style="font-size:15px">تسجيل عضو جديد</h2>
       <div class="row"><input id="suName" placeholder="الاسم الكامل" style="flex:1" /></div>
@@ -551,6 +601,7 @@
       <div class="tab" data-tab="moves">حركة الأصناف</div>
       <div class="tab" data-tab="items">دليل الأصناف</div>
       <div class="tab" data-tab="partners">الموردين والمخازن</div>
+      <div class="tab" data-tab="customers">👥 العملاء</div>
       <div class="tab" data-tab="import">استيراد من Excel</div>
       <div class="tab" data-tab="audit">سجل التعديلات</div>
       <div class="tab" data-tab="archive">🗄️ أرشيف النسخ الاحتياطية</div>
@@ -563,43 +614,70 @@
     <!-- ========== لوحة المراقبة ========== -->
     <div id="p-dash" class="panel active">
       <div id="totalsNotice" class="msg hide" style="background:#3a2f10;color:#fde68a;border-color:#78350f">الإجماليات تقديرية — تعذّر حسابها من السيرفر</div>
-      <div class="dash-grid">
-        <div class="dash-main">
-          <div class="row no-print">
-            <button class="sec sm" onclick="openTour('dash')">؟ كيف يعمل هذا التقرير</button>
-            <button class="sec sm" onclick="openHelp('dash')">؟ تعليمات الاستخدام</button>
-            <button class="ghost sm" onclick="printReport('dash')">🖨️ طباعة / PDF</button>
-          </div>
-          <div class="kpis" id="kpis"></div>
-          <div class="card portfolio-card" id="portfolioCard"></div>
-          <div class="card slide-card">
-            <h2>📸 من عالم الاعتمادات والجمارك</h2>
-            <img id="slideImg" src="images/slide-1.webp" alt="شرائح الحسابات والجمارك" onerror="this.style.display='none'" />
-            <div class="slide-cap" id="slideCap">ميناء الحاويات — بداية رحلة كل اعتماد مستندي</div>
-            <div class="slide-dots" id="slideDots"></div>
-          </div>
-          <div class="card"><h2>حركة المخازن الشهرية (وارد / منصرف)</h2><div class="chartbox"><canvas id="chMoves"></canvas></div></div>
-          <div class="card">
-            <h2>📊 نشاط الحركات — آخر 14 يوماً</h2>
-            <div class="act-bars" id="actBars"></div>
-            <div class="hist-tabs">
-              <button class="hist-tab active" id="histTabHist" onclick="renderHistTab('hist')">📜 السجل</button>
-              <button class="hist-tab" id="histTabUp" onclick="renderHistTab('up')">⏳ القادم</button>
-            </div>
-            <div id="histList"></div>
-          </div>
-          <div class="card">
-            <h2>⚠️ أصناف تحت حد الطلب</h2>
-            <div class="tblwrap" style="max-height:300px"><table><thead><tr><th>الكود</th><th>الصنف</th><th>الرصيد</th><th>حد الطلب</th><th>العجز</th></tr></thead><tbody id="lowBody"></tbody></table></div>
-          </div>
+      <div class="row no-print">
+        <button class="sec sm" onclick="openTour('dash')">؟ كيف يعمل هذا التقرير</button>
+        <button class="sec sm" onclick="openHelp('dash')">؟ تعليمات الاستخدام</button>
+        <button class="ghost sm" onclick="printReport('dash')">🖨️ طباعة / PDF</button>
+      </div>
+      <!-- v5.16: شريط علوي — عملات ودولار جمركي وأهم التنبيهات -->
+      <div class="dash-top" id="dashTopStrip"></div>
+      <!-- v5.16: قسم الاعتمادات -->
+      <div class="card dept-sec dept-lc" id="dashSecLc">
+        <div class="dept-head"><h2>📑 قسم الاعتمادات</h2><button class="sm no-print" onclick="switchTab('lctrack')">عرض الكل ←</button><div class="dept-sub">قيمة البضاعة والتكلفة والتحميل ومراحل الاعتمادات</div></div>
+        <div class="dept-body">
+          <div class="card portfolio-card" id="portfolioCard" style="margin-bottom:12px"></div>
+          <div class="kpis" id="dashLcKpis"></div>
+          <div id="dashLcBody"></div>
         </div>
-        <div class="dash-side">
-
-          <div class="card cal-card">
-            <h2>📅 التقويم</h2>
-            <div class="cal-head"><button class="sm ghost" onclick="calNav(-1)">◀</button><b id="calTitle"></b><button class="sm ghost" onclick="calNav(1)">▶</button></div>
-            <div class="cal-grid" id="calGrid"></div>
-            <div id="calDayList" class="cal-day-list"></div>
+      </div>
+      <!-- v5.16: قسم الموردين -->
+      <div class="card dept-sec dept-sup" id="dashSecSup">
+        <div class="dept-head"><h2>🤝 قسم الموردين</h2><button class="sm no-print" onclick="switchTab('partners')">عرض الكل ←</button><div class="dept-sub">تصنيف القطاعات وأكبر الموردين وتركّز الشراء</div></div>
+        <div class="dept-body"><div class="kpis" id="dashSupKpis"></div><div id="dashSupBody"></div></div>
+      </div>
+      <!-- v5.16: قسم المخازن -->
+      <div class="card dept-sec dept-wh" id="dashSecWh">
+        <div class="dept-head"><h2>📦 قسم المخازن</h2><button class="sm no-print" onclick="switchTab('stock')">عرض الكل ←</button><div class="dept-sub">قيمة المخزون والنواقص والراكد وحركة الشهر</div></div>
+        <div class="dept-body">
+          <div class="kpis" id="dashWhKpis"></div>
+          <div id="dashWhBody"></div>
+          <h3 style="margin:8px 0">حركة المخازن الشهرية (وارد / منصرف)</h3>
+          <div class="chartbox"><canvas id="chMoves"></canvas></div>
+          <h3 style="margin:14px 0 6px">⚠️ أصناف تحت حد الطلب</h3>
+          <div class="tblwrap" style="max-height:300px"><table><thead><tr><th>الكود</th><th>الصنف</th><th>الرصيد</th><th>حد الطلب</th><th>العجز</th></tr></thead><tbody id="lowBody"></tbody></table></div>
+        </div>
+      </div>
+      <!-- v5.16: قسم العملاء -->
+      <div class="card dept-sec dept-cust" id="dashSecCust">
+        <div class="dept-head"><h2>👥 قسم العملاء</h2><button class="sm no-print" onclick="switchTab('customers')">عرض الكل ←</button><div class="dept-sub">المستحقات والمتأخرات وفواتير وتحصيلات الشهر</div></div>
+        <div class="dept-body"><div class="kpis" id="dashCustKpis"></div><div id="dashCustBody"></div></div>
+      </div>
+      <div class="card slide-card">
+        <h2>📸 من عالم الاعتمادات والجمارك</h2>
+        <img id="slideImg" src="images/slide-1.webp" alt="شرائح الحسابات والجمارك" onerror="this.style.display='none'" />
+        <div class="slide-cap" id="slideCap">ميناء الحاويات — بداية رحلة كل اعتماد مستندي</div>
+        <div class="slide-dots" id="slideDots"></div>
+      </div>
+      <!-- v5.16: النشاط والتقويم -->
+      <div class="card dept-sec dept-act" id="dashSecAct">
+        <div class="dept-head"><h2>📅 النشاط والتقويم</h2><div class="dept-sub">حركات آخر 14 يوماً وأحداث الشهر</div></div>
+        <div class="dept-body">
+          <div class="grid2">
+            <div>
+              <h3 style="margin:4px 0">📊 نشاط الحركات — آخر 14 يوماً</h3>
+              <div class="act-bars" id="actBars"></div>
+              <div class="hist-tabs">
+                <button class="hist-tab active" id="histTabHist" onclick="renderHistTab('hist')">📜 السجل</button>
+                <button class="hist-tab" id="histTabUp" onclick="renderHistTab('up')">⏳ القادم</button>
+              </div>
+              <div id="histList"></div>
+            </div>
+            <div class="cal-card">
+              <h3 style="margin:4px 0">📅 التقويم</h3>
+              <div class="cal-head"><button class="sm ghost" onclick="calNav(-1)">◀</button><b id="calTitle"></b><button class="sm ghost" onclick="calNav(1)">▶</button></div>
+              <div class="cal-grid" id="calGrid"></div>
+              <div id="calDayList" class="cal-day-list"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -858,6 +936,93 @@
           </div>
           <div class="tblwrap"><table><thead><tr><th>الكود</th><th>المورد</th><th>الدولة</th><th>الهاتف</th><th>القطاع</th><th></th></tr></thead><tbody id="spBody"></tbody></table></div>
         </div>
+      </div>
+    </div>
+
+    <!-- ========== v5.16: العملاء — أرصدة وفواتير وتحصيلات ========== -->
+    <div id="p-customers" class="panel">
+      <div class="card" id="custListCard">
+        <h2>👥 العملاء <button class="sm ghost helpq" onclick="openHelp('customers')" title="تعليمات هذا التبويب">؟</button></h2>
+        <div class="muted">رصيد العميل = الرصيد الافتتاحي + الفواتير − التحصيلات. «مدين» يعني مستحقاً لنا عنده، و«دائن» يعني له رصيد عندنا. المتأخر يُحسب بتوزيع التحصيلات على الأقدم أولاً (FIFO).</div>
+        <div class="kpis" id="custKpis" style="margin-top:12px"></div>
+        <div class="row no-print">
+          <input id="custSearch" placeholder="بحث بالاسم أو الكود أو الهاتف" oninput="renderCustomers()" style="min-width:240px" />
+          <button class="ok" id="custAddBtn" onclick="openCustomerForm()">➕ عميل جديد</button>
+          <button class="sec" onclick="loadCustomers().then(renderCustomers)">🔄 تحديث</button>
+          <button class="ok" onclick="exportCustomers()">تصدير Excel</button>
+          <button class="ghost" onclick="printReport('customers')">🖨️ طباعة / PDF</button>
+          <label class="muted"><input type="checkbox" id="custShowSpecial" onchange="state.custShowSpecial=this.checked;renderCustomers()" /> إظهار الحسابات الخاصة في الإجماليات</label>
+          <button class="sec" id="custSeedBtn" onclick="seedSpecialAccounts()">إنشاء الحسابات الخاصة</button>
+        </div>
+        <div class="muted">الحسابات الخاصة (دفعات مقدمة / تأمينات نقدية / ⚠️ حساب وهمي) تظهر في مجموعة منفصلة أسفل القائمة ولا تدخل إجماليات العملاء إلا عند تفعيل «إظهار الحسابات الخاصة».</div>
+        <div id="custReadyMsg"></div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>الكود</th><th>العميل</th><th>الهاتف</th><th>الرصيد</th><th>الحالة</th><th>المتأخر</th><th>آخر حركة</th><th></th></tr></thead>
+            <tbody id="custBody"></tbody>
+            <tfoot id="custFoot"></tfoot>
+          </table>
+        </div>
+      </div>
+      <div class="card hide" id="custDetailCard">
+        <div class="row no-print">
+          <button class="ghost sm" onclick="closeCustomerDetail()">◀ رجوع لقائمة العملاء</button>
+          <span style="flex:1"></span>
+          <button class="ok sm" id="custInvBtn" onclick="openCustTxForm('invoice')">➕ فاتورة</button>
+          <button class="sec sm" id="custPayBtn" onclick="openCustTxForm('payment')">💵 تحصيل</button>
+          <button class="ghost sm" onclick="exportCustomerStatement()">تصدير كشف الحساب Excel</button>
+          <button class="ghost sm" onclick="printReport('customers')">🖨️ طباعة كشف الحساب</button>
+        </div>
+        <div id="custDetailBody"></div>
+      </div>
+      <div class="card no-print" id="custImportCard">
+        <h2>⬆️ استيراد العملاء والفواتير من Excel</h2>
+        <p class="muted">شيت <b>العملاء</b>: الكود، الاسم، الهاتف، البريد، العنوان، الرقم الضريبي، الرصيد الافتتاحي، حد الائتمان، ملاحظات — الصف الذي كوده (أو اسمه) موجود يُحدَّث والجديد يُضاف. شيت <b>الفواتير</b>: كود العميل أو اسمه، رقم الفاتورة، تاريخ الفاتورة، تاريخ الاستحقاق، المبلغ، ملاحظات — استورد العملاء أولاً؛ فاتورة العميل غير المسجل تُتخطى وتظهر في الرسالة. قبل التطبيق يُحفظ باكب النسخة السابقة في الأرشيف وتظهر الفروق.</p>
+        <div class="row">
+          <button class="sec" onclick="downloadCustomersTemplate()">⬇ تحميل القالب</button>
+          <label class="muted">وجهة الشيت
+            <select id="custImportTarget" onchange="this.dataset.userSet=1">
+              <option value="customer">عملاء عاديون</option>
+              <option value="advance">حساب الدفعات المقدمة</option>
+              <option value="insurance">حساب التأمينات النقدية</option>
+              <option value="dummy">⚠️ الحساب الوهمي</option>
+            </select>
+          </label>
+          <label class="muted">العملاء <input type="file" accept=".xlsx,.xls,.csv" onchange="importCustomersXlsx(event)" /></label>
+          <label class="muted">الفواتير <input type="file" accept=".xlsx,.xls,.csv" onchange="importCustomerInvoicesXlsx(event)" /></label>
+        </div>
+        <div class="muted">لرفع حساب خاص في شيت لوحده: اختر وجهته أولاً ثم ارفع شيت العملاء/الفواتير — كل صفوف الشيت تُسجَّل تحت ذلك الحساب الخاص وتُعلَّم بشارته في كل التقارير. <b>كشف حساب ERP</b> (ترويسة + رصيد مرحل + حركات) يُقرأ تلقائياً من أي مدخل: وجهته تُختار من اسم الحساب الرئيسى (دفعات مقدمة/تأمينات/وهمي) ويمكنك تغييرها قبل الرفع، وصفوف الأرصدة فقط بلا تفاصيل تُحسب في الإجماليات ولا تُنسب لشريك.</div>
+      </div>
+      <div class="card" id="custPeriodCard">
+        <h2>🗂️ شيتات الفترات — مقارنة وتحليل تفصيلي</h2>
+        <p class="muted">ارفع شيت حساب العملاء عن فترة معينة (الكود/الاسم، رصيد أول الفترة، مدين، دائن، رصيد آخر الفترة). إن غاب رصيد آخر الفترة يُحسب = أول الفترة + مدين − دائن، وإن خالف الشيتُ الحسابَ يظهر تحذير ويُعتمد المحسوب. رفع فترة بنفس الاسم يستبدلها بعد تأكيدك، وقبل التطبيق يُحفظ باكب في الأرشيف وتظهر الفروق. <b>كشف حساب ERP</b> يُرفع هنا أيضاً: اسم الفترة وتاريخاها يُملآن من ترويسته تلقائياً (قابلان للتعديل قبل الرفع التالي)، وصفوف الأرصدة فقط تدخل في إجمالياته.</p>
+        <div class="row no-print" id="custPeriodUploadRow">
+          <input id="perLabel" placeholder="اسم الفترة — مثال: ديسمبر 2026" style="min-width:190px" />
+          <label class="muted">من <input type="date" id="perFrom" /></label>
+          <label class="muted">إلى <input type="date" id="perTo" /></label>
+          <button class="sec" onclick="downloadPeriodTemplate()">⬇ قالب الفترة</button>
+          <label class="muted">شيت الفترة <input type="file" accept=".xlsx,.xls,.csv" onchange="importPeriodSheet(event)" /></label>
+        </div>
+        <div id="custPeriodList" class="muted" style="margin:8px 0"></div>
+        <div class="row no-print">
+          <label class="muted">مقارنة: الفترة الأولى <select id="cmpA"></select></label>
+          <label class="muted">الفترة الثانية <select id="cmpB"></select></label>
+          <button class="ok" onclick="renderPeriodComparison()">📊 مقارنة فترات</button>
+        </div>
+        <div class="row no-print">
+          <label class="muted">تحليل تفصيلي لـ <select id="anSource"><option value="live">الأرصدة الحالية الحية</option></select></label>
+          <button class="ok" onclick="renderCustAnalysis()">🔎 تحليل تفصيلي</button>
+          <label class="muted"><input type="checkbox" id="custReportSpecial" onchange="state.custShowSpecial=this.checked;var t=document.getElementById('custShowSpecial');if(t)t.checked=this.checked;renderCustomers()" /> إظهار الحسابات الخاصة في التقارير</label>
+        </div>
+      </div>
+      <div class="card hide" id="custReportCard">
+        <div class="row no-print">
+          <button class="ghost sm" onclick="closeCustReport()">◀ رجوع لقائمة العملاء</button>
+          <span style="flex:1"></span>
+          <button class="ghost sm" onclick="exportCustReport()">تصدير التقرير Excel</button>
+          <button class="ghost sm" onclick="printReport('customers')">🖨️ طباعة التقرير</button>
+        </div>
+        <div id="custReportBody"></div>
       </div>
     </div>
 
@@ -1207,12 +1372,13 @@
     <div class="muted" style="margin-bottom:10px">خطوات قصيرة لكل شاشة — مبنية على مميزات التطبيق الحقيقية فقط.</div>
     <div id="helpBody">
       <div class="help-sec" id="help-login"><h3>🔐 تسجيل الدخول والتسجيل والوضع التجريبي</h3><ol><li>اكتب بريدك وكلمة المرور ثم «دخول». إن نسيت كلمة المرور اضغط «نسيت كلمة المرور؟» بعد كتابة بريدك.</li><li>عضو جديد؟ اضغط «تسجيل عضو جديد»، املأ الاسم والبريد وكلمة المرور واختر الدور — حسابك يبقى بانتظار موافقة المدير قبل رؤية البيانات.</li><li>للتجربة بلا حساب: اضغط «🧪 جرّب الوضع التجريبي» — بيانات للعرض فقط ولا يُحفظ أي تعديل.</li></ol></div>
-      <div class="help-sec" id="help-dash"><h3>📊 لوحة المراقبة</h3><ol><li>تعرض إجمالي قيمة الاعتمادات والتكلفة وقيمة المخزون والأصناف تحت حد الطلب.</li><li>اضغط على أي كارت رقم لينقلك إلى التبويب ذي الصلة (متابعة الاعتمادات أو الأرصدة).</li><li>التقويم: اضغط على يوم لعرض اعتماداته وحركاته. «؟ كيف يعمل هذا التقرير» يشرح كل رقم.</li></ol></div>
+      <div class="help-sec" id="help-dash"><h3>📊 لوحة المراقبة</h3><ol><li>مقسمة أقساماً حسب الإدارة: 📑 الاعتمادات، 🤝 الموردين، 📦 المخازن، 👥 العملاء — وكل قسم فيه أرقامه وتحليله وزر «عرض الكل» لشاشته. فوق الأقسام شريط بالعملات والدولار الجمركي وأهم التنبيهات.</li><li>كل دور يرى أقسام الشاشات المسموحة له فقط، ومحاسبا المورّدين الخارجيين يريان أرقام قطاعهما.</li><li>التقويم أسفل الشاشة: اضغط على يوم لعرض اعتماداته وحركاته. «؟ كيف يعمل هذا التقرير» يشرح كل رقم.</li></ol></div>
       <div class="help-sec" id="help-lctrack"><h3>📑 متابعة الاعتمادات</h3><ol><li>أعلى الشاشة: حالة الاعتمادات وخط المراحل (مسجلة ← لها شحن ← استُلمت أصنافها).</li><li>ابحث برقم الاعتماد أو شهادة الإفراج — تظهر اقتراحات أثناء الكتابة. فلتر بالتاريخ والعملة، وبدّل بين «عرض تفصيلي» و«عرض مجمّع حسب الاعتماد».</li><li>زر «تفاصيل» يعرض فواتير الاعتماد وتكلفته. زر «تعديل» يفتح نافذة التعديل (مسؤولة اللوجستيكس تعدل حقول الشحن فقط)، و«حذف» للمدير فقط مع تأكيد — والتعديل والحذف يُسجَّلان في سجل التعديلات.</li><li>استيراد الاعتمادات من Excel: ارفع ملف شيت 2026 من أعلى نفس الشاشة. سعر الدولار الجمركي يُحفظ من قسم العملات أو يُستورد من Excel.</li><li>قسم الشحنات يقارن شركات الشحن والتأمين ووسائل الشحن، والمقدّر يحتاج 3 شحنات سابقة على الأقل. التنبيهات: شحن أعلى من الحد المحدد، اعتماد بلا تأمين، شركة أغلى من المتوسط، تركّز مورد، ولا شحنات من 30 يوماً — والعتبات المئوية قابلة للتعديل من لوحة الأدمن (المشرف فقط).</li></ol></div>
       <div class="help-sec" id="help-stock"><h3>📦 أرصدة المخازن</h3><ol><li>اختر مخزناً من الفلتر لعرض أرصدته فقط، أو اتركه «كل المخازن».</li><li>فعّل «الأصناف تحت حد الطلب فقط» لعرض النواقص.</li><li>الرصيد الافتتاحي يُسجَّل كنوع «افتتاحي» منفصل عن الوارد — لا يضخّم الوارد.</li><li>زر «كارت الصنف» يعرض حركات الصنف، والضغط على الصف يعرض تفاصيله.</li></ol></div>
       <div class="help-sec" id="help-moves"><h3>🔁 حركة الأصناف</h3><ol><li>لتسجيل حركة: اختر الصنف والنوع (وارد/منصرف/تسوية/افتتاحي) والكمية وتكلفة الوحدة والمخزن ثم «حفظ الحركة».</li><li>في التسوية أدخل كمية موجبة للزيادة أو سالبة للعجز.</li><li>فلتر السجل بالصنف أو النوع أو رقم الاعتماد أو التاريخ. عند اختيار صنف معين يظهر شريط ملخص برصيده وقيمته ومتوسط تكلفته.</li></ol></div>
       <div class="help-sec" id="help-items"><h3>🏷️ دليل الأصناف</h3><ol><li>أضف صنفاً بالكود والاسم والوحدة والتصنيف وحد الطلب، أو عدّل صنفاً موجوداً بزر «تعديل».</li><li>رتّب القائمة من القائمة المنسدلة: الاسم (أ-ي/ي-أ) أو الأحدث/الأقدم أولاً.</li><li>لا يمكن حذف صنف له حركات.</li></ol></div>
       <div class="help-sec" id="help-partners"><h3>🤝 الموردين والمخازن</h3><ol><li>أضف مخزناً أو مورداً بالكود والاسم (والموقع/الدولة/الهاتف)، والحذف للمدير فقط.</li><li>ابحث في القائمتين من خانة البحث أعلى الشاشة. الضغط على صف يعرض تفاصيل المخزن أو المورد.</li></ol></div>
+      <div class="help-sec" id="help-customers"><h3>👥 العملاء</h3><ol><li>رصيد كل عميل = الرصيد الافتتاحي + الفواتير − التحصيلات. «مدين» مستحق لنا عنده و«دائن» له رصيد عندنا، والمتأخر هو الجزء غير المسدد من فواتير فات استحقاقها بعد توزيع التحصيلات على الأقدم أولاً.</li><li>اضغط على أي عميل لفتح كشف حسابه (فواتير وتحصيلات بالترتيب مع الرصيد الجاري) وطباعته أو تصديره.</li><li>«➕ عميل جديد» للإضافة، ومن كشف الحساب: «➕ فاتورة» و«💵 تحصيل». التعديل للمشرف والمحاسب ومحاسب العملاء، وحذف العميل للمشرف فقط ولا يتم إن له فواتير أو تحصيلات.</li><li>الاستيراد من Excel أسفل الشاشة: شيت العملاء (بالأرصدة الافتتاحية) ثم شيت الفواتير — قبل التطبيق يُحفظ باكب في الأرشيف وتظهر الفروق.</li><li><b>الحسابات الخاصة:</b> دفعات مقدمة وتأمينات نقدية وحساب وهمي داخل رصيد العملاء — تُنشأ من «إنشاء الحسابات الخاصة» (المشرف) أو من نموذج العميل، وكل حساب يُرفع في شيت لوحده باختيار «وجهة الشيت» قبل الرفع. تظهر في مجموعة منفصلة معلّمة بشارة، ولا تدخل إجماليات العملاء إلا بتفعيل «إظهار الحسابات الخاصة»، والحساب الوهمي معلّم ⚠️ دائماً في كل تقرير وكشف وتصدير.</li><li><b>شيتات الفترات:</b> ارفع شيت فترة (أول الفترة/مدين/دائن/آخر الفترة) ثم «مقارنة فترات» بين فترتين (التغير قيمة ونسبة، أكبر زيادات ونقص، عملاء جدد واتصفّوا) أو «تحليل تفصيلي» (أعمار الديون، التركّز، نسبة التحصيل، الراكد) — للفترة أو للأرصدة الحية.</li></ol></div>
       <div class="help-sec" id="help-import"><h3>⬆️ استيراد Excel</h3><ol><li>حمّل القالب المناسب ثم املأه وارفعه — الصف الذي كوده موجود يُحدَّث والجديد يُضاف.</li><li>كشف الأرصدة: اكتب اسم المخزن وفترة الكشف، وعلّم «تضمين الرصيد الافتتاحي» عند أول رفع فقط.</li><li>الحركات التفصيلية لها قالب وملف خاص.</li></ol></div>
       <div class="help-sec" id="help-audit"><h3>🕘 سجل التعديلات</h3><ol><li>يعرض آخر 200 حركة: من عدّل، ومتى، وماذا تغيّر — من كل الجداول.</li><li>اضغط «تحديث» لإعادة تحميل السجل.</li></ol></div>
       <div class="help-sec" id="help-control"><h3>🛡️ لوحة الأدمن (المشرف فقط)</h3><ol><li>لوحة واحدة بخمسة أقسام: 👥 المستخدمون، 🔐 صلاحيات الشاشات، 🖼️ صور الإعلانات، 🔔 إرسال إشعار، ⚙️ الإعدادات — تنقّل بينها من الأزرار أعلى اللوحة.</li><li><b>المستخدمون:</b> أضف مستخدماً بالبريد وكلمة مرور أولية ودور — يُنشأ الحساب مباشرة. غيّر دور أي مستخدم من القائمة المنسدلة، وفعّل/عطّل حسابه بزر «تفعيل/تعطيل» (التعطيل يمنع الدخول فوراً)، وغيّر صورته بزر «📷 صورة». الأعضاء المسجلون ذاتياً يظهرون بانتظار الموافقة حتى تفعّلهم من هنا.</li><li><b>صلاحيات الشاشات:</b> مصفوفة «شاشات كل دور» — علّم/ألغِ العرض والكتابة والحذف والتصدير لكل دور في كل شاشة، وتُطبَّق فوراً. الأدوار العشرة: مشرف (كل شيء)، محاسب (كتابة بلا حذف وبلا لوحة أدمن)، مدير حسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب عملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط — هندسي/صناعي؛ المورد غير المصنّف يظهر للجميع حتى تُصنَّف البيانات)، مشاهد (عرض فقط).</li><li><b>صور الإعلانات:</b> ارفع صوراً تظهر في شريحة لوحة المراقبة بدل الصور الافتراضية (بترتيب الرفع، حتى 5 ميجا للصورة)، واحذف أي صورة بزر «حذف». إن لم توجد صور مرفوعة تظهر الافتراضية.</li><li><b>إرسال إشعار:</b> أرسل إشعاراً داخلياً لكل المستخدمين أو لدور معين أو لمستخدم معين — يصل إلى جرس الإشعارات داخل التطبيق، وتظهر قائمة بآخر ما أرسلته وعدد من قرأه.</li><li><b>الإعدادات:</b> اسم الشركة وبياناتها (التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) والشعار؛ عتبات التنبيهات المئوية (الشحن المرتفع، الشركة الأغلى، تركّز المورد، الرسوم المرتفعة، نسبة التحميل الحمراء) تُحفظ على المتصفح وتُطبَّق فوراً؛ وأخبار الشحن التي تظهر في الشريط المتحرك.</li></ol></div>
@@ -1224,6 +1390,24 @@
       <div class="help-sec" id="help-notif"><h3>🔔 الإشعارات والمحادثات</h3><ol><li>الجرس أعلى الصفحة يعرض الإشعارات الداخلية بين المستخدمين (من المشرف أو من زميل، ورسائل المحادثات الجديدة) إضافة إلى تنبيهات التعديلات والأعضاء الجدد ونقص المخزون. النقطة الحمراء بعدد غير المقروء، وفتح الجرس يعلّم الإشعارات الداخلية كمقروءة.</li><li>من الجرس نفسه: «✉️ إرسال إشعار لزميل» يرسل إشعاراً داخلياً لأي زميل (والمشرف يقدر يرسل لكل المستخدمين).</li><li>زر 💬 العائم يفتح الرسائل: اختر مستخدماً واكتب رسالة أو أرسل صورة أو ملفاً، أو اضغط «🎤 صوت» لتسجيل رسالة صوتية (حتى 3 دقائق) — اسمعها قبل الإرسال ثم «إرسال الصوت» أو «إلغاء».</li><li>يمكنك سحب زر 💬 لأي مكان في الشاشة (يُحفظ مكانه بعد التحديث) وتصغيره بزر «−» حتى لا يغطي شيئاً، والضغط على النقطة الصغيرة يعيده.</li><li>اضغط على اسمك/صورتك في الهيدر لفتح «الملف الشخصي»: تغيير صورتك وكلمة المرور.</li></ol></div>
     </div>
     <div class="row" style="margin-top:14px"><button class="ghost" onclick="closeV5Modal('helpModal')">إغلاق</button></div>
+  </div>
+</div>
+<!-- v5.15: تعليمات تثبيت آيفون -->
+<div class="modal" id="installIosModal" onclick="if(event.target===this)closeV5Modal('installIosModal')">
+  <div class="box" style="max-width:420px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('installIosModal')">✕</button>
+    <div style="text-align:center"><img src="icon-192.png" alt="SigmaFlow" style="width:72px;height:72px;border-radius:16px" onerror="this.style.display='none'" /></div>
+    <h2 style="margin-top:8px;text-align:center">📲 تثبيت SigmaFlow</h2>
+    <div id="installInAppNote" class="msg hide" style="background:#fef3c7;margin-bottom:10px">⚠️ افتح الرابط في Safari الأول — التثبيت مش متاح من داخل تطبيقات زي واتساب وفيسبوك.</div>
+    <ol style="line-height:2;margin:8px 0;padding-inline-start:22px">
+      <li>اضغط زر المشاركة <b>⬆️</b> تحت في Safari</li>
+      <li>اختر <b>«إضافة إلى الشاشة الرئيسية»</b></li>
+      <li>اضغط <b>«إضافة»</b> — وهتلاقي SigmaFlow على الشاشة الرئيسية</li>
+    </ol>
+    <div class="row" style="justify-content:center;margin-top:10px">
+      <button class="ok" onclick="closeV5Modal('installIosModal')">تمام، فهمت</button>
+      <button class="ghost" onclick="closeV5Modal('installIosModal');snoozeInstall()">مش دلوقتي</button>
+    </div>
   </div>
 </div>
 <!-- v5: خبر شحن -->
@@ -1263,6 +1447,47 @@
     <h2 id="brPdfTitle" style="margin-top:0">📄 معاينة ملف PDF</h2>
     <div id="brPdfBody"></div>
     <div class="row" id="brPdfFoot" style="margin-top:14px"></div>
+  </div>
+</div>
+<!-- v5.16: نموذج عميل -->
+<div class="modal" id="custFormModal" onclick="if(event.target===this)closeV5Modal('custFormModal')">
+  <div class="box" style="max-width:640px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('custFormModal')">✕</button>
+    <h2 id="custFormTitle" style="margin-top:0">👥 عميل جديد</h2>
+    <input type="hidden" id="cuId" />
+    <div class="cust-form-grid">
+      <label>الكود<input id="cuCode" placeholder="CUST-001" /></label>
+      <label>نوع الحساب<select id="cuKind"><option value="customer">عميل عادي</option><option value="advance">حساب دفعات مقدمة</option><option value="insurance">حساب تأمينات نقدية</option><option value="dummy">⚠️ حساب وهمي</option></select></label>
+      <label>اسم العميل *<input id="cuName" placeholder="اسم العميل" /></label>
+      <label>الهاتف<input id="cuPhone" placeholder="01xxxxxxxxx" /></label>
+      <label>البريد الإلكتروني<input id="cuEmail" type="email" placeholder="name@company.com" /></label>
+      <label>العنوان<input id="cuAddress" placeholder="العنوان" /></label>
+      <label>الرقم الضريبي<input id="cuTax" placeholder="الرقم الضريبي" /></label>
+      <label>الرصيد الافتتاحي (ج.م)<input id="cuOpening" type="number" step="any" placeholder="0" /></label>
+      <label>حد الائتمان (ج.م)<input id="cuCredit" type="number" step="any" placeholder="اختياري" /></label>
+      <label>ملاحظات<input id="cuNotes" placeholder="ملاحظات" /></label>
+    </div>
+    <div class="muted" style="margin-top:8px">الرصيد الافتتاحي الموجب = مديونية سابقة على العميل، والسالب = رصيد دائن له. الحسابات الخاصة (دفعات مقدمة/تأمينات/وهمي) ينشئها المشرف فقط، وتظهر معلّمة ولا تدخل إجماليات العملاء افتراضياً.</div>
+    <div class="row" style="margin-top:16px"><button class="ok" onclick="saveCustomer()">💾 حفظ العميل</button><button class="ghost" onclick="closeV5Modal('custFormModal')">إلغاء</button></div>
+  </div>
+</div>
+<!-- v5.16: نموذج فاتورة / تحصيل عميل -->
+<div class="modal" id="custTxModal" onclick="if(event.target===this)closeV5Modal('custTxModal')">
+  <div class="box" style="max-width:560px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('custTxModal')">✕</button>
+    <h2 id="custTxTitle" style="margin-top:0">فاتورة عميل</h2>
+    <input type="hidden" id="ctxId" /><input type="hidden" id="ctxKind" />
+    <div class="cust-form-grid">
+      <label>العميل *<select id="ctxCustomer"></select></label>
+      <label id="ctxNoWrap">رقم الفاتورة<input id="ctxNo" placeholder="INV-001" /></label>
+      <label id="ctxDateLbl">تاريخ الفاتورة *<input id="ctxDate" type="date" /></label>
+      <label id="ctxDueWrap">تاريخ الاستحقاق<input id="ctxDue" type="date" /></label>
+      <label>المبلغ (ج.م) *<input id="ctxAmount" type="number" step="any" min="0" placeholder="0" /></label>
+      <label id="ctxMethodWrap">طريقة التحصيل<select id="ctxMethod"><option value="كاش">كاش</option><option value="تحويل بنكي">تحويل بنكي</option><option value="شيك">شيك</option><option value="إنستاباي">إنستاباي</option><option value="أخرى">أخرى</option></select></label>
+      <label>ملاحظات<input id="ctxNotes" placeholder="ملاحظات" /></label>
+    </div>
+    <div class="muted" id="ctxHint" style="margin-top:8px"></div>
+    <div class="row" style="margin-top:16px"><button class="ok" onclick="saveCustTx()">💾 حفظ</button><button class="ghost" onclick="closeV5Modal('custTxModal')">إلغاء</button></div>
   </div>
 </div>
 <!-- v5.14: فروق الشيت الجديد قبل التطبيق -->
@@ -1333,7 +1558,9 @@ const DEFAULT_ORG_NAME = 'اعتمادات 2026';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const state = { org: '', lcs: [], items: [], moves: [], stockReady: true, sort: { key: 'invoice_date', dir: -1 }, charts: {}, lcPage: 0, lcTotal: 0, mvPage: 0, movesTotal: 0, serverTotals: null, totalsEstimated: false, users: [], demo: false, pending: false, pagePerms: {}, pagePermsLoaded: false, notifs: [], chatWith: null, chatUsers: [], chatMsgs: [], soundOn: false, slideIdx: 0, fxHist: {}, news: [], orgInfo: null, orgName: '', myAvatar: null, fs: {}, fsPrev: null, fsType: '', fsRows: [], fsRatios: {}, fsOpinion: '', fsRecs: [], fsAccount: null, lcDrill: 2, stockDrill: 2, logDrill: 1, analysisRecs: [], _avatarTarget: null, stockByWh: {},
   /* v5.13 لوحة الأدمن */
-  myId: null, adminSection: 'users', slides: null, dbNotifsReady: false, memberNames: {}, sentNotifs: [], _demoThresholds: null, _demoChat: {} };
+  myId: null, adminSection: 'users', slides: null, dbNotifsReady: false, memberNames: {}, sentNotifs: [], _demoThresholds: null, _demoChat: {},
+  /* v5.16 العملاء */
+  customers: [], customerInvoices: [], customerPayments: [], customersReady: true, custDetailId: null, custShowSpecial: false, periodSnapshots: [], periodRows: [], periodsReady: true, custReportExport: null };
 
 /* v5.4: رسائل الخطأ للمستخدم عربية ومفهومة فقط — التفاصيل التقنية (الإنجليزية) تُسجَّل في الكونسول ولا تظهر للمستخدم */
 function safeErr(e) { const m = (e && e.message) || (typeof e === 'string' ? e : ''); return /[A-Za-z]/.test(m) ? '' : m; }
@@ -1604,6 +1831,7 @@ function switchTab(name) {
   if (name === 'finstmt') renderFsPanel();
   if (name === 'bankrec') renderBrPanel();
   if (name === 'archive') loadArchive();
+  if (name === 'customers') { renderCustomers(); if (!state.demo && canView('customers')) loadCustomers().then(renderCustomers); }
   centerUbarItem(name);
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
@@ -1968,14 +2196,14 @@ async function fetchServerTotals() {
 }
 async function loadAll() {
   state.stockReady = true;
-  await Promise.all([loadLCs(), loadItems(), loadMoves(), loadPartners(), loadCustoms()]);
+  await Promise.all([loadLCs(), loadItems(), loadMoves(), loadPartners(), loadCustoms(), loadCustomers()]);
   loadNews(); loadOrgInfo();
   await fetchServerTotals();
   loadFxHistory();
   if (!state.stockReady) setMsg('البيانات غير متاحة حالياً، تواصل مع المدير');
   renderAll();
 }
-function renderAll() { renderDash(); renderLC(); renderLcStatus(); renderLcAlerts(); renderStock(); renderMoves(); renderItems(); renderPartners(); refreshLists(); renderTicker(); if ($('p-lctrack') && $('p-lctrack').classList.contains('active')) renderLcCosts(); }
+function renderAll() { renderDash(); renderLC(); renderLcStatus(); renderLcAlerts(); renderStock(); renderMoves(); renderItems(); renderPartners(); renderCustomers(); refreshLists(); renderTicker(); if ($('p-lctrack') && $('p-lctrack').classList.contains('active')) renderLcCosts(); }
 
 /* ============ حسابات المخزون ============ */
 function computeBalances(wh) {
@@ -2034,42 +2262,131 @@ function mkChart(id, cfg) {
   if (state.charts[id]) state.charts[id].destroy();
   state.charts[id] = new Chart($(id), cfg);
 }
+/* ================= v5.16: لوحة المراقبة مقسمة أقسام إدارات ================= */
+function dashMiniRows(items) {
+  if (!items.length) return '<div class="muted">لا توجد بيانات بعد.</div>';
+  const max = Math.max(...items.map(x => Math.abs(num(x.value))), 1);
+  return '<div class="mini-list">' + items.map(x =>
+    '<div class="mini-row"><span>' + esc(x.label) + (x.sub ? ' <span class="muted">' + esc(x.sub) + '</span>' : '') + '</span><b>' + esc(x.text) + '</b></div>'
+    + '<div class="mini-bar"><i style="width:' + Math.max(2, Math.abs(num(x.value)) / max * 100) + '%"></i></div>').join('') + '</div>';
+}
+function renderDashStrip() {
+  const el = $('dashTopStrip'); if (!el) return;
+  const chips = [];
+  ['USD', 'EUR', 'GBP'].forEach(c => {
+    const v = state.fx && state.fx.rates ? state.fx.rates[c] : null;
+    if (v) chips.push('<span class="dash-chip"><b>' + c + '</b> ' + fmt(v, 4) + ' ج.م ' + fxArrow(c) + '</span>');
+  });
+  const cu = (state.customs || [])[0];
+  chips.push('<span class="dash-chip">💵 الدولار الجمركي: <b>' + (cu ? fmt(cu.usd_rate, 4) + ' ج.م' : '—') + '</b>' + (cu ? ' <span class="muted">(' + esc(cu.rate_date) + ')</span>' : '') + '</span>');
+  let alerts = 0, high = 0;
+  try { const recs = computeAnalysis(); alerts = recs.filter(r => !r.nodata).length; high = recs.filter(r => r.pri === 'high' && !r.nodata).length; } catch (e) { logErr('dashStripAlerts', e); }
+  const low = computeBalances().filter(b => b.low).length;
+  const overdueCust = canView('customers') ? custTotals(false).overdueCust : 0;
+  const totalAlerts = alerts + overdueCust;
+  chips.push('<span class="dash-chip dash-chip-alert">🔔 أهم التنبيهات: <b>' + fmt(totalAlerts, 0) + '</b>'
+    + (high ? ' <span class="low">(' + fmt(high, 0) + ' عالية الأولوية)</span>' : '')
+    + (low ? ' — ' + fmt(low, 0) + ' صنف تحت حد الطلب' : '')
+    + (overdueCust ? ' — ' + fmt(overdueCust, 0) + ' عميل متأخر' : '')
+    + (canView('analysis') ? ' <button class="sm ghost no-print" onclick="switchTab(\'analysis\')">عرض التحليل ←</button>' : '')
+    + '</span>');
+  el.innerHTML = chips.join('');
+}
 function renderDash() {
-  const lcs = visibleLcs(); // v5.11: أرقام الاعتمادات مقيّدة بقطاع الدور؛ ومجموعات السيرفر للمنظمة كاملة فتُتجاهل لدوري المورّدين
-  const srvLc = (state.serverTotals && state.serverTotals.lcOk && !roleSector(state.role)) ? state.serverTotals.lc : null;
-  const lcCount = srvLc ? num(srvLc.lc_count) : new Set(lcs.map(r => r.lc_number)).size;
-  const totEgp = srvLc ? num(srvLc.tot_egp) : lcs.reduce((s, r) => s + num(r.amount_egp), 0);
-  const totOther = srvLc ? num(srvLc.tot_other) : lcs.reduce((s, r) => s + num(r.other_costs_total), 0);
-  const totCost = srvLc ? num(srvLc.tot_cost) : lcs.reduce((s, r) => s + num(r.total_cost), 0);
-  const overhead = totEgp > 0 ? ((totCost - totEgp) / totEgp) * 100 : 0;
-  const bal = computeBalances();
-  let stockVal, lowCnt;
-  if (state.serverTotals && state.serverTotals.stockOk && state.serverTotals.stock) {
-    const byId = Object.fromEntries(state.serverTotals.stock.map(x => [x.item_id, x]));
-    stockVal = state.serverTotals.stock.reduce((s, x) => s + Math.max(num(x.stock_value), 0), 0);
-    lowCnt = bal.filter(b => { const x = byId[b.item.id]; const q = x ? num(x.bal_q) : b.bal; return b.min > 0 && q < b.min; }).length;
-  } else {
-    stockVal = bal.reduce((s, b) => s + Math.max(b.value, 0), 0);
-    lowCnt = bal.filter(b => b.low).length;
-  }
+  const d = dashNumbers();
+  const lcs = visibleLcs();
+  const bal = d.bal;
   const tn = $('totalsNotice');
   if (tn) tn.classList.toggle('hide', !state.totalsEstimated);
-  const mon = new Date().toISOString().slice(0, 7);
-  const monMoves = state.moves.filter(m => monthOf(m.movement_date) === mon).length;
+  const show = (id, screen) => { const el = $(id); if (el) el.style.display = canView(screen) ? '' : 'none'; };
+  show('dashSecLc', 'lctrack'); show('dashSecSup', 'partners'); show('dashSecWh', 'stock'); show('dashSecCust', 'customers');
+  renderDashStrip();
 
-  const curM2 = new Date().toISOString().slice(0, 7);
-  const prevM2 = (() => { const d = new Date(); d.setMonth(d.getMonth() - 1); return d.toISOString().slice(0, 7); })();
-  const sumM2 = (m, k) => lcs.filter(r => monthOf(r.invoice_date) === m).reduce((s, r) => s + num(r[k]), 0);
-  const trendHtml = (v) => (v === null || v === undefined) ? '<div class="tr flat">لا توجد بيانات للشهر الماضي</div>' : `<div class="tr ${v >= 0 ? 'up' : 'dn'}">${v >= 0 ? '▲' : '▼'} ${fmt(Math.abs(v), 1)}% عن الشهر الماضي</div>`;
-  const trEgp = trendHtml(sumM2(prevM2, 'amount_egp') > 0 ? (sumM2(curM2, 'amount_egp') - sumM2(prevM2, 'amount_egp')) / sumM2(prevM2, 'amount_egp') * 100 : null);
-  const trCost = trendHtml(sumM2(prevM2, 'total_cost') > 0 ? (sumM2(curM2, 'total_cost') - sumM2(prevM2, 'total_cost')) / sumM2(prevM2, 'total_cost') * 100 : null);
-  $('kpis').innerHTML =
-    `<div class="kpi"><div class="ic teal">💰</div><div class="l">إجمالي قيمة الاعتمادات (ج.م)</div><div class="v">${fmt(totEgp, 0)}</div>${trEgp}<div class="sub">${fmt(lcCount, 0)} اعتماد</div></div>` +
-    `<div class="kpi"><div class="ic blue">🧾</div><div class="l">إجمالي التكلفة (ج.م)</div><div class="v">${fmt(totCost, 0)}</div>${trCost}<div class="sub">${fmt(lcs.length, 0)} فاتورة</div></div>` +
-    `<div class="kpi"><div class="ic purple">📦</div><div class="l">قيمة المخزون (ج.م)</div><div class="v">${fmt(stockVal, 0)}</div><div class="sub">${fmt(monMoves, 0)} حركة هذا الشهر</div></div>` +
-    `<div class="kpi ${lowCnt ? 'bad' : 'ok'}"><div class="ic red">⚠️</div><div class="l">أصناف تحت حد الطلب</div><div class="v">${fmt(lowCnt, 0)}</div><div class="sub">من أصل ${fmt(bal.length, 0)} صنف</div></div>`;
+  /* ---- قسم الاعتمادات ---- */
+  const overhead = d.totEgp > 0 ? (d.totCost - d.totEgp) / d.totEgp * 100 : 0;
+  const noIns = new Set(lcs.filter(r => num(r.total_cost) > 0 && num(r.insurance_cost) === 0).map(r => r.lc_number)).size;
+  const trendHtml = (v) => (v === null || v === undefined) ? '<div class="tr flat">لا توجد بيانات للشهر الماضي</div>' : '<div class="tr ' + (v >= 0 ? 'up' : 'dn') + '">' + (v >= 0 ? '▲' : '▼') + ' ' + fmt(Math.abs(v), 1) + '% عن الشهر الماضي</div>';
+  const lk = $('dashLcKpis');
+  if (lk) lk.innerHTML =
+    '<div class="kpi clickable" onclick="switchTab(\'lctrack\')"><div class="ic teal">📑</div><div class="l">عدد الاعتمادات</div><div class="v">' + fmt(d.lcCount, 0) + '</div><div class="sub">' + fmt(lcs.length, 0) + ' فاتورة</div></div>'
+    + '<div class="kpi"><div class="ic teal">💰</div><div class="l">قيمة البضاعة (ج.م)</div><div class="v">' + fmt(d.totEgp, 0) + '</div>' + trendHtml(d.trendEgp) + '</div>'
+    + '<div class="kpi"><div class="ic blue">🧾</div><div class="l">إجمالي التكلفة (ج.م)</div><div class="v">' + fmt(d.totCost, 0) + '</div>' + trendHtml(d.trendCost) + '</div>'
+    + '<div class="kpi"><div class="l">متوسط نسبة التحميل</div><div class="v">' + fmt(overhead, 1) + '%</div><div class="sub">التكلفة فوق قيمة البضاعة</div></div>'
+    + '<div class="kpi ' + (noIns ? 'bad' : 'ok') + '"><div class="l">اعتمادات بلا تأمين</div><div class="v">' + fmt(noIns, 0) + '</div></div>';
+  const lb = $('dashLcBody');
+  if (lb) {
+    const withShip = new Set(lcs.filter(r => (r.shipping_company || '').trim() || (r.shipping_method || '').trim()).map(r => r.lc_number)).size;
+    const visNums = new Set(lcs.map(r => r.lc_number));
+    const received = new Set((state.moves || []).filter(m => m.movement_type === 'in' && m.lc_number && visNums.has(m.lc_number)).map(m => m.lc_number)).size;
+    const chip = (t) => '<span style="display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:bold">' + t + '</span>';
+    const top3 = groupByLC(lcs).sort((a, b) => b.total_cost - a.total_cost).slice(0, 3);
+    lb.innerHTML = '<div class="muted" style="margin-bottom:6px">خط المراحل (حسب الاعتماد):</div>'
+      + '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px">'
+      + chip('📑 مسجلة: ' + fmt(d.lcCount, 0)) + '<span>←</span>' + chip('🚚 لها شركة/وسيلة شحن: ' + fmt(withShip, 0)) + '<span>←</span>' + chip('📦 استُلمت منها أصناف: ' + fmt(received, 0)) + '</div>'
+      + '<h3 style="margin:8px 0 4px">🏆 أعلى 3 اعتمادات تكلفة</h3>'
+      + dashMiniRows(top3.map(g => ({ label: g.lc_number, sub: g.supplier || '', value: g.total_cost, text: fmt(g.total_cost, 0) + ' ج.م' })));
+  }
+  renderPortfolio();
 
-  // حركة المخازن
+  /* ---- قسم الموردين ---- */
+  const sups = visibleSuppliers();
+  const eng = sups.filter(s => supplierSector(s) === 'eng').length;
+  const ind = sups.filter(s => supplierSector(s) === 'ind').length;
+  const uncl = sups.length - eng - ind;
+  const bySup = {};
+  lcs.forEach(r => { const n = String(r.supplier || '').trim(); if (n) bySup[n] = (bySup[n] || 0) + num(r.amount_egp); });
+  const supEntries = Object.entries(bySup).sort((a, b) => b[1] - a[1]);
+  const supTotal = supEntries.reduce((s, [, v]) => s + v, 0);
+  const top1Share = supTotal > 0 && supEntries.length ? supEntries[0][1] / supTotal * 100 : 0;
+  const lcNoSup = new Set(lcs.filter(r => !String(r.supplier || '').trim()).map(r => r.lc_number)).size;
+  const sk = $('dashSupKpis');
+  if (sk) sk.innerHTML =
+    '<div class="kpi clickable" onclick="switchTab(\'partners\')"><div class="l">عدد الموردين</div><div class="v">' + fmt(sups.length, 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">قطاع هندسي</div><div class="v">' + fmt(eng, 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">قطاع صناعي</div><div class="v">' + fmt(ind, 0) + '</div></div>'
+    + '<div class="kpi ' + (uncl ? 'bad' : 'ok') + '"><div class="l">غير مصنّف القطاع</div><div class="v">' + fmt(uncl, 0) + '</div>' + (uncl ? '<div class="sub">صنّفهم من شاشة الموردين</div>' : '') + '</div>'
+    + '<div class="kpi"><div class="l">تركّز أكبر مورد</div><div class="v">' + fmt(top1Share, 1) + '%</div><div class="sub">من قيمة اعتمادات الموردين المعروفين</div></div>';
+  const sb = $('dashSupBody');
+  if (sb) sb.innerHTML = '<h3 style="margin:8px 0 4px">🏆 أكبر 3 موردين بقيمة اعتماداتهم (قيمة البضاعة)</h3>'
+    + dashMiniRows(supEntries.slice(0, 3).map(([n, v]) => ({ label: n, sub: supplierSectorLabel(n), value: v, text: fmt(v, 0) + ' ج.م (' + fmt(supTotal ? v / supTotal * 100 : 0, 1) + '%)' })))
+    + (lcNoSup ? '<div class="msg" style="background:#fffbeb">⚠️ ' + fmt(lcNoSup, 0) + ' اعتماد بلا مورّد مسجل — صنّفهم من «🏷️ تصنيف مورّدي الاعتمادات» في متابعة الاعتمادات حتى تظهر قيمهم هنا.</div>' : '')
+    + (!supEntries.length ? '<div class="muted">لا توجد اعتمادات مرتبطة بموردين بعد.</div>' : '');
+
+  /* ---- قسم المخازن ---- */
+  const mon = today().slice(0, 7);
+  let monIn = 0, monOut = 0;
+  const whVal = {};
+  (state.moves || []).forEach(m => {
+    const v = num(m.qty) * num(m.unit_cost);
+    if (monthOf(m.movement_date) === mon) {
+      if (m.movement_type === 'in') monIn += v;
+      else if (m.movement_type === 'out') monOut += v;
+    }
+    const w = m.warehouse || '—';
+    if (m.movement_type === 'open' || m.movement_type === 'in') whVal[w] = (whVal[w] || 0) + v;
+    else if (m.movement_type === 'out') whVal[w] = (whVal[w] || 0) - v;
+    else whVal[w] = (whVal[w] || 0) + (num(m.qty) === 0 ? num(m.unit_cost) : v);
+  });
+  const todayD = new Date();
+  const stale = bal.filter(b => {
+    if (!(b.bal > 0)) return false;
+    const last = (state.moves || []).filter(m => m.item_id === b.item.id).map(m => m.movement_date).filter(Boolean).sort().pop();
+    return last && Math.floor((todayD - new Date(last).getTime()) / 86400000) >= 90;
+  });
+  const wk = $('dashWhKpis');
+  if (wk) wk.innerHTML =
+    '<div class="kpi clickable" onclick="switchTab(\'stock\')"><div class="ic purple">📦</div><div class="l">قيمة المخزون (ج.م)</div><div class="v">' + fmt(d.stockVal, 0) + '</div><div class="sub">' + fmt(d.monMoves, 0) + ' حركة هذا الشهر</div></div>'
+    + '<div class="kpi"><div class="l">عدد الأصناف</div><div class="v">' + fmt(bal.length, 0) + '</div></div>'
+    + '<div class="kpi ' + (d.lowCnt ? 'bad' : 'ok') + '"><div class="ic red">⚠️</div><div class="l">تحت حد الطلب</div><div class="v">' + fmt(d.lowCnt, 0) + '</div><div class="sub">من أصل ' + fmt(bal.length, 0) + ' صنف</div></div>'
+    + '<div class="kpi ' + (stale.length ? 'bad' : 'ok') + '"><div class="l">أصناف راكدة</div><div class="v">' + fmt(stale.length, 0) + '</div><div class="sub">رصيد بلا حركة منذ 90 يوماً</div></div>'
+    + '<div class="kpi"><div class="l">وارد / منصرف الشهر (قيمة)</div><div class="v">' + fmt(monIn, 0) + ' / ' + fmt(monOut, 0) + '</div><div class="sub">ج.م — من الحركات المحمّلة</div></div>';
+  const wb = $('dashWhBody');
+  if (wb) {
+    const topWh = Object.entries(whVal).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    wb.innerHTML = '<h3 style="margin:8px 0 4px">🏆 أعلى 3 مخازن قيمة</h3>'
+      + dashMiniRows(topWh.map(([n, v]) => ({ label: n, value: v, text: fmt(v, 0) + ' ج.م' })))
+      + (state.movesTotal && state.movesTotal > (state.moves || []).length ? '<div class="muted">قيم المخازن ووارد/منصرف الشهر من الحركات المحمّلة حالياً (' + fmt((state.moves || []).length, 0) + ' من ' + fmt(state.movesTotal, 0) + ').</div>' : '');
+  }
   const mi = {}, mo = {};
   state.moves.forEach(m => {
     const k = monthOf(m.movement_date); if (!k) return;
@@ -2081,13 +2398,36 @@ function renderDash() {
   mkChart('chMoves', { type: 'line', data: { labels: mm, datasets: [
     { label: 'وارد (قيمة)', data: mm.map(k => mi[k] || 0), borderColor: '#2563eb', tension: .3 },
     { label: 'منصرف (قيمة)', data: mm.map(k => mo[k] || 0), borderColor: '#dc2626', tension: .3 } ] }, options: { maintainAspectRatio: false } });
-
-  // نواقص
   const low = bal.filter(b => b.low).sort((a, b) => (a.bal - a.min) - (b.bal - b.min));
-  if (lowCnt > 0) maybeNotifyLowStock(lowCnt);
-  $('lowBody').innerHTML = low.length ? low.map(b => `<tr class="clickable" onclick="openItemDetail('${b.item.id}')"><td>${esc(b.item.code)}</td><td>${esc(b.item.name)}</td><td class="low">${fmt(b.bal, 3)}</td><td>${fmt(b.min, 3)}</td><td>${fmt(b.min - b.bal, 3)}</td></tr>`).join('') : '<tr><td colspan="5" class="muted">لا توجد أصناف تحت حد الطلب.</td></tr>';
-  renderPortfolio(); renderCalendar(); renderActivity(); renderHistTab(state._histTab || 'hist');
-  wireKpiClicks();
+  if (d.lowCnt > 0) maybeNotifyLowStock(d.lowCnt);
+  const lowBody = $('lowBody');
+  if (lowBody) lowBody.innerHTML = low.length ? low.map(b => '<tr class="clickable" onclick="openItemDetail(\'' + b.item.id + '\')"><td>' + esc(b.item.code) + '</td><td>' + esc(b.item.name) + '</td><td class="low">' + fmt(b.bal, 3) + '</td><td>' + fmt(b.min, 3) + '</td><td>' + fmt(b.min - b.bal, 3) + '</td></tr>').join('') : '<tr><td colspan="5" class="muted">لا توجد أصناف تحت حد الطلب.</td></tr>';
+
+  /* ---- قسم العملاء (الحسابات الخاصة منفصلة دائماً هنا) ---- */
+  const ct = custTotals(false);
+  const ck = $('dashCustKpis');
+  if (ck) ck.innerHTML =
+    '<div class="kpi clickable" onclick="switchTab(\'customers\')"><div class="l">إجمالي المستحقات (ج.م)</div><div class="v">' + fmt(ct.receivables, 0) + '</div><div class="sub">' + fmt(ct.rows.length, 0) + ' عميل حقيقي</div></div>'
+    + '<div class="kpi ' + (ct.overdue > 0 ? 'bad' : 'ok') + '"><div class="l">المتأخر (ج.م)</div><div class="v">' + fmt(ct.overdue, 0) + '</div><div class="sub">' + fmt(ct.overdueCust, 0) + ' عميل متأخر</div></div>'
+    + '<div class="kpi"><div class="l">فواتير الشهر (ج.م)</div><div class="v">' + fmt(ct.monthInvoices, 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">تحصيلات الشهر (ج.م)</div><div class="v">' + fmt(ct.monthPayments, 0) + '</div>' + (ct.credit ? '<div class="sub">أرصدة دائنة للعملاء: ' + fmt(ct.credit, 0) + '</div>' : '') + '</div>';
+  const cb = $('dashCustBody');
+  if (cb) {
+    if (!state.customersReady && !state.demo) {
+      cb.innerHTML = '<div class="muted">لا توجد بيانات عملاء بعد — قسم العملاء يُفعَّل مع ملف ترحيل v5.16 عند النشر.</div>';
+    } else {
+      const top3 = ct.rows.filter(r => r.balance > 0.005).slice(0, 3);
+      cb.innerHTML = '<h3 style="margin:8px 0 4px">🏆 أكبر 3 مديونيات</h3>'
+        + dashMiniRows(top3.map(r => ({ label: r.customer.name, sub: r.overdue > 0.005 ? 'متأخر ' + fmt(r.overdue, 0) : '', value: r.balance, text: fmt(r.balance, 0) + ' ج.م' })))
+        + '<h3 style="margin:12px 0 4px">🏷️ الحسابات الخاصة (منفصلة عن إجمالي العملاء)</h3><div class="mini-list">'
+        + ['advance', 'insurance', 'dummy'].map(k => {
+          const s = ct.specialByKind[k];
+          return '<div class="mini-row"><span>' + (k === 'dummy' ? '⚠️ ' : '') + esc(CUST_KIND_LBL[k]) + (s.count ? '' : ' <span class="muted">— غير منشأ بعد</span>') + '</span><b>' + fmt(s.balance, 0) + ' ج.م</b></div>';
+        }).join('') + '</div>';
+    }
+  }
+
+  renderCalendar(); renderActivity(); renderHistTab(state._histTab || 'hist');
 }
 
 /* ================= v5.8: شاشة متابعة الاعتمادات — رسوم التكاليف + الحالة + التنبيهات ================= */
@@ -2756,6 +3096,7 @@ function renderFx() {
   const c = state.customs[0], p = state.customs[1];
   if (c) { $('customsVal').textContent = fmt(c.usd_rate, 4) + ' ج.م'; $('customsMeta').textContent = 'ساري من ' + c.rate_date + (p ? ` (السابق ${fmt(p.usd_rate, 4)})` : ''); }
   else { $('customsVal').textContent = '—'; $('customsMeta').textContent = state.org ? (state.customsReady ? 'لم يُدخل بعد' : 'البيانات غير متاحة حالياً، تواصل مع المدير') : 'سجّل الدخول لعرضه'; }
+  if (typeof renderDashStrip === 'function') renderDashStrip(); /* v5.16: شريط المراقبة العلوي */
 }
 function renderTicker() {
   const parts = [];
@@ -3216,6 +3557,1253 @@ function toggleTheme() {
   applyTheme();
 }
 
+/* ================= v5.16: العملاء — أرصدة وفواتير وتحصيلات =================
+   الرصيد = الافتتاحي + الفواتير − التحصيلات. المتأخر: التحصيلات تُوزَّع FIFO
+   (الافتتاحي أولاً ثم الفواتير الأقدم استحقاقاً)، والمتأخر هو غير المسدد من
+   فواتير فات تاريخ استحقاقها. الافتتاحي نفسه بلا تاريخ استحقاق فلا يدخل المتأخر. */
+function canCustWrite() { return state.demo || (state.roleReady && permFor(state.role, 'customers').write); }
+function canCustDelete() { return state.demo || (state.roleReady && permFor(state.role, 'customers').del); }
+function guardCustWrite() {
+  if (canCustWrite()) return true;
+  toast('صلاحيتك لا تسمح بتعديل بيانات العملاء — راجع المدير.'); return false;
+}
+const CUST_KIND_LBL = { customer: 'عميل عادي', advance: 'دفعات مقدمة', insurance: 'تأمينات نقدية', dummy: 'حساب وهمي' };
+function custKind(c) { const k = c && c.kind; return (k === 'advance' || k === 'insurance' || k === 'dummy') ? k : 'customer'; }
+function isSpecialCust(c) { return custKind(c) !== 'customer'; }
+function parseCustKind(v) {
+  const n = String(v ?? '').trim().toLowerCase();
+  if (!n) return null;
+  if (n === 'advance' || /دفعات مقدمة|دفعة مقدمة/.test(n)) return 'advance';
+  if (n === 'insurance' || /تأمينات|تامينات/.test(n)) return 'insurance';
+  if (n === 'dummy' || /وهمي/.test(n)) return 'dummy';
+  if (n === 'customer' || /عميل عادي|عميل/.test(n)) return 'customer';
+  return null;
+}
+function canCustSpecial() { return state.demo || state.role === 'manager'; }
+async function seedSpecialAccounts() {
+  if (!canCustSpecial()) { toast('إنشاء الحسابات الخاصة للمشرف فقط.'); return; }
+  const wanted = [
+    { code: 'ADV-001', name: 'حساب الدفعات المقدمة', kind: 'advance' },
+    { code: 'INS-001', name: 'حساب التأمينات النقدية', kind: 'insurance' },
+    { code: 'DUM-001', name: 'حساب وهمي', kind: 'dummy' }
+  ].filter(w => !(state.customers || []).some(c => custKind(c) === w.kind));
+  if (!wanted.length) { toast('الحسابات الخاصة الثلاثة موجودة بالفعل.'); return; }
+  if (state.demo) {
+    wanted.forEach(w => state.customers.push({ id: 'd-cu-' + w.kind, opening_balance: 0, ...w }));
+    toast('تم إنشاء الحسابات الخاصة (تجريبي)'); renderCustomers(); renderDash(); return;
+  }
+  if (!state.customersReady) { toast('قسم العملاء غير مفعّل بعد على قاعدة البيانات.'); return; }
+  const { error } = await db.from('customers').insert(wanted.map(w => ({ org_id: state.org, opening_balance: 0, ...w })));
+  if (error) { logErr('seedSpecial', error); setMsg('تعذّر إنشاء الحسابات الخاصة — حاول مجدداً.'); return; }
+  toast('تم إنشاء الحسابات الخاصة ✅'); await loadCustomers(); renderCustomers(); renderDash();
+}
+async function loadCustomers() {
+  if (state.demo) return;
+  if (!state.org || !canView('customers')) { state.customers = []; state.customerInvoices = []; state.customerPayments = []; state.periodSnapshots = []; state.periodRows = []; return; }
+  try {
+    const [cu, inv, pay] = await Promise.all([bkFetchAll('customers'), bkFetchAll('customer_invoices'), bkFetchAll('customer_payments')]);
+    state.customers = cu; state.customerInvoices = inv; state.customerPayments = pay; state.customersReady = true;
+  } catch (e) {
+    logErr('loadCustomers', e);
+    state.customers = []; state.customerInvoices = []; state.customerPayments = []; state.customersReady = false;
+  }
+  try {
+    const [sn, pr] = await Promise.all([bkFetchAll('customer_period_snapshots'), bkFetchAll('customer_period_rows')]);
+    state.periodSnapshots = sn.sort((a, b) => String(a.period_from || a.created_at || '').localeCompare(String(b.period_from || b.created_at || '')));
+    state.periodRows = pr; state.periodsReady = true;
+  } catch (e) {
+    logErr('loadPeriods', e);
+    state.periodSnapshots = []; state.periodRows = []; state.periodsReady = false;
+  }
+}
+function custInvoicesOf(id) { return (state.customerInvoices || []).filter(x => String(x.customer_id) === String(id)); }
+function custPaymentsOf(id) { return (state.customerPayments || []).filter(x => String(x.customer_id) === String(id)); }
+function custCalc(c) {
+  const invs = custInvoicesOf(c.id), pays = custPaymentsOf(c.id);
+  const invTotal = invs.reduce((s, x) => s + num(x.amount), 0);
+  const payTotal = pays.reduce((s, x) => s + num(x.amount), 0);
+  const opening = num(c.opening_balance);
+  const balance = opening + invTotal - payTotal;
+  /* FIFO: التحصيلات + الافتتاحي الدائن يغطيان الافتتاحي المدين ثم الفواتير الأقدم استحقاقاً */
+  let pool = payTotal + Math.max(-opening, 0);
+  const allocOpen = Math.min(pool, Math.max(opening, 0)); pool -= allocOpen;
+  const sorted = invs.slice().sort((a, b) => String(a.due_date || a.invoice_date || '').localeCompare(String(b.due_date || b.invoice_date || '')) || String(a.invoice_date || '').localeCompare(String(b.invoice_date || '')));
+  let overdue = 0; const td = today();
+  const unpaidByInv = {};
+  sorted.forEach(inv => {
+    const paid = Math.min(pool, num(inv.amount)); pool -= paid;
+    const unpaid = num(inv.amount) - paid;
+    unpaidByInv[inv.id] = unpaid;
+    if (unpaid > 0.005 && (inv.due_date || inv.invoice_date || '') < td) overdue += unpaid;
+  });
+  const dates = [...invs.map(x => x.invoice_date), ...pays.map(x => x.payment_date)].filter(Boolean).sort();
+  return { customer: c, invs, pays, invTotal, payTotal, opening, balance, overdue, unpaidByInv,
+    lastDate: dates.length ? dates[dates.length - 1] : '',
+    overLimit: num(c.credit_limit) > 0 && balance > num(c.credit_limit) };
+}
+function custRows(includeSpecial) {
+  return (state.customers || []).filter(c => includeSpecial || !isSpecialCust(c)).map(custCalc).sort((a, b) => b.balance - a.balance);
+}
+function custSpecialRows() {
+  return (state.customers || []).filter(isSpecialCust).map(custCalc).sort((a, b) => b.balance - a.balance);
+}
+function custTotals(includeSpecial) {
+  const rows = custRows(!!includeSpecial);
+  const ids = new Set(rows.map(r => String(r.customer.id)));
+  const mon = today().slice(0, 7);
+  const specialRows = custSpecialRows();
+  const specialByKind = {};
+  ['advance', 'insurance', 'dummy'].forEach(k => {
+    const arr = specialRows.filter(r => custKind(r.customer) === k);
+    specialByKind[k] = { count: arr.length, balance: arr.reduce((s, r) => s + r.balance, 0) };
+  });
+  return {
+    rows, specialRows, specialByKind, includeSpecial: !!includeSpecial,
+    receivables: rows.reduce((s, r) => s + Math.max(r.balance, 0), 0),
+    credit: rows.reduce((s, r) => s + Math.max(-r.balance, 0), 0),
+    overdue: rows.reduce((s, r) => s + r.overdue, 0),
+    overdueCust: rows.filter(r => r.overdue > 0.005).length,
+    monthInvoices: (state.customerInvoices || []).filter(x => ids.has(String(x.customer_id)) && monthOf(x.invoice_date) === mon).reduce((s, x) => s + num(x.amount), 0),
+    monthPayments: (state.customerPayments || []).filter(x => ids.has(String(x.customer_id)) && monthOf(x.payment_date) === mon).reduce((s, x) => s + num(x.amount), 0)
+  };
+}
+function custBalHtml(r) {
+  if (Math.abs(r.balance) < 0.005) return '<span class="muted">مسدد</span>';
+  return r.balance > 0
+    ? '<span class="cust-bal-debit">' + fmt(r.balance) + ' مدين</span>'
+    : '<span class="cust-bal-credit">' + fmt(-r.balance) + ' دائن</span>';
+}
+function custRowHtml(r) {
+  const c = r.customer, kind = custKind(c);
+  return '<tr class="clickable' + (kind !== 'customer' ? ' cust-special-row' : '') + '" onclick="openCustomerDetail(\'' + c.id + '\')"><td>' + esc(c.code || '—') + '</td><td><b>' + esc(c.name) + '</b>'
+    + (kind !== 'customer' ? ' <span class="kind-badge kind-' + kind + '">' + (kind === 'dummy' ? '⚠️ ' : '') + esc(CUST_KIND_LBL[kind]) + '</span>' : '')
+    + (r.overLimit ? ' <span class="badge" style="background:#dc2626">تجاوز حد الائتمان</span>' : '') + '</td><td>' + esc(c.phone || '—') + '</td>'
+    + '<td>' + fmt(Math.abs(r.balance)) + '</td><td>' + custBalHtml(r) + '</td>'
+    + '<td>' + (r.overdue > 0.005 ? '<span class="low">' + fmt(r.overdue) + '</span>' : '—') + '</td>'
+    + '<td>' + esc(r.lastDate || '—') + '</td>'
+    + '<td style="white-space:nowrap"><button class="sm ghost" onclick="event.stopPropagation();openCustomerDetail(\'' + c.id + '\')">كشف حساب</button>'
+    + (canCustWrite() ? ' <button class="sm ghost" onclick="event.stopPropagation();openCustomerForm(\'' + c.id + '\')">تعديل</button>' : '')
+    + (canCustDelete() ? ' <button class="sm bad" onclick="event.stopPropagation();deleteCustomer(\'' + c.id + '\')">حذف</button>' : '')
+    + '</td></tr>';
+}
+function renderCustomers() {
+  const body = $('custBody'); if (!body) return;
+  const addBtn = $('custAddBtn'); if (addBtn) addBtn.style.display = canCustWrite() ? '' : 'none';
+  const seedBtn = $('custSeedBtn'); if (seedBtn) seedBtn.style.display = canCustSpecial() ? '' : 'none';
+  const imp = $('custImportCard'); if (imp) imp.style.display = canCustWrite() ? '' : 'none';
+  const tgl = $('custShowSpecial'); if (tgl) tgl.checked = !!state.custShowSpecial;
+  const tgl2 = $('custReportSpecial'); if (tgl2) tgl2.checked = !!state.custShowSpecial;
+  const msg = $('custReadyMsg');
+  if (msg) msg.innerHTML = (!state.customersReady && !state.demo)
+    ? '<div class="msg" style="background:#fffbeb">قسم العملاء غير مفعّل بعد على قاعدة البيانات — شغّل ملف ترحيل v5.16 عند النشر، وحتى ذلك الحين لا توجد بيانات عملاء.</div>' : '';
+  const inc = !!state.custShowSpecial;
+  const t = custTotals(inc);
+  const k = $('custKpis');
+  if (k) k.innerHTML =
+    '<div class="kpi"><div class="l">إجمالي المستحقات (ج.م)' + (inc ? ' — شامل الحسابات الخاصة' : ' — عملاء حقيقيون') + '</div><div class="v">' + fmt(t.receivables, 0) + '</div><div class="sub">' + fmt(t.rows.length, 0) + ' حساب</div></div>'
+    + '<div class="kpi ' + (t.overdue > 0 ? 'bad' : 'ok') + '"><div class="l">المتأخر (ج.م)</div><div class="v">' + fmt(t.overdue, 0) + '</div><div class="sub">' + fmt(t.overdueCust, 0) + ' عميل متأخر</div></div>'
+    + '<div class="kpi"><div class="l">فواتير الشهر (ج.م)</div><div class="v">' + fmt(t.monthInvoices, 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">تحصيلات الشهر (ج.م)</div><div class="v">' + fmt(t.monthPayments, 0) + '</div>' + (t.credit > 0 ? '<div class="sub">أرصدة دائنة: ' + fmt(t.credit, 0) + '</div>' : '') + '</div>';
+  const q = ($('custSearch') ? $('custSearch').value : '').trim().toLowerCase();
+  const match = (r) => !q || [r.customer.code, r.customer.name, r.customer.phone, CUST_KIND_LBL[custKind(r.customer)]].some(v => String(v || '').toLowerCase().includes(q));
+  const realRows = custRows(false).filter(match);
+  const specialRows = t.specialRows.filter(match);
+  body.innerHTML =
+    (realRows.map(custRowHtml).join('') || '<tr><td colspan="8" class="muted">' + (state.customersReady || state.demo ? 'لا يوجد عملاء بعد — أضف عميلاً أو استورد من Excel.' : 'لا توجد بيانات عملاء بعد.') + '</td></tr>')
+    + (specialRows.length ? '<tr class="cust-group-row"><td colspan="8">🏷️ الحسابات الخاصة — دفعات مقدمة / تأمينات نقدية / ⚠️ حساب وهمي (منفصلة عن إجمالي العملاء' + (inc ? ' — ومضمّنة في الإجمالي أعلاه بطلبك' : '') + ')</td></tr>' + specialRows.map(custRowHtml).join('') : '');
+  const foot = $('custFoot');
+  if (foot) foot.innerHTML = '<tr><td colspan="3">الإجمالي' + (inc ? ' (شامل الحسابات الخاصة)' : ' (عملاء حقيقيون فقط)') + '</td><td>' + fmt(t.receivables - t.credit) + '</td><td class="muted">مستحقات ' + fmt(t.receivables) + (t.credit ? ' — دائن ' + fmt(t.credit) : '') + '</td><td>' + fmt(t.overdue) + '</td><td colspan="2"></td></tr>'
+    + (t.specialRows.length ? '<tr><td colspan="3">الحسابات الخاصة وحدها</td><td>' + fmt(t.specialRows.reduce((s, r) => s + r.balance, 0)) + '</td><td class="muted">' + ['advance', 'insurance', 'dummy'].filter(kk => t.specialByKind[kk].count).map(kk => (kk === 'dummy' ? '⚠️ ' : '') + CUST_KIND_LBL[kk] + ': ' + fmt(t.specialByKind[kk].balance, 0)).join(' — ') + '</td><td></td><td colspan="2"></td></tr>' : '');
+  renderCustPeriods();
+  if (state.custDetailId) renderCustomerDetail();
+}
+function openCustomerForm(id) {
+  if (!guardCustWrite()) return;
+  const c = id ? (state.customers || []).find(x => String(x.id) === String(id)) : null;
+  $('custFormTitle').textContent = c ? '✏️ تعديل عميل' : '👥 عميل جديد';
+  $('cuId').value = c ? c.id : '';
+  $('cuCode').value = c ? (c.code || '') : ''; $('cuName').value = c ? (c.name || '') : '';
+  $('cuPhone').value = c ? (c.phone || '') : ''; $('cuEmail').value = c ? (c.email || '') : '';
+  $('cuAddress').value = c ? (c.address || '') : ''; $('cuTax').value = c ? (c.tax_no || '') : '';
+  $('cuOpening').value = c ? (c.opening_balance ?? '') : ''; $('cuCredit').value = c ? (c.credit_limit ?? '') : '';
+  $('cuNotes').value = c ? (c.notes || '') : '';
+  $('cuKind').value = c ? custKind(c) : 'customer';
+  $('cuKind').disabled = !canCustSpecial();
+  openV5Modal('custFormModal');
+}
+async function saveCustomer() {
+  if (!guardCustWrite()) return;
+  const id = $('cuId').value;
+  const rec = {
+    code: $('cuCode').value.trim() || null, name: $('cuName').value.trim(),
+    phone: $('cuPhone').value.trim() || null, email: $('cuEmail').value.trim() || null,
+    address: $('cuAddress').value.trim() || null, tax_no: $('cuTax').value.trim() || null,
+    opening_balance: num($('cuOpening').value),
+    credit_limit: $('cuCredit').value.trim() === '' ? null : num($('cuCredit').value),
+    notes: $('cuNotes').value.trim() || null,
+    kind: $('cuKind').value || 'customer'
+  };
+  if (rec.kind !== 'customer' && !canCustSpecial()) { toast('إنشاء أو تصنيف الحسابات الخاصة للمشرف فقط.'); return; }
+  if (!rec.name) { toast('اسم العميل مطلوب.'); return; }
+  if (rec.code && (state.customers || []).some(x => String(x.id) !== String(id) && String(x.code || '').trim() === rec.code)) { toast('كود العميل مستخدم لعميل آخر — غيّر الكود.'); return; }
+  if (state.demo) {
+    if (id) { const c = state.customers.find(x => String(x.id) === String(id)); if (c) Object.assign(c, rec); }
+    else state.customers.push({ id: 'd-cu-' + Date.now(), ...rec });
+    closeV5Modal('custFormModal'); toast('تم حفظ العميل (تجريبي — لا يُحفظ)'); renderCustomers(); renderDash(); return;
+  }
+  if (!state.customersReady) { toast('قسم العملاء غير مفعّل بعد على قاعدة البيانات.'); return; }
+  const res = id
+    ? await db.from('customers').update(rec).eq('id', id).eq('org_id', state.org)
+    : await db.from('customers').insert({ org_id: state.org, ...rec });
+  if (res.error) { logErr('saveCustomer', res.error); setMsg('تعذّر حفظ العميل — حاول مجدداً.'); return; }
+  closeV5Modal('custFormModal'); toast('تم حفظ العميل ✅');
+  await loadCustomers(); renderCustomers(); renderDash();
+}
+async function deleteCustomer(id) {
+  if (!canCustDelete()) { toast('حذف العميل للمشرف فقط.'); return; }
+  const c = (state.customers || []).find(x => String(x.id) === String(id)); if (!c) return;
+  if (custInvoicesOf(id).length || custPaymentsOf(id).length) { toast('لا يمكن حذف عميل له فواتير أو تحصيلات — احذف حركاته أولاً أو اتركه.'); return; }
+  if (!confirm('حذف العميل «' + c.name + '» نهائياً؟')) return;
+  if (state.demo) {
+    state.customers = state.customers.filter(x => String(x.id) !== String(id));
+    if (String(state.custDetailId) === String(id)) closeCustomerDetail();
+    toast('تم حذف العميل (تجريبي)'); renderCustomers(); renderDash(); return;
+  }
+  const { error } = await db.from('customers').delete().eq('id', id).eq('org_id', state.org);
+  if (error) { logErr('deleteCustomer', error); setMsg('تعذّر حذف العميل — حاول مجدداً.'); return; }
+  if (String(state.custDetailId) === String(id)) closeCustomerDetail();
+  toast('تم حذف العميل'); await loadCustomers(); renderCustomers(); renderDash();
+}
+function openCustomerDetail(id) {
+  state.custDetailId = id;
+  $('custListCard').classList.add('hide');
+  $('custDetailCard').classList.remove('hide');
+  renderCustomerDetail();
+}
+function closeCustomerDetail() {
+  state.custDetailId = null;
+  const d = $('custDetailCard'), l = $('custListCard');
+  if (d) d.classList.add('hide');
+  if (l) l.classList.remove('hide');
+  renderCustomers();
+}
+function custStatementRows(r) {
+  const evs = [
+    ...r.invs.map(x => ({ date: x.invoice_date || '', kind: 'invoice', id: x.id, label: 'فاتورة ' + (x.invoice_no || '—'), due: x.due_date || '', debit: num(x.amount), credit: 0, notes: x.notes || '', raw: x })),
+    ...r.pays.map(x => ({ date: x.payment_date || '', kind: 'payment', id: x.id, label: 'تحصيل' + (x.method ? ' — ' + x.method : ''), due: '', debit: 0, credit: num(x.amount), notes: x.notes || '', raw: x }))
+  ].sort((a, b) => String(a.date).localeCompare(String(b.date)) || (a.kind === b.kind ? 0 : a.kind === 'invoice' ? -1 : 1));
+  let run = r.opening;
+  return evs.map(e => { run += e.debit - e.credit; return { ...e, running: run }; });
+}
+function renderCustomerDetail() {
+  const box = $('custDetailBody'); if (!box || !state.custDetailId) return;
+  const c = (state.customers || []).find(x => String(x.id) === String(state.custDetailId));
+  if (!c) { closeCustomerDetail(); return; }
+  const r = custCalc(c);
+  const invBtn = $('custInvBtn'), payBtn = $('custPayBtn');
+  if (invBtn) invBtn.style.display = canCustWrite() ? '' : 'none';
+  if (payBtn) payBtn.style.display = canCustWrite() ? '' : 'none';
+  const rows = custStatementRows(r);
+  box.innerHTML =
+    '<h2 style="margin:6px 0">🧾 كشف حساب — ' + esc(c.name) + (c.code ? ' <span class="muted">(' + esc(c.code) + ')</span>' : '') + custKindBadge(custKind(c)) + '</h2>'
+    + (custKind(c) === 'dummy' ? '<div class="msg" style="background:#fef2f2">⚠️ حساب وهمي — ليس عميلاً حقيقياً، ولا يدخل إجماليات العملاء.</div>' : '')
+    + (isSpecialCust(c) && custKind(c) !== 'dummy' ? '<div class="msg" style="background:#eff6ff">حساب خاص (' + esc(CUST_KIND_LBL[custKind(c)]) + ') — منفصل عن إجمالي العملاء الحقيقيين.</div>' : '')
+    + '<div class="muted">' + [c.phone, c.email, c.address, c.tax_no ? 'رقم ضريبي: ' + c.tax_no : ''].filter(Boolean).map(esc).join(' — ') + '</div>'
+    + '<div class="kpis" style="margin-top:12px">'
+    + '<div class="kpi"><div class="l">الرصيد الحالي</div><div class="v">' + custBalHtml(r) + '</div></div>'
+    + '<div class="kpi ' + (r.overdue > 0 ? 'bad' : 'ok') + '"><div class="l">المتأخر</div><div class="v">' + fmt(r.overdue, 0) + ' ج.م</div></div>'
+    + '<div class="kpi"><div class="l">إجمالي الفواتير</div><div class="v">' + fmt(r.invTotal, 0) + ' ج.م</div><div class="sub">' + fmt(r.invs.length, 0) + ' فاتورة</div></div>'
+    + '<div class="kpi"><div class="l">إجمالي التحصيلات</div><div class="v">' + fmt(r.payTotal, 0) + ' ج.م</div><div class="sub">' + fmt(r.pays.length, 0) + ' تحصيل</div></div>'
+    + (num(c.credit_limit) > 0 ? '<div class="kpi ' + (r.overLimit ? 'bad' : '') + '"><div class="l">حد الائتمان</div><div class="v">' + fmt(c.credit_limit, 0) + ' ج.م</div>' + (r.overLimit ? '<div class="sub low">تجاوز الحد</div>' : '') + '</div>' : '')
+    + '</div>'
+    + '<div class="tblwrap"><table><thead><tr><th>التاريخ</th><th>البيان</th><th>الاستحقاق</th><th>مدين (فاتورة)</th><th>دائن (تحصيل)</th><th>الرصيد الجاري</th><th>ملاحظات</th><th></th></tr></thead><tbody>'
+    + '<tr><td>—</td><td>رصيد افتتاحي</td><td>—</td><td>' + (r.opening > 0 ? fmt(r.opening) : '—') + '</td><td>' + (r.opening < 0 ? fmt(-r.opening) : '—') + '</td><td><b>' + fmt(r.opening) + '</b></td><td></td><td></td></tr>'
+    + rows.map(e => '<tr><td>' + esc(e.date || '—') + '</td><td>' + (e.kind === 'invoice' ? '🧾 ' : '💵 ') + esc(e.label) + (e.kind === 'invoice' && r.unpaidByInv[e.id] > 0.005 && (e.due || e.date) < today() ? ' <span class="badge" style="background:#dc2626">متأخر ' + fmt(r.unpaidByInv[e.id], 0) + '</span>' : '') + '</td><td>' + esc(e.due || '—') + '</td><td>' + (e.debit ? fmt(e.debit) : '—') + '</td><td>' + (e.credit ? fmt(e.credit) : '—') + '</td><td><b>' + fmt(e.running) + '</b></td><td>' + esc(e.notes) + '</td>'
+      + '<td style="white-space:nowrap">' + (canCustWrite() ? '<button class="sm ghost" onclick="openCustTxForm(\'' + e.kind + '\',\'' + e.id + '\')">تعديل</button> <button class="sm bad" onclick="deleteCustTx(\'' + e.kind + '\',\'' + e.id + '\')">حذف</button>' : '') + '</td></tr>').join('')
+    + '</tbody><tfoot><tr><td colspan="3">الرصيد النهائي</td><td>' + fmt(r.invTotal) + '</td><td>' + fmt(r.payTotal) + '</td><td>' + custBalHtml(r) + '</td><td colspan="2"></td></tr></tfoot></table></div>'
+    + '<div class="muted" style="margin-top:8px">المتأخر محسوب بتوزيع التحصيلات على الأقدم أولاً (الافتتاحي ثم الفواتير الأقدم استحقاقاً).</div>';
+}
+function openCustTxForm(kind, id) {
+  if (!guardCustWrite()) return;
+  const isInv = kind === 'invoice';
+  const tx = id ? (isInv ? state.customerInvoices : state.customerPayments).find(x => String(x.id) === String(id)) : null;
+  $('custTxTitle').textContent = (tx ? '✏️ تعديل ' : '➕ ') + (isInv ? 'فاتورة عميل' : 'تحصيل من عميل');
+  $('ctxId').value = tx ? tx.id : ''; $('ctxKind').value = kind;
+  $('ctxCustomer').innerHTML = (state.customers || []).map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + (c.code ? ' (' + esc(c.code) + ')' : '') + (isSpecialCust(c) ? ' — ' + (custKind(c) === 'dummy' ? '⚠️ ' : '') + CUST_KIND_LBL[custKind(c)] : '') + '</option>').join('');
+  $('ctxCustomer').value = tx ? tx.customer_id : (state.custDetailId || ($('ctxCustomer').options[0] || {}).value || '');
+  $('ctxNoWrap').style.display = isInv ? '' : 'none';
+  $('ctxDueWrap').style.display = isInv ? '' : 'none';
+  $('ctxMethodWrap').style.display = isInv ? 'none' : '';
+  $('ctxDateLbl').firstChild.textContent = isInv ? 'تاريخ الفاتورة *' : 'تاريخ التحصيل *';
+  $('ctxNo').value = tx && isInv ? (tx.invoice_no || '') : '';
+  $('ctxDate').value = tx ? (isInv ? tx.invoice_date : tx.payment_date) || today() : today();
+  $('ctxDue').value = tx && isInv ? (tx.due_date || '') : '';
+  $('ctxAmount').value = tx ? (tx.amount ?? '') : '';
+  $('ctxMethod').value = tx && !isInv ? (tx.method || 'كاش') : 'كاش';
+  $('ctxNotes').value = tx ? (tx.notes || '') : '';
+  $('ctxHint').textContent = isInv ? 'إن تركت الاستحقاق فارغاً يُستخدم تاريخ الفاتورة نفسه في حساب المتأخر.' : 'التحصيل يقلل رصيد العميل فوراً ويُوزَّع على الأقدم أولاً.';
+  openV5Modal('custTxModal');
+}
+async function saveCustTx() {
+  if (!guardCustWrite()) return;
+  const kind = $('ctxKind').value, isInv = kind === 'invoice', id = $('ctxId').value;
+  const customerId = $('ctxCustomer').value;
+  const amount = num($('ctxAmount').value), date = $('ctxDate').value;
+  if (!customerId) { toast('اختر العميل أولاً — أو أضف عميلاً جديداً.'); return; }
+  if (!date || !(amount > 0)) { toast('التاريخ ومبلغ أكبر من صفر مطلوبان.'); return; }
+  const rec = isInv
+    ? { customer_id: customerId, invoice_no: $('ctxNo').value.trim() || null, invoice_date: date, due_date: $('ctxDue').value || date, amount, notes: $('ctxNotes').value.trim() || null }
+    : { customer_id: customerId, payment_date: date, amount, method: $('ctxMethod').value || null, notes: $('ctxNotes').value.trim() || null };
+  const table = isInv ? 'customer_invoices' : 'customer_payments';
+  if (state.demo) {
+    const arr = isInv ? state.customerInvoices : state.customerPayments;
+    if (id) { const x = arr.find(y => String(y.id) === String(id)); if (x) Object.assign(x, rec); }
+    else arr.push({ id: 'd-ctx-' + Date.now(), ...rec });
+    closeV5Modal('custTxModal'); toast('تم الحفظ (تجريبي — لا يُحفظ)');
+    if (!state.custDetailId) openCustomerDetail(customerId); else renderCustomers();
+    renderDash(); return;
+  }
+  if (!state.customersReady) { toast('قسم العملاء غير مفعّل بعد على قاعدة البيانات.'); return; }
+  const res = id
+    ? await db.from(table).update(rec).eq('id', id).eq('org_id', state.org)
+    : await db.from(table).insert({ org_id: state.org, ...rec });
+  if (res.error) { logErr('saveCustTx', res.error); setMsg('تعذّر الحفظ — حاول مجدداً.'); return; }
+  closeV5Modal('custTxModal'); toast(isInv ? 'تم حفظ الفاتورة ✅' : 'تم تسجيل التحصيل ✅');
+  await loadCustomers();
+  if (!state.custDetailId) openCustomerDetail(customerId); else renderCustomers();
+  renderDash();
+}
+async function deleteCustTx(kind, id) {
+  if (!guardCustWrite()) return;
+  const isInv = kind === 'invoice';
+  if (!confirm(isInv ? 'حذف هذه الفاتورة نهائياً؟' : 'حذف هذا التحصيل نهائياً؟')) return;
+  if (state.demo) {
+    if (isInv) state.customerInvoices = state.customerInvoices.filter(x => String(x.id) !== String(id));
+    else state.customerPayments = state.customerPayments.filter(x => String(x.id) !== String(id));
+    toast('تم الحذف (تجريبي)'); renderCustomers(); renderDash(); return;
+  }
+  const { error } = await db.from(isInv ? 'customer_invoices' : 'customer_payments').delete().eq('id', id).eq('org_id', state.org);
+  if (error) { logErr('deleteCustTx', error); setMsg('تعذّر الحذف — حاول مجدداً.'); return; }
+  toast('تم الحذف'); await loadCustomers(); renderCustomers(); renderDash();
+}
+function exportCustomers() {
+  if (!canExport('customers')) { toast('التصدير غير مسموح لدورك.'); return; }
+  const rows = custRows(true).map(r => ({
+    'الكود': r.customer.code || '', 'العميل': r.customer.name, 'نوع الحساب': CUST_KIND_LBL[custKind(r.customer)], 'الهاتف': r.customer.phone || '', 'البريد': r.customer.email || '',
+    'الرصيد الافتتاحي': r.opening, 'إجمالي الفواتير': r.invTotal, 'إجمالي التحصيلات': r.payTotal,
+    'الرصيد': r.balance, 'الحالة': Math.abs(r.balance) < 0.005 ? 'مسدد' : r.balance > 0 ? 'مدين' : 'دائن',
+    'المتأخر': r.overdue, 'حد الائتمان': r.customer.credit_limit ?? '', 'آخر حركة': r.lastDate
+  }));
+  downloadXlsx(rows, 'العملاء', 'customers.xlsx');
+}
+function exportCustomerStatement() {
+  if (!canExport('customers')) { toast('التصدير غير مسموح لدورك.'); return; }
+  const c = (state.customers || []).find(x => String(x.id) === String(state.custDetailId)); if (!c) return;
+  const r = custCalc(c);
+  const rows = [{ 'العميل': c.name, 'نوع الحساب': CUST_KIND_LBL[custKind(c)], 'التاريخ': '', 'البيان': 'رصيد افتتاحي', 'الاستحقاق': '', 'مدين': r.opening > 0 ? r.opening : '', 'دائن': r.opening < 0 ? -r.opening : '', 'الرصيد الجاري': r.opening, 'ملاحظات': '' }]
+    .concat(custStatementRows(r).map(e => ({ 'العميل': c.name, 'نوع الحساب': CUST_KIND_LBL[custKind(c)], 'التاريخ': e.date, 'البيان': e.label, 'الاستحقاق': e.due, 'مدين': e.debit || '', 'دائن': e.credit || '', 'الرصيد الجاري': e.running, 'ملاحظات': e.notes })));
+  downloadXlsx(rows, 'كشف حساب', 'statement-' + (c.code || c.name) + '.xlsx');
+}
+function downloadCustomersTemplate() {
+  const wb = XLSX.utils.book_new();
+  const add = (n, head, sample) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([head, sample]), n);
+  add('العملاء', ['الكود', 'اسم العميل', 'نوع الحساب', 'الهاتف', 'البريد', 'العنوان', 'الرقم الضريبي', 'الرصيد الافتتاحي', 'حد الائتمان', 'ملاحظات'], ['CUST-001', 'عميل مثال (احذف هذا الصف)', 'عميل عادي', '01000000000', '', 'القاهرة', '', 50000, 200000, '']);
+  add('الفواتير', ['كود العميل', 'اسم العميل', 'رقم الفاتورة', 'تاريخ الفاتورة', 'تاريخ الاستحقاق', 'المبلغ', 'ملاحظات'], ['CUST-001', 'عميل مثال (احذف هذا الصف)', 'INV-001', '2026-12-01', '2026-12-31', 100000, '']);
+  add('فترة العملاء', ['كود العميل', 'اسم العميل', 'نوع الحساب', 'رصيد أول الفترة', 'مدين', 'دائن', 'رصيد آخر الفترة'], ['CUST-001', 'عميل مثال (احذف هذا الصف)', 'عميل عادي', 80000, 50000, 30000, 100000]);
+  wb.Workbook = { Views: [{ RTL: true }] };
+  XLSX.writeFile(wb, 'قالب_العملاء_والفواتير.xlsx');
+}
+const CUST_IMPORT_FIELDS = {
+  code: ['كود العميل', 'الكود', 'كود', 'code', 'customer code'],
+  name: ['اسم العميل', 'العميل', 'الاسم', 'اسم', 'name', 'customer', 'customer name'],
+  phone: ['الهاتف', 'التليفون', 'الموبايل', 'phone', 'mobile'],
+  email: ['البريد', 'البريد الإلكتروني', 'الايميل', 'email'],
+  address: ['العنوان', 'address'],
+  tax_no: ['الرقم الضريبي', 'رقم التسجيل الضريبي', 'tax_no', 'tax number'],
+  opening_balance: ['الرصيد الافتتاحي', 'رصيد افتتاحي', 'الرصيد', 'opening balance', 'opening_balance', 'balance'],
+  credit_limit: ['حد الائتمان', 'حد الائتماني', 'credit limit', 'credit_limit'],
+  kind: ['نوع الحساب', 'النوع', 'kind', 'account kind', 'type'],
+  notes: ['ملاحظات', 'notes']
+};
+const CUST_INV_FIELDS = {
+  customer_code: ['كود العميل', 'الكود', 'customer code', 'code'],
+  customer_name: ['اسم العميل', 'العميل', 'customer', 'customer name', 'name'],
+  invoice_no: ['رقم الفاتورة', 'الفاتورة', 'invoice no', 'invoice_no', 'invoice number'],
+  invoice_date: ['تاريخ الفاتورة', 'التاريخ', 'invoice date', 'invoice_date', 'date'],
+  due_date: ['تاريخ الاستحقاق', 'الاستحقاق', 'due date', 'due_date'],
+  amount: ['المبلغ', 'قيمة الفاتورة', 'القيمة', 'amount', 'total'],
+  notes: ['ملاحظات', 'notes']
+};
+async function custReadSheet(file, hints) {
+  if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
+  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+  const sn = wb.SheetNames.find(n => hints.some(h => n.toLowerCase().includes(h))) || wb.SheetNames[0];
+  const ws = wb.Sheets[sn];
+  const head = (XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' })[0] || []).map(String);
+  return { rows: XLSX.utils.sheet_to_json(ws, { defval: '' }), head, sheetName: sn };
+}
+
+/* ===== v5.16: كشف حساب ERP (صيغة الشيت الحقيقية) =====
+   ترويسة (من/إلى تاريخ، كود واسم الحساب الرئيسى) + جدول بصفَّي عناوين
+   + «الرصيد المرحل» + حركات. عمود الرصيد الموقّع (P) عنوانه قد يكون
+   خردة ('arial') والعمود بعده (Q) حركة موقّعة. اتفاقية الإشارة تُتحقق
+   من صف المرحل نفسه: دائن (O) مع P سالب ⇒ السالب دائن؛ ومدين (N) مع
+   P موجب ⇒ الموجب مدين. إن تعارضت، يُعتمد N−O ويُعلَّم تحذير.
+   صفوف بلا تفاصيل (أرصدة فقط N/P/Q) تُستخدم في إجماليات الفترة ولا
+   تُنسب لشريك؛ وصف الإجمالي الأخير (رصيد فقط) يُتخطى ويُعدّ. */
+function parseAmount(v) {
+  if (v === null || v === undefined || v === '') return 0;
+  if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+  let s = String(v).trim()
+    .replace(/[٠-٩]/g, ch => '٠١٢٣٤٥٦٧٨٩'.indexOf(ch))
+    .replace(/[۰-۹]/g, ch => '۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))
+    .replace(/[,٬\s]/g, '').replace(/٫/g, '.');
+  let neg = false;
+  if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+  if (/-$/.test(s)) { neg = true; s = s.slice(0, -1); }
+  const n = Number(s);
+  return Number.isFinite(n) ? (neg ? -Math.abs(n) : n) : 0;
+}
+function parseSheetDate(v) {
+  if (!v && v !== 0) return null;
+  if (v instanceof Date && !isNaN(v.getTime())) return v.toISOString().slice(0, 10);
+  if (typeof v === 'number') return parseExcelDate(v);
+  const s = String(v).trim().replace(/[٠-٩]/g, ch => '٠١٢٣٤٥٦٧٨٩'.indexOf(ch));
+  let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');
+  m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+  if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+  return parseExcelDate(s);
+}
+async function custReadRaw(file) {
+  if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
+  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+  const sn = wb.SheetNames.find(n => /كشف حساب/.test(n)) || wb.SheetNames[0];
+  const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '' });
+  return { aoa, sheetName: sn };
+}
+function erpHeaderValue(aoa, headerRowIdx, labelRe) {
+  for (let r = 0; r < headerRowIdx; r++) {
+    const row = aoa[r] || [];
+    for (let c = 0; c < row.length; c++) {
+      if (labelRe.test(String(row[c] ?? '').trim())) {
+        for (let k = c + 1; k < row.length; k++) {
+          const v = String(row[k] ?? '').trim();
+          if (v && !/:\s*$/.test(v)) return v;
+        }
+        for (let k = c - 1; k >= 0; k--) {
+          const v = String(row[k] ?? '').trim();
+          if (v && !/:\s*$/.test(v)) return v;
+        }
+        return '';
+      }
+    }
+  }
+  return '';
+}
+function parseErpStatement(aoa) {
+  if (!Array.isArray(aoa) || !aoa.length) return null;
+  const cell = (r, c) => (aoa[r] && c >= 0 ? aoa[r][c] : '');
+  const txt = (r, c) => String(cell(r, c) ?? '').trim();
+  let hr = -1;
+  for (let r = 0; r < Math.min(aoa.length, 30); r++) {
+    const joined = (aoa[r] || []).map(x => String(x ?? '')).join('|');
+    if (/التاريخ/.test(joined) && /نوع المستند/.test(joined)) { hr = r; break; }
+  }
+  if (hr < 0) return null;
+  const findCol = (re, rows) => {
+    for (const r of rows) for (let c = 0; c < (aoa[r] || []).length; c++) if (re.test(txt(r, c).replace(/\s+/g, ' '))) return c;
+    return -1;
+  };
+  const sub = hr + 1;
+  const cols = {
+    date: findCol(/^التاريخ$/, [hr]), docType: findCol(/نوع المستند/, [hr]),
+    docNo: findCol(/رقم المستند/, [hr]), desc: findCol(/^الوصف$/, [hr]),
+    partner: findCol(/شريك (ال)?تجار/, [hr]),
+    localDebit: -1, localCredit: -1, balDebit: -1, balCredit: -1
+  };
+  const localCol = findCol(/العملة المحلية/, [hr]);
+  const balCol = findCol(/^الرصيد$/, [hr]);
+  if (localCol >= 0) { cols.localDebit = localCol; cols.localCredit = localCol + 1; }
+  if (balCol >= 0) { cols.balDebit = balCol; cols.balCredit = balCol + 1; }
+  cols.signedBal = cols.balCredit >= 0 ? cols.balCredit + 1 : -1;
+  cols.signedMove = cols.signedBal >= 0 ? cols.signedBal + 1 : -1;
+  const txDebitCol = findCol(/عملة الحركة/, [hr]);
+  cols.txDebit = txDebitCol; cols.txCredit = txDebitCol >= 0 ? txDebitCol + 1 : -1;
+
+  const accountName = erpHeaderValue(aoa, hr, /اسم الحساب الرئيس/);
+  const accountCode = erpHeaderValue(aoa, hr, /كود الحساب الرئيس/);
+  const from = parseSheetDate(erpHeaderValue(aoa, hr, /من تاريخ/));
+  const to = parseSheetDate(erpHeaderValue(aoa, hr, /(الى|إلى) تاريخ/));
+  const kind = parseCustKind(accountName) || 'customer';
+
+  let openRow = -1;
+  for (let r = sub; r < Math.min(aoa.length, sub + 5); r++) {
+    if ((aoa[r] || []).some(x => /الرصيد المرحل/.test(String(x ?? '')))) { openRow = r; break; }
+  }
+  const warnings = [];
+  let opening = 0, signConvention = 'credit-negative';
+  if (openRow >= 0) {
+    const n = parseAmount(cell(openRow, cols.balDebit));
+    const o = parseAmount(cell(openRow, cols.balCredit));
+    const p = parseAmount(cell(openRow, cols.signedBal));
+    /* الرصيد الموقّع P هو المرجع (سلسلته P = السابق + Q)؛ N/O للتحقق من جهة الإشارة فقط */
+    opening = String(cell(openRow, cols.signedBal) ?? '').trim() !== '' ? p : (n - o);
+    if (o > 0 && p < 0) signConvention = 'credit-negative (دائن في O ورصيد موقّع سالب)';
+    else if (n > 0 && p > 0) signConvention = 'debit-positive (مدين في N ورصيد موقّع موجب)';
+    else if ((o > 0 && p > 0) || (n > 0 && p < 0)) warnings.push('جهة رصيد المرحل (مدين/دائن) تخالف إشارة الرصيد الموقّع — اعتُمد الموقّع.');
+  } else warnings.push('لا يوجد صف «الرصيد المرحل» — الافتتاحي صفر.');
+
+  const movements = [];
+  let detailRows = 0, balanceOnlyRows = 0, totalsRows = 0, closing = opening;
+  let totalDebit = 0, totalCredit = 0;
+  const start = openRow >= 0 ? openRow + 1 : sub + 1;
+  for (let r = start; r < aoa.length; r++) {
+    const row = aoa[r] || [];
+    if (!row.some(x => String(x ?? '').trim() !== '')) continue;
+    const partner = txt(r, cols.partner);
+    const date = parseSheetDate(cell(r, cols.date));
+    const docType = txt(r, cols.docType), docNo = txt(r, cols.docNo), desc = txt(r, cols.desc);
+    const hasDetail = !!(partner || date || docType || desc);
+    const qRaw = cell(r, cols.signedMove), pRaw = cell(r, cols.signedBal);
+    const hasQ = String(qRaw ?? '').trim() !== '';
+    const hasP = String(pRaw ?? '').trim() !== '';
+    if (!hasDetail && !hasQ && !hasP) { totalsRows++; continue; }
+    let debit = parseAmount(cell(r, cols.localDebit));
+    let credit = parseAmount(cell(r, cols.localCredit));
+    if (!debit && !credit && cols.txDebit >= 0) {
+      debit = parseAmount(cell(r, cols.txDebit));
+      credit = parseAmount(cell(r, cols.txCredit));
+    }
+    const q = hasQ ? parseAmount(qRaw) : (debit - credit);
+    if (!debit && !credit) { debit = Math.max(q, 0); credit = Math.max(-q, 0); }
+    totalDebit += debit; totalCredit += credit;
+    if (hasP) closing = parseAmount(pRaw);
+    else closing = opening + totalDebit - totalCredit;
+    if (hasDetail) detailRows++; else balanceOnlyRows++;
+    movements.push({ row: r + 1, date, docType, docNo, desc, partner, debit, credit, signed: q, balance: hasP ? parseAmount(pRaw) : null, detail: hasDetail });
+  }
+  const computedClosing = opening + totalDebit - totalCredit;
+  if (Math.abs(closing - computedClosing) > 0.01) {
+    warnings.push('الرصيد الختامي الموقّع لا يساوي الافتتاحي + مدين − دائن — اعتُمد المحسوب في الإجماليات.');
+    closing = computedClosing;
+  }
+  const byPartner = new Map();
+  movements.filter(m => m.detail && m.partner).forEach(m => {
+    if (!byPartner.has(m.partner)) byPartner.set(m.partner, { name: m.partner, debit: 0, credit: 0, count: 0 });
+    const g = byPartner.get(m.partner);
+    g.debit += m.debit; g.credit += m.credit; g.count++;
+  });
+  const monthName = (iso) => iso ? CAL_MONTHS[Number(iso.slice(5, 7)) - 1] : '';
+  let label = '';
+  if (from && to) {
+    if (from.slice(0, 7) === to.slice(0, 7)) label = monthName(from) + ' ' + from.slice(0, 4);
+    else if (from.slice(0, 4) === to.slice(0, 4)) label = monthName(from) + '–' + monthName(to) + ' ' + from.slice(0, 4);
+    else label = from + ' إلى ' + to;
+  }
+  return {
+    isErp: true, accountName, accountCode, kind, from, to, label,
+    opening, closing, totalDebit, totalCredit, movements,
+    detailRows, balanceOnlyRows, totalsRows, warnings, signConvention,
+    partners: [...byPartner.values()]
+  };
+}
+function erpNote(erp) {
+  return 'كشف حساب ERP «' + (erp.accountName || '—') + '»'
+    + (erp.from ? ' من ' + erp.from + ' إلى ' + (erp.to || '—') : '')
+    + ': ' + fmt(erp.detailRows, 0) + ' صف حركة بتفاصيل، و' + fmt(erp.balanceOnlyRows, 0) + ' صف أرصدة فقط (بلا تاريخ/شريك)'
+    + (erp.totalsRows ? '، و' + fmt(erp.totalsRows, 0) + ' صف إجمالي تُخطي' : '')
+    + '. اتفاقية الإشارة: ' + erp.signConvention + '.'
+    + (erp.warnings.length ? ' ⚠️ ' + erp.warnings.join(' ') : '');
+}
+function erpResolveTarget(erp) {
+  const sel = $('custImportTarget');
+  let target = sel ? sel.value : 'customer';
+  if (sel && !sel.dataset.userSet && erp.kind !== target) {
+    sel.value = erp.kind; target = erp.kind;
+  }
+  return target;
+}
+
+async function importErpAsCustomers(erp, file) {
+  const target = erpResolveTarget(erp);
+  if (target !== 'customer' && !canCustSpecial()) { toast('رفع الحسابات الخاصة للمشرف فقط.'); return; }
+  const fullDetail = erp.partners.length > 0 && erp.balanceOnlyRows === 0;
+  const list = fullDetail
+    ? erp.partners.map(p => ({ code: null, name: p.name, kind: target }))
+    : [{ code: erp.accountCode || null, name: erp.accountName || CUST_KIND_LBL[target], kind: target, opening_balance: erp.closing }];
+  const currentAll = state.demo ? state.customers.map(c => ({ ...c, kind: custKind(c) })) : (await bkFetchAll('customers')).map(c => ({ ...c, kind: custKind(c) }));
+  const current = currentAll.filter(c => c.kind === target);
+  const labels = { code: 'الكود', name: 'اسم العميل', kind: 'نوع الحساب', opening_balance: 'الرصيد الافتتاحي' };
+  const fields = fullDetail
+    ? [{ k: 'name', label: labels.name }, { k: 'kind', label: labels.kind }]
+    : Object.keys(labels).map(f => ({ k: f, label: labels[f], num: f === 'opening_balance' }));
+  const applied = await bkGate({
+    title: 'استيراد كشف حساب ERP — ' + (erp.accountName || ''), fileName: file.name,
+    groups: [{
+      section: 'customers', title: target === 'customer' ? 'العملاء من كشف الحساب' : 'حساب خاص: ' + CUST_KIND_LBL[target],
+      oldRows: current, newRows: list, mode: 'upsert',
+      keyFn: custKeyOf,
+      labelFn: r => (r.code || '—') + ' — ' + (r.name || '') + (custKind(r) !== 'customer' ? ' [' + (custKind(r) === 'dummy' ? '⚠️ ' : '') + CUST_KIND_LBL[custKind(r)] + ']' : ''),
+      fields,
+      backupCols: Object.keys(labels).map(f => ({ k: f, label: labels[f], w: 170, num: f === 'opening_balance' })),
+      note: erpNote(erp) + (fullDetail
+        ? ' سيُنشأ/يُحدَّث حساب لكل شريك تجارى دون مساس بأرصدته الافتتاحية — الحركات نفسها تُرفع من مدخل «الفواتير».'
+        : ' لأن أغلب الصفوف أرصدة فقط، سيُسجَّل الحساب الرئيسى نفسه برصيد ختامي الكشف كرصيد افتتاحي.')
+    }],
+    apply: async () => {
+      if (state.demo) {
+        list.forEach(rec => {
+          const ex = state.customers.find(c => custKeyOf(c) === custKeyOf(rec));
+          if (ex) Object.assign(ex, rec); else state.customers.push({ id: 'd-cu-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), opening_balance: 0, ...rec });
+        });
+        setMsg('تم استيراد كشف الحساب (' + list.length + ' حساب) تجريبياً — لا يُحفظ.');
+        renderCustomers(); renderDash(); return;
+      }
+      const byKey = new Map(current.map(c => [custKeyOf(c), c]));
+      const inserts = [], updates = [];
+      list.forEach(rec => { const ex = byKey.get(custKeyOf(rec)); if (ex) updates.push({ id: ex.id, org_id: state.org, ...rec }); else inserts.push({ org_id: state.org, opening_balance: 0, ...rec }); });
+      let ok = 0, bad = 0;
+      if (inserts.length) { const r = await insertBatches('customers', inserts, 200); ok += r.ok; bad += inserts.length - r.ok; }
+      for (let i = 0; i < updates.length; i += 200) {
+        const { error } = await db.from('customers').upsert(updates.slice(i, i + 200), { onConflict: 'id' });
+        if (error) { logErr('importErpCustomers', error); bad += Math.min(200, updates.length - i); } else ok += Math.min(200, updates.length - i);
+      }
+      setMsg('تم استيراد كشف الحساب: ' + ok + ' حساب' + (bad ? ' — تعذّر حفظ ' + bad : ''));
+      await loadCustomers(); renderCustomers(); renderDash();
+    }
+  });
+  if (!applied) setMsg('تم إلغاء الاستيراد — لم يتغير شيء.');
+}
+async function importErpMovements(erp, file) {
+  const target = erpResolveTarget(erp);
+  if (target !== 'customer' && !canCustSpecial()) { toast('رفع الحسابات الخاصة للمشرف فقط.'); return; }
+  const detail = erp.movements.filter(m => m.detail && m.partner && (m.debit > 0 || m.credit > 0));
+  if (!detail.length) {
+    setMsg('كشف الحساب بلا حركات تفصيلية منسوبة لشريك (' + fmt(erp.balanceOnlyRows, 0) + ' صف أرصدة فقط) — ارفعه من «شيتات الفترات» لحفظ إجمالياته، أو من مدخل «العملاء» لتسجيل رصيده الختامي.');
+    return;
+  }
+  const pool = (state.customers || []).filter(c => custKind(c) === target);
+  const byName = new Map(pool.map(c => [String(c.name || '').trim().toLowerCase(), c]));
+  const invNew = [], payNew = [];
+  detail.forEach(m => {
+    const cust = byName.get(m.partner.trim().toLowerCase());
+    const base = {
+      customer_id: cust ? cust.id : 'new:' + m.partner.trim().toLowerCase(),
+      customer_name: cust ? cust.name : m.partner, customer_code: cust ? (cust.code || '') : '',
+      _partner: m.partner, _docNo: m.docNo, _date: m.date || erp.to || today()
+    };
+    if (m.debit > 0) invNew.push({ ...base, invoice_no: m.docNo || null, invoice_date: base._date, due_date: base._date, amount: m.debit, notes: [m.docType, m.desc].filter(Boolean).join(' — ') || null });
+    if (m.credit > 0) payNew.push({ ...base, payment_date: base._date, amount: m.credit, method: m.docType || null, notes: m.desc || null });
+  });
+  const custById = Object.fromEntries((state.customers || []).map(c => [c.id, c]));
+  const enrich = (rows) => rows.map(x => ({ ...x, customer_name: (custById[x.customer_id] || {}).name || '', customer_code: (custById[x.customer_id] || {}).code || '' }));
+  const curInv = enrich(state.demo ? state.customerInvoices : await bkFetchAll('customer_invoices'));
+  const curPay = enrich(state.demo ? state.customerPayments : await bkFetchAll('customer_payments'));
+  const movKey = (r, isInv) => String(r.customer_name || '').trim().toLowerCase() + '|' + String((isInv ? r.invoice_no : r._docNo) || '') + '|' + String(isInv ? r.invoice_date : r.payment_date) + '|' + Math.round(num(r.amount) * 100);
+  const dedupe = (list, cur, isInv) => {
+    const seen = new Set(cur.map(r => movKey(r, isInv)));
+    const fresh = list.filter(r => !seen.has(movKey({ ...r, invoice_no: r._docNo }, isInv)));
+    return { fresh, dup: list.length - fresh.length };
+  };
+  const invD = dedupe(invNew, curInv, true), payD = dedupe(payNew, curPay, false);
+  const groups = [];
+  const backupCols = [{ k: 'customer_name', label: 'اسم العميل', w: 220 }, { k: 'invoice_no', label: 'رقم المستند', w: 140 }, { k: 'invoice_date', label: 'التاريخ', w: 130 }, { k: 'amount', label: 'المبلغ', w: 150, num: 1 }, { k: 'notes', label: 'ملاحظات', w: 200 }];
+  if (invD.fresh.length || curInv.length) groups.push({
+    section: 'customers', title: 'فواتير (مدين) من كشف الحساب',
+    oldRows: curInv, newRows: invD.fresh, mode: 'upsert',
+    keyFn: r => movKey(r, true), labelFn: r => r.customer_name + ' — مستند ' + (r.invoice_no || '—') + ' — ' + fmt(r.amount),
+    fields: [{ k: 'amount', label: 'المبلغ', num: 1 }], backupCols,
+    note: erpNote(erp) + (invD.dup ? ' تُخطي ' + invD.dup + ' حركة مدين موجودة مسبقاً.' : '')
+  });
+  if (payD.fresh.length || curPay.length) groups.push({
+    section: 'customers', title: 'تحصيلات (دائن) من كشف الحساب',
+    oldRows: curPay.map(r => ({ ...r, invoice_no: r._docNo || '', invoice_date: r.payment_date })),
+    newRows: payD.fresh.map(r => ({ ...r, invoice_no: r._docNo || '', invoice_date: r.payment_date })), mode: 'upsert',
+    keyFn: r => movKey(r, false), labelFn: r => r.customer_name + ' — مستند ' + (r.invoice_no || '—') + ' — ' + fmt(r.amount),
+    fields: [{ k: 'amount', label: 'المبلغ', num: 1 }], backupCols,
+    note: (payD.dup ? 'تُخطي ' + payD.dup + ' حركة دائن موجودة مسبقاً. ' : '') + 'الشريك غير المسجل يُنشأ حسابه تلقائياً تحت وجهة الشيت.'
+  });
+  if (!invD.fresh.length && !payD.fresh.length) { setMsg('كل حركات الكشف التفصيلية مسجلة مسبقاً — لا جديد.'); return; }
+  const applied = await bkGate({
+    title: 'حركات كشف حساب ERP — ' + (erp.accountName || ''), fileName: file.name, groups,
+    apply: async () => {
+      const ensurePartner = async (name) => {
+        let cust = (state.customers || []).find(c => custKind(c) === target && String(c.name || '').trim().toLowerCase() === name.trim().toLowerCase());
+        if (cust) return cust;
+        if (state.demo) {
+          cust = { id: 'd-cu-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), code: null, name, kind: target, opening_balance: 0 };
+          state.customers.push(cust); return cust;
+        }
+        const ins = await db.from('customers').insert({ org_id: state.org, name, kind: target, opening_balance: 0 }).select('id').single();
+        if (ins.error || !ins.data) throw new Error('تعذّر إنشاء حساب الشريك «' + name + '».');
+        cust = { id: ins.data.id, name, kind: target };
+        state.customers.push(cust); return cust;
+      };
+      let okInv = 0, okPay = 0;
+      for (const r of invD.fresh) {
+        const cust = await ensurePartner(r._partner);
+        const rec = { customer_id: cust.id, invoice_no: r.invoice_no, invoice_date: r.invoice_date, due_date: r.due_date, amount: r.amount, notes: r.notes };
+        if (state.demo) { state.customerInvoices.push({ id: 'd-ci-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), ...rec }); okInv++; }
+        else { const { error } = await db.from('customer_invoices').insert({ org_id: state.org, ...rec }); if (!error) okInv++; else logErr('erpInv', error); }
+      }
+      for (const r of payD.fresh) {
+        const cust = await ensurePartner(r._partner);
+        const rec = { customer_id: cust.id, payment_date: r.payment_date, amount: r.amount, method: r.method, notes: r.notes };
+        if (state.demo) { state.customerPayments.push({ id: 'd-cp-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), ...rec }); okPay++; }
+        else { const { error } = await db.from('customer_payments').insert({ org_id: state.org, ...rec }); if (!error) okPay++; else logErr('erpPay', error); }
+      }
+      setMsg('تم استيراد حركات الكشف: ' + okInv + ' فاتورة و' + okPay + ' تحصيل' + (state.demo ? ' (تجريبي — لا يُحفظ)' : '') + '.');
+      if (!state.demo) await loadCustomers();
+      renderCustomers(); renderDash();
+    }
+  });
+  if (!applied) setMsg('تم إلغاء الاستيراد — لم يتغير شيء.');
+}
+function erpPeriodList(erp) {
+  const fullDetail = erp.partners.length > 0 && erp.balanceOnlyRows === 0;
+  if (fullDetail && erp.partners.length > 1) {
+    return {
+      list: erp.partners.map(p => ({
+        customer_code: null, customer_name: p.name, account_kind: erp.kind,
+        opening_balance: 0, debit: p.debit, credit: p.credit, closing_balance: p.debit - p.credit
+      })),
+      note: erpNote(erp) + ' تجميع لكل شريك تجارى؛ رصيد أول الفترة لكل شريك غير موجود في الكشف فالختامي هنا صافي حركة الفترة فقط.'
+    };
+  }
+  if (fullDetail && erp.partners.length === 1) {
+    const p = erp.partners[0];
+    return {
+      list: [{ customer_code: erp.accountCode || null, customer_name: p.name, account_kind: erp.kind, opening_balance: erp.opening, debit: erp.totalDebit, credit: erp.totalCredit, closing_balance: erp.closing }],
+      note: erpNote(erp)
+    };
+  }
+  return {
+    list: [{
+      customer_code: erp.accountCode || null,
+      customer_name: erp.accountName || CUST_KIND_LBL[erp.kind],
+      account_kind: erp.kind,
+      opening_balance: erp.opening, debit: erp.totalDebit, credit: erp.totalCredit, closing_balance: erp.closing
+    }],
+    note: erpNote(erp) + ' لأن صفوفاً بلا تفاصيل موجودة، حُفظت الفترة كصف واحد للحساب الرئيسى بإجماليات دقيقة (افتتاحي/مدين/دائن/ختامي) بدل تجميع ناقص للشركاء.'
+  };
+}
+
+function custKeyOf(r) { const k = custKind(r); return k + '|' + (String(r.code || '').trim() ? 'code:' + String(r.code).trim() : 'name:' + String(r.name || '').trim().toLowerCase()); }
+async function importCustomersXlsx(e) {
+  const inp = e.target, file = inp.files && inp.files[0]; if (!file) return;
+  try {
+    if (!guardCustWrite()) return;
+    if (!state.demo && !state.customersReady) { toast('قسم العملاء غير مفعّل بعد على قاعدة البيانات — الاستيراد متاح بعد تشغيل ملف ترحيل v5.16.'); return; }
+    const erp = parseErpStatement((await custReadRaw(file)).aoa);
+    if (erp) { await importErpAsCustomers(erp, file); return; }
+    const target = ($('custImportTarget') ? $('custImportTarget').value : 'customer') || 'customer';
+    if (target !== 'customer' && !canCustSpecial()) { toast('رفع الحسابات الخاصة للمشرف فقط.'); return; }
+    const { rows, head } = await custReadSheet(file, ['عميل', 'عملاء', 'customer']);
+    const keyOf = headerMap(head, CUST_IMPORT_FIELDS);
+    if (!keyOf.name) { setMsg('لم أجد عمود «اسم العميل» في الشيت — راجع القالب.'); return; }
+    const present = Object.keys(CUST_IMPORT_FIELDS).filter(f => keyOf[f]);
+    const map = new Map(); let skipped = 0;
+    rows.forEach(r => {
+      const name = String(r[keyOf.name] ?? '').trim();
+      if (!name || /احذف هذا الصف/.test(name)) { skipped++; return; }
+      const rec = { name, kind: target !== 'customer' ? target : (keyOf.kind ? (parseCustKind(r[keyOf.kind]) || 'customer') : 'customer') };
+      present.forEach(f => {
+        if (f === 'name' || f === 'kind') return;
+        const v = r[keyOf[f]];
+        rec[f] = (f === 'opening_balance' || f === 'credit_limit') ? (String(v ?? '').trim() === '' ? (f === 'credit_limit' ? null : 0) : num(v)) : (String(v ?? '').trim() || null);
+      });
+      map.set(custKeyOf(rec), rec);
+    });
+    const list = [...map.values()];
+    if (!list.length) { setMsg('لا توجد صفوف عملاء صالحة في الملف.'); return; }
+    if (list.some(r => r.kind !== 'customer') && !canCustSpecial()) { toast('الشيت يحتوي حسابات خاصة — رفعها للمشرف فقط.'); return; }
+    const currentAll = state.demo ? state.customers.map(c => ({ ...c, kind: custKind(c), balance: custCalc(c).balance })) : (await bkFetchAll('customers')).map(c => ({ ...c, kind: custKind(c) }));
+    const kindsInSheet = new Set(list.map(r => r.kind));
+    const current = currentAll.filter(c => kindsInSheet.has(c.kind));
+    const labels = { code: 'الكود', name: 'اسم العميل', kind: 'نوع الحساب', phone: 'الهاتف', email: 'البريد', address: 'العنوان', tax_no: 'الرقم الضريبي', opening_balance: 'الرصيد الافتتاحي', credit_limit: 'حد الائتمان', notes: 'ملاحظات' };
+    const applied = await bkGate({
+      title: 'استيراد العملاء', fileName: file.name,
+      groups: [{
+        section: 'customers', title: target === 'customer' ? 'العملاء والأرصدة الافتتاحية' : 'حساب خاص: ' + CUST_KIND_LBL[target] + ' — أرصدة افتتاحية',
+        oldRows: current, newRows: list, mode: 'upsert',
+        keyFn: custKeyOf, labelFn: r => (r.code || '—') + ' — ' + (r.name || '') + (custKind(r) !== 'customer' ? ' [' + (custKind(r) === 'dummy' ? '⚠️ ' : '') + CUST_KIND_LBL[custKind(r)] + ']' : ''),
+        fields: [...new Set([...present, 'kind'])].map(f => ({ k: f, label: labels[f] || f, num: f === 'opening_balance' || f === 'credit_limit' })),
+        backupCols: Object.keys(labels).map(f => ({ k: f, label: labels[f], w: 150, num: f === 'opening_balance' || f === 'credit_limit' })),
+        note: skipped ? 'سيتم تخطي ' + skipped + ' صف (بلا اسم أو صف المثال).' : ''
+      }],
+      apply: async () => {
+        if (state.demo) {
+          list.forEach(rec => {
+            const ex = state.customers.find(c => custKeyOf(c) === custKeyOf(rec));
+            if (ex) Object.assign(ex, rec); else state.customers.push({ id: 'd-cu-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), opening_balance: 0, ...rec });
+          });
+          setMsg('تم استيراد ' + list.length + ' عميل (تجريبي — لا يُحفظ).');
+          renderCustomers(); renderDash(); return;
+        }
+        const byKey = new Map(current.map(c => [custKeyOf(c), c]));
+        const inserts = [], updates = [];
+        list.forEach(rec => { const ex = byKey.get(custKeyOf(rec)); if (ex) updates.push({ id: ex.id, org_id: state.org, ...rec }); else inserts.push({ org_id: state.org, opening_balance: 0, ...rec }); });
+        let ok = 0, bad = 0;
+        if (inserts.length) { const r = await insertBatches('customers', inserts, 200); ok += r.ok; bad += inserts.length - r.ok; }
+        for (let i = 0; i < updates.length; i += 200) {
+          const { error } = await db.from('customers').upsert(updates.slice(i, i + 200), { onConflict: 'id' });
+          if (error) { logErr('importCustomers', error); bad += Math.min(200, updates.length - i); } else ok += Math.min(200, updates.length - i);
+        }
+        setMsg('تم استيراد العملاء: ' + ok + ' صف' + (skipped ? ' — تخطي ' + skipped : '') + (bad ? ' — تعذّر حفظ ' + bad : ''));
+        await loadCustomers(); renderCustomers(); renderDash();
+      }
+    });
+    if (!applied) setMsg('تم إلغاء الاستيراد — لم يتغير شيء.');
+  } catch (err) { logErr('importCustomersXlsx', err); setMsg('خطأ أثناء الاستيراد' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملف وحاول مجدداً.')); }
+  finally { inp.value = ''; }
+}
+async function importCustomerInvoicesXlsx(e) {
+  const inp = e.target, file = inp.files && inp.files[0]; if (!file) return;
+  try {
+    if (!guardCustWrite()) return;
+    if (!state.demo && !state.customersReady) { toast('قسم العملاء غير مفعّل بعد على قاعدة البيانات — الاستيراد متاح بعد تشغيل ملف ترحيل v5.16.'); return; }
+    const erp = parseErpStatement((await custReadRaw(file)).aoa);
+    if (erp) { await importErpMovements(erp, file); return; }
+    const target = ($('custImportTarget') ? $('custImportTarget').value : 'customer') || 'customer';
+    if (target !== 'customer' && !canCustSpecial()) { toast('رفع الحسابات الخاصة للمشرف فقط.'); return; }
+    const { rows, head } = await custReadSheet(file, ['فاتور', 'invoice']);
+    const keyOf = headerMap(head, CUST_INV_FIELDS);
+    if (!keyOf.amount || (!keyOf.customer_code && !keyOf.customer_name)) { setMsg('لم أجد أعمدة العميل والمبلغ في الشيت — راجع القالب.'); return; }
+    const pool = (state.customers || []).filter(c => custKind(c) === target);
+    const byCode = new Map(pool.filter(c => c.code).map(c => [String(c.code).trim(), c]));
+    const byName = new Map(pool.map(c => [String(c.name || '').trim().toLowerCase(), c]));
+    const list = []; let skipped = 0; const unknown = new Set();
+    rows.forEach(r => {
+      const code = keyOf.customer_code ? String(r[keyOf.customer_code] ?? '').trim() : '';
+      const name = keyOf.customer_name ? String(r[keyOf.customer_name] ?? '').trim() : '';
+      const amount = num(r[keyOf.amount]);
+      if ((!code && !name) || !(amount > 0) || /احذف هذا الصف/.test(name)) { skipped++; return; }
+      const cust = (code && byCode.get(code)) || (name && byName.get(name.toLowerCase()));
+      if (!cust) { unknown.add(code || name); skipped++; return; }
+      const invDate = parseExcelDate(keyOf.invoice_date ? r[keyOf.invoice_date] : null) || today();
+      list.push({
+        customer_id: cust.id, customer_code: cust.code || code, customer_name: cust.name,
+        invoice_no: keyOf.invoice_no ? (String(r[keyOf.invoice_no] ?? '').trim() || null) : null,
+        invoice_date: invDate,
+        due_date: (keyOf.due_date ? parseExcelDate(r[keyOf.due_date]) : null) || invDate,
+        amount, notes: keyOf.notes ? (String(r[keyOf.notes] ?? '').trim() || null) : null
+      });
+    });
+    if (!list.length) { setMsg('لا توجد فواتير صالحة' + (unknown.size ? ' — عملاء غير مسجلين: ' + [...unknown].join('، ') + ' (استورد العملاء أولاً)' : '') + '.'); return; }
+    const custById = Object.fromEntries((state.customers || []).map(c => [c.id, c]));
+    const current = (state.demo ? state.customerInvoices : await bkFetchAll('customer_invoices'))
+      .map(x => ({ ...x, customer_code: (custById[x.customer_id] || {}).code || '', customer_name: (custById[x.customer_id] || {}).name || '' }));
+    const invKey = r => String(r.customer_id || r.customer_code || r.customer_name || '') + '|' + (String(r.invoice_no || '').trim() || (r.invoice_date + '|' + num(r.amount)));
+    const applied = await bkGate({
+      title: 'استيراد فواتير العملاء', fileName: file.name,
+      groups: [{
+        section: 'customers', title: target === 'customer' ? 'فواتير العملاء' : 'فواتير حساب خاص: ' + CUST_KIND_LBL[target],
+        oldRows: current, newRows: list, mode: 'upsert',
+        keyFn: invKey, labelFn: r => (r.customer_name || '—') + (target !== 'customer' ? ' [' + (target === 'dummy' ? '⚠️ ' : '') + CUST_KIND_LBL[target] + ']' : '') + ' — فاتورة ' + (r.invoice_no || '—') + ' — ' + fmt(r.amount),
+        fields: [{ k: 'invoice_date', label: 'تاريخ الفاتورة' }, { k: 'due_date', label: 'تاريخ الاستحقاق' }, { k: 'amount', label: 'المبلغ', num: 1 }, { k: 'notes', label: 'ملاحظات' }],
+        backupCols: [{ k: 'customer_code', label: 'كود العميل', w: 130 }, { k: 'customer_name', label: 'اسم العميل', w: 220 }, { k: 'invoice_no', label: 'رقم الفاتورة', w: 140 }, { k: 'invoice_date', label: 'تاريخ الفاتورة', w: 130 }, { k: 'due_date', label: 'تاريخ الاستحقاق', w: 130 }, { k: 'amount', label: 'المبلغ', w: 150, num: 1 }, { k: 'notes', label: 'ملاحظات', w: 200 }],
+        backupTotals: { label: 'إجمالي الفواتير', values: { amount: Math.round(current.reduce((s, x) => s + num(x.amount), 0) * 100) / 100 } },
+        note: (skipped ? 'سيتم تخطي ' + skipped + ' صف' + (unknown.size ? ' (منها عملاء غير مسجلين: ' + [...unknown].join('، ') + ')' : '') + '. ' : '') + 'الفاتورة الموجودة بنفس العميل والرقم تُحدَّث ولا تتكرر.'
+      }],
+      apply: async () => {
+        const byKey = new Map(current.map(x => [invKey(x), x]));
+        const strip = r => ({ customer_id: r.customer_id, invoice_no: r.invoice_no, invoice_date: r.invoice_date, due_date: r.due_date, amount: r.amount, notes: r.notes });
+        if (state.demo) {
+          list.forEach(rec => { const ex = byKey.get(invKey(rec)); if (ex) Object.assign(ex, strip(rec)); else state.customerInvoices.push({ id: 'd-ci-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), ...strip(rec) }); });
+          setMsg('تم استيراد ' + list.length + ' فاتورة (تجريبي — لا يُحفظ).');
+          renderCustomers(); renderDash(); return;
+        }
+        const inserts = [], updates = [];
+        list.forEach(rec => { const ex = byKey.get(invKey(rec)); if (ex) updates.push({ id: ex.id, org_id: state.org, ...strip(rec) }); else inserts.push({ org_id: state.org, ...strip(rec) }); });
+        let ok = 0, bad = 0;
+        if (inserts.length) { const r = await insertBatches('customer_invoices', inserts, 200); ok += r.ok; bad += inserts.length - r.ok; }
+        for (let i = 0; i < updates.length; i += 200) {
+          const { error } = await db.from('customer_invoices').upsert(updates.slice(i, i + 200), { onConflict: 'id' });
+          if (error) { logErr('importCustInvoices', error); bad += Math.min(200, updates.length - i); } else ok += Math.min(200, updates.length - i);
+        }
+        setMsg('تم استيراد الفواتير: ' + ok + ' صف' + (skipped ? ' — تخطي ' + skipped : '') + (bad ? ' — تعذّر حفظ ' + bad : ''));
+        await loadCustomers(); renderCustomers(); renderDash();
+      }
+    });
+    if (!applied) setMsg('تم إلغاء الاستيراد — لم يتغير شيء.');
+  } catch (err) { logErr('importCustomerInvoicesXlsx', err); setMsg('خطأ أثناء الاستيراد' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملف وحاول مجدداً.')); }
+  finally { inp.value = ''; }
+}
+
+
+
+/* ===== v5.16: شيتات فترات العملاء — مقارنة وتحليل تفصيلي ===== */
+const PERIOD_FIELDS = {
+  customer_code: ['كود العميل', 'الكود', 'كود', 'customer code', 'code'],
+  customer_name: ['اسم العميل', 'العميل', 'الاسم', 'customer', 'customer name', 'name'],
+  account_kind: ['نوع الحساب', 'النوع', 'kind', 'account kind', 'type'],
+  opening_balance: ['رصيد أول الفترة', 'رصيد اول الفترة', 'أول الفترة', 'الرصيد الافتتاحي', 'opening balance', 'opening'],
+  debit: ['مدين', 'المدين', 'إجمالي المدين', 'debit'],
+  credit: ['دائن', 'الدائن', 'إجمالي الدائن', 'credit'],
+  closing_balance: ['رصيد آخر الفترة', 'رصيد اخر الفترة', 'آخر الفترة', 'الرصيد الختامي', 'closing balance', 'closing']
+};
+function periodRowsOf(snapId) { return (state.periodRows || []).filter(r => String(r.snapshot_id) === String(snapId)); }
+function periodKeyOf(r) { return String(r.customer_code || '').trim() ? 'code:' + String(r.customer_code).trim() : 'name:' + String(r.customer_name || '').trim().toLowerCase(); }
+function inferPeriodKind(code, name, rawKind) {
+  const k = parseCustKind(rawKind);
+  if (k) return k;
+  const byCode = (state.customers || []).find(c => code && String(c.code || '').trim() === String(code).trim());
+  if (byCode) return custKind(byCode);
+  const byName = (state.customers || []).find(c => String(c.name || '').trim().toLowerCase() === String(name || '').trim().toLowerCase());
+  if (byName) return custKind(byName);
+  const n = String(name || '');
+  if (/وهمي/.test(n)) return 'dummy';
+  if (/دفعات مقدمة|دفعة مقدمة/.test(n)) return 'advance';
+  if (/تأمينات|تامينات/.test(n)) return 'insurance';
+  return 'customer';
+}
+function parsePeriodRows(rows, head) {
+  const keyOf = headerMap(head, PERIOD_FIELDS);
+  if (!keyOf.customer_code && !keyOf.customer_name) return { error: 'لم أجد عمود كود/اسم العميل في شيت الفترة — راجع القالب.' };
+  if (!keyOf.debit && !keyOf.credit && !keyOf.closing_balance) return { error: 'لم أجد أعمدة مدين/دائن/رصيد آخر الفترة في الشيت — راجع القالب.' };
+  const map = new Map(); let skipped = 0, warnings = 0;
+  rows.forEach(r => {
+    const code = keyOf.customer_code ? String(r[keyOf.customer_code] ?? '').trim() : '';
+    const name = keyOf.customer_name ? String(r[keyOf.customer_name] ?? '').trim() : '';
+    if ((!code && !name) || /احذف هذا الصف/.test(name)) { skipped++; return; }
+    const opening = keyOf.opening_balance ? num(r[keyOf.opening_balance]) : 0;
+    const debit = keyOf.debit ? num(r[keyOf.debit]) : 0;
+    const credit = keyOf.credit ? num(r[keyOf.credit]) : 0;
+    const computed = opening + debit - credit;
+    let closing = computed, warn = false;
+    if (keyOf.closing_balance && String(r[keyOf.closing_balance] ?? '').trim() !== '') {
+      const sheetClosing = num(r[keyOf.closing_balance]);
+      if (Math.abs(sheetClosing - computed) > 0.01) { warn = true; warnings++; }
+    }
+    const rec = {
+      customer_code: code || null, customer_name: name || code,
+      account_kind: inferPeriodKind(code, name, keyOf.account_kind ? r[keyOf.account_kind] : ''),
+      opening_balance: opening, debit, credit, closing_balance: closing, _warn: warn
+    };
+    map.set(periodKeyOf(rec), rec);
+  });
+  return { list: [...map.values()], skipped, warnings };
+}
+function renderCustPeriods() {
+  const list = $('custPeriodList'); if (!list) return;
+  const snaps = state.periodSnapshots || [];
+  list.innerHTML = snaps.length
+    ? 'الفترات المحفوظة: ' + snaps.map(sn => '<b>' + esc(sn.period_label) + '</b> (' + fmt(periodRowsOf(sn.id).length, 0) + ' صف' + (sn.period_from ? ' — ' + esc(sn.period_from) + ' إلى ' + esc(sn.period_to || '') : '') + ')').join('، ')
+    : (state.periodsReady || state.demo ? 'لا توجد شيتات فترات محفوظة بعد.' : 'شيتات الفترات غير مفعّلة بعد على قاعدة البيانات — تُفعَّل مع ملف ترحيل v5.16.');
+  const opts = snaps.map(sn => '<option value="' + esc(sn.id) + '">' + esc(sn.period_label) + '</option>').join('');
+  [['cmpA', 0], ['cmpB', snaps.length - 1]].forEach(([id, idx]) => {
+    const el = $(id); if (!el) return;
+    const cur = el.value; el.innerHTML = opts;
+    el.value = snaps.some(sn => String(sn.id) === cur) ? cur : (snaps[idx] ? snaps[idx].id : '');
+  });
+  const an = $('anSource');
+  if (an) {
+    const cur = an.value;
+    an.innerHTML = '<option value="live">الأرصدة الحالية الحية</option>' + snaps.map(sn => '<option value="' + esc(sn.id) + '">فترة: ' + esc(sn.period_label) + '</option>').join('');
+    an.value = (cur === 'live' || snaps.some(sn => String(sn.id) === cur)) ? cur : 'live';
+  }
+  const up = $('custPeriodUploadRow');
+  if (up) up.style.display = canCustWrite() ? '' : 'none';
+}
+function downloadPeriodTemplate() {
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.aoa_to_sheet([
+    ['كود العميل', 'اسم العميل', 'نوع الحساب', 'رصيد أول الفترة', 'مدين', 'دائن', 'رصيد آخر الفترة'],
+    ['CUST-001', 'عميل مثال (احذف هذا الصف)', 'عميل عادي', 80000, 50000, 30000, 100000],
+    ['ADV-001', 'حساب الدفعات المقدمة (احذف هذا الصف)', 'دفعات مقدمة', 0, 0, 20000, -20000],
+    ['DUM-001', 'حساب وهمي (احذف هذا الصف)', 'حساب وهمي', 5000, 0, 0, 5000]
+  ]);
+  XLSX.utils.book_append_sheet(wb, ws, 'فترة العملاء');
+  wb.Workbook = { Views: [{ RTL: true }] };
+  XLSX.writeFile(wb, 'قالب_شيت_فترة_العملاء.xlsx');
+}
+async function importPeriodSheet(e) {
+  const inp = e.target, file = inp.files && inp.files[0]; if (!file) return;
+  try {
+    if (!guardCustWrite()) return;
+    if (!state.demo && !state.periodsReady) { toast('شيتات الفترات غير مفعّلة بعد على قاعدة البيانات — متاحة بعد تشغيل ملف ترحيل v5.16.'); return; }
+    const erp = parseErpStatement((await custReadRaw(file)).aoa);
+    if (erp) {
+      if (!$('perLabel').value.trim() && erp.label) $('perLabel').value = erp.label;
+      if (!$('perFrom').value && erp.from) $('perFrom').value = erp.from;
+      if (!$('perTo').value && erp.to) $('perTo').value = erp.to;
+    }
+    const label = ($('perLabel').value || '').trim();
+    if (!label) { toast('اكتب اسم الفترة أولاً — مثال: ديسمبر 2026.'); return; }
+    const from = $('perFrom').value || null, to = $('perTo').value || null;
+    const existing = (state.periodSnapshots || []).find(sn => String(sn.period_label).trim() === label);
+    if (existing && !confirm('توجد فترة محفوظة باسم «' + label + '» — استبدالها بالشيت الجديد؟')) { setMsg('تم إلغاء رفع الفترة — لم يتغير شيء.'); return; }
+    let parsed;
+    if (erp) { const ep = erpPeriodList(erp); parsed = { list: ep.list, skipped: erp.totalsRows, warnings: erp.warnings.length, erpNote: ep.note }; }
+    else {
+      const { rows, head } = await custReadSheet(file, ['فترة', 'عملاء', 'period', 'customer']);
+      parsed = parsePeriodRows(rows, head);
+    }
+    if (parsed.error) { setMsg(parsed.error); return; }
+    const list = parsed.list;
+    if (!list.length) { setMsg('لا توجد صفوف صالحة في شيت الفترة.'); return; }
+    const oldRows = existing ? periodRowsOf(existing.id).map(r => ({ ...r })) : [];
+    const applied = await bkGate({
+      title: 'رفع شيت فترة العملاء — ' + label, fileName: file.name,
+      groups: [{
+        section: 'customers', title: 'شيت فترة: ' + label,
+        oldRows, newRows: list, mode: existing ? 'replace' : 'upsert',
+        keyFn: periodKeyOf,
+        labelFn: r => (r.customer_code || '—') + ' — ' + (r.customer_name || '') + (custKind(r.account_kind ? { kind: r.account_kind } : r) !== 'customer' ? ' [' + CUST_KIND_LBL[r.account_kind] + ']' : ''),
+        fields: [
+          { k: 'account_kind', label: 'نوع الحساب' }, { k: 'opening_balance', label: 'رصيد أول الفترة', num: 1 },
+          { k: 'debit', label: 'مدين', num: 1 }, { k: 'credit', label: 'دائن', num: 1 },
+          { k: 'closing_balance', label: 'رصيد آخر الفترة', num: 1 }
+        ],
+        backupCols: [
+          { k: 'customer_code', label: 'كود العميل', w: 130 }, { k: 'customer_name', label: 'اسم العميل', w: 220 },
+          { k: 'account_kind', label: 'نوع الحساب', w: 140 }, { k: 'opening_balance', label: 'رصيد أول الفترة', w: 150, num: 1 },
+          { k: 'debit', label: 'مدين', w: 140, num: 1 }, { k: 'credit', label: 'دائن', w: 140, num: 1 },
+          { k: 'closing_balance', label: 'رصيد آخر الفترة', w: 150, num: 1 }
+        ],
+        backupTotals: { label: 'الإجمالي', values: { closing_balance: Math.round(oldRows.reduce((s, x) => s + num(x.closing_balance), 0) * 100) / 100 } },
+        note: (parsed.erpNote ? parsed.erpNote + ' ' : '') + (parsed.skipped && !parsed.erpNote ? 'سيتم تخطي ' + parsed.skipped + ' صف. ' : '')
+          + (parsed.warnings ? '⚠️ ' + parsed.warnings + ' صف رصيد آخر الفترة في الشيت لا يساوي أول الفترة + مدين − دائن — سيُعتمد المحسوب. ' : '')
+          + (existing ? 'هذه الفترة ستحل محل المحفوظة بنفس الاسم.' : '')
+      }],
+      apply: async () => {
+        const clean = list.map(({ _warn, ...r }) => r);
+        if (state.demo) {
+          let snap = existing;
+          if (snap) {
+            snap.period_from = from; snap.period_to = to;
+            state.periodRows = state.periodRows.filter(r => String(r.snapshot_id) !== String(snap.id));
+          } else {
+            snap = { id: 'd-per-' + Date.now(), period_label: label, period_from: from, period_to: to, created_at: today() };
+            state.periodSnapshots.push(snap);
+          }
+          clean.forEach(r => state.periodRows.push({ id: snap.id + '-' + periodKeyOf(r), snapshot_id: snap.id, ...r }));
+          setMsg('تم حفظ شيت فترة «' + label + '» (' + clean.length + ' صف) تجريبياً — لا يُحفظ.');
+          renderCustomers(); return;
+        }
+        if (existing) {
+          const del = await db.from('customer_period_snapshots').delete().eq('id', existing.id).eq('org_id', state.org);
+          if (del.error) { logErr('periodReplace', del.error); setMsg('تعذّر استبدال الفترة السابقة — لم يُحفظ شيء.'); return; }
+        }
+        const ins = await db.from('customer_period_snapshots')
+          .insert({ org_id: state.org, period_label: label, period_from: from, period_to: to, uploaded_by: state.myId || null })
+          .select('id').single();
+        if (ins.error || !ins.data) { logErr('periodInsert', ins.error); setMsg('تعذّر حفظ الفترة — حاول مجدداً.'); return; }
+        const rowsIns = clean.map(r => ({ org_id: state.org, snapshot_id: ins.data.id, ...r }));
+        const r = await insertBatches('customer_period_rows', rowsIns, 200);
+        setMsg('تم حفظ شيت فترة «' + label + '»: ' + r.ok + ' صف' + (r.ok < rowsIns.length ? ' — تعذّر حفظ ' + (rowsIns.length - r.ok) : ''));
+        await loadCustomers(); renderCustomers();
+      }
+    });
+    if (!applied) setMsg('تم إلغاء رفع الفترة — لم يتغير شيء.');
+  } catch (err) { logErr('importPeriodSheet', err); setMsg('خطأ أثناء رفع شيت الفترة' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملف وحاول مجدداً.')); }
+  finally { inp.value = ''; }
+}
+function comparePeriods(aRows, bRows, includeSpecial) {
+  const map = new Map();
+  const put = (r, side) => {
+    const k = periodKeyOf(r);
+    if (!map.has(k)) map.set(k, { key: k, code: r.customer_code || '', name: r.customer_name || '', kind: r.account_kind || 'customer', a: null, b: null });
+    const e = map.get(k);
+    e[side] = r;
+    if (r.customer_name) e.name = r.customer_name;
+    if (r.customer_code) e.code = r.customer_code;
+    e.kind = r.account_kind || e.kind;
+  };
+  (aRows || []).forEach(r => put(r, 'a'));
+  (bRows || []).forEach(r => put(r, 'b'));
+  const rows = [...map.values()].map(e => {
+    const aBal = e.a ? num(e.a.closing_balance) : 0;
+    const bBal = e.b ? num(e.b.closing_balance) : 0;
+    const change = bBal - aBal;
+    return {
+      ...e, aBal, bBal, change,
+      pct: aBal !== 0 ? change / Math.abs(aBal) * 100 : null,
+      debitB: e.b ? num(e.b.debit) : 0, creditB: e.b ? num(e.b.credit) : 0,
+      isNew: !e.a && !!e.b, isGone: !!e.a && !e.b,
+      isSettled: !!e.a && Math.abs(aBal) > 0.005 && Math.abs(bBal) < 0.005
+    };
+  }).sort((x, y) => y.bBal - x.bBal);
+  const real = rows.filter(r => r.kind === 'customer');
+  const special = rows.filter(r => r.kind !== 'customer');
+  const tot = (arr) => ({
+    a: arr.reduce((s, r) => s + r.aBal, 0), b: arr.reduce((s, r) => s + r.bBal, 0),
+    change: arr.reduce((s, r) => s + r.change, 0),
+    debitB: arr.reduce((s, r) => s + r.debitB, 0), creditB: arr.reduce((s, r) => s + r.creditB, 0)
+  });
+  const included = includeSpecial ? rows : real;
+  return {
+    rows, real, special, totals: tot(included), realTotals: tot(real), specialTotals: tot(special),
+    increases: real.filter(r => r.change > 0.005).sort((x, y) => y.change - x.change),
+    decreases: real.filter(r => r.change < -0.005).sort((x, y) => x.change - y.change),
+    newCust: real.filter(r => r.isNew), settled: real.filter(r => r.isSettled), gone: real.filter(r => r.isGone)
+  };
+}
+function showCustReport(html, exportRows, exportName) {
+  $('custListCard').classList.add('hide');
+  $('custDetailCard').classList.add('hide');
+  $('custReportCard').classList.remove('hide');
+  $('custReportBody').innerHTML = html;
+  state.custReportExport = { rows: exportRows || [], name: exportName || 'customers-report.xlsx' };
+  const card = $('custReportCard');
+  if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function closeCustReport() {
+  $('custReportCard').classList.add('hide');
+  $('custListCard').classList.remove('hide');
+  renderCustomers();
+}
+function exportCustReport() {
+  if (!canExport('customers')) { toast('التصدير غير مسموح لدورك.'); return; }
+  const ex = state.custReportExport;
+  if (!ex || !ex.rows.length) { toast('لا يوجد تقرير للتصدير بعد.'); return; }
+  downloadXlsx(ex.rows, 'تقرير العملاء', ex.name);
+}
+function custKindBadge(kind) {
+  if (!kind || kind === 'customer') return '';
+  return ' <span class="kind-badge kind-' + kind + '">' + (kind === 'dummy' ? '⚠️ ' : '') + esc(CUST_KIND_LBL[kind] || kind) + '</span>';
+}
+function renderPeriodComparison() {
+  const aId = $('cmpA').value, bId = $('cmpB').value;
+  const snapA = (state.periodSnapshots || []).find(sn => String(sn.id) === String(aId));
+  const snapB = (state.periodSnapshots || []).find(sn => String(sn.id) === String(bId));
+  if (!snapA || !snapB) { toast('ارفع شيتَي فترتين أولاً للمقارنة.'); return; }
+  if (String(aId) === String(bId)) { toast('اختر فترتين مختلفتين للمقارنة.'); return; }
+  const inc = !!state.custShowSpecial;
+  const cmp = comparePeriods(periodRowsOf(aId), periodRowsOf(bId), inc);
+  const rowHtml = (r) => '<tr' + (r.kind !== 'customer' ? ' class="cust-special-row"' : '') + '><td>' + esc(r.code || '—') + '</td><td><b>' + esc(r.name) + '</b>' + custKindBadge(r.kind)
+    + (r.isNew ? ' <span class="badge" style="background:#16a34a">جديد</span>' : '') + (r.isSettled ? ' <span class="badge" style="background:#0369a1">اتصفّى</span>' : '') + (r.isGone ? ' <span class="badge" style="background:#64748b">غير موجود في الثانية</span>' : '')
+    + '</td><td>' + fmt(r.aBal) + '</td><td>' + fmt(r.bBal) + '</td>'
+    + '<td class="' + (r.change > 0.005 ? 'low' : '') + '">' + (r.change > 0 ? '+' : '') + fmt(r.change) + '</td>'
+    + '<td>' + (r.pct === null ? '—' : (r.pct > 0 ? '+' : '') + fmt(r.pct, 1) + '%') + '</td>'
+    + '<td>' + fmt(r.debitB) + '</td><td>' + fmt(r.creditB) + '</td></tr>';
+  const listHtml = (title, arr, valFn) => '<div class="mini-list"><h3 style="margin:10px 0 4px">' + title + ' (' + fmt(arr.length, 0) + ')</h3>'
+    + (arr.length ? arr.slice(0, 5).map(r => '<div class="mini-row"><span>' + esc(r.name) + custKindBadge(r.kind) + '</span><b>' + valFn(r) + '</b></div>').join('') : '<div class="muted">لا يوجد</div>') + '</div>';
+  const html = '<h2 style="margin:6px 0">📊 مقارنة فترات العملاء — ' + esc(snapA.period_label) + ' ← ' + esc(snapB.period_label) + '</h2>'
+    + '<div class="muted">الإجماليات ' + (inc ? 'تشمل الحسابات الخاصة (مفعّل إظهارها)' : 'للعملاء الحقيقيين فقط — الحسابات الخاصة في مجموعة منفصلة أسفل الجدول ولا تدخل الإجمالي') + '. التغير = رصيد الثانية − رصيد الأولى.</div>'
+    + '<div class="kpis" style="margin-top:12px">'
+    + '<div class="kpi"><div class="l">رصيد ' + esc(snapA.period_label) + '</div><div class="v">' + fmt(cmp.totals.a, 0) + ' ج.م</div></div>'
+    + '<div class="kpi"><div class="l">رصيد ' + esc(snapB.period_label) + '</div><div class="v">' + fmt(cmp.totals.b, 0) + ' ج.م</div></div>'
+    + '<div class="kpi ' + (cmp.totals.change > 0 ? 'bad' : 'ok') + '"><div class="l">التغير</div><div class="v">' + (cmp.totals.change > 0 ? '+' : '') + fmt(cmp.totals.change, 0) + ' ج.م</div></div>'
+    + '<div class="kpi"><div class="l">مدين / دائن ' + esc(snapB.period_label) + '</div><div class="v">' + fmt(cmp.totals.debitB, 0) + ' / ' + fmt(cmp.totals.creditB, 0) + '</div></div></div>'
+    + '<div class="tblwrap"><table><thead><tr><th>الكود</th><th>العميل</th><th>رصيد ' + esc(snapA.period_label) + '</th><th>رصيد ' + esc(snapB.period_label) + '</th><th>التغير</th><th>التغير %</th><th>مدين الثانية</th><th>دائن الثانية</th></tr></thead><tbody>'
+    + cmp.real.map(rowHtml).join('')
+    + (cmp.special.length ? '<tr class="cust-group-row"><td colspan="8">الحسابات الخاصة — منفصلة عن إجمالي العملاء' + (inc ? ' (مضمّنة في الإجمالي أعلاه بطلبك)' : '') + '</td></tr>' + cmp.special.map(rowHtml).join('') : '')
+    + '</tbody><tfoot><tr><td colspan="2">الإجمالي' + (inc ? ' (شامل الحسابات الخاصة)' : ' (عملاء حقيقيون)') + '</td><td>' + fmt(cmp.totals.a) + '</td><td>' + fmt(cmp.totals.b) + '</td><td>' + fmt(cmp.totals.change) + '</td><td></td><td>' + fmt(cmp.totals.debitB) + '</td><td>' + fmt(cmp.totals.creditB) + '</td></tr>'
+    + (cmp.special.length ? '<tr><td colspan="2">إجمالي الحسابات الخاصة وحدها</td><td>' + fmt(cmp.specialTotals.a) + '</td><td>' + fmt(cmp.specialTotals.b) + '</td><td>' + fmt(cmp.specialTotals.change) + '</td><td></td><td>' + fmt(cmp.specialTotals.debitB) + '</td><td>' + fmt(cmp.specialTotals.creditB) + '</td></tr>' : '')
+    + '</tfoot></table></div>'
+    + listHtml('⬆️ أكبر زيادات في المديونية', cmp.increases, r => '+' + fmt(r.change, 0))
+    + listHtml('⬇️ أكبر نقص / سداد', cmp.decreases, r => fmt(r.change, 0))
+    + listHtml('🆕 عملاء جدد في ' + esc(snapB.period_label), cmp.newCust, r => fmt(r.bBal, 0))
+    + listHtml('✅ عملاء اتصفّوا (رصيد صفر)', cmp.settled, r => fmt(r.aBal, 0) + ' ← 0');
+  const exportRows = cmp.rows.map(r => ({
+    'الكود': r.code, 'العميل': r.name, 'نوع الحساب': CUST_KIND_LBL[r.kind] || r.kind,
+    ['رصيد ' + snapA.period_label]: r.aBal, ['رصيد ' + snapB.period_label]: r.bBal,
+    'التغير': r.change, 'التغير %': r.pct === null ? '' : Math.round(r.pct * 10) / 10,
+    'مدين الفترة الثانية': r.debitB, 'دائن الفترة الثانية': r.creditB,
+    'الحالة': r.isNew ? 'جديد' : r.isSettled ? 'اتصفّى' : r.isGone ? 'غير موجود في الثانية' : ''
+  }));
+  showCustReport(html, exportRows, 'مقارنة-فترات-العملاء.xlsx');
+}
+function custAgingLive(rows) {
+  const buckets = { current: 0, d1_30: 0, d31_60: 0, d61_90: 0, d90p: 0 };
+  const td = new Date(today() + 'T00:00:00');
+  rows.forEach(r => {
+    if (r.opening > 0) buckets.current += Math.max(0, r.opening - Math.min(r.payTotal + Math.max(-r.opening, 0), r.opening));
+    r.invs.forEach(inv => {
+      const unpaid = r.unpaidByInv[inv.id] || 0;
+      if (unpaid <= 0.005) return;
+      const due = inv.due_date || inv.invoice_date;
+      const days = due ? Math.floor((td - new Date(due + 'T00:00:00')) / 86400000) : 0;
+      if (days <= 0) buckets.current += unpaid;
+      else if (days <= 30) buckets.d1_30 += unpaid;
+      else if (days <= 60) buckets.d31_60 += unpaid;
+      else if (days <= 90) buckets.d61_90 += unpaid;
+      else buckets.d90p += unpaid;
+    });
+  });
+  return buckets;
+}
+function analyzeCustomers(source, includeSpecial) {
+  const inc = !!includeSpecial;
+  if (source === 'live') {
+    const t = custTotals(inc);
+    const rows = t.rows;
+    const aging = custAgingLive(rows);
+    const pos = rows.filter(r => r.balance > 0.005).sort((a, b) => b.balance - a.balance);
+    const share = (n) => t.receivables > 0 ? pos.slice(0, n).reduce((s, r) => s + r.balance, 0) / t.receivables * 100 : 0;
+    const cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 90);
+    const cutStr = cutoff.toISOString().slice(0, 10);
+    const dormant = rows.filter(r => Math.abs(r.balance) > 0.005 && (!r.lastDate || r.lastDate < cutStr));
+    return {
+      sourceLabel: 'الأرصدة الحالية الحية', aging, agingIsLive: true,
+      receivables: t.receivables, credit: t.credit, overdue: t.overdue,
+      top5Share: share(5), top10Share: share(10), top: pos.slice(0, 10),
+      collectionRate: t.monthInvoices > 0 ? t.monthPayments / t.monthInvoices * 100 : null,
+      collectionLabel: 'تحصيلات الشهر ÷ فواتير الشهر',
+      dormant, special: custTotals(false).specialRows
+    };
+  }
+  const snap = (state.periodSnapshots || []).find(sn => String(sn.id) === String(source));
+  const all = snap ? periodRowsOf(snap.id) : [];
+  const rows = all.filter(r => inc || (r.account_kind || 'customer') === 'customer');
+  const receivables = rows.reduce((s, r) => s + Math.max(num(r.closing_balance), 0), 0);
+  const credit = rows.reduce((s, r) => s + Math.max(-num(r.closing_balance), 0), 0);
+  const debit = rows.reduce((s, r) => s + num(r.debit), 0);
+  const creditMov = rows.reduce((s, r) => s + num(r.credit), 0);
+  const pos = rows.filter(r => num(r.closing_balance) > 0.005).sort((a, b) => num(b.closing_balance) - num(a.closing_balance));
+  const share = (n) => receivables > 0 ? pos.slice(0, n).reduce((s, r) => s + num(r.closing_balance), 0) / receivables * 100 : 0;
+  const bands = { b10: 0, b50: 0, b100: 0, b100p: 0 };
+  pos.forEach(r => { const v = num(r.closing_balance); if (v <= 10000) bands.b10 += v; else if (v <= 50000) bands.b50 += v; else if (v <= 100000) bands.b100 += v; else bands.b100p += v; });
+  return {
+    sourceLabel: 'فترة: ' + (snap ? snap.period_label : '—'), bands, agingIsLive: false,
+    receivables, credit, overdue: null,
+    top5Share: share(5), top10Share: share(10),
+    top: pos.slice(0, 10).map(r => ({ customer: { name: r.customer_name, code: r.customer_code, kind: r.account_kind }, balance: num(r.closing_balance), overdue: 0 })),
+    collectionRate: debit > 0 ? creditMov / debit * 100 : null,
+    collectionLabel: 'دائن الفترة ÷ مدين الفترة',
+    dormant: rows.filter(r => Math.abs(num(r.closing_balance)) > 0.005 && num(r.debit) === 0 && num(r.credit) === 0)
+      .map(r => ({ customer: { name: r.customer_name, code: r.customer_code, kind: r.account_kind }, balance: num(r.closing_balance), lastDate: '' })),
+    special: all.filter(r => (r.account_kind || 'customer') !== 'customer')
+      .map(r => ({ customer: { name: r.customer_name, code: r.customer_code, kind: r.account_kind }, balance: num(r.closing_balance) }))
+  };
+}
+function renderCustAnalysis() {
+  const source = $('anSource').value || 'live';
+  const inc = !!state.custShowSpecial;
+  const a = analyzeCustomers(source, inc);
+  const agingHtml = a.agingIsLive
+    ? '<h3 style="margin:14px 0 6px">⏳ أعمار الديون (حسب الاستحقاق — FIFO)</h3><div class="tblwrap"><table><thead><tr><th>حالي (لم يستحق)</th><th>متأخر 1–30 يوم</th><th>31–60</th><th>61–90</th><th>أكثر من 90</th></tr></thead><tbody><tr>'
+      + [a.aging.current, a.aging.d1_30, a.aging.d31_60, a.aging.d61_90, a.aging.d90p].map((v, i) => '<td' + (i >= 3 && v > 0 ? ' class="low"' : '') + '><b>' + fmt(v) + '</b></td>').join('')
+      + '</tr></tbody></table></div><div class="muted">الرصيد الافتتاحي غير المسدد بلا تاريخ استحقاق فيُحسب «حالياً». التحصيلات موزعة على الأقدم أولاً.</div>'
+    : '<h3 style="margin:14px 0 6px">📊 توزيع أرصدة آخر الفترة (شيت الفترة بلا تواريخ استحقاق — لا أعمار ديون)</h3><div class="tblwrap"><table><thead><tr><th>حتى 10 آلاف</th><th>10–50 ألفاً</th><th>50–100 ألف</th><th>أكثر من 100 ألف</th></tr></thead><tbody><tr>'
+      + [a.bands.b10, a.bands.b50, a.bands.b100, a.bands.b100p].map(v => '<td><b>' + fmt(v) + '</b></td>').join('')
+      + '</tr></tbody></table></div>';
+  const html = '<h2 style="margin:6px 0">🔎 تحليل تفصيلي لحسابات العملاء — ' + esc(a.sourceLabel) + '</h2>'
+    + '<div class="muted">تحليل بقواعد حسابية ثابتة (ليس ذكاءً اصطناعياً). الإجماليات ' + (inc ? 'تشمل الحسابات الخاصة بطلبك' : 'للعملاء الحقيقيين فقط') + '؛ الحسابات الخاصة معلّمة أسفل التقرير، والحساب الوهمي معلّم ⚠️ دائماً.</div>'
+    + '<div class="kpis" style="margin-top:12px">'
+    + '<div class="kpi"><div class="l">إجمالي المستحقات</div><div class="v">' + fmt(a.receivables, 0) + ' ج.م</div>' + (a.credit ? '<div class="sub">أرصدة دائنة: ' + fmt(a.credit, 0) + '</div>' : '') + '</div>'
+    + (a.overdue !== null ? '<div class="kpi ' + (a.overdue > 0 ? 'bad' : 'ok') + '"><div class="l">المتأخر</div><div class="v">' + fmt(a.overdue, 0) + ' ج.م</div></div>' : '')
+    + '<div class="kpi"><div class="l">تركّز أكبر 5 عملاء</div><div class="v">' + fmt(a.top5Share, 1) + '%</div><div class="sub">أكبر 10: ' + fmt(a.top10Share, 1) + '% من المستحقات</div></div>'
+    + '<div class="kpi"><div class="l">نسبة التحصيل</div><div class="v">' + (a.collectionRate === null ? '—' : fmt(a.collectionRate, 1) + '%') + '</div><div class="sub">' + esc(a.collectionLabel) + '</div></div>'
+    + '<div class="kpi ' + (a.dormant.length ? 'bad' : 'ok') + '"><div class="l">عملاء راكدون</div><div class="v">' + fmt(a.dormant.length, 0) + '</div><div class="sub">' + (a.agingIsLive ? 'رصيد بلا حركة منذ 90 يوماً' : 'رصيد بلا مدين/دائن في الفترة') + '</div></div></div>'
+    + agingHtml
+    + '<h3 style="margin:14px 0 6px">🏆 أكبر المديونيات</h3><div class="mini-list">'
+    + (a.top.length ? a.top.map(r => '<div class="mini-row"><span>' + esc(r.customer.name) + custKindBadge(custKind(r.customer)) + '</span><b>' + fmt(r.balance, 0) + ' ج.م' + (r.overdue > 0.005 ? ' <span class="low">(متأخر ' + fmt(r.overdue, 0) + ')</span>' : '') + '</b></div>').join('') : '<div class="muted">لا مديونيات</div>')
+    + '</div>'
+    + '<h3 style="margin:14px 0 6px">💤 عملاء راكدون</h3><div class="mini-list">'
+    + (a.dormant.length ? a.dormant.map(r => '<div class="mini-row"><span>' + esc(r.customer.name) + custKindBadge(custKind(r.customer)) + (r.lastDate ? ' <span class="muted">آخر حركة ' + esc(r.lastDate) + '</span>' : '') + '</span><b>' + fmt(r.balance, 0) + ' ج.م</b></div>').join('') : '<div class="muted">لا عملاء راكدين ✅</div>')
+    + '</div>'
+    + '<h3 style="margin:14px 0 6px">🏷️ الحسابات الخاصة (منفصلة عن إجمالي العملاء' + (inc ? ' — ومضمّنة أعلاه بطلبك' : '') + ')</h3><div class="mini-list">'
+    + (a.special.length ? a.special.map(r => '<div class="mini-row"><span>' + esc(r.customer.name) + custKindBadge(custKind(r.customer)) + '</span><b>' + fmt(r.balance, 0) + ' ج.م</b></div>').join('') : '<div class="muted">لا حسابات خاصة بعد — أنشئها من «إنشاء الحسابات الخاصة».</div>')
+    + '</div>';
+  const exportRows = a.top.map(r => ({ 'القسم': 'أكبر المديونيات', 'الكود': r.customer.code || '', 'العميل': r.customer.name, 'نوع الحساب': CUST_KIND_LBL[custKind(r.customer)], 'الرصيد': r.balance, 'المتأخر': r.overdue || 0 }))
+    .concat(a.dormant.map(r => ({ 'القسم': 'راكد', 'الكود': r.customer.code || '', 'العميل': r.customer.name, 'نوع الحساب': CUST_KIND_LBL[custKind(r.customer)], 'الرصيد': r.balance, 'المتأخر': '' })))
+    .concat(a.special.map(r => ({ 'القسم': 'حساب خاص', 'الكود': r.customer.code || '', 'العميل': r.customer.name, 'نوع الحساب': CUST_KIND_LBL[custKind(r.customer)], 'الرصيد': r.balance, 'المتأخر': '' })));
+  showCustReport(html, exportRows, 'تحليل-تفصيلي-العملاء.xlsx');
+}
+
 /* (ب) الوضع التجريبي — بيانات في الذاكرة فقط، بلا أي كتابة على Supabase */
 const DEMO_DATA = {
   lcs: [
@@ -3241,6 +4829,17 @@ const DEMO_DATA = {
     { id: 'd-mem-4', user_id: 'd-user-log', display_name: 'منى اللوجستيكس', role: 'logistics', is_active: true, created_at: '2026-02-01', avatar_url: null },
     { id: 'd-mem-5', user_id: 'd-user-new', display_name: 'كريم جديد', role: 'viewer', is_active: false, created_at: '2026-12-10', avatar_url: null }
   ],
+  /* v5.16: عملاء تجريبيون — التواريخ نسبية لليوم وتُملأ في enterDemo */
+  customers: [
+    { id: 'd-cu-1', code: 'CUST-001', name: 'شركة النيل التجارية', phone: '01001234567', email: '', address: 'القاهرة', tax_no: '', opening_balance: 50000, credit_limit: 200000, notes: '' },
+    { id: 'd-cu-2', code: 'CUST-002', name: 'مؤسسة الأهرام', phone: '01112223334', email: '', address: 'الجيزة', tax_no: '', opening_balance: 0, credit_limit: 100000, notes: '' },
+    { id: 'd-cu-3', code: 'CUST-003', name: 'شركة الدلتا للتوزيع', phone: '01223334445', email: '', address: 'طنطا', tax_no: '', opening_balance: 20000, credit_limit: null, notes: '' },
+    { id: 'd-cu-4', code: 'CUST-004', name: 'مكتب الشروق', phone: '01556667778', email: '', address: 'مدينة نصر', tax_no: '', opening_balance: 0, credit_limit: 50000, notes: '' },
+    { id: 'd-cu-5', code: 'CUST-005', name: 'شركة البحر الأحمر', phone: '01009998887', email: '', address: 'الغردقة', tax_no: '', opening_balance: 10000, credit_limit: 80000, notes: '' },
+    { id: 'd-cu-adv', code: 'ADV-001', name: 'حساب الدفعات المقدمة', phone: '', email: '', address: '', tax_no: '', opening_balance: 0, credit_limit: null, notes: 'حساب خاص تجريبي', kind: 'advance' },
+    { id: 'd-cu-ins', code: 'INS-001', name: 'حساب التأمينات النقدية', phone: '', email: '', address: '', tax_no: '', opening_balance: 0, credit_limit: null, notes: 'حساب خاص تجريبي', kind: 'insurance' },
+    { id: 'd-cu-dum', code: 'DUM-001', name: 'حساب وهمي', phone: '', email: '', address: '', tax_no: '', opening_balance: 0, credit_limit: null, notes: 'حساب وهمي تجريبي — ليس عميلاً حقيقياً', kind: 'dummy' }
+  ],
   moves: [
     { id: 'd-mv-1', item_id: 'd-it-1', movement_type: 'open', movement_date: '2026-01-01', qty: 10, unit_cost: 100, warehouse: 'المخزن الرئيسي', lc_number: '', ref_no: 'open', notes: 'رصيد افتتاحي' },
     { id: 'd-mv-2', item_id: 'd-it-1', movement_type: 'in', movement_date: '2026-01-15', qty: 20, unit_cost: 110, warehouse: 'المخزن الرئيسي', lc_number: 'LC-2026-001', ref_no: '', notes: '' },
@@ -3257,6 +4856,51 @@ function enterDemo() {
   state.lcs = DEMO_DATA.lcs.map(x => ({ ...x })); state.items = DEMO_DATA.items.map(x => ({ ...x }));
   state.moves = DEMO_DATA.moves.map(x => ({ ...x })); state.warehouses = DEMO_DATA.warehouses.map(x => ({ ...x }));
   state.suppliers = DEMO_DATA.suppliers.map(x => ({ ...x }));
+  /* v5.16: عملاء تجريبيون بفواتير وتحصيلات — متأخر ومسدد ودائن */
+  const dOff = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+  state.customers = DEMO_DATA.customers.map(x => ({ ...x }));
+  state.customerInvoices = [
+    { id: 'd-ci-1', customer_id: 'd-cu-1', invoice_no: 'INV-101', invoice_date: dOff(-70), due_date: dOff(-40), amount: 120000, notes: '' },
+    { id: 'd-ci-2', customer_id: 'd-cu-1', invoice_no: 'INV-118', invoice_date: dOff(-10), due_date: dOff(20), amount: 80000, notes: '' },
+    { id: 'd-ci-3', customer_id: 'd-cu-2', invoice_no: 'INV-120', invoice_date: dOff(-20), due_date: dOff(10), amount: 60000, notes: '' },
+    { id: 'd-ci-4', customer_id: 'd-cu-3', invoice_no: 'INV-121', invoice_date: dOff(-15), due_date: dOff(15), amount: 30000, notes: '' },
+    { id: 'd-ci-5', customer_id: 'd-cu-4', invoice_no: 'INV-122', invoice_date: dOff(-3), due_date: dOff(27), amount: 45000, notes: '' },
+    { id: 'd-ci-6', customer_id: 'd-cu-5', invoice_no: 'INV-090', invoice_date: dOff(-90), due_date: dOff(-60), amount: 90000, notes: '' },
+    { id: 'd-ci-7', customer_id: 'd-cu-ins', invoice_no: 'INS-2026', invoice_date: dOff(-25), due_date: dOff(5), amount: 25000, notes: 'تأمين نقدي' },
+    { id: 'd-ci-8', customer_id: 'd-cu-dum', invoice_no: 'DUM-001', invoice_date: dOff(-12), due_date: dOff(18), amount: 12345, notes: 'حساب وهمي' }
+  ];
+  state.customerPayments = [
+    { id: 'd-cp-1', customer_id: 'd-cu-1', payment_date: dOff(-35), amount: 100000, method: 'تحويل بنكي', notes: '' },
+    { id: 'd-cp-2', customer_id: 'd-cu-2', payment_date: dOff(-5), amount: 60000, method: 'كاش', notes: '' },
+    { id: 'd-cp-3', customer_id: 'd-cu-3', payment_date: dOff(-2), amount: 70000, method: 'إنستاباي', notes: '' },
+    { id: 'd-cp-4', customer_id: 'd-cu-4', payment_date: dOff(-1), amount: 15000, method: 'شيك', notes: '' },
+    { id: 'd-cp-5', customer_id: 'd-cu-adv', payment_date: dOff(-6), amount: 40000, method: 'تحويل بنكي', notes: 'دفعة مقدمة' }
+  ];
+  state.customersReady = true; state.custDetailId = null; state.custShowSpecial = false;
+  /* v5.16: فترتان تجريبيتان للمقارنة والتحليل */
+  state.periodSnapshots = [
+    { id: 'd-per-1', period_label: 'نوفمبر 2026', period_from: '2026-11-01', period_to: '2026-11-30', created_at: '2026-12-01' },
+    { id: 'd-per-2', period_label: 'ديسمبر 2026', period_from: '2026-12-01', period_to: '2026-12-31', created_at: '2026-12-11' }
+  ];
+  const perRow = (snap, code, name, kind, open, debit, credit) => ({ id: snap + '-' + code, snapshot_id: snap, customer_code: code, customer_name: name, account_kind: kind, opening_balance: open, debit, credit, closing_balance: open + debit - credit });
+  state.periodRows = [
+    perRow('d-per-1', 'CUST-001', 'شركة النيل التجارية', 'customer', 80000, 50000, 30000),
+    perRow('d-per-1', 'CUST-002', 'مؤسسة الأهرام', 'customer', 0, 60000, 0),
+    perRow('d-per-1', 'CUST-003', 'شركة الدلتا للتوزيع', 'customer', 20000, 0, 0),
+    perRow('d-per-1', 'CUST-005', 'شركة البحر الأحمر', 'customer', 100000, 0, 0),
+    perRow('d-per-1', 'ADV-001', 'حساب الدفعات المقدمة', 'advance', 0, 0, 20000),
+    perRow('d-per-1', 'INS-001', 'حساب التأمينات النقدية', 'insurance', 25000, 0, 0),
+    perRow('d-per-1', 'DUM-001', 'حساب وهمي', 'dummy', 5000, 0, 0),
+    perRow('d-per-2', 'CUST-001', 'شركة النيل التجارية', 'customer', 100000, 80000, 30000),
+    perRow('d-per-2', 'CUST-002', 'مؤسسة الأهرام', 'customer', 60000, 0, 60000),
+    perRow('d-per-2', 'CUST-003', 'شركة الدلتا للتوزيع', 'customer', 20000, 30000, 70000),
+    perRow('d-per-2', 'CUST-004', 'مكتب الشروق', 'customer', 0, 45000, 15000),
+    perRow('d-per-2', 'CUST-005', 'شركة البحر الأحمر', 'customer', 100000, 0, 0),
+    perRow('d-per-2', 'ADV-001', 'حساب الدفعات المقدمة', 'advance', -20000, 0, 20000),
+    perRow('d-per-2', 'INS-001', 'حساب التأمينات النقدية', 'insurance', 25000, 0, 0),
+    perRow('d-per-2', 'DUM-001', 'حساب وهمي', 'dummy', 5000, 7345, 0)
+  ];
+  state.periodsReady = true;
   state.lcTotal = state.lcs.length; state.movesTotal = state.moves.length;
   state.serverTotals = null; state.totalsEstimated = true;
   state.users = DEMO_DATA.users.map(x => ({ ...x }));
@@ -3315,7 +4959,7 @@ async function changeUserRole(id, role) {
 /* (د) لوحة التحكم — صلاحيات الصفحات */
 const SCREENS = [
   ['dash', 'لوحة المراقبة'], ['lctrack', 'متابعة الاعتمادات'], ['stock', 'أرصدة المخازن'],
-  ['moves', 'حركة الأصناف'], ['items', 'دليل الأصناف'], ['partners', 'الموردين والمخازن'],
+  ['moves', 'حركة الأصناف'], ['items', 'دليل الأصناف'], ['partners', 'الموردين والمخازن'], ['customers', '👥 العملاء'],
   ['import', 'استيراد من Excel'], ['audit', 'سجل التعديلات'], ['archive', '🗄️ أرشيف النسخ الاحتياطية'],
   ['control', '🛡️ لوحة الأدمن'],
   ['analysis', 'تحليل وتوصيات'], ['finstmt', 'تحليل القوائم المالية'], ['bankrec', 'التسوية البنكية']
@@ -3331,12 +4975,16 @@ const PERM_DEFAULTS = {
 function permFor(role, screen) {
   const p = (state.pagePerms || {})[role + '|' + screen];
   if (p) return { view: !!p.can_view, write: !!p.can_write, del: !!p.can_delete, exp: !!p.can_export };
+  if (screen === 'customers') { /* v5.16: العملاء — عرض وتصدير للمالية ومحاسب العملاء، كتابة للمشرف/المحاسب/محاسب العملاء، حذف للمشرف فقط */
+    const view = ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'cust_accountant'].includes(role);
+    return { view, write: ['manager', 'accountant', 'cust_accountant'].includes(role), del: role === 'manager', exp: view };
+  }
   if (role === 'accountant' && screen === 'control') return { view: false, write: false, del: false, exp: false };
   if (role === 'accountant' && screen === 'archive') return { view: true, write: false, del: false, exp: true }; /* v5.14: الأرشيف عرض وتنزيل — الحذف للمشرف فقط */
   if (role === 'cfo') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'audit', 'analysis', 'finstmt', 'bankrec', 'archive'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
   if (role === 'finance_manager') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'analysis', 'finstmt', 'bankrec', 'archive'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
   if (role === 'logistics') { const ok = ['dash', 'lctrack', 'moves', 'stock', 'partners', 'analysis'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
-  if (role === 'cust_accountant') { const ok = ['dash', 'lctrack', 'finstmt', 'bankrec', 'archive'].includes(screen); return { view: ok, write: false, del: false, exp: ['finstmt', 'bankrec', 'archive'].includes(screen) }; }
+  if (role === 'cust_accountant') { const ok = ['dash', 'lctrack', 'finstmt', 'bankrec', 'archive', 'customers'].includes(screen); return { view: ok, write: screen === 'customers', del: false, exp: ['finstmt', 'bankrec', 'archive', 'customers'].includes(screen) }; }
   if (role === 'accounts_manager') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'partners', 'analysis', 'finstmt', 'bankrec', 'audit', 'archive'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
   if (role === 'ext_sup_eng' || role === 'ext_sup_ind') { const ok = ['lctrack', 'partners'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
   if (role === 'viewer') return { view: ['dash', 'lctrack', 'stock', 'moves', 'items'].includes(screen), write: false, del: false, exp: false };
@@ -4235,12 +5883,12 @@ function initAutocomplete() {
 /* ================= v5 (d): الجولة التعريفية ================= */
 function openTour(tab) {
   const t = {
-    dash: `<p><b>لوحة المراقبة</b> تلخّص كل شيء في 4 أرقام:</p><ul>
-      <li><b>إجمالي قيمة الاعتمادات (ج.م):</b> مجموع قيمة البضاعة بالجنيه من كل الاعتمادات — من السيرفر عند توفره (lc_totals)، وإلا من الصفحة المحمّلة.</li>
-      <li><b>إجمالي التكلفة (ج.م):</b> قيمة البضاعة + كل المصاريف الأخرى (جمارك، شحن، تأمين، بنكية، تخليص).</li>
-      <li><b>قيمة المخزون (ج.م):</b> مجموع قيمة الأرصدة الحالية (رصيد × متوسط التكلفة).</li>
-      <li><b>أصناف تحت حد الطلب:</b> أصناف رصيدها أقل من حد الطلب المسجل في دليل الأصناف.</li></ul>
-      <p>الرسوم البيانية: حركة المخازن الشهرية. التقويم: نقاط على الأيام التي فيها اعتمادات أو حركات — اضغط على يوم لعرضها.</p>`,
+    dash: `<p><b>لوحة المراقبة</b> مقسمة أقساماً حسب الإدارة، وكل قسم له أرقامه وتحليله وزر «عرض الكل» لشاشته:</p><ul>
+      <li><b>📑 الاعتمادات:</b> العدد وقيمة البضاعة وإجمالي التكلفة ومتوسط نسبة التحميل وبلا تأمين وخط المراحل وأعلى 3 اعتمادات تكلفة.</li>
+      <li><b>🤝 الموردين:</b> العدد والمصنّف هندسي/صناعي/غير مصنّف وأكبر الموردين بقيمة اعتماداتهم ونسبة التركيز.</li>
+      <li><b>📦 المخازن:</b> قيمة المخزون وعدد الأصناف وتحت حد الطلب والراكد ووارد/منصرف الشهر ورسم الحركة الشهرية.</li>
+      <li><b>👥 العملاء:</b> إجمالي المستحقات والمتأخر وفواتير وتحصيلات الشهر وأكبر المديونيات.</li></ul>
+      <p>فوق الأقسام شريط بالعملات والدولار الجمركي وأهم التنبيهات، وأسفلها النشاط والتقويم. كل دور يرى أقسام شاشاته فقط.</p>`,
     lctrack: `<p><b>شاشة متابعة الاعتمادات</b> تجمع كل ما يخص الاعتمادات في مكان واحد:</p><ul>
       <li><b>حالة الاعتمادات:</b> عدد الاعتمادات والفواتير وإجمالي قيمة البضاعة والتكلفة ومتوسط نسبة التحميل، وخط المراحل (مسجلة ← لها شحن ← استُلمت أصنافها).</li>
       <li><b>تقرير الاعتمادات وتكلفتها:</b> كل صف = فاتورة اعتماد. <b>نسبة التحميل %</b> = (إجمالي التكلفة − قيمة البضاعة) ÷ قيمة البضاعة — لو تجاوزت ${getThresholds().overhead}% تظهر بالأحمر. <b>عرض مجمّع حسب الاعتماد</b> يجمع فواتير نفس الاعتماد في صف واحد مع فواتيره. ابحث برقم الاعتماد أو شهادة الإفراج أو ملاحظات — وتظهر اقتراحات أثناء الكتابة.</li>
@@ -4418,7 +6066,7 @@ function openCompanyModal() {
 }
 
 /* ================= v5 (g): الطباعة ================= */
-const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' , archive: 'أرشيف النسخ الاحتياطية' };
+const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' , archive: 'أرشيف النسخ الاحتياطية', customers: 'العملاء — الأرصدة والفواتير' };
 function printReport(tab) {
   const t = $('printTitle'); if (t) t.textContent = PRINT_TITLES[tab] || 'تقرير';
   const f = [];
@@ -4966,7 +6614,8 @@ const BK_SECTIONS = {
   items:      { label: 'الأصناف',           icon: '🏷️', screen: 'items' },
   suppliers:  { label: 'الموردين',          icon: '🤝', screen: 'partners', roles: ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'logistics'] },
   stock:      { label: 'أرصدة المخازن',     icon: '📦', screen: 'stock' },
-  moves:      { label: 'حركات المخازن',     icon: '🔁', screen: 'moves' }
+  moves:      { label: 'حركات المخازن',     icon: '🔁', screen: 'moves' },
+  customers:  { label: 'العملاء',           icon: '👥', screen: 'customers', roles: ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'cust_accountant'] }
 };
 state.backups = []; state.demoBackups = []; state.archiveSection = 'all'; state.archiveReady = true;
 
@@ -6086,10 +7735,91 @@ function brLoadDemo() {
   toast('تم تحميل البيانات التجريبية ✅ — جرّب اعتماد/رفض المطابقات المحتملة.');
 }
 
+
+/* ============ v5.15: تثبيت التطبيق (PWA) ============ */
+let deferredInstallPrompt = null;
+let installPromptSeen = false; /* المتصفح يدعم التثبيت حتى لو المطالبة اترفضت/استهلكت */
+let installDone = false;
+const INSTALL_SNOOZE_KEY = 'sigma_install_snooze_until';
+function installIsStandalone() {
+  try { return !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
+  catch (e) { return false; }
+}
+function installIsIos() {
+  const ua = navigator.userAgent || '';
+  return /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+function installIsInAppBrowser() {
+  return /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|MicroMessenger/i.test(navigator.userAgent || '');
+}
+function installSnoozed() {
+  try { return Date.now() < (parseInt(localStorage.getItem(INSTALL_SNOOZE_KEY) || '0', 10) || 0); }
+  catch (e) { return false; }
+}
+function snoozeInstall() {
+  try { localStorage.setItem(INSTALL_SNOOZE_KEY, String(Date.now() + 7 * 24 * 3600 * 1000)); } catch (e) {}
+  refreshInstallButtons();
+}
+function refreshInstallButtons() {
+  const installed = installIsStandalone() || installDone;
+  const canPrompt = !!deferredInstallPrompt;
+  const ios = installIsIos();
+  const loginBox = $('installLoginBox'), profileBox = $('installProfileBox');
+  /* زر شاشة الدخول: يظهر فقط لو التثبيت ممكن فعلاً (مطالبة جاهزة أو آيفون) ومش مؤجل ومش مثبت */
+  if (loginBox) loginBox.classList.toggle('hide', installed || installSnoozed() || !(canPrompt || ios));
+  /* مدخل الملف الشخصي: دايماً متاح (حتى مع التأجيل) ما دام مش مثبت — ولو المتصفح لا يدعم ولا آيفون يختفي بدل زر ميت */
+  if (profileBox) profileBox.classList.toggle('hide', installed || !(canPrompt || ios || installPromptSeen));
+}
+async function installApp(from) {
+  if (typeof state !== 'undefined' && state.demo) toast('إنت في الوضع التجريبي — بس التثبيت نفسه حقيقي وهيضيف التطبيق على جهازك.', 4000);
+  if (installIsStandalone()) { toast('التطبيق مثبت عندك بالفعل ✅'); refreshInstallButtons(); return; }
+  if (deferredInstallPrompt) {
+    const p = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    try {
+      p.prompt();
+      const choice = await p.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        installDone = true;
+        toast('🎉 اتثبت التطبيق — هتلاقيه على الشاشة الرئيسية', 5000);
+      } else {
+        snoozeInstall(); /* رفض المطالبة = تأجيل أسبوع لزر الدخول؛ مدخل الملف الشخصي يفضل موجود */
+        return;
+      }
+    } catch (e) { logErr('install-prompt', e); }
+    refreshInstallButtons();
+    return;
+  }
+  if (installIsIos()) {
+    const note = $('installInAppNote');
+    if (note) note.classList.toggle('hide', !installIsInAppBrowser());
+    openV5Modal('installIosModal');
+    return;
+  }
+  if (installPromptSeen) { toast('افتح قائمة المتصفح ⋮ واختر «تثبيت التطبيق» — أو جرّب تاني بعد شوية.', 5000); return; }
+  toast('التثبيت مش متاح من المتصفح ده — جرّب Chrome على أندرويد أو Safari على آيفون.');
+}
+function initInstallPrompt() {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    installPromptSeen = true;
+    refreshInstallButtons();
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    installDone = true;
+    try { localStorage.removeItem(INSTALL_SNOOZE_KEY); } catch (e) {}
+    refreshInstallButtons();
+    toast('🎉 اتثبت التطبيق — هتلاقيه على الشاشة الرئيسية', 5000);
+  });
+  refreshInstallButtons();
+}
+
 /* ============ بدء التشغيل ============ */
 /* v5.1: سحب زر الدعم نُقل إلى initSupportDock() أعلاه — مع حفظ الموضع في localStorage وزر تصغير وتمييز الضغطة عن السحب. */
 (async function init() {
-  applyTheme(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, 2500);
+  applyTheme(); initInstallPrompt(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, 2500);
   document.addEventListener('pointerdown', () => { state.soundOn = true; }, { once: true });
   document.addEventListener('click', (e) => { const p = $('notifPanel'); if (p && p.classList.contains('show') && !p.contains(e.target) && e.target.id !== 'notifBtn') p.classList.remove('show'); const pm = $('profileMenu'); if (pm && !pm.classList.contains('hide') && !pm.contains(e.target) && !(e.target.closest && e.target.closest('#userChip'))) pm.classList.add('hide'); });
   // v5.6: Escape يغلق أي نافذة/لوحة مفتوحة (النوافذ أولاً ثم الشات والإشعارات والملف الشخصي)
