@@ -117,7 +117,7 @@
   .up{color:var(--bad)} .dn{color:var(--ok)}
   @media(max-width:1000px){.layout{flex-direction:column;align-items:stretch}.side{width:100%;position:static}}
   @media print{
-    header,.ticker,.side,.tabs,.row,button,.msg,#chatPanel,#floatMsgBtn,#supportDock,#unifiedBar,#notifPanel,#profileMenu,.slide-card,.helpq,.ac-list,#splash,.crumbs,.no-print,.hdr-ship{display:none!important}
+    header,.ticker,.side,.tabs,.row,button,.msg,#chatPanel,#floatMsgBtn,#supportDock,#unifiedBar,#notifPanel,#profileMenu,.slide-card,.helpq,.ac-list,#splash,#introPreview,.crumbs,.no-print,.hdr-ship{display:none!important}
     .panel{display:none!important} .panel.active{display:block!important} /* v5.4: الطباعة للتبويب المفتوح فقط */
     body{background:#fff!important;color:#000}
     .card{border:1px solid #999;box-shadow:none;break-inside:avoid}
@@ -420,8 +420,9 @@
   body.dark .ac-item.sel,body.dark .ac-item:hover{background:#1f2534}
   .ac-hint{padding:6px 12px;font-size:11px;color:var(--mut);border-top:1px solid var(--line)}
   /* v5.23: انترو اللوجو — ثانيتان بهوية SigmaFlow (طلب محمود: نغمة/انترو مميز يأخذ وقتاً أكثر) */
-  #splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .4s;cursor:pointer;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#17569F 0%,#0F3560 55%,#0a2547 100%)}
-  #splash.fade{opacity:0;pointer-events:none}
+  #splash,#introPreview{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .4s;cursor:pointer;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#17569F 0%,#0F3560 55%,#0a2547 100%)}
+  #splash.fade,#introPreview.fade{opacity:0;pointer-events:none}
+  #introPreview{z-index:320}
   .intro-scene{width:min(330px,88vw);max-width:100%;filter:drop-shadow(0 10px 28px rgba(30,155,215,.35))}
   .intro-sigma{stroke-dasharray:340;stroke-dashoffset:340;animation:introDraw .9s .1s ease forwards}
   @keyframes introDraw{to{stroke-dashoffset:0}}
@@ -631,7 +632,7 @@
   <div class="row"><button class="ok" onclick="changeMyPassword()">حفظ كلمة المرور الجديدة</button><span class="muted" id="passMsg"></span></div>
   <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
     <h3 style="margin:0 0 6px;font-size:14px">🎵 صوت الترحيب</h3>
-    <div class="muted" style="margin-bottom:8px">بصمة صوتية قصيرة بهوية SigmaFlow تُسمع مرة واحدة عند فتح التطبيق (مع أول لمسة — المتصفح يمنع الصوت قبل أي تفاعل).</div>
+    <div class="muted" style="margin-bottom:8px">صوت مميز متزامن مع رسم اللوجو في الانترو (ثانيتان): مسح صاعد مع رسم Σ، موج وصفارة سفينة، رنين مع الحروف، وختام دافئ. يُسمع مع أول لمسة إن منع المتصفح الصوت قبل التفاعل، ويبدأ من نفس لحظة الانترو لا من الصفر.</div>
     <div class="row"><button class="sm sec welcomeToggleBtn" onclick="toggleWelcomeSound()">🔊 صوت الترحيب: يعمل</button><button class="sm ghost" onclick="previewWelcomeSound()">▶️ سماع</button></div>
   </div>
   <div id="installProfileBox" class="hide" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
@@ -1376,7 +1377,7 @@
       </div>
       <div class="card" id="welcomeCard">
         <h2>🎵 صوت الترحيب — بصمة SigmaFlow</h2>
-        <div class="muted">نغمة ترحيبية قصيرة (حوالي ثانية ونصف) بهوية البرنامج تُولَّد داخل المتصفح بلا أي ملف صوت. تُسمع مرة واحدة في الجلسة مع أول لمسة أو ضغطة بعد فتح التطبيق أو بعد الدخول — المتصفحات تمنع تشغيل الصوت قبل أول تفاعل من المستخدم، فلا يمكن أن تبدأ وحدها لحظة الفتح. الإعداد يُحفظ على هذا المتصفح.</div>
+        <div class="muted">صوت لوجو مميز (ثانيتان) متزامن مع مراحل الانترو: مسح صاعد مع رسم Σ، موج وصفارة سفينة خفيفة عند وصولها، رنين صاعد مع استقرار الحروف، وختام دافئ — يُولَّد داخل المتصفح بلا أي ملف صوت. إن سمح المتصفح (تطبيق مثبّت غالباً) يبدأ مع الانترو نفسه؛ وإلا يبدأ مع أول لمسة من نفس لحظة الانترو حتى يبقى متزامناً. زر «سماع» يعيد تشغيل الانترو والصوت معاً. الإعداد يُحفظ على هذا المتصفح.</div>
         <div class="row" style="margin-top:10px"><button class="sec welcomeToggleBtn" onclick="toggleWelcomeSound()">🔊 صوت الترحيب: يعمل</button><button class="ghost" onclick="previewWelcomeSound()">▶️ سماع الآن</button></div>
       </div>
       <div class="card" id="thresholdsCard">
@@ -1806,7 +1807,7 @@
       <div class="help-sec" id="help-items"><h3>🏷️ دليل الأصناف</h3><ol><li>أضف صنفاً بالكود والاسم والوحدة والتصنيف وحد الطلب، أو عدّل صنفاً موجوداً بزر «تعديل».</li><li>رتّب القائمة من القائمة المنسدلة: الاسم (أ-ي/ي-أ) أو الأحدث/الأقدم أولاً.</li><li>لا يمكن حذف صنف له حركات.</li></ol></div>
       <div class="help-sec" id="help-partners"><h3>🤝 الموردين والمخازن</h3><ol><li>أضف مخزناً أو مورداً بالكود والاسم (والموقع/الدولة/الهاتف)، والحذف للمدير فقط.</li><li>ابحث في القائمتين من خانة البحث أعلى الشاشة. الضغط على صف يعرض تفاصيل المخزن أو المورد.</li></ol></div>
       <div class="help-sec" id="help-customers"><h3>👥 العملاء</h3><ol><li>رصيد كل عميل = الرصيد الافتتاحي + الفواتير − التحصيلات. «مدين» مستحق لنا عنده و«دائن» له رصيد عندنا، والمتأخر هو الجزء غير المسدد من فواتير فات استحقاقها بعد توزيع التحصيلات على الأقدم أولاً.</li><li>اضغط على أي عميل لفتح كشف حسابه (فواتير وتحصيلات بالترتيب مع الرصيد الجاري) وطباعته أو تصديره.</li><li>«➕ عميل جديد» للإضافة، ومن كشف الحساب: «➕ فاتورة» و«💵 تحصيل». التعديل للمشرف والمحاسب ومحاسب العملاء، وحذف العميل للمشرف فقط ولا يتم إن له فواتير أو تحصيلات.</li><li>الاستيراد من Excel أسفل الشاشة: شيت العملاء (بالأرصدة الافتتاحية) ثم شيت الفواتير — قبل التطبيق يُحفظ باكب في الأرشيف وتظهر الفروق.</li><li><b>الحسابات الخاصة:</b> دفعات مقدمة وتأمينات نقدية وحساب وهمي داخل رصيد العملاء — تُنشأ من «إنشاء الحسابات الخاصة» (المشرف) أو من نموذج العميل، وكل حساب يُرفع في شيت لوحده باختيار «وجهة الشيت» قبل الرفع. تظهر في مجموعة منفصلة معلّمة بشارة، ولا تدخل إجماليات العملاء إلا بتفعيل «إظهار الحسابات الخاصة»، والحساب الوهمي معلّم ⚠️ دائماً في كل تقرير وكشف وتصدير.</li><li><b>شيتات الفترات:</b> ارفع شيت فترة (أول الفترة/مدين/دائن/آخر الفترة) ثم «مقارنة فترات» بين فترتين (التغير قيمة ونسبة، أكبر زيادات ونقص، عملاء جدد واتصفّوا) أو «تحليل تفصيلي» (أعمار الديون، التركّز، نسبة التحصيل، الراكد) — للفترة أو للأرصدة الحية.</li></ol></div>
-      <div class="help-sec" id="help-transfers"><h3>💸 التحويلات الخارجية</h3><ol><li>شاشة واحدة لمتابعة التحويل الخارجي للمورد: تحويل جديد ← بانتظار الشحن ← الشحنة في الطريق ← تجهيز نموذج ٤ ← عند البنك ← نموذج ٤ صدر ← عند المستخلص ← مدفوعة الدفع الإلكتروني ← تم الإفراج. بدّل بين «خط المراحل» و«قائمة»، وفلتر بالمرحلة والبنك والمورد أو المتعثرة فقط.</li><li>اضغط أي تحويل لفتح تفاصيله: تقدّم/رجوع مرحلة بتأكيد (يُسجَّل في سجل المتابعة بالتاريخ واسمك)، قائمة مستندات (طلب التحويل، الفاتورة، الباكنج ليست، البوليصة، نموذج ٤، إيصال الدفع الإلكتروني) تعليماً أو إرفاقاً، وسجل متابعة لاتصالاتك وردود البنك. الانتقال إلى «عند البنك» بلا باكنج ليست وفاتورة وبوليصة ينبّهك ويمكن التجاوز بتأكيد.</li><li>المتعثر يُعلَّم تلقائياً: عند البنك أكثر من 5 أيام، بانتظار الشحن أكثر من 14 يوماً، فات موعد الوصول المتوقع، أو مدفوعة دفع إلكتروني لم تظهر في كشف الحساب — وعلّم ظهورها من تفاصيل التحويل بعد مراجعة الكشف.</li><li><b>نماذج البنك:</b> من تفاصيل التحويل «تعبئة» نموذج ٤ أو طلب تحويل — بيانات الشركة من الإعدادات وبيانات التحويل تُملأ تلقائياً والمبلغ بالحروف يُكتب وحده، وأنت تدخل الأرقام المتغيرة فقط. «مراجعة قبل الإرسال» تفحص الخانات الإلزامية وعلامات الصح والمبلغ أرقاماً وحروفاً والمستندات وخانات مراجعة البنك؛ الطباعة/PDF والإرسال بعد إصلاح الملاحظات أو تأكيد التجاوز. النماذج الحالية عامة حتى تُبنى قوالب مطابقة لنماذج بنكك.</li><li><b>أرشيف ملاحظات البنوك:</b> أي رد من البنك احفظه من سجل المتابعة بزر «حفظ كملاحظة بنك» — تظهر الملاحظة كخانة مراجعة إلزامية في كل نموذج تالٍ لنفس البنك حتى لا يتكرر الرفض.</li><li><b>قوالب من ملفاتك:</b> «إضافة قالب من ملف Excel أو PDF» — اختر ملفاً أو أكثر؛ Excel تُكتشف خاناته من العناوين والخلايا الفارغة المجاورة وتراجعها قبل الحفظ، وPDF تُقرأ خاناته الجاهزة إن وُجدت، أو تُكتشف خاناته المتغيرة من مثال مملوء وتُبيَّض قيم المثال، أو تضع الخانات بنفسك بالنقر على صورة الصفحة وسحبها إن كان ممسوحاً بلا نص. شكل الصفحة والبيانات الثابتة المطبوعة تبقى كما هي وبيانات شركتك الثابتة تُربط وتظهر كل مرة. كل ملف مسودة مستقلة في قائمة مراجعة (عدا صفحتي Word المتسلسلتين)، وملف Word القديم ‎.doc يُرفض — احفظه ‎.docx أو PDF. التعبئة بعدها كالمعتاد مع المراجعة وملاحظات البنك، وقالب Excel يُنزَّل معبأً في خلاياه، وقالب PDF يُطبع بقيم فوق صورة النموذج (جرّب طباعة تجريبية لضبط المواضع). ملف PDF الممسوح ضوئياً بلا نص لا يُقرأ. وملف Word ‏(.docx) لنموذج ممسوح معبأ كمثال (ملفان = صفحتا قالب واحد): تُؤخذ صورة النموذج ومواضع مربعات النص وتُحذف قيم المثال نهائياً ولا يُرفع ملف Word الأصلي — راجع عنوان كل خانة وربطها فوق الصورة واسحبها للضبط، ثم جرّب طباعة تجريبية وقارنها بالأصل قبل الإرسال للبنك.</li><li><b>رفع جماعي لحركات البنوك:</b> اختر شيتات Excel/CSV/PDF لعدة بنوك مرة واحدة أو ZIP فيه الشيتات (RAR غير مدعوم) — يُقترح البنك لكل ملف، تراجع الصفوف وتصحح ربط الأعمدة إن لزم، والدمج مع الموجود: الجديد يُضاف والمعدّل يُحدَّث في مكانه والمكررة بلا تغيير مستبعدة، وما ليس في الجديد يبقى كما هو بلا حذف. كل ملف يمر بالباكب والفروق قبل التطبيق ثم يظهر تقرير.</li><li><b>صوت الترحيب:</b> بصمة SigmaFlow الصوتية تُسمع مرة واحدة مع أول لمسة بعد فتح التطبيق (المتصفح يمنع الصوت قبل التفاعل) — تشغيلها وكتمها وسماعها من الملف الشخصي أو إعدادات الأدمن.</li><li>الكتابة للمشرف والمحاسب ومسؤولة اللوجستيكس، والحذف للمشرف فقط، والشاشة مخفية عن المشاهد ومحاسب العملاء ومحاسبي المورّدين الخارجيين. الاستيراد من Excel يمر بالباكب والفروق والأرشيف كالمعتاد.</li></ol></div>
+      <div class="help-sec" id="help-transfers"><h3>💸 التحويلات الخارجية</h3><ol><li>شاشة واحدة لمتابعة التحويل الخارجي للمورد: تحويل جديد ← بانتظار الشحن ← الشحنة في الطريق ← تجهيز نموذج ٤ ← عند البنك ← نموذج ٤ صدر ← عند المستخلص ← مدفوعة الدفع الإلكتروني ← تم الإفراج. بدّل بين «خط المراحل» و«قائمة»، وفلتر بالمرحلة والبنك والمورد أو المتعثرة فقط.</li><li>اضغط أي تحويل لفتح تفاصيله: تقدّم/رجوع مرحلة بتأكيد (يُسجَّل في سجل المتابعة بالتاريخ واسمك)، قائمة مستندات (طلب التحويل، الفاتورة، الباكنج ليست، البوليصة، نموذج ٤، إيصال الدفع الإلكتروني) تعليماً أو إرفاقاً، وسجل متابعة لاتصالاتك وردود البنك. الانتقال إلى «عند البنك» بلا باكنج ليست وفاتورة وبوليصة ينبّهك ويمكن التجاوز بتأكيد.</li><li>المتعثر يُعلَّم تلقائياً: عند البنك أكثر من 5 أيام، بانتظار الشحن أكثر من 14 يوماً، فات موعد الوصول المتوقع، أو مدفوعة دفع إلكتروني لم تظهر في كشف الحساب — وعلّم ظهورها من تفاصيل التحويل بعد مراجعة الكشف.</li><li><b>نماذج البنك:</b> من تفاصيل التحويل «تعبئة» نموذج ٤ أو طلب تحويل — بيانات الشركة من الإعدادات وبيانات التحويل تُملأ تلقائياً والمبلغ بالحروف يُكتب وحده، وأنت تدخل الأرقام المتغيرة فقط. «مراجعة قبل الإرسال» تفحص الخانات الإلزامية وعلامات الصح والمبلغ أرقاماً وحروفاً والمستندات وخانات مراجعة البنك؛ الطباعة/PDF والإرسال بعد إصلاح الملاحظات أو تأكيد التجاوز. النماذج الحالية عامة حتى تُبنى قوالب مطابقة لنماذج بنكك.</li><li><b>أرشيف ملاحظات البنوك:</b> أي رد من البنك احفظه من سجل المتابعة بزر «حفظ كملاحظة بنك» — تظهر الملاحظة كخانة مراجعة إلزامية في كل نموذج تالٍ لنفس البنك حتى لا يتكرر الرفض.</li><li><b>قوالب من ملفاتك:</b> «إضافة قالب من ملف Excel أو PDF» — اختر ملفاً أو أكثر؛ Excel تُكتشف خاناته من العناوين والخلايا الفارغة المجاورة وتراجعها قبل الحفظ، وPDF تُقرأ خاناته الجاهزة إن وُجدت، أو تُكتشف خاناته المتغيرة من مثال مملوء وتُبيَّض قيم المثال، أو تضع الخانات بنفسك بالنقر على صورة الصفحة وسحبها إن كان ممسوحاً بلا نص. شكل الصفحة والبيانات الثابتة المطبوعة تبقى كما هي وبيانات شركتك الثابتة تُربط وتظهر كل مرة. كل ملف مسودة مستقلة في قائمة مراجعة (عدا صفحتي Word المتسلسلتين)، وملف Word القديم ‎.doc يُرفض — احفظه ‎.docx أو PDF. التعبئة بعدها كالمعتاد مع المراجعة وملاحظات البنك، وقالب Excel يُنزَّل معبأً في خلاياه، وقالب PDF يُطبع بقيم فوق صورة النموذج (جرّب طباعة تجريبية لضبط المواضع). ملف PDF الممسوح ضوئياً بلا نص لا يُقرأ. وملف Word ‏(.docx) لنموذج ممسوح معبأ كمثال (ملفان = صفحتا قالب واحد): تُؤخذ صورة النموذج ومواضع مربعات النص وتُحذف قيم المثال نهائياً ولا يُرفع ملف Word الأصلي — راجع عنوان كل خانة وربطها فوق الصورة واسحبها للضبط، ثم جرّب طباعة تجريبية وقارنها بالأصل قبل الإرسال للبنك.</li><li><b>رفع جماعي لحركات البنوك:</b> اختر شيتات Excel/CSV/PDF لعدة بنوك مرة واحدة أو ZIP فيه الشيتات (RAR غير مدعوم) — يُقترح البنك لكل ملف، تراجع الصفوف وتصحح ربط الأعمدة إن لزم، والدمج مع الموجود: الجديد يُضاف والمعدّل يُحدَّث في مكانه والمكررة بلا تغيير مستبعدة، وما ليس في الجديد يبقى كما هو بلا حذف. كل ملف يمر بالباكب والفروق قبل التطبيق ثم يظهر تقرير.</li><li><b>صوت الترحيب:</b> صوت مميز متزامن مع رسم اللوجو في الانترو (مسح مع Σ، موج وصفارة سفينة، رنين مع الحروف، ختام دافئ). إن منع المتصفح الصوت قبل التفاعل يبدأ مع أول لمسة من نفس لحظة الانترو لا من الصفر — تشغيله وكتمه وسماعه مع إعادة الانترو من الملف الشخصي أو إعدادات الأدمن.</li><li>الكتابة للمشرف والمحاسب ومسؤولة اللوجستيكس، والحذف للمشرف فقط، والشاشة مخفية عن المشاهد ومحاسب العملاء ومحاسبي المورّدين الخارجيين. الاستيراد من Excel يمر بالباكب والفروق والأرشيف كالمعتاد.</li></ol></div>
       <div class="help-sec" id="help-import"><h3>⬆️ استيراد Excel</h3><ol><li>حمّل القالب المناسب ثم املأه وارفعه — الصف الذي كوده موجود يُحدَّث والجديد يُضاف.</li><li>كشف الأرصدة: اكتب اسم المخزن وفترة الكشف، وعلّم «تضمين الرصيد الافتتاحي» عند أول رفع فقط.</li><li>الحركات التفصيلية لها قالب وملف خاص.</li></ol></div>
       <div class="help-sec" id="help-audit"><h3>🕘 سجل التعديلات</h3><ol><li>يعرض آخر 200 حركة: من عدّل، ومتى، وماذا تغيّر — من كل الجداول.</li><li>اضغط «تحديث» لإعادة تحميل السجل.</li></ol></div>
       <div class="help-sec" id="help-control"><h3>🛡️ لوحة الأدمن (المشرف فقط)</h3><ol><li>لوحة واحدة بستة أقسام: 👥 المستخدمون، 📊 إحصائيات الاستخدام، 🔐 صلاحيات الشاشات، 🖼️ صور الإعلانات، 🔔 إرسال إشعار، ⚙️ الإعدادات — تنقّل بينها من الأزرار أعلى اللوحة.</li><li><b>إحصائيات الاستخدام:</b> مين فتح التطبيق وثبّته ودخل إمتى بالظبط وآخر ظهور لكل شخص، ونسبة الاعتماد على التطبيق (النشطون آخر 7 أيام من كل الأعضاء)، وأكثر الشاشات استخداماً وساعات الذروة — بفترة 7/30/90 يوماً وتصدير Excel وطباعة. التتبع يبدأ من v5.24.</li><li><b>المستخدمون:</b> أضف مستخدماً بالبريد وكلمة مرور أولية ودور — يُنشأ الحساب مباشرة. غيّر دور أي مستخدم من القائمة المنسدلة، وفعّل/عطّل حسابه بزر «تفعيل/تعطيل» (التعطيل يمنع الدخول فوراً)، وغيّر صورته بزر «📷 صورة». الأعضاء المسجلون ذاتياً يظهرون بانتظار الموافقة حتى تفعّلهم من هنا.</li><li><b>صلاحيات الشاشات:</b> مصفوفة «شاشات كل دور» — علّم/ألغِ العرض والكتابة والحذف والتصدير لكل دور في كل شاشة، وتُطبَّق فوراً. الأدوار العشرة: مشرف (كل شيء)، محاسب (كتابة بلا حذف وبلا لوحة أدمن)، مدير حسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب عملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط — هندسي/صناعي؛ المورد غير المصنّف يظهر للجميع حتى تُصنَّف البيانات)، مشاهد (عرض فقط).</li><li><b>صور الإعلانات:</b> ارفع صوراً تظهر في شريحة لوحة المراقبة بدل الصور الافتراضية (بترتيب الرفع، حتى 5 ميجا للصورة)، واحذف أي صورة بزر «حذف». إن لم توجد صور مرفوعة تظهر الافتراضية.</li><li><b>إرسال إشعار:</b> أرسل إشعاراً داخلياً لكل المستخدمين أو لدور معين أو لمستخدم معين — يصل إلى جرس الإشعارات داخل التطبيق، وتظهر قائمة بآخر ما أرسلته وعدد من قرأه.</li><li><b>الإعدادات:</b> اسم الشركة وبياناتها (التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) والشعار؛ عتبات التنبيهات المئوية (الشحن المرتفع، الشركة الأغلى، تركّز المورد، الرسوم المرتفعة، نسبة التحميل الحمراء) تُحفظ على المتصفح وتُطبَّق فوراً؛ وأخبار الشحن التي تظهر في الشريط المتحرك.</li></ol></div>
@@ -6301,7 +6302,7 @@ async function loadFxHistory() {
 /* v5.23: انترو اللوجو ثانيتان مرة واحدة في الجلسة — قابل للتخطي بالضغط،
    ويحترم تقليل الحركة. hideSplash تنتظر اكتمال الانترو قبل الإخفاء. */
 const INTRO_MS = 2000, INTRO_REDUCED_MS = 350;
-let _introStart = Date.now(), _introDone = false, _introTimer = null;
+let _introStart = Date.now(), _introDone = false, _introTimer = null, _introHTML = '';
 function introReduced() { try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
 function introTargetMs() { return introReduced() ? INTRO_REDUCED_MS : INTRO_MS; }
 function finishIntro() {
@@ -6319,6 +6320,7 @@ function hideSplash() {
 }
 function initIntro() {
   const s = $('splash'); if (!s) return;
+  _introHTML = s.innerHTML; /* v5.25: لإعادة تشغيل الانترو في معاينة الصوت */
   let shown = false; try { shown = sessionStorage.getItem('sigma_intro_shown') === '1'; } catch (e) {}
   if (shown) { _introDone = true; if (s.parentNode) s.parentNode.removeChild(s); return; }
   _introStart = Date.now();
@@ -10787,22 +10789,90 @@ async function bulkApplyAll() {
   toast('انتهى الرفع الجماعي — راجع التقرير 📋');
 }
 
-/* ================= صوت الترحيب — بصمة SigmaFlow الصوتية =================
-   نغمة مولّدة بـ WebAudio بلا ملف خارجي: ثلاث نغمات صاعدة ناعمة (مي–صول–دو)
-   فوق موجة منخفضة هادئة توحي بالموج والسفينة — حوالي ثانيتين (v5.23).
-   المتصفح يمنع الصوت قبل أول تفاعل، فتُسمع مرة واحدة في الجلسة مع أول
-   لمسة/ضغطة بعد الفتح (ومنها ضغطة الدخول نفسها). */
+/* ================= صوت الترحيب — صوت لوجو متزامن مع رسم الانترو (v5.25) =================
+   طلب محمود: «عايز صوت مميز مع رسم اللوجو». صوت ثانيتين مولّد بـ WebAudio
+   بلا ملف، مجدول على مراحل الانترو البصري نفسها:
+     0.0–0.7  مسح صاعد ناعم مع رسم Σ (كقلم يرسم)
+     0.5–1.2  موج منخفض + ماء هادئ لطيف (lowpass عميق) مع إبحار السفينة
+     1.1      صفارة سفينة قصيرة ناعمة عند الوصول
+     1.2–1.8  ثلاث رنّات صاعدة (E5 G5 B5) مع استقرار الحروف
+     1.8–2.0  كورد ختامي دافئ (E major) وتلاشٍ
+   النغمة «تعريف» قابل للتبديل: عُرضت على محمود 4 عينات (1 بحري، 2 فخم،
+   3 إلكتروني، 4 شرقي حجاز) فاختار البحري وطلب صوت ماء أهدى وألطف
+   («صوت المياه تبقى اهدى والطف») — عينة مرجعية intro-tones/1-bahary-soft.wav:
+   lowpass عميق، انتفاخ بطيء، نحو ثلث المستوى، تموّج تنفّسي.
+   المتصفح يمنع الصوت قبل أول تفاعل: نحاول فكّ القفل عند الفتح (التطبيق
+   المثبّت قد يسمح)، وإلا تبدأ أول لمسة الصوت من إزاحة لحظة الانترو نفسها
+   فيبقى متزامناً مع المراحل المتبقية — لا يعيد من الصفر. */
 const WELCOME_KEY = 'sigma_welcome_sound';
-/* v5.23: بصمة أطول وأميز — حوالي ثانيتين: مي–صول–سي–مي صاعدة فوق موج
-   منخفض ونفخة سفينة ناعمة عند النغمة الأخيرة. */
-const WELCOME_NOTES = [
-  { f: 329.63, at: 0.00, dur: 0.60, gain: 0.15 },  /* E4 مي */
-  { f: 392.00, at: 0.28, dur: 0.65, gain: 0.15 },  /* G4 صول */
-  { f: 493.88, at: 0.56, dur: 0.70, gain: 0.16 },  /* B4 سي */
-  { f: 659.25, at: 0.84, dur: 1.10, gain: 0.19 }   /* E5 مي عالية — ختام */
-];
+const INTRO_MOTIF_ID = 'bahary'; /* اختيار محمود: البحري بماء أهدى (البدائل: fakhm|electronic|sharqy) */
+const INTRO_MOTIFS = {
+  /* 1) البحري (اختيار محمود): مسح رسم + موج/ماء هادئ + صفارة + رنين + ختام */
+  bahary: [
+    { type: 'sweep', at: 0.00, dur: 0.70, f0: 520, f1: 1180, gain: 0.065 },
+    { type: 'wave',  at: 0.50, dur: 0.70, f0: 98, f1: 146.83, gain: 0.050 },
+    /* ماء أهدى وألطف بطلب محمود: lowpass عميق 220←320Hz بدل bandpass
+       550←950، مستوى نحو الثلث (0.0073 بدل 0.022)، هجوم بطيء 0.35ث
+       وتموّج تنفّسي LFO ‏0.9Hz بعمق 0.18 — كعينة 1-bahary-soft.wav */
+    { type: 'water', at: 0.50, dur: 0.70, f0: 220, f1: 320, gain: 0.0073, attack: 0.35, lfoHz: 0.9, lfoDepth: 0.18 },
+    { type: 'horn',  at: 1.10, dur: 0.35, f: 130.81, gain: 0.040 },
+    { type: 'chime', at: 1.20, dur: 0.45, f: 659.25, gain: 0.110 },  /* E5 */
+    { type: 'chime', at: 1.40, dur: 0.45, f: 783.99, gain: 0.110 },  /* G5 */
+    { type: 'chime', at: 1.60, dur: 0.50, f: 987.77, gain: 0.115 },  /* B5 */
+    { type: 'chord', at: 1.80, dur: 0.40, freqs: [329.63, 415.30, 493.88, 659.25], gain: 0.055 } /* E major */
+  ],
+  /* 2) الفخم: باد دافئ + أربيجو نتف C E G C */
+  fakhm: [
+    { type: 'chord', at: 0.00, dur: 2.00, freqs: [130.81, 196.00, 261.63], gain: 0.045 },
+    { type: 'pluck', at: 0.30, dur: 0.80, f: 261.63, gain: 0.120 },  /* C4 */
+    { type: 'pluck', at: 0.70, dur: 0.80, f: 329.63, gain: 0.120 },  /* E4 */
+    { type: 'pluck', at: 1.10, dur: 0.80, f: 392.00, gain: 0.120 },  /* G4 */
+    { type: 'pluck', at: 1.50, dur: 0.65, f: 523.25, gain: 0.135 }   /* C5 */
+  ],
+  /* 3) الإلكتروني: مسح سينث + بيبات مثلثة */
+  electronic: [
+    { type: 'sweep', at: 0.00, dur: 0.80, f0: 300, f1: 1600, gain: 0.055 },
+    { type: 'beep',  at: 0.85, dur: 0.18, f: 880.00, gain: 0.090 },
+    { type: 'beep',  at: 1.10, dur: 0.18, f: 1174.66, gain: 0.090 },
+    { type: 'beep',  at: 1.35, dur: 0.30, f: 1567.98, gain: 0.100 },
+    { type: 'chord', at: 1.70, dur: 0.45, freqs: [523.25, 659.25, 783.99], gain: 0.050 }
+  ],
+  /* 4) الشرقي: نتف حجاز D Eb F# G A D */
+  sharqy: [
+    { type: 'pluck', at: 0.10, dur: 0.70, f: 293.66, gain: 0.125 },  /* D4 */
+    { type: 'pluck', at: 0.45, dur: 0.70, f: 311.13, gain: 0.125 },  /* Eb4 */
+    { type: 'pluck', at: 0.80, dur: 0.70, f: 369.99, gain: 0.125 },  /* F#4 */
+    { type: 'pluck', at: 1.15, dur: 0.70, f: 392.00, gain: 0.125 },  /* G4 */
+    { type: 'pluck', at: 1.45, dur: 0.70, f: 440.00, gain: 0.130 },  /* A4 */
+    { type: 'pluck', at: 1.72, dur: 0.55, f: 587.33, gain: 0.140 }   /* D5 */
+  ]
+};
 const WELCOME_TOTAL_SEC = 2.0;
 let _welcomePlayed = false, _welcomeCtx = null;
+/* خطة نقية: أحداث النغمة بعد إزاحة البدء (لمسة منتصف الانترو) — كل حدث
+   يحمل تأخيره ومدته المتبقية؛ ما انتهى قبل الإزاحة يُحذف، والجاري يُختصر. */
+function introSoundPlan(offsetSec, motifId) {
+  const motif = INTRO_MOTIFS[motifId || INTRO_MOTIF_ID] || INTRO_MOTIFS.bahary;
+  const off = Math.max(0, Math.min(WELCOME_TOTAL_SEC, Number(offsetSec) || 0));
+  return motif.map(ev => {
+    const remain = ev.at + ev.dur - off;
+    if (remain <= 0.04) return null;
+    return Object.assign({}, ev, {
+      delay: Math.max(0, ev.at - off),
+      remain: remain,
+      partial: off > ev.at,
+      progress: off > ev.at ? (off - ev.at) / ev.dur : 0
+    });
+  }).filter(Boolean);
+}
+/* إزاحة التزامن الآن: داخل الانترو = المنقضي منه؛ بعده/تقليل حركة = من الصفر */
+function introSoundOffsetSec(nowMs) {
+  try {
+    if (introReduced() || _introDone) return 0;
+    const elapsed = ((nowMs || Date.now()) - _introStart) / 1000;
+    return (elapsed > 0 && elapsed < WELCOME_TOTAL_SEC) ? elapsed : 0;
+  } catch (e) { return 0; }
+}
 function welcomeEnabled() { try { return localStorage.getItem(WELCOME_KEY) !== '0'; } catch (e) { return true; } }
 function syncWelcomeToggles() {
   const on = welcomeEnabled();
@@ -10812,10 +10882,29 @@ function toggleWelcomeSound() {
   const on = !welcomeEnabled();
   try { localStorage.setItem(WELCOME_KEY, on ? '1' : '0'); } catch (e) {}
   syncWelcomeToggles();
-  toast(on ? '🔊 صوت الترحيب يعمل — يُسمع مرة واحدة عند فتح التطبيق' : '🔇 كُتم صوت الترحيب');
+  toast(on ? '🔊 صوت الترحيب يعمل — متزامن مع رسم اللوجو عند فتح التطبيق' : '🔇 كُتم صوت الترحيب');
   if (on) previewWelcomeSound();
 }
-function playWelcomeSound() {
+function _envGain(ctx, dest, t, remain, peak, attack) {
+  const g = ctx.createGain();
+  const a = Math.min(attack || 0.05, remain / 3);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + a);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + remain);
+  g.connect(dest);
+  return g;
+}
+function _tone(ctx, dest, t, remain, freq, peak, type, harmRatio) {
+  const osc = ctx.createOscillator(); osc.type = type || 'sine'; osc.frequency.value = freq;
+  osc.connect(_envGain(ctx, dest, t, remain, peak, 0.04));
+  osc.start(t); osc.stop(t + remain + 0.05);
+  if (harmRatio) {
+    const h = ctx.createOscillator(); h.type = 'sine'; h.frequency.value = freq * 2;
+    h.connect(_envGain(ctx, dest, t, remain * 0.7, peak * harmRatio, 0.03));
+    h.start(t); h.stop(t + remain + 0.05);
+  }
+}
+function playWelcomeSound(offsetSec, motifId) {
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
@@ -10823,56 +10912,141 @@ function playWelcomeSound() {
     const ctx = _welcomeCtx;
     if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
     const t0 = ctx.currentTime + 0.02;
-    const master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
-    /* موجة منخفضة هادئة تحت النغمات */
-    const wave = ctx.createOscillator(), wg = ctx.createGain();
-    wave.type = 'sine';
-    wave.frequency.setValueAtTime(98, t0);
-    wave.frequency.linearRampToValueAtTime(146.83, t0 + 1.9);
-    wg.gain.setValueAtTime(0.0001, t0);
-    wg.gain.exponentialRampToValueAtTime(0.055, t0 + 0.7);
-    wg.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.0);
-    wave.connect(wg); wg.connect(master); wave.start(t0); wave.stop(t0 + 2.05);
-    /* نفخة سفينة ناعمة منخفضة مع النغمة الأخيرة */
-    const horn = ctx.createOscillator(), hg2 = ctx.createGain();
-    horn.type = 'triangle'; horn.frequency.value = 82.41;
-    hg2.gain.setValueAtTime(0.0001, t0 + 0.84);
-    hg2.gain.exponentialRampToValueAtTime(0.045, t0 + 1.05);
-    hg2.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.95);
-    horn.connect(hg2); hg2.connect(master); horn.start(t0 + 0.84); horn.stop(t0 + 2.0);
-    WELCOME_NOTES.forEach(n => {
-      const osc = ctx.createOscillator(), g = ctx.createGain();
-      osc.type = 'sine'; osc.frequency.value = n.f;
-      const harm = ctx.createOscillator(), hg = ctx.createGain();
-      harm.type = 'sine'; harm.frequency.value = n.f * 2;
-      const at = t0 + n.at;
-      g.gain.setValueAtTime(0.0001, at);
-      g.gain.exponentialRampToValueAtTime(n.gain, at + 0.06);
-      g.gain.exponentialRampToValueAtTime(0.0001, at + n.dur);
-      hg.gain.setValueAtTime(0.0001, at);
-      hg.gain.exponentialRampToValueAtTime(n.gain * 0.25, at + 0.05);
-      hg.gain.exponentialRampToValueAtTime(0.0001, at + n.dur * 0.7);
-      osc.connect(g); g.connect(master);
-      harm.connect(hg); hg.connect(master);
-      osc.start(at); osc.stop(at + n.dur + 0.05);
-      harm.start(at); harm.stop(at + n.dur + 0.05);
+    let master = ctx.createGain(); master.gain.value = 0.9;
+    if (ctx.createDynamicsCompressor) {
+      const comp = ctx.createDynamicsCompressor();
+      master.connect(comp); comp.connect(ctx.destination);
+    } else master.connect(ctx.destination);
+    introSoundPlan(offsetSec || 0, motifId).forEach(ev => {
+      const t = t0 + ev.delay, remain = ev.remain;
+      if (ev.type === 'sweep' || ev.type === 'wave') {
+        const osc = ctx.createOscillator(); osc.type = 'sine';
+        const fStart = ev.f0 * Math.pow(ev.f1 / ev.f0, ev.progress || 0);
+        osc.frequency.setValueAtTime(fStart, t);
+        osc.frequency.exponentialRampToValueAtTime(ev.f1, t + remain);
+        let out = _envGain(ctx, master, t, remain, ev.gain, ev.type === 'sweep' ? 0.08 : 0.25);
+        if (ev.type === 'sweep' && ctx.createBiquadFilter) {
+          const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 2400;
+          osc.connect(flt); flt.connect(out);
+        } else osc.connect(out);
+        osc.start(t); osc.stop(t + remain + 0.05);
+      } else if (ev.type === 'water') {
+        /* ماء هادئ لطيف: ضجيج عبر lowpass عميق مزدوج (220←320Hz) بمستوى
+           منخفض، انتفاخ بطيء وتموّج تنفّسي — بلا حدّة الترددات العالية */
+        const len = Math.max(1, Math.floor(ctx.sampleRate * Math.min(1, remain + 0.1)));
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+        const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+        const fStart = ev.f0 + (ev.f1 - ev.f0) * (ev.progress || 0);
+        let node = src;
+        for (let k = 0; k < 2; k++) { /* مرشّحان متسلسلان = انحدار أعمق وألطف */
+          const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.Q.value = 0.5;
+          flt.frequency.setValueAtTime(fStart, t);
+          flt.frequency.linearRampToValueAtTime(ev.f1, t + remain);
+          node.connect(flt); node = flt;
+        }
+        /* تموّج تنفّسي: LFO بطيء حول مستوى أساسي — لا يصل للصفر ولا يعكس */
+        const depth = ev.lfoDepth || 0;
+        const breath = ctx.createGain(); breath.gain.value = 1 - depth;
+        node.connect(breath);
+        if (depth > 0) {
+          const lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = ev.lfoHz || 0.9;
+          const lfoGain = ctx.createGain(); lfoGain.gain.value = depth;
+          lfo.connect(lfoGain); lfoGain.connect(breath.gain);
+          lfo.start(t); lfo.stop(t + remain + 0.05);
+        }
+        /* غلاف بطيء: صعود ناعم لذروة منخفضة ثم تلاشٍ طويل */
+        const env = ctx.createGain();
+        const atk = ev.partial ? Math.min(0.12, remain / 3)
+                               : Math.min(ev.attack || 0.35, remain * 0.55);
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.exponentialRampToValueAtTime(Math.max(0.0002, ev.gain), t + atk);
+        env.gain.exponentialRampToValueAtTime(Math.max(0.0002, ev.gain * 0.55), t + remain * 0.78);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + remain);
+        breath.connect(env); env.connect(master);
+        src.start(t); src.stop(t + remain + 0.05);
+      } else if (ev.type === 'horn') {
+        _tone(ctx, master, t, remain, ev.f, ev.gain, 'triangle', 0);
+        _tone(ctx, master, t, remain, ev.f * 1.006, ev.gain * 0.8, 'triangle', 0); /* انحراف خفيف */
+      } else if (ev.type === 'chime') {
+        _tone(ctx, master, t, remain, ev.f, ev.gain, 'sine', 0.25);
+      } else if (ev.type === 'pluck') {
+        _tone(ctx, master, t, remain, ev.f, ev.gain, 'triangle', 0.35);
+      } else if (ev.type === 'beep') {
+        _tone(ctx, master, t, remain, ev.f, ev.gain, 'triangle', 0.15);
+      } else if (ev.type === 'chord') {
+        (ev.freqs || []).forEach(f => _tone(ctx, master, t, remain, f, ev.gain, 'sine', 0.12));
+      }
     });
     return true;
   } catch (e) { logErr('welcomeSound', e); return false; }
 }
-function previewWelcomeSound() { playWelcomeSound(); }
-function welcomeOnFirstInteraction() {
+/* اهتزاز خفيف اختياري عند الصفارة والختام — بعد تفاعل فقط، وبلا تقليل حركة */
+function introVibrate(offsetSec) {
+  try {
+    if (!navigator.vibrate || introReduced()) return;
+    [[1.10, 18], [1.80, 28]].forEach(([at, ms]) => {
+      const wait = (at - (offsetSec || 0)) * 1000;
+      if (wait >= 0) setTimeout(() => { try { navigator.vibrate(ms); } catch (e) {} }, wait);
+    });
+  } catch (e) {}
+}
+/* معاينة: إعادة الانترو البصري + الصوت متزامنين من الصفر */
+function previewWelcomeSound() {
+  _welcomePlayed = true;
+  playWelcomeSound(0);
+  introVibrate(0);
+  try {
+    if (!_introHTML || document.getElementById('introPreview')) return;
+    const d = document.createElement('div');
+    d.id = 'introPreview'; d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'SigmaFlow');
+    d.innerHTML = _introHTML;
+    document.body.appendChild(d);
+    const close = () => { d.classList.add('fade'); setTimeout(() => { if (d.parentNode) d.parentNode.removeChild(d); }, 450); };
+    d.addEventListener('pointerdown', close);
+    setTimeout(close, introReduced() ? INTRO_REDUCED_MS + 100 : INTRO_MS + 100);
+  } catch (e) {}
+}
+function welcomeOnFirstInteraction(e) {
   if (_welcomePlayed) return;
+  /* ضغطة زر «سماع» نفسها تشغّل المعاينة — لا صوت مزدوج */
+  try { if (e && e.target && e.target.closest && e.target.closest('[onclick*="previewWelcomeSound"]')) return; } catch (err) {}
   _welcomePlayed = true;
   if (!welcomeEnabled() || document.hidden) return;
-  playWelcomeSound();
+  const offset = introSoundOffsetSec(); /* قبل أن ينهي تخطي الانترو تزامننا */
+  playWelcomeSound(offset);
+  if (offset > 0) introVibrate(offset);
+}
+/* محاولة فكّ قفل الصوت عند الفتح: التطبيق المثبّت قد يسمح فيبدأ الصوت
+   مع رسم اللوجو نفسه؛ إن بقي معلّقاً تنتظر أول لمسة (بلا وعد كاذب). */
+function tryIntroSoundUnlock() {
+  try {
+    if (_welcomePlayed || !welcomeEnabled() || document.hidden || introReduced() || _introDone) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    _welcomeCtx = _welcomeCtx || new AC();
+    const ctx = _welcomeCtx;
+    const maybePlay = () => {
+      if (_welcomePlayed || ctx.state !== 'running' || _introDone) return;
+      const offset = introSoundOffsetSec();
+      if (!offset && (Date.now() - _introStart) > 300) return; /* فات الانترو */
+      _welcomePlayed = true;
+      playWelcomeSound(offset);
+    };
+    if (ctx.state === 'running') maybePlay();
+    else if (ctx.resume) { const pr = ctx.resume(); if (pr && pr.then) pr.then(maybePlay).catch(() => {}); }
+  } catch (e) {}
 }
 function initWelcomeSound() {
   syncWelcomeToggles();
-  const once = () => welcomeOnFirstInteraction();
-  document.addEventListener('pointerdown', once, { once: true });
+  const once = e => welcomeOnFirstInteraction(e);
+  /* capture: نقرأ إزاحة الانترو قبل أن تنهي ضغطة التخطي الانترو */
+  document.addEventListener('pointerdown', once, { once: true, capture: true });
+  document.addEventListener('touchstart', once, { once: true, passive: true, capture: true });
   document.addEventListener('keydown', once, { once: true });
-  document.addEventListener('touchstart', once, { once: true, passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tryIntroSoundUnlock(); });
+  tryIntroSoundUnlock();
 }
 
 
