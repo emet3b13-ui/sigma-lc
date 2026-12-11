@@ -1367,10 +1367,11 @@
     <div id="p-bankrec" class="panel">
       <div class="card" id="hubCard">
         <h2>🏦 البنوك والحسابات</h2>
-        <div class="muted">ابدأ من هنا: علّم البرنامج صيغة كشف حساب كل بنك برفع مثال واحد، فيتعرف عليها بعد ذلك وحده ويحفظ البنك بشعاره وحساباته في شجرة للوصول السريع لأي كشف. ومن هنا أيضاً تبدأ استيراد ملفات الكشوف مباشرة.</div>
+        <div class="muted">ابدأ من هنا: علّم البرنامج صيغة كشف حساب كل بنك برفع مثال واحد، فيتعرف عليها بعد ذلك وحده ويحفظ البنك بشعاره وحساباته في شجرة للوصول السريع لأي كشف. ومن هنا أيضاً تبدأ استيراد ملفات الكشوف مباشرة. كشوف كل يوم تأتي ZIP فيه Excel وPDF؟ ارفعه بزر «رفع كشوف اليوم» فيُدمج مع القديم: الجديد يُضاف والمعدّل يُحدَّث، وما ليس في الجديد يبقى كما هو بلا حذف. المضغوط المدعوم ZIP فقط — ملفات RAR غير مدعومة.</div>
         <div class="row no-print" style="margin-top:10px">
           <label class="sm ok" style="cursor:pointer;padding:6px 12px;border-radius:6px">🎓 علّم البرنامج صيغة كشف بنك<input type="file" accept=".xlsx,.xls,.csv,.pdf" class="hide" onchange="learnUpload(this)" /></label>
-          <label class="sm sec" style="cursor:pointer;padding:6px 12px;border-radius:6px">📥 ابدأ استيراد ملفات<input type="file" multiple accept=".xlsx,.xls,.csv,.pdf" class="hide" onchange="hubImportFiles(this)" /></label>
+          <label class="sm sec" style="cursor:pointer;padding:6px 12px;border-radius:6px">📥 ابدأ استيراد ملفات<input type="file" multiple accept=".xlsx,.xls,.csv,.pdf,.zip,.rar" class="hide" onchange="hubImportFiles(this)" /></label>
+          <label class="sm ok" style="cursor:pointer;padding:6px 12px;border-radius:6px">📥 رفع كشوف اليوم (ZIP)<input type="file" accept=".zip,.rar" class="hide" onchange="dailyZipUpload(this)" /></label>
           <input id="hubSearch" placeholder="بحث في البنوك والحسابات" oninput="renderHub()" style="min-width:200px" />
         </div>
         <div id="hubMsg" style="margin-top:8px"></div>
@@ -1478,7 +1479,7 @@
           <button class="ghost sm" onclick="printReport('transfers')">🖨️ طباعة / PDF</button>
           <label class="sm ghost" style="cursor:pointer;padding:6px 10px;border-radius:6px">⬆️ استيراد Excel<input id="trImportFile" type="file" accept=".xlsx,.xls,.csv" class="hide" onchange="importTransfersXlsx(event)" /></label>
           <button class="ghost sm" onclick="switchTab('bankrec');setTimeout(()=>{const h=document.getElementById('hubCard');if(h)h.scrollIntoView({behavior:'smooth'})},60)">🏦 البنوك والحسابات</button>
-          <label class="sm sec" id="bulkUploadLbl" style="cursor:pointer;padding:6px 10px;border-radius:6px">📥 رفع جماعي لحركات البنوك<input id="bulkFiles" type="file" multiple accept=".xlsx,.xls,.csv,.pdf" class="hide" onchange="bulkUploadFiles(this)" /></label>
+          <label class="sm sec" id="bulkUploadLbl" style="cursor:pointer;padding:6px 10px;border-radius:6px">📥 رفع جماعي لحركات البنوك<input id="bulkFiles" type="file" multiple accept=".xlsx,.xls,.csv,.pdf,.zip,.rar" class="hide" onchange="bulkUploadFiles(this)" /></label>
         </div>
         <div class="row no-print" style="margin-top:8px">
           <input id="trSearch" placeholder="بحث بالمورد أو البنك أو رقم الاعتماد أو البوليصة" oninput="renderTransfers()" style="min-width:240px" />
@@ -1495,8 +1496,8 @@
         <h2>🏦 نماذج البنك</h2>
         <div class="muted">اختر تحويلاً من القائمة ثم «تعبئة نموذج» من تفاصيله — بيانات الشركة الأساسية (الاسم، التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) تُملأ من الإعدادات، وبيانات التحويل تُملأ تلقائياً، وأنت تدخل الأرقام المتغيرة فقط. المبلغ بالحروف (التفقيط) يُكتب تلقائياً. قبل الطباعة أو الإرسال يراجع النظام النموذج: الخانات الإلزامية، علامات الصح، المبلغ أرقاماً وحروفاً، اكتمال المستندات، وخانات مراجعة خاصة بالبنك من ملاحظاته السابقة. النماذج الحالية عامة — عند رفع نماذج بنكك الفعلية تُبنى قوالب مطابقة لها بالضبط لكل بنك.</div>
         <div class="row no-print" style="margin-top:10px">
-          <label class="sm ok" id="tplUploadLbl" style="cursor:pointer;padding:6px 12px;border-radius:6px">➕ إضافة قالب من ملف Excel أو PDF<input id="tplFiles" type="file" multiple accept=".xlsx,.xls,.pdf" class="hide" onchange="tplUploadFiles(this)" /></label>
-          <span class="muted" style="font-size:12px">يمكن اختيار أكثر من ملف مرة واحدة — كل ملف يصبح مسودة قالب تراجع خاناتها وتحفظها. Excel: تُكتشف الخانات من العناوين والخلايا الفارغة المجاورة. PDF: تُقرأ خانات النموذج إن وُجدت، أو تضع الخانات بنفسك على صورة الصفحة.</span>
+          <label class="sm ok" id="tplUploadLbl" style="cursor:pointer;padding:6px 12px;border-radius:6px">➕ إضافة قالب من ملف Excel أو PDF أو Word<input id="tplFiles" type="file" multiple accept=".xlsx,.xls,.pdf,.docx" class="hide" onchange="tplUploadFiles(this)" /></label>
+          <span class="muted" style="font-size:12px">يمكن اختيار أكثر من ملف مرة واحدة — كل ملف يصبح مسودة قالب تراجع خاناتها وتحفظها، وملفا Word معاً يصبحان صفحتي قالب واحد (مثل نموذج ٤ صفحتين). Excel: تُكتشف الخانات من العناوين والخلايا الفارغة المجاورة. PDF: تُقرأ خانات النموذج إن وُجدت، أو تضع الخانات بنفسك على صورة الصفحة. Word ‏(.docx) لنموذج ممسوح معبأ كمثال: تُؤخذ صورة النموذج ومواضع مربعات النص وتُحذف قيم المثال نهائياً — راجع عنوان كل خانة وربطها فوق الصورة قبل الحفظ.</span>
         </div>
         <div id="trTemplates" style="margin-top:10px"></div>
       </div>
@@ -1550,11 +1551,18 @@
       <div><label>المرحلة</label><select id="trfStage" style="width:100%"></select></div>
       <div><label>الغرض / البضاعة</label><input id="trfPurpose" style="width:100%" /></div>
       <div><label>رقم الاعتماد (اختياري)</label><input id="trfLc" list="trLcList" style="width:100%" /><datalist id="trLcList"></datalist></div>
+      <div><label>مرجع البنك (رقم التحويل عند البنك)</label><input id="trfBankRef" style="width:100%" /></div>
       <div><label>تاريخ الشحن</label><input id="trfShipDate" type="date" style="width:100%" /></div>
       <div><label>الوصول المتوقع ETA</label><input id="trfEta" type="date" style="width:100%" /></div>
       <div><label>رقم البوليصة B/L</label><input id="trfBl" style="width:100%" /></div>
       <div><label>رقم الفاتورة</label><input id="trfInvoice" style="width:100%" /></div>
       <div><label>مرجع الباكنج ليست</label><input id="trfPacking" style="width:100%" /></div>
+      <div><label>الوزن (كجم)</label><input id="trfWeight" type="number" step="0.01" min="0" style="width:100%" /></div>
+      <div><label>عدد الكراتين / الطرود</label><input id="trfCartons" type="number" step="1" min="0" style="width:100%" /></div>
+      <div><label>شرط الشحن (Incoterm)</label><input id="trfIncoterm" list="trIncotermList" placeholder="CIF / FOB / CFR…" style="width:100%" /><datalist id="trIncotermList"><option value="CIF"></option><option value="FOB"></option><option value="CFR"></option><option value="EXW"></option><option value="FCA"></option><option value="CIP"></option><option value="DAP"></option><option value="DDP"></option></datalist></div>
+      <div><label>بنك المستفيد</label><input id="trfBenBank" style="width:100%" /></div>
+      <div><label>IBAN / حساب المستفيد</label><input id="trfBenIban" style="direction:ltr;text-align:left;width:100%" /></div>
+      <div><label>كود SWIFT لبنك المستفيد</label><input id="trfSwift" style="direction:ltr;text-align:left;width:100%" /></div>
       <div><label>تاريخ تقديم نموذج ٤ للبنك</label><input id="trfForm4Sent" type="date" style="width:100%" /></div>
       <div><label>رقم نموذج ٤</label><input id="trfForm4No" style="width:100%" /></div>
       <div><label>تاريخ صدور نموذج ٤</label><input id="trfForm4Issued" type="date" style="width:100%" /></div>
@@ -1625,12 +1633,24 @@
   <div class="box" style="max-width:960px">
     <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('bulkModal')">✕</button>
     <h2 style="margin-top:0">📥 رفع جماعي لحركات البنوك</h2>
-    <div class="muted">راجع كل ملف: البنك مقترح من اسم الملف أو ترويسته ويمكن تعديله، والصفوف المكررة (نفس البنك والمرجع والمبلغ والتاريخ) معلّمة ومستبعدة افتراضياً. قبل تطبيق كل ملف يُحفظ باكب النسخة السابقة وتظهر الفروق كالمعتاد.</div>
+    <div class="muted">راجع كل ملف (يقبل أيضاً ZIP فيه شيتات عدة بنوك — RAR غير مدعوم): البنك مقترح من اسم الملف أو ترويسته ويمكن تعديله. الدمج مع الموجود: الحركة الجديدة تُضاف، والمعدّلة (نفس البنك والمرجع وبيانات مختلفة) تُحدَّث في مكانها، والمكررة بلا تغيير مستبعدة افتراضياً، وما ليس في الملف الجديد يبقى كما هو بلا حذف. قبل تطبيق كل ملف يُحفظ باكب النسخة السابقة وتظهر الفروق كالمعتاد.</div>
     <div id="bulkBody" style="margin-top:10px"></div>
     <div id="bulkSummary" style="margin-top:10px"></div>
     <div class="row" style="margin-top:14px">
       <button class="ok" id="bulkApplyBtn" onclick="bulkApplyAll()">✅ تطبيق الكل</button>
       <button class="ghost" onclick="closeV5Modal('bulkModal')">إغلاق</button>
+    </div>
+  </div>
+</div>
+<!-- v5.19: رفع كشوف اليوم ZIP -->
+<div class="modal" id="dailyZipModal" onclick="if(event.target===this)closeV5Modal('dailyZipModal')">
+  <div class="box" style="max-width:960px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('dailyZipModal')">✕</button>
+    <h2 style="margin-top:0">📥 رفع كشوف اليوم (ZIP)</h2>
+    <div id="dailyZipBody" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="ok" onclick="dailyZipApplyAll()">✅ تطبيق الكل (دمج بلا حذف)</button>
+      <button class="ghost" onclick="closeV5Modal('dailyZipModal')">إغلاق</button>
     </div>
   </div>
 </div>
@@ -1681,13 +1701,13 @@
       <div class="help-sec" id="help-items"><h3>🏷️ دليل الأصناف</h3><ol><li>أضف صنفاً بالكود والاسم والوحدة والتصنيف وحد الطلب، أو عدّل صنفاً موجوداً بزر «تعديل».</li><li>رتّب القائمة من القائمة المنسدلة: الاسم (أ-ي/ي-أ) أو الأحدث/الأقدم أولاً.</li><li>لا يمكن حذف صنف له حركات.</li></ol></div>
       <div class="help-sec" id="help-partners"><h3>🤝 الموردين والمخازن</h3><ol><li>أضف مخزناً أو مورداً بالكود والاسم (والموقع/الدولة/الهاتف)، والحذف للمدير فقط.</li><li>ابحث في القائمتين من خانة البحث أعلى الشاشة. الضغط على صف يعرض تفاصيل المخزن أو المورد.</li></ol></div>
       <div class="help-sec" id="help-customers"><h3>👥 العملاء</h3><ol><li>رصيد كل عميل = الرصيد الافتتاحي + الفواتير − التحصيلات. «مدين» مستحق لنا عنده و«دائن» له رصيد عندنا، والمتأخر هو الجزء غير المسدد من فواتير فات استحقاقها بعد توزيع التحصيلات على الأقدم أولاً.</li><li>اضغط على أي عميل لفتح كشف حسابه (فواتير وتحصيلات بالترتيب مع الرصيد الجاري) وطباعته أو تصديره.</li><li>«➕ عميل جديد» للإضافة، ومن كشف الحساب: «➕ فاتورة» و«💵 تحصيل». التعديل للمشرف والمحاسب ومحاسب العملاء، وحذف العميل للمشرف فقط ولا يتم إن له فواتير أو تحصيلات.</li><li>الاستيراد من Excel أسفل الشاشة: شيت العملاء (بالأرصدة الافتتاحية) ثم شيت الفواتير — قبل التطبيق يُحفظ باكب في الأرشيف وتظهر الفروق.</li><li><b>الحسابات الخاصة:</b> دفعات مقدمة وتأمينات نقدية وحساب وهمي داخل رصيد العملاء — تُنشأ من «إنشاء الحسابات الخاصة» (المشرف) أو من نموذج العميل، وكل حساب يُرفع في شيت لوحده باختيار «وجهة الشيت» قبل الرفع. تظهر في مجموعة منفصلة معلّمة بشارة، ولا تدخل إجماليات العملاء إلا بتفعيل «إظهار الحسابات الخاصة»، والحساب الوهمي معلّم ⚠️ دائماً في كل تقرير وكشف وتصدير.</li><li><b>شيتات الفترات:</b> ارفع شيت فترة (أول الفترة/مدين/دائن/آخر الفترة) ثم «مقارنة فترات» بين فترتين (التغير قيمة ونسبة، أكبر زيادات ونقص، عملاء جدد واتصفّوا) أو «تحليل تفصيلي» (أعمار الديون، التركّز، نسبة التحصيل، الراكد) — للفترة أو للأرصدة الحية.</li></ol></div>
-      <div class="help-sec" id="help-transfers"><h3>💸 التحويلات الخارجية</h3><ol><li>شاشة واحدة لمتابعة التحويل الخارجي للمورد: تحويل جديد ← بانتظار الشحن ← الشحنة في الطريق ← تجهيز نموذج ٤ ← عند البنك ← نموذج ٤ صدر ← عند المستخلص ← مدفوعة الدفع الإلكتروني ← تم الإفراج. بدّل بين «خط المراحل» و«قائمة»، وفلتر بالمرحلة والبنك والمورد أو المتعثرة فقط.</li><li>اضغط أي تحويل لفتح تفاصيله: تقدّم/رجوع مرحلة بتأكيد (يُسجَّل في سجل المتابعة بالتاريخ واسمك)، قائمة مستندات (طلب التحويل، الفاتورة، الباكنج ليست، البوليصة، نموذج ٤، إيصال الدفع الإلكتروني) تعليماً أو إرفاقاً، وسجل متابعة لاتصالاتك وردود البنك. الانتقال إلى «عند البنك» بلا باكنج ليست وفاتورة وبوليصة ينبّهك ويمكن التجاوز بتأكيد.</li><li>المتعثر يُعلَّم تلقائياً: عند البنك أكثر من 5 أيام، بانتظار الشحن أكثر من 14 يوماً، فات موعد الوصول المتوقع، أو مدفوعة دفع إلكتروني لم تظهر في كشف الحساب — وعلّم ظهورها من تفاصيل التحويل بعد مراجعة الكشف.</li><li><b>نماذج البنك:</b> من تفاصيل التحويل «تعبئة» نموذج ٤ أو طلب تحويل — بيانات الشركة من الإعدادات وبيانات التحويل تُملأ تلقائياً والمبلغ بالحروف يُكتب وحده، وأنت تدخل الأرقام المتغيرة فقط. «مراجعة قبل الإرسال» تفحص الخانات الإلزامية وعلامات الصح والمبلغ أرقاماً وحروفاً والمستندات وخانات مراجعة البنك؛ الطباعة/PDF والإرسال بعد إصلاح الملاحظات أو تأكيد التجاوز. النماذج الحالية عامة حتى تُبنى قوالب مطابقة لنماذج بنكك.</li><li><b>أرشيف ملاحظات البنوك:</b> أي رد من البنك احفظه من سجل المتابعة بزر «حفظ كملاحظة بنك» — تظهر الملاحظة كخانة مراجعة إلزامية في كل نموذج تالٍ لنفس البنك حتى لا يتكرر الرفض.</li><li><b>قوالب من ملفاتك:</b> «إضافة قالب من ملف Excel أو PDF» — اختر ملفاً أو أكثر؛ Excel تُكتشف خاناته من العناوين والخلايا الفارغة المجاورة وتراجعها قبل الحفظ، وPDF تُقرأ خاناته الجاهزة إن وُجدت أو تضع الخانات بنفسك بالنقر على صورة الصفحة وسحبها. التعبئة بعدها كالمعتاد مع المراجعة وملاحظات البنك، وقالب Excel يُنزَّل معبأً في خلاياه، وقالب PDF يُطبع بقيم فوق صورة النموذج (جرّب طباعة تجريبية لضبط المواضع). ملف PDF الممسوح ضوئياً بلا نص لا يُقرأ.</li><li><b>رفع جماعي لحركات البنوك:</b> اختر شيتات Excel/CSV/PDF لعدة بنوك مرة واحدة — يُقترح البنك لكل ملف، تراجع الصفوف وتصحح ربط الأعمدة إن لزم، المكرر معلّم ومستبعد، وكل ملف يمر بالباكب والفروق قبل التطبيق ثم يظهر تقرير بعدد ما أُضيف وتُخطي.</li><li><b>صوت الترحيب:</b> بصمة SigmaFlow الصوتية تُسمع مرة واحدة مع أول لمسة بعد فتح التطبيق (المتصفح يمنع الصوت قبل التفاعل) — تشغيلها وكتمها وسماعها من الملف الشخصي أو إعدادات الأدمن.</li><li>الكتابة للمشرف والمحاسب ومسؤولة اللوجستيكس، والحذف للمشرف فقط، والشاشة مخفية عن المشاهد ومحاسب العملاء ومحاسبي المورّدين الخارجيين. الاستيراد من Excel يمر بالباكب والفروق والأرشيف كالمعتاد.</li></ol></div>
+      <div class="help-sec" id="help-transfers"><h3>💸 التحويلات الخارجية</h3><ol><li>شاشة واحدة لمتابعة التحويل الخارجي للمورد: تحويل جديد ← بانتظار الشحن ← الشحنة في الطريق ← تجهيز نموذج ٤ ← عند البنك ← نموذج ٤ صدر ← عند المستخلص ← مدفوعة الدفع الإلكتروني ← تم الإفراج. بدّل بين «خط المراحل» و«قائمة»، وفلتر بالمرحلة والبنك والمورد أو المتعثرة فقط.</li><li>اضغط أي تحويل لفتح تفاصيله: تقدّم/رجوع مرحلة بتأكيد (يُسجَّل في سجل المتابعة بالتاريخ واسمك)، قائمة مستندات (طلب التحويل، الفاتورة، الباكنج ليست، البوليصة، نموذج ٤، إيصال الدفع الإلكتروني) تعليماً أو إرفاقاً، وسجل متابعة لاتصالاتك وردود البنك. الانتقال إلى «عند البنك» بلا باكنج ليست وفاتورة وبوليصة ينبّهك ويمكن التجاوز بتأكيد.</li><li>المتعثر يُعلَّم تلقائياً: عند البنك أكثر من 5 أيام، بانتظار الشحن أكثر من 14 يوماً، فات موعد الوصول المتوقع، أو مدفوعة دفع إلكتروني لم تظهر في كشف الحساب — وعلّم ظهورها من تفاصيل التحويل بعد مراجعة الكشف.</li><li><b>نماذج البنك:</b> من تفاصيل التحويل «تعبئة» نموذج ٤ أو طلب تحويل — بيانات الشركة من الإعدادات وبيانات التحويل تُملأ تلقائياً والمبلغ بالحروف يُكتب وحده، وأنت تدخل الأرقام المتغيرة فقط. «مراجعة قبل الإرسال» تفحص الخانات الإلزامية وعلامات الصح والمبلغ أرقاماً وحروفاً والمستندات وخانات مراجعة البنك؛ الطباعة/PDF والإرسال بعد إصلاح الملاحظات أو تأكيد التجاوز. النماذج الحالية عامة حتى تُبنى قوالب مطابقة لنماذج بنكك.</li><li><b>أرشيف ملاحظات البنوك:</b> أي رد من البنك احفظه من سجل المتابعة بزر «حفظ كملاحظة بنك» — تظهر الملاحظة كخانة مراجعة إلزامية في كل نموذج تالٍ لنفس البنك حتى لا يتكرر الرفض.</li><li><b>قوالب من ملفاتك:</b> «إضافة قالب من ملف Excel أو PDF» — اختر ملفاً أو أكثر؛ Excel تُكتشف خاناته من العناوين والخلايا الفارغة المجاورة وتراجعها قبل الحفظ، وPDF تُقرأ خاناته الجاهزة إن وُجدت أو تضع الخانات بنفسك بالنقر على صورة الصفحة وسحبها. التعبئة بعدها كالمعتاد مع المراجعة وملاحظات البنك، وقالب Excel يُنزَّل معبأً في خلاياه، وقالب PDF يُطبع بقيم فوق صورة النموذج (جرّب طباعة تجريبية لضبط المواضع). ملف PDF الممسوح ضوئياً بلا نص لا يُقرأ. وملف Word ‏(.docx) لنموذج ممسوح معبأ كمثال (ملفان = صفحتا قالب واحد): تُؤخذ صورة النموذج ومواضع مربعات النص وتُحذف قيم المثال نهائياً ولا يُرفع ملف Word الأصلي — راجع عنوان كل خانة وربطها فوق الصورة واسحبها للضبط، ثم جرّب طباعة تجريبية وقارنها بالأصل قبل الإرسال للبنك.</li><li><b>رفع جماعي لحركات البنوك:</b> اختر شيتات Excel/CSV/PDF لعدة بنوك مرة واحدة أو ZIP فيه الشيتات (RAR غير مدعوم) — يُقترح البنك لكل ملف، تراجع الصفوف وتصحح ربط الأعمدة إن لزم، والدمج مع الموجود: الجديد يُضاف والمعدّل يُحدَّث في مكانه والمكررة بلا تغيير مستبعدة، وما ليس في الجديد يبقى كما هو بلا حذف. كل ملف يمر بالباكب والفروق قبل التطبيق ثم يظهر تقرير.</li><li><b>صوت الترحيب:</b> بصمة SigmaFlow الصوتية تُسمع مرة واحدة مع أول لمسة بعد فتح التطبيق (المتصفح يمنع الصوت قبل التفاعل) — تشغيلها وكتمها وسماعها من الملف الشخصي أو إعدادات الأدمن.</li><li>الكتابة للمشرف والمحاسب ومسؤولة اللوجستيكس، والحذف للمشرف فقط، والشاشة مخفية عن المشاهد ومحاسب العملاء ومحاسبي المورّدين الخارجيين. الاستيراد من Excel يمر بالباكب والفروق والأرشيف كالمعتاد.</li></ol></div>
       <div class="help-sec" id="help-import"><h3>⬆️ استيراد Excel</h3><ol><li>حمّل القالب المناسب ثم املأه وارفعه — الصف الذي كوده موجود يُحدَّث والجديد يُضاف.</li><li>كشف الأرصدة: اكتب اسم المخزن وفترة الكشف، وعلّم «تضمين الرصيد الافتتاحي» عند أول رفع فقط.</li><li>الحركات التفصيلية لها قالب وملف خاص.</li></ol></div>
       <div class="help-sec" id="help-audit"><h3>🕘 سجل التعديلات</h3><ol><li>يعرض آخر 200 حركة: من عدّل، ومتى، وماذا تغيّر — من كل الجداول.</li><li>اضغط «تحديث» لإعادة تحميل السجل.</li></ol></div>
       <div class="help-sec" id="help-control"><h3>🛡️ لوحة الأدمن (المشرف فقط)</h3><ol><li>لوحة واحدة بخمسة أقسام: 👥 المستخدمون، 🔐 صلاحيات الشاشات، 🖼️ صور الإعلانات، 🔔 إرسال إشعار، ⚙️ الإعدادات — تنقّل بينها من الأزرار أعلى اللوحة.</li><li><b>المستخدمون:</b> أضف مستخدماً بالبريد وكلمة مرور أولية ودور — يُنشأ الحساب مباشرة. غيّر دور أي مستخدم من القائمة المنسدلة، وفعّل/عطّل حسابه بزر «تفعيل/تعطيل» (التعطيل يمنع الدخول فوراً)، وغيّر صورته بزر «📷 صورة». الأعضاء المسجلون ذاتياً يظهرون بانتظار الموافقة حتى تفعّلهم من هنا.</li><li><b>صلاحيات الشاشات:</b> مصفوفة «شاشات كل دور» — علّم/ألغِ العرض والكتابة والحذف والتصدير لكل دور في كل شاشة، وتُطبَّق فوراً. الأدوار العشرة: مشرف (كل شيء)، محاسب (كتابة بلا حذف وبلا لوحة أدمن)، مدير حسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب عملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط — هندسي/صناعي؛ المورد غير المصنّف يظهر للجميع حتى تُصنَّف البيانات)، مشاهد (عرض فقط).</li><li><b>صور الإعلانات:</b> ارفع صوراً تظهر في شريحة لوحة المراقبة بدل الصور الافتراضية (بترتيب الرفع، حتى 5 ميجا للصورة)، واحذف أي صورة بزر «حذف». إن لم توجد صور مرفوعة تظهر الافتراضية.</li><li><b>إرسال إشعار:</b> أرسل إشعاراً داخلياً لكل المستخدمين أو لدور معين أو لمستخدم معين — يصل إلى جرس الإشعارات داخل التطبيق، وتظهر قائمة بآخر ما أرسلته وعدد من قرأه.</li><li><b>الإعدادات:</b> اسم الشركة وبياناتها (التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) والشعار؛ عتبات التنبيهات المئوية (الشحن المرتفع، الشركة الأغلى، تركّز المورد، الرسوم المرتفعة، نسبة التحميل الحمراء) تُحفظ على المتصفح وتُطبَّق فوراً؛ وأخبار الشحن التي تظهر في الشريط المتحرك.</li></ol></div>
       <div class="help-sec" id="help-analysis"><h3>💡 تحليل وتوصيات</h3><ol><li>قواعد من بياناتك: أصناف راكدة وتحت حد الطلب ومخزون زائد.</li><li>كل توصية فيها الأولوية والرقم الذي يثبتها والتوفير التقديري وزر يفتح الشاشة ذات الصلة.</li><li>فلتر بالنوع والأولوية، واضغط «تحديث التحليل» بعد أي تعديل في البيانات.</li></ol></div>
       <div class="help-sec" id="help-finstmt"><h3>📈 تحليل القوائم المالية</h3><ol><li>ارفع قائمة الدخل أو الميزانية Excel أو PDF — يُكتشف نوعها تلقائياً وتُطابق بنودها مع بنود معيارية.</li><li>راجع الصفوف غير المطابقة وصحّح ربطها يدوياً من القائمة المنسدلة لكل صف.</li><li>النسب والرأي والتوصيات تُحسب فقط من البنود المتوفرة، وإلا تظهر «لا توجد بيانات كافية».</li><li>من «فحص حساب معين» اختر أي بند لعرض تحليله المركّز. البيانات تُحفظ في الجلسة فقط.</li></ol></div>
-      <div class="help-sec" id="help-bankrec"><h3>🏦 التسوية البنكية</h3><ol><li>ارفع كشف البنك وحركات دفتر الأستاذ (Excel أو CSV)، أو الصق سطوراً بصيغة: التاريخ | المرجع | البيان | المبلغ | وارد/صادر — أو أدخل سطراً يدوياً. كما يقبل كشف البنك ملف PDF: ملخص أرصدة (CAE Banki Business) يملأ رصيد الكشف بعد المعاينة، أو كشف حركات تفصيلي يُضاف للحركات بعد المعاينة — المعالجة داخل المتصفح فقط ولا يغادر الملف جهازك. إن كان الملف يستخدم عمودي «مدين/دائن» يُقرأان تلقائياً (في كشف البنك: مدين = صادر، دائن = وارد؛ وفي الدفتر: مدين = وارد، دائن = صادر).</li><li>اضغط «تشغيل المطابقة»: تامة = نفس المبلغ والاتجاه والمرجع والتاريخ ضمن فترة السماح؛ قوية = نفس المبلغ والاتجاه والتاريخ ضمن فترة السماح بلا مرجع مطابق؛ محتملة = نفس المبلغ بتاريخ خارج فترة السماح، أو نفس المرجع بمبلغ مختلف — وتُعتمد أو تُرفض بقرارك.</li><li>الحركات غير المطابقة تُصنَّف تلقائياً: إيداع بالطريق (في الدفتر فقط — وارد)، شيك قائم (في الدفتر فقط — صادر)، عمولة/فائدة غير مسجلة (في البنك فقط)، حركة مكررة، وفرق مبلغ أو تاريخ.</li><li>كشف التسوية: رصيد البنك + إيداعات بالطريق − شيكات قائمة = الرصيد المعدل؛ ويقابله رصيد الدفاتر بعد إضافة الفوائد وخصم العمولات وتصحيح فروق المبالغ — والفرق النهائي يجب أن يكون صفراً. البيانات تُحفظ في الجلسة فقط.</li><li><b>🏦 البنوك والحسابات (أعلى الشاشة):</b> «علّم البرنامج صيغة كشف بنك» وارفع مثال كشف — يكتشف البنك والحساب والأعمدة وصيغة التاريخ واتفاقية الإشارة، تراجع وتصحح وتحفظ فيقول «تمام، اتعلمت صيغة كشف حساب بنكك»، ويمكن رفع شعار البنك (بلا شعار تظهر حروفه الأولى). البنوك وحساباتها في شجرة: اضغط حساباً لعرض آخر كشف، أو استيراد كشف جديد بصيغته المتعلمة بلا أسئلة، أو فتحه في التسوية. «ابدأ استيراد ملفات» يستورد كشوف عدة بنوك مرة واحدة ويتعرف على صيغها المتعلمة، والملف المجهول يعرض تعليم صيغته بدل أن يفشل. الكشوف المستوردة تُحفظ بحركاتها (المكرر يُتخطى) وتمر بالباكب والفروق والأرشيف.</li><li>صدّر كشف التسوية إلى Excel أو اطبعه — الطباعة تشمل التبويب المفتوح فقط.</li></ol></div>
+      <div class="help-sec" id="help-bankrec"><h3>🏦 التسوية البنكية</h3><ol><li>ارفع كشف البنك وحركات دفتر الأستاذ (Excel أو CSV)، أو الصق سطوراً بصيغة: التاريخ | المرجع | البيان | المبلغ | وارد/صادر — أو أدخل سطراً يدوياً. كما يقبل كشف البنك ملف PDF: ملخص أرصدة (CAE Banki Business) يملأ رصيد الكشف بعد المعاينة، أو كشف حركات تفصيلي يُضاف للحركات بعد المعاينة — المعالجة داخل المتصفح فقط ولا يغادر الملف جهازك. إن كان الملف يستخدم عمودي «مدين/دائن» يُقرأان تلقائياً (في كشف البنك: مدين = صادر، دائن = وارد؛ وفي الدفتر: مدين = وارد، دائن = صادر).</li><li>اضغط «تشغيل المطابقة»: تامة = نفس المبلغ والاتجاه والمرجع والتاريخ ضمن فترة السماح؛ قوية = نفس المبلغ والاتجاه والتاريخ ضمن فترة السماح بلا مرجع مطابق؛ محتملة = نفس المبلغ بتاريخ خارج فترة السماح، أو نفس المرجع بمبلغ مختلف — وتُعتمد أو تُرفض بقرارك.</li><li>الحركات غير المطابقة تُصنَّف تلقائياً: إيداع بالطريق (في الدفتر فقط — وارد)، شيك قائم (في الدفتر فقط — صادر)، عمولة/فائدة غير مسجلة (في البنك فقط)، حركة مكررة، وفرق مبلغ أو تاريخ.</li><li>كشف التسوية: رصيد البنك + إيداعات بالطريق − شيكات قائمة = الرصيد المعدل؛ ويقابله رصيد الدفاتر بعد إضافة الفوائد وخصم العمولات وتصحيح فروق المبالغ — والفرق النهائي يجب أن يكون صفراً. البيانات تُحفظ في الجلسة فقط.</li><li><b>🏦 البنوك والحسابات (أعلى الشاشة):</b> «علّم البرنامج صيغة كشف بنك» وارفع مثال كشف — يكتشف البنك والحساب والأعمدة وصيغة التاريخ واتفاقية الإشارة، تراجع وتصحح وتحفظ فيقول «تمام، اتعلمت صيغة كشف حساب بنكك»، ويمكن رفع شعار البنك (بلا شعار تظهر حروفه الأولى). البنوك وحساباتها في شجرة: اضغط حساباً لعرض آخر كشف، أو استيراد كشف جديد بصيغته المتعلمة بلا أسئلة، أو فتحه في التسوية. «ابدأ استيراد ملفات» يستورد كشوف عدة بنوك مرة واحدة ويتعرف على صيغها المتعلمة، والملف المجهول يعرض تعليم صيغته بدل أن يفشل. <b>كشوف اليوم:</b> زر «رفع كشوف اليوم (ZIP)» يفك ملف اليوم المضغوط (Excel وPDF داخله — RAR غير مدعوم) ويعاين كل ملف بنتيجته قبل التطبيق. الكشوف تُدمج مع القديم دائماً: الحركة الجديدة تُضاف، والمعدّلة تُحدَّث في مكانها، والمكررة تُتخطى، والقديمة غير الموجودة في الجديد تبقى كما هي بلا حذف — وكل ملف يمر بالباكب والفروق والأرشيف.</li><li>صدّر كشف التسوية إلى Excel أو اطبعه — الطباعة تشمل التبويب المفتوح فقط.</li></ol></div>
       <div class="help-sec" id="help-archive"><h3>🗄️ أرشيف النسخ الاحتياطية</h3><ol><li>عند رفع أي شيت جديد (اعتمادات، تسوية بنكية، قوائم مالية، دولار جمركي، مخازن/أصناف/موردين، أرصدة، حركات) يُحفظ باكب النسخة السابقة تلقائياً قبل التطبيق، وتظهر نافذة بالفروق بين النسختين (جديد/معدّل/غير موجود/بدون تغيير) — اختر «تطبيق الاستيراد» أو «إلغاء».</li><li>الباكب ملف Excel منظم جاهز على الطباعة، محفوظ في الأرشيف مقسماً حسب القسم. كل دور يرى باكب أقسامه فقط، والمشرف يرى الكل، ومن رفع الشيت يرى باكبه دائماً.</li><li>من الأرشيف: «تنزيل» لأي نسخة، «طباعة» لطباعتها مباشرة، والحذف للمشرف فقط.</li><li>إن تعذّر حفظ الباكب في الأرشيف (غير مفعّل بعد مثلاً) ينزل ملف الباكب على جهازك تلقائياً بدلاً من ذلك حتى لا يضيع.</li></ol></div>
       <div class="help-sec" id="help-print"><h3>🖨️ الطباعة / PDF</h3><ol><li>زر «🖨️ طباعة / PDF» في لوحة المراقبة ومتابعة الاعتمادات والأرصدة والتحليل والقوائم المالية والتسوية البنكية.</li><li>المطبوع يحمل شعار سيجما واسم الشركة وبياناتها وتاريخ الطباعة والفلاتر النشطة.</li><li>من نافذة الطباعة اختر «حفظ كـ PDF» لحفظ نسخة.</li></ol></div>
       <div class="help-sec" id="help-notif"><h3>🔔 الإشعارات والمحادثات</h3><ol><li>الجرس أعلى الصفحة يعرض الإشعارات الداخلية بين المستخدمين (من المشرف أو من زميل، ورسائل المحادثات الجديدة) إضافة إلى تنبيهات التعديلات والأعضاء الجدد ونقص المخزون. النقطة الحمراء بعدد غير المقروء، وفتح الجرس يعلّم الإشعارات الداخلية كمقروءة.</li><li>من الجرس نفسه: «✉️ إرسال إشعار لزميل» يرسل إشعاراً داخلياً لأي زميل (والمشرف يقدر يرسل لكل المستخدمين).</li><li>زر 💬 العائم يفتح الرسائل: اختر مستخدماً واكتب رسالة أو أرسل صورة أو ملفاً، أو اضغط «🎤 صوت» لتسجيل رسالة صوتية (حتى 3 دقائق) — اسمعها قبل الإرسال ثم «إرسال الصوت» أو «إلغاء».</li><li>يمكنك سحب زر 💬 لأي مكان في الشاشة (يُحفظ مكانه بعد التحديث) وتصغيره بزر «−» حتى لا يغطي شيئاً، والضغط على النقطة الصغيرة يعيده.</li><li>اضغط على اسمك/صورتك في الهيدر لفتح «الملف الشخصي»: تغيير صورتك وكلمة المرور.</li></ol></div>
@@ -4228,6 +4248,7 @@ const CUST_IMPORT_FIELDS = {
   opening_balance: ['الرصيد الافتتاحي', 'رصيد افتتاحي', 'الرصيد', 'opening balance', 'opening_balance', 'balance'],
   credit_limit: ['حد الائتمان', 'حد الائتماني', 'credit limit', 'credit_limit'],
   kind: ['نوع الحساب', 'النوع', 'kind', 'account kind', 'type'],
+  bank_ref: ['مرجع البنك', 'رقم التحويل', 'المرجع', 'bank_ref', 'reference'],
   notes: ['ملاحظات', 'notes']
 };
 const CUST_INV_FIELDS = {
@@ -7133,11 +7154,12 @@ function bkRenderDiffModal(opts, groups, info) {
     const missingLbl = g.missingLabel || 'غير موجود في الشيت الجديد — لن يُحذف';
     h += '<h3 style="margin:14px 0 6px;font-size:15px">' + (cfg.icon || '') + ' ' + esc(g.title || cfg.label || g.section) + '</h3>';
     if (g.note) h += '<div class="muted">' + esc(g.note) + '</div>';
+    if (g.mode === 'merge') h += '<div class="msg" style="background:#eff6ff">🔀 دمج وتحديث: الجديد يُضاف والمعدّل يُحدَّث في مكانه — <b>البيانات القديمة غير الموجودة في الملف الجديد تبقى كما هي، لا يُحذف شيء</b>.</div>';
     h += '<div class="row" style="margin:8px 0">'
       + '<span class="badge" style="background:#16a34a">جديد: ' + fmt(d.added.length, 0) + '</span>'
       + '<span class="badge" style="background:#d97706">معدّل: ' + fmt(d.changed.length, 0) + '</span>'
       + '<span class="badge" style="background:#dc2626">' + esc(missingLbl.split('—')[0].trim()) + ': ' + fmt(d.missing.length, 0) + '</span>'
-      + '<span class="badge" style="background:#64748b">بدون تغيير: ' + fmt(d.unchanged, 0) + '</span></div>';
+      + '<span class="badge" style="background:#64748b">' + (g.mode === 'merge' ? 'مكررة بدون تغيير' : 'بدون تغيير') + ': ' + fmt(d.unchanged, 0) + '</span></div>';
     let budget = 100;
     const take = (arr) => { const s = arr.slice(0, Math.max(0, budget)); budget -= s.length; return s; };
     const labelOf = (r) => g.labelFn ? g.labelFn(r) : '';
@@ -8353,7 +8375,7 @@ function renderTransferDetail() {
     '<div class="tr-step' + (i === idx ? ' on' : i < idx ? ' done' : '') + '"><span>' + s[2] + '</span>' + s[1] + '</div>').join('<div class="tr-step-sep">←</div>') + '</div>';
   const info = [
     ['المورد', t.supplier_name], ['البنك', t.bank_name], ['المبلغ', fmt(t.amount) + ' ' + (t.currency || '')],
-    ['تاريخ التحويل', t.transfer_date], ['الغرض / البضاعة', t.purpose], ['الاعتماد', t.lc_number],
+    ['تاريخ التحويل', t.transfer_date], ['مرجع البنك', t.bank_ref], ['الغرض / البضاعة', t.purpose], ['الاعتماد', t.lc_number],
     ['تاريخ الشحن', t.shipping_date], ['الوصول المتوقع', t.eta], ['البوليصة', t.bl_no], ['الفاتورة', t.invoice_no],
     ['الباكنج ليست', t.packing_ref], ['تقديم نموذج ٤', t.form4_submitted_date], ['رقم نموذج ٤', t.form4_no],
     ['صدور نموذج ٤', t.form4_issued_date], ['المستخلص', t.broker_name], ['الإرسال للمستخلص', t.sent_to_broker_date],
@@ -8527,9 +8549,12 @@ function openTransferForm(id) {
   set('trfId', t ? t.id : ''); set('trfSupplier', t && t.supplier_name); set('trfBank', t && t.bank_name);
   set('trfAmount', t ? t.amount : ''); set('trfCurrency', t ? (t.currency || 'USD') : 'USD');
   set('trfDate', t ? t.transfer_date : today()); set('trfStage', t ? t.stage : 'new');
-  set('trfPurpose', t && t.purpose); set('trfLc', t && t.lc_number);
+  set('trfPurpose', t && t.purpose); set('trfLc', t && t.lc_number); set('trfBankRef', t && t.bank_ref);
   set('trfShipDate', t && t.shipping_date); set('trfEta', t && t.eta); set('trfBl', t && t.bl_no);
   set('trfInvoice', t && t.invoice_no); set('trfPacking', t && t.packing_ref);
+  set('trfWeight', t && t.weight_kg != null ? t.weight_kg : ''); set('trfCartons', t && t.cartons_count != null ? t.cartons_count : '');
+  set('trfIncoterm', t && t.incoterm); set('trfBenBank', t && t.beneficiary_bank);
+  set('trfBenIban', t && t.beneficiary_iban); set('trfSwift', t && t.beneficiary_swift);
   set('trfForm4Sent', t && t.form4_submitted_date); set('trfForm4No', t && t.form4_no); set('trfForm4Issued', t && t.form4_issued_date);
   set('trfBroker', t && t.broker_name); set('trfBrokerDate', t && t.sent_to_broker_date);
   set('trfEpayAmount', t && t.epay_amount ? t.epay_amount : ''); set('trfEpayDate', t && t.epay_date); set('trfEpayRef', t && t.epay_ref);
@@ -8544,8 +8569,12 @@ async function saveTransfer() {
   const rec = {
     supplier_name: v('trfSupplier'), bank_name: v('trfBank'), amount: num($('trfAmount').value),
     currency: $('trfCurrency').value || 'USD', transfer_date: dv('trfDate'), stage: $('trfStage').value || 'new',
-    purpose: dv('trfPurpose'), lc_number: dv('trfLc'), shipping_date: dv('trfShipDate'), eta: dv('trfEta'),
+    purpose: dv('trfPurpose'), lc_number: dv('trfLc'), bank_ref: dv('trfBankRef'), shipping_date: dv('trfShipDate'), eta: dv('trfEta'),
     bl_no: dv('trfBl'), invoice_no: dv('trfInvoice'), packing_ref: dv('trfPacking'),
+    weight_kg: $('trfWeight').value === '' ? null : num($('trfWeight').value),
+    cartons_count: $('trfCartons').value === '' ? null : num($('trfCartons').value),
+    incoterm: dv('trfIncoterm'), beneficiary_bank: dv('trfBenBank'),
+    beneficiary_iban: dv('trfBenIban'), beneficiary_swift: dv('trfSwift'),
     form4_submitted_date: dv('trfForm4Sent'), form4_no: dv('trfForm4No'), form4_issued_date: dv('trfForm4Issued'),
     broker_name: dv('trfBroker'), sent_to_broker_date: dv('trfBrokerDate'),
     epay_amount: $('trfEpayAmount').value === '' ? null : num($('trfEpayAmount').value),
@@ -8565,9 +8594,17 @@ async function saveTransfer() {
     closeV5Modal('transferModal'); toast('حُفظ التحويل (تجريبي — لا يُحفظ)'); renderTransfers(); return;
   }
   if (!state.transfersReady) { toast('قسم التحويلات غير مفعّل بعد على قاعدة البيانات — يُفعَّل مع ملف ترحيل v5.17.'); return; }
-  const res = existing
+  let res = existing
     ? await db.from('foreign_transfers').update(rec).eq('id', id).eq('org_id', state.org).select('*').single()
     : await db.from('foreign_transfers').insert({ org_id: state.org, created_by: state.myId || null, ...rec }).select('*').single();
+  if (res.error && /bank_ref|weight_kg|cartons_count|incoterm|beneficiary_bank|beneficiary_iban|beneficiary_swift/.test(res.error.message || '')) {
+    /* قبل ترحيل v5.19: تُحذف الأعمدة الجديدة من الحفظ ويُحفظ مرجع البنك في الملاحظات حتى لا يضيع */
+    const { bank_ref, weight_kg, cartons_count, incoterm, beneficiary_bank, beneficiary_iban, beneficiary_swift, ...rest } = rec;
+    const rec2 = { ...rest, notes: ((rest.notes || '') + (bank_ref ? ' — مرجع ' + bank_ref : '')).trim() || null };
+    res = existing
+      ? await db.from('foreign_transfers').update(rec2).eq('id', id).eq('org_id', state.org).select('*').single()
+      : await db.from('foreign_transfers').insert({ org_id: state.org, created_by: state.myId || null, ...rec2 }).select('*').single();
+  }
   if (res.error) { logErr('saveTransfer', res.error); toast('تعذّر حفظ التحويل — حاول مجدداً.'); return; }
   if (existing) Object.assign(existing, res.data); else state.transfers.unshift(res.data);
   state.trDetailId = res.data.id;
@@ -8674,7 +8711,10 @@ function trBindValue(bind, t) {
     'transfer.purpose': t ? t.purpose : '', 'transfer.lc': t ? t.lc_number : '',
     'transfer.bl': t ? t.bl_no : '', 'transfer.invoice': t ? t.invoice_no : '',
     'transfer.packing': t ? t.packing_ref : '', 'transfer.eta': t ? t.eta : '',
-    'transfer.shipping_date': t ? t.shipping_date : ''
+    'transfer.shipping_date': t ? t.shipping_date : '',
+    'transfer.weight': t ? t.weight_kg : '', 'transfer.cartons': t ? t.cartons_count : '',
+    'transfer.incoterm': t ? t.incoterm : '', 'transfer.beneficiary_bank': t ? t.beneficiary_bank : '',
+    'transfer.beneficiary_iban': t ? t.beneficiary_iban : '', 'transfer.swift': t ? t.beneficiary_swift : ''
   };
   return bind in map ? (map[bind] ?? '') : '';
 }
@@ -8709,6 +8749,8 @@ function openBankForm(templateId, transferId) {
     ? '📗 قالب Excel من ملف البنك: «تنزيل Excel معبأ» يكتب القيم في خلايا النموذج الأصلي — مكتبة Excel المجانية قد لا تحفظ كل تنسيقات الأصل، فراجع الملف قبل إرساله. الطباعة بتخطيط جدول.'
     : _kind === 'pdf'
     ? '📕 قالب PDF من ملف البنك: الطباعة تضع القيم فوق صورة النموذج بمواضعها — جرّب طباعة تجريبية لضبط المواضع قبل الإرسال للبنك.'
+    : _kind === 'image'
+    ? '📘 قالب Word/صورة من نموذج البنك: الطباعة تضع القيم فوق صورة النموذج بمواضعها — جرّب طباعة تجريبية وقارنها بالنموذج الأصلي لضبط المواضع قبل الإرسال للبنك، فدقة المحاذاة وقبول البنك يحتاجان تجربتك.'
     : '';
   if (_xb) _xb.classList.toggle('hide', _kind !== 'excel');
   $('bankFormModal').classList.add('show');
@@ -8751,10 +8793,14 @@ function trValidateForm(template, values, transfer, bankNotes) {
   });
   const amount = num(values.amount);
   if (fields.some(f => f.k === 'amount')) checks.push({ ok: amount > 0, label: 'المبلغ أكبر من صفر' });
-  if (fields.some(f => f.type === 'words') && amount > 0) {
+  if (amount > 0 && fields.some(f => f.k === 'amount')) {
     const expected = tafqeet(amount, values.currency || (transfer && transfer.currency));
-    const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
-    checks.push({ ok: norm(values.amount_words) === norm(expected), label: 'المبلغ بالحروف مطابق للأرقام (' + expected + ')' });
+    if (fields.some(f => f.type === 'words')) {
+      const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+      checks.push({ ok: norm(values.amount_words) === norm(expected), label: 'المبلغ بالحروف مطابق للأرقام (' + expected + ')' });
+    } else {
+      checks.push({ ok: true, label: 'المبلغ بالحروف: ' + expected + ' (لا خانة حروف في هذا القالب)' });
+    }
   }
   if (values.submit_date) checks.push({ ok: values.submit_date <= today(), label: 'تاريخ التقديم ليس في المستقبل' });
   if (transfer && transfer.shipping_date && transfer.eta)
@@ -8763,6 +8809,8 @@ function trValidateForm(template, values, transfer, bankNotes) {
     ['packing', 'invoice', 'bol'].forEach(d =>
       checks.push({ ok: trDocPresent(transfer.id, d), label: 'مستند مرفق/موجود: ' + TR_DOC_LBL[d] }));
   }
+  if (values.beneficiary_swift)
+    checks.push({ ok: /^[A-Za-z]{6}[A-Za-z0-9]{2}([A-Za-z0-9]{3})?$/.test(String(values.beneficiary_swift).trim()), label: 'صيغة SWIFT صحيحة (8 أو 11 حرفاً)' });
   ['account_no', 'beneficiary_iban', 'iban'].forEach(k => {
     if (values[k] && /^[A-Za-z]{2}/.test(String(values[k]).trim()))
       checks.push({ ok: ibanOk(values[k]), label: 'صيغة IBAN صحيحة: ' + k });
@@ -8806,11 +8854,11 @@ async function tplPrintCurrent() {
   const ctx = state._bfCtx; if (!ctx) return false;
   const tp = ctx.template;
   let html = '';
-  if (tplKind(tp) === 'pdf') {
+  if (tplKind(tp) === 'pdf' || tplKind(tp) === 'image') {
     let imgs = [];
-    try { imgs = await tplFetchPdfImages(tp); } catch (e) { logErr('tplPrintImages', e); }
+    try { imgs = await tplFetchPageImages(tp); } catch (e) { logErr('tplPrintImages', e); }
     html = imgs.length ? tplOverlayHtml(tp, bfCollectValues(), imgs) : bankFormPrintHtml();
-    if (!imgs.length) toast('تعذّر تحميل صورة نموذج PDF — طُبع بتخطيط جدول بدلاً من ذلك.');
+    if (!imgs.length) toast('تعذّر تحميل صورة النموذج — طُبع بتخطيط جدول بدلاً من ذلك.');
   } else html = bankFormPrintHtml();
   const w = window.open('', '_blank');
   if (!w) return false;
@@ -8936,7 +8984,7 @@ const TR_IMPORT_FIELDS = {
   epay_amount: ['الدفع الإلكتروني', 'مدفوعة الدفع الإلكتروني', 'epay_amount'],
   notes: ['ملاحظات', 'notes']
 };
-const TR_FIELD_LBL = { supplier_name: 'المورد', bank_name: 'البنك', amount: 'المبلغ', currency: 'العملة', transfer_date: 'تاريخ التحويل', stage: 'المرحلة', purpose: 'الغرض / البضاعة', lc_number: 'الاعتماد', shipping_date: 'تاريخ الشحن', eta: 'الوصول المتوقع', bl_no: 'البوليصة', invoice_no: 'الفاتورة', packing_ref: 'الباكنج ليست', form4_no: 'رقم نموذج ٤', broker_name: 'المستخلص', epay_amount: 'الدفع الإلكتروني (ج.م)', notes: 'ملاحظات' };
+const TR_FIELD_LBL = { supplier_name: 'المورد', bank_name: 'البنك', amount: 'المبلغ', currency: 'العملة', transfer_date: 'تاريخ التحويل', stage: 'المرحلة', purpose: 'الغرض / البضاعة', lc_number: 'الاعتماد', bank_ref: 'مرجع البنك', shipping_date: 'تاريخ الشحن', eta: 'الوصول المتوقع', bl_no: 'البوليصة', invoice_no: 'الفاتورة', packing_ref: 'الباكنج ليست', form4_no: 'رقم نموذج ٤', broker_name: 'المستخلص', epay_amount: 'الدفع الإلكتروني (ج.م)', notes: 'ملاحظات' };
 function trKeyOf(r) { return [r.supplier_name, r.bank_name, r.transfer_date || '', num(r.amount)].map(v => String(v || '').trim().toLowerCase()).join('|'); }
 function trParseStage(v) {
   const s = String(v || '').trim();
@@ -8952,7 +9000,7 @@ function exportTransfers() {
     'الغرض / البضاعة': t.purpose || '', 'الاعتماد': t.lc_number || '', 'تاريخ الشحن': t.shipping_date || '',
     'الوصول المتوقع': t.eta || '', 'البوليصة': t.bl_no || '', 'الفاتورة': t.invoice_no || '',
     'الباكنج ليست': t.packing_ref || '', 'رقم نموذج ٤': t.form4_no || '', 'المستخلص': t.broker_name || '',
-    'الدفع الإلكتروني (ج.م)': t.epay_amount ?? '', 'ظهر في الكشف': t.epay_matched ? 'نعم' : 'لا', 'ملاحظات': t.notes || ''
+    'مرجع البنك': t.bank_ref || '', 'الدفع الإلكتروني (ج.م)': t.epay_amount ?? '', 'ظهر في الكشف': t.epay_matched ? 'نعم' : 'لا', 'ملاحظات': t.notes || ''
   }));
   downloadXlsx(rows, 'التحويلات الخارجية', 'foreign-transfers.xlsx');
 }
@@ -8984,34 +9032,37 @@ async function importTransfersXlsx(e) {
     });
     if (!list.length) { setMsg('لا توجد صفوف تحويلات صالحة في الملف.'); return; }
     const current = state.demo ? state.transfers.map(t => ({ ...t })) : await bkFetchAll('foreign_transfers');
+    const plan = trMergePlan(current, list);
     const applied = await bkGate({
       title: 'استيراد التحويلات الخارجية', fileName: file.name,
       groups: [{
         section: 'transfers', title: 'التحويلات الخارجية',
-        oldRows: current, newRows: list, mode: 'upsert',
-        keyFn: trKeyOf, labelFn: r => (r.supplier_name || '') + ' — ' + fmt(r.amount) + ' ' + (r.currency || '') + ' (' + (r.bank_name || '') + ')',
-        fields: present.map(f => ({ k: f, label: TR_FIELD_LBL[f] || f, num: f === 'amount' || f === 'epay_amount' })),
+        oldRows: current, newRows: list, mode: 'merge',
+        keyFn: trMergeKey, labelFn: r => (r.supplier_name || '') + ' — ' + fmt(r.amount) + ' ' + (r.currency || '') + ' (' + (r.bank_name || '') + ')',
+        fields: TR_MERGE_FIELDS,
         backupCols: Object.keys(TR_FIELD_LBL).map(f => ({ k: f, label: TR_FIELD_LBL[f], w: 150, num: f === 'amount' || f === 'epay_amount' })),
-        note: skipped ? 'سيتم تخطي ' + skipped + ' صف (بلا مورد أو مبلغ).' : ''
+        missingLabel: 'غير موجود في الشيت الجديد — يبقى كما هو',
+        note: (skipped ? 'سيتم تخطي ' + skipped + ' صف (بلا مورد أو مبلغ). ' : '')
+          + 'دمج: الجديد يُضاف والمعدّل يُحدَّث، والخانة الفارغة في الشيت لا تمسح القديمة، والمرحلة تتقدم فقط.'
       }],
       apply: async () => {
         if (state.demo) {
-          list.forEach(rec => {
-            const ex = state.transfers.find(t => trKeyOf(t) === trKeyOf(rec));
-            if (ex) Object.assign(ex, rec); else state.transfers.unshift({ id: 'd-tr-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), created_at: new Date().toISOString(), ...rec });
-          });
-          setMsg('تم استيراد ' + list.length + ' تحويل (تجريبي — لا يُحفظ).'); renderTransfers(); return;
+          plan.inserts.forEach(rec => state.transfers.unshift({ id: 'd-tr-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), created_at: new Date().toISOString(), ...rec }));
+          plan.updates.forEach(u => { const ex = state.transfers.find(t => String(t.id) === String(u.old.id)); if (ex) Object.assign(ex, u.rec); });
+          setMsg('تم الدمج (تجريبي): جديد ' + plan.inserts.length + ' — معدّل ' + plan.updates.length + ' — مكرر بلا تغيير ' + plan.unchanged + '.');
+          renderTransfers(); return;
         }
-        const byKey = new Map(current.map(t => [trKeyOf(t), t]));
-        const inserts = [], updates = [];
-        list.forEach(rec => { const ex = byKey.get(trKeyOf(rec)); if (ex) updates.push({ id: ex.id, org_id: state.org, ...rec }); else inserts.push({ org_id: state.org, created_by: state.myId || null, ...rec }); });
         let ok = 0, bad = 0;
-        if (inserts.length) { const r = await insertBatches('foreign_transfers', inserts, 200); ok += r.ok; bad += inserts.length - r.ok; }
-        for (let i = 0; i < updates.length; i += 200) {
-          const { error } = await db.from('foreign_transfers').upsert(updates.slice(i, i + 200), { onConflict: 'id' });
-          if (error) { logErr('importTransfers', error); bad += Math.min(200, updates.length - i); } else ok += Math.min(200, updates.length - i);
+        if (plan.inserts.length) {
+          const r = await trInsertTransfers(plan.inserts.map(rec => ({ org_id: state.org, created_by: state.myId || null, ...rec })));
+          ok += r.ok; bad += plan.inserts.length - r.ok;
         }
-        setMsg('تم استيراد التحويلات: ' + ok + ' صف' + (skipped ? ' — تخطي ' + skipped : '') + (bad ? ' — تعذّر حفظ ' + bad : ''));
+        if (plan.updates.length) {
+          const r = await trUpsertTransfers(plan.updates.map(u => ({ ...u.rec, id: u.old.id, org_id: state.org })));
+          ok += r.ok; bad += r.bad;
+        }
+        setMsg('تم دمج التحويلات: جديد ' + plan.inserts.length + ' — معدّل ' + plan.updates.length + ' — مكرر بلا تغيير ' + plan.unchanged
+          + (skipped ? ' — تخطي ' + skipped : '') + (bad ? ' — تعذّر حفظ ' + bad : ''));
         await loadTransfers(); renderTransfers();
       }
     });
@@ -9126,11 +9177,13 @@ const TPL_BIND_OPTS = [
   ['transfer.supplier', 'المورد / المستفيد'], ['transfer.bank', 'البنك'], ['transfer.amount', 'المبلغ'],
   ['transfer.currency', 'العملة'], ['transfer.purpose', 'الغرض / البضاعة'], ['transfer.lc', 'رقم الاعتماد'],
   ['transfer.bl', 'رقم البوليصة'], ['transfer.invoice', 'رقم الفاتورة'], ['transfer.packing', 'الباكنج ليست'],
-  ['transfer.eta', 'الوصول المتوقع'], ['transfer.shipping_date', 'تاريخ الشحن'], ['today', 'تاريخ اليوم']
+  ['transfer.eta', 'الوصول المتوقع'], ['transfer.shipping_date', 'تاريخ الشحن'], ['today', 'تاريخ اليوم'],
+  ['transfer.weight', 'الوزن (كجم)'], ['transfer.cartons', 'عدد الكراتين'], ['transfer.incoterm', 'شرط الشحن Incoterm'],
+  ['transfer.beneficiary_bank', 'بنك المستفيد'], ['transfer.beneficiary_iban', 'IBAN المستفيد'], ['transfer.swift', 'SWIFT بنك المستفيد']
 ];
 const TPL_TYPE_LBL = { form4: 'نموذج ٤', transfer_request: 'طلب تحويل خارجي', other: 'نموذج آخر' };
 function tplKind(tp) { return tp.kind || (tp.definition && tp.definition.kind) || 'builtin'; }
-function tplKindIcon(tp) { const k = tplKind(tp); return k === 'excel' ? '📗 Excel' : k === 'pdf' ? '📕 PDF' : '🏦 عام'; }
+function tplKindIcon(tp) { const k = tplKind(tp); return k === 'excel' ? '📗 Excel' : k === 'pdf' ? '📕 PDF' : k === 'image' ? '📘 Word/صورة' : '🏦 عام'; }
 
 /* تخمين ربط الخانة من عنوانها */
 function tplGuessBind(label) {
@@ -9152,6 +9205,12 @@ function tplGuessBind(label) {
   if (has('بضاعة', 'غرض', 'goods', 'purpose')) return { bind: 'transfer.purpose', type: 'textarea' };
   if (has('وصول متوقع', 'eta', 'arrival')) return { bind: 'transfer.eta', type: 'date' };
   if (has('تاريخ الشحن', 'shipping date', 'shipment date')) return { bind: 'transfer.shipping_date', type: 'date' };
+  if (has('swift', 'سويفت')) return { bind: 'transfer.swift', type: 'text' };
+  if (has('iban', 'آيبان', 'حساب المستفيد')) return { bind: 'transfer.beneficiary_iban', type: 'text' };
+  if (has('بنك المستفيد', 'beneficiary bank')) return { bind: 'transfer.beneficiary_bank', type: 'text' };
+  if (has('incoterm', 'شرط الشحن', 'شروط الشحن', 'shipping term')) return { bind: 'transfer.incoterm', type: 'text' };
+  if (has('وزن', 'weight')) return { bind: 'transfer.weight', type: 'number' };
+  if (has('كراتين', 'كرتون', 'carton', 'packages')) return { bind: 'transfer.cartons', type: 'number' };
   if (has('بنك', 'bank')) return { bind: 'transfer.bank', type: 'text' };
   if (has('تاريخ', 'date')) return { bind: 'today', type: 'date' };
   return { bind: '', type: 'text' };
@@ -9164,6 +9223,8 @@ function tplAssignKeys(fields) {
     if (f.type === 'words') k = 'amount_words';
     else if (f.bind === 'transfer.amount') k = 'amount';
     else if (f.bind === 'transfer.currency') k = 'currency';
+    else if (f.bind === 'transfer.beneficiary_iban') k = 'beneficiary_iban';
+    else if (f.bind === 'transfer.swift') k = 'beneficiary_swift';
     if (!k || used.has(k)) k = 'f' + (i + 1);
     while (used.has(k)) k = k + '_';
     f.k = k; used.add(k);
@@ -9231,18 +9292,28 @@ function tplOverlayHtml(template, values, pageImages) {
   const def = template.definition || {};
   const fields = def.fields || [];
   const pages = Math.max(def.pageCount || 1, pageImages ? pageImages.length : 0, ...fields.map(f => f.page || 1), 1);
+  const isImage = def.kind === 'image';
+  const letter = def.pageSize === 'letter';
+  const pageWmm = def.pageWmm || (letter ? 216 : 194), pageHmm = def.pageHmm || (letter ? 279 : 281);
   let body = '';
   for (let p = 1; p <= pages; p++) {
-    const img = pageImages && pageImages[p - 1] ? '<img src="' + pageImages[p - 1] + '" />' : '';
+    const rect = (def.bgRects || [])[p - 1];
+    const img = pageImages && pageImages[p - 1]
+      ? (isImage && rect
+        ? '<img src="' + pageImages[p - 1] + '" style="left:' + num(rect.x) + '%;top:' + num(rect.y) + '%;width:' + num(rect.w) + '%;height:' + num(rect.h) + '%;object-fit:fill" />'
+        : '<img src="' + pageImages[p - 1] + '" />')
+      : '';
     const spans = fields.filter(f => (f.page || 1) === p).map(f => {
-      const v = f.type === 'checkbox' ? (values[f.k] ? '☑' : '☐') : (f.k === 'amount' ? fmt(values[f.k]) : values[f.k]);
+      const v = f.type === 'checkbox' ? (isImage ? (values[f.k] ? '√' : '') : (values[f.k] ? '☑' : '☐')) : (f.k === 'amount' ? fmt(values[f.k]) : values[f.k]);
       if (v === undefined || v === null || v === '') return '';
-      return '<span class="fv" style="left:' + num(f.x) + '%;top:' + num(f.y) + '%;font-size:' + (num(f.fontSize) || 11) + 'pt">' + esc(v) + '</span>';
+      const wStyle = f.w ? 'width:' + num(f.w) + '%;white-space:normal;' : '';
+      const dirStyle = 'direction:' + (f.dir === 'ltr' ? 'ltr' : 'rtl') + ';text-align:' + (f.align || 'right') + ';';
+      return '<span class="fv" style="left:' + num(f.x) + '%;top:' + num(f.y) + '%;' + wStyle + dirStyle + 'font-size:' + (num(f.fontSize) || 11) + 'pt">' + esc(v) + '</span>';
     }).join('');
     body += '<div class="page">' + img + spans + '</div>';
   }
   return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>' + esc(template.name) + '</title>'
-    + '<style>@page{size:A4;margin:8mm}body{margin:0;font-family:Tahoma,Arial,sans-serif}.page{position:relative;width:194mm;height:281mm;page-break-after:always;overflow:hidden}.page:last-child{page-break-after:auto}.page img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.fv{position:absolute;transform:translateY(-50%);color:#111;font-weight:bold;white-space:nowrap;direction:rtl}</style></head><body>'
+    + '<style>@page{size:' + (letter ? 'Letter' : 'A4') + ';margin:8mm}body{margin:0;font-family:Tahoma,Arial,sans-serif}.page{position:relative;width:' + Math.max(100, pageWmm - (isImage ? 16 : 16)) + 'mm;height:' + Math.max(100, pageHmm - 16) + 'mm;page-break-after:always;overflow:hidden}.page:last-child{page-break-after:auto}.page img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.fv{position:absolute;transform:translateY(-50%);color:#111;font-weight:bold;white-space:nowrap;direction:rtl}</style></head><body>'
     + body + '<script>window.onload=function(){window.print()}<\/script></body></html>';
 }
 
@@ -9268,12 +9339,205 @@ async function tplParsePdfFile(file) {
   if (!textLen && !fields.length) throw new Error('ملف PDF بلا نص — يبدو ممسوحاً ضوئياً، ولا توجد قراءة ضوئية (OCR). ارفع نسخة نصية من النموذج أو ملف Excel.');
   return { fields: tplAssignKeys(fields), pageImages, pageCount: pdf.numPages, hasAcro: fields.length > 0 };
 }
+/* ---------- قوالب Word ‏(.docx): صورة النموذج خلفية + مربعات نص مموضعة ----------
+   نموذج بنك ممسوح داخل Word: صورة صفحة كاملة ومربعات نص فوقها بالقيم
+   المعبأة كمثال. نقرأ بقارئ ZIP المدمج: الصورة الخلفية ومواضع المربعات
+   (EMU -> نسبة مئوية من الصفحة) ونوع كل قيمة لتخمين الربط — ثم تُحذف
+   قيم المثال نهائياً: لا تُحفظ في القالب ولا يُرفع ملف Word الأصلي
+   للخادم، تُرفع صورة الخلفية فقط. ملفان معاً = صفحتا قالب واحد. */
+const TPL_INCOTERMS = ['EXW', 'FCA', 'FAS', 'FOB', 'CFR', 'CIF', 'CPT', 'CIP', 'DAP', 'DPU', 'DDP'];
+/* تخمين ربط خانة من نوع قيمة المثال (القيمة نفسها تُحذف بعد التخمين) */
+function tplGuessFromValue(raw) {
+  const s = String(raw || '').replace(/\s+/g, ' ').trim();
+  const clean = s.replace(/[\s-]/g, '');
+  if (!s) return { label: 'خانة فارغة في المثال', bind: '', type: 'text', required: false, hint: 'فارغة' };
+  if (/^[√✓✔×✗✕\s]+$/.test(s)) return { label: 'علامة صح / اختيار', bind: '', type: 'checkbox', required: false, hint: 'علامة صح' };
+  if (/كلي|جزئي/.test(s)) return { label: 'كلي / جزئي', bind: '', type: 'text', required: false, hint: 'كلي/جزئي' };
+  if (/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(clean.toUpperCase()) && /[A-Z]/.test(clean))
+    return { label: 'IBAN / حساب المستفيد', bind: 'transfer.beneficiary_iban', type: 'text', required: true, hint: 'IBAN' };
+  if (/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/.test(clean.toUpperCase()) && /[A-Z]/.test(s) && !/\d{4}/.test(s) && s === s.toUpperCase())
+    return { label: 'كود SWIFT لبنك المستفيد', bind: 'transfer.swift', type: 'text', required: false, hint: 'SWIFT' };
+  if (TPL_INCOTERMS.includes(clean.toUpperCase()) || TPL_INCOTERMS.some(t => new RegExp('\\b' + t + '\\b').test(s.toUpperCase())))
+    return { label: 'شرط الشحن (Incoterm)', bind: 'transfer.incoterm', type: 'text', required: false, hint: 'Incoterm' };
+  if (/^\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}$/.test(s) || /^\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2}$/.test(s))
+    return { label: 'التاريخ', bind: 'today', type: 'date', required: false, hint: 'تاريخ' };
+  if (/\b(KG|KGS|كيلو|كجم)\b/i.test(s) || /وزن/.test(s))
+    return { label: 'الوزن (كجم)', bind: 'transfer.weight', type: 'number', required: false, hint: 'وزن' };
+  if (/كرتون|كراتين|طرد|طرود|carton|ctn|packages?/i.test(s))
+    return { label: 'عدد الكراتين / الطرود', bind: 'transfer.cartons', type: 'number', required: false, hint: 'كراتين' };
+  if (/^(USD|EUR|GBP|EGP|SAR|AED|CNY|JPY|CHF|دولار|يورو|جنيه)$/i.test(s))
+    return { label: 'العملة', bind: 'transfer.currency', type: 'text', required: true, hint: 'عملة' };
+  if (/\b(USD|EUR|GBP|EGP|SAR|AED|CNY)\b/i.test(s) && /\d/.test(s))
+    return { label: 'قيمة الشحنة / المبلغ', bind: 'transfer.amount', type: 'number', required: true, hint: 'مبلغ وعملة' };
+  if (/^[\d][\d\s.,]*$/.test(s)) {
+    const digits = s.replace(/\D/g, '');
+    if (/[.,]\d{2}$/.test(s.replace(/\s/g, '')) || digits.length >= 5 && /[.,]/.test(s))
+      return { label: 'قيمة الشحنة / المبلغ', bind: 'transfer.amount', type: 'number', required: true, hint: 'مبلغ' };
+    if (digits.length >= 9)
+      return { label: 'رقم (ضريبي / بطاقة استيرادية؟ راجع العنوان)', bind: '', type: 'text', required: false, hint: 'رقم طويل' };
+    return { label: 'رقم (راجع العنوان)', bind: '', type: 'number', required: false, hint: 'رقم' };
+  }
+  if (/\bBANK\b/i.test(s)) return { label: 'بنك المستفيد', bind: 'transfer.beneficiary_bank', type: 'text', required: false, hint: 'بنك' };
+  if (/شركة|مصنع|للصناعة|للتجارة|للمقاولات|للاستيراد|للتصدير/.test(s))
+    return { label: 'اسم الشركة المستوردة', bind: 'company.name', type: 'text', required: true, hint: 'اسم شركة' };
+  if (/\b(LTD|LLC|CO\.?|INC|GMBH|INDUSTRIES|TRADING|FACTORY|COMPANY)\b/i.test(s))
+    return { label: 'المورّد الخارجي (المستفيد)', bind: 'transfer.supplier', type: 'text', required: true, hint: 'اسم مستفيد' };
+  if (/[؀-ۿ]/.test(s) && s.length > 28)
+    return { label: 'وصف البضاعة', bind: 'transfer.purpose', type: 'textarea', required: false, hint: 'نص طويل' };
+  if (/[A-Za-z]/.test(s) && s.length > 28)
+    return { label: 'نص طويل (بضاعة / مستفيد؟ راجع العنوان)', bind: '', type: 'textarea', required: false, hint: 'نص طويل' };
+  return { label: 'خانة نصية (راجع العنوان)', bind: '', type: 'text', required: false, hint: 'نص' };
+}
+function tplXmlLocal(el, name) {
+  const out = [];
+  const walk = (n) => { for (const c of n.children || []) { if (c.localName === name) out.push(c); walk(c); } };
+  if (el) walk(el);
+  return out;
+}
+function tplXmlAttr(el, name) {
+  if (!el) return '';
+  for (const a of el.attributes || []) if (a.localName === name) return a.value;
+  return '';
+}
+/* تحليل ملف Word واحد = صفحة قالب: {fields, bgBlob, bgExt, bgRect, pageWmm, pageHmm, pageSize} */
+async function tplParseDocxFile(file, page) {
+  const buf = await file.arrayBuffer();
+  const u8 = new Uint8Array(buf);
+  if (!(u8[0] === 0x50 && u8[1] === 0x4B)) throw new Error('الملف ليس Word ‏(.docx) صالحاً — ملفات ‎.doc القديمة غير مدعومة، احفظه بصيغة ‎.docx.');
+  const { entries } = await zipParse(buf);
+  const byName = {};
+  entries.forEach(e => { byName[e.name.replace(/^\//, '')] = e; });
+  const docEntry = byName['word/document.xml'];
+  if (!docEntry) throw new Error('ملف Word بلا محتوى مستند (word/document.xml) — تأكد أنه ‎.docx سليم.');
+  const xml = new TextDecoder('utf-8').decode(docEntry.data);
+  const doc = new DOMParser().parseFromString(xml, 'application/xml');
+  if (doc.getElementsByTagName('parsererror').length) throw new Error('تعذّرت قراءة محتوى ملف Word — قد يكون تالفاً.');
+  /* علاقات الصور */
+  const rels = {};
+  const relEntry = byName['word/_rels/document.xml.rels'];
+  if (relEntry) {
+    const rdoc = new DOMParser().parseFromString(new TextDecoder('utf-8').decode(relEntry.data), 'application/xml');
+    tplXmlLocal(rdoc.documentElement, 'Relationship').forEach(r => {
+      rels[tplXmlAttr(r, 'Id')] = String(tplXmlAttr(r, 'Target') || '').replace(/^\//, '').replace(/^word\//, '');
+    });
+  }
+  /* مقاس الصفحة والهوامش: twips -> EMU ‏(×635) */
+  const sect = tplXmlLocal(doc.documentElement, 'sectPr')[0];
+  const pgSz = sect ? tplXmlLocal(sect, 'pgSz')[0] : null;
+  const pgMar = sect ? tplXmlLocal(sect, 'pgMar')[0] : null;
+  const tw = (el, k, dflt) => { const v = el ? parseInt(tplXmlAttr(el, k), 10) : NaN; return (isNaN(v) ? dflt : v) * 635; };
+  const pageW = tw(pgSz, 'w', 12240), pageH = tw(pgSz, 'h', 15840);
+  const marL = tw(pgMar, 'left', 1440), marR = tw(pgMar, 'right', 1440), marT = tw(pgMar, 'top', 1440);
+  const pageWmm = Math.round(pageW / 36000), pageHmm = Math.round(pageH / 36000);
+  const pageSize = (Math.abs(pageWmm - 216) <= 3 && Math.abs(pageHmm - 279) <= 3) ? 'letter' : 'a4';
+  const pct = (v, total) => Math.round(v / total * 1000) / 10;
+  const anchors = tplXmlLocal(doc.documentElement, 'anchor');
+  let bg = null;
+  const fields = [];
+  for (const an of anchors) {
+    const ext = tplXmlLocal(an, 'extent')[0];
+    const cx = ext ? parseInt(tplXmlAttr(ext, 'cx'), 10) || 0 : 0;
+    const cy = ext ? parseInt(tplXmlAttr(ext, 'cy'), 10) || 0 : 0;
+    const pos = (tag, margin) => {
+      const el = tplXmlLocal(an, tag)[0];
+      if (!el) return margin;
+      const rel = tplXmlAttr(el, 'relativeFrom');
+      const origin = rel === 'page' ? 0 : margin; /* margin/column/paragraph: من الهامش */
+      const off = tplXmlLocal(el, 'posOffset')[0];
+      if (off) return origin + (parseInt(off.textContent, 10) || 0);
+      const al = tplXmlLocal(el, 'align')[0];
+      const a = al ? String(al.textContent || '').trim() : '';
+      const size = tag === 'positionH' ? cx : cy;
+      const total = tag === 'positionH' ? pageW : pageH;
+      if (a === 'center') return (total - size) / 2;
+      if (a === 'right' || a === 'bottom') return total - margin - size;
+      return origin;
+    };
+    const x = pos('positionH', marL), y = pos('positionV', marT);
+    const blip = tplXmlLocal(an, 'blip')[0];
+    if (blip) {
+      const rid = tplXmlAttr(blip, 'embed');
+      const target = rels[rid] ? ('word/' + rels[rid]) : '';
+      const imgEntry = byName[target];
+      const area = cx * cy / (pageW * pageH);
+      if (imgEntry && area > 0.4 && (!bg || area > bg.area)) {
+        const extName = (target.split('.').pop() || 'jpg').toLowerCase().replace('jpeg', 'jpg');
+        bg = { area, blob: new Blob([imgEntry.data], { type: extName === 'png' ? 'image/png' : 'image/jpeg' }),
+          ext: extName, rect: { x: pct(x, pageW), y: pct(y, pageH), w: pct(cx, pageW), h: pct(cy, pageH) } };
+      }
+      continue;
+    }
+    const txbx = tplXmlLocal(an, 'txbxContent')[0];
+    if (!txbx) continue;
+    const paras = tplXmlLocal(txbx, 'p').map(p => tplXmlLocal(p, 't').map(t => t.textContent).join(''));
+    const text = paras.join(' ').replace(/\s+/g, ' ').trim();
+    const g = tplGuessFromValue(text);
+    /* حجم الخط من w:sz (نصف نقطة) — الأكبر بين runs */
+    let fontSize = 0;
+    tplXmlLocal(txbx, 'sz').forEach(sz => {
+      const v = parseInt(tplXmlAttr(sz, 'val'), 10);
+      if (v) fontSize = Math.max(fontSize, Math.round(v / 2));
+    });
+    if (!fontSize) fontSize = 11;
+    const jc = tplXmlLocal(txbx, 'jc')[0];
+    const align = jc ? tplXmlAttr(jc, 'val') : '';
+    fields.push({
+      label: g.label, bind: g.bind, type: g.type, required: g.required,
+      page: page || 1, x: pct(x, pageW), y: pct(y, pageH),
+      w: Math.max(4, pct(cx, pageW)), fontSize,
+      align: align === 'center' ? 'center' : align === 'left' ? 'left' : 'right',
+      dir: /[؀-ۿ]/.test(text) ? 'rtl' : 'ltr',
+      placeholder: 'قيمة المثال محذوفة (' + g.hint + ')'
+      /* لا value هنا أبداً — قيمة المثال لا تُحفظ */
+    });
+  }
+  if (!bg) throw new Error('لا صورة نموذج كاملة داخل ملف Word — هذا الاستيراد لملفات النموذج الممسوح (صورة صفحة + مربعات نص).');
+  fields.sort((a, b) => (a.y - b.y) || (a.x - b.x));
+  return { fields, bgBlob: bg.blob, bgExt: bg.ext, bgRect: bg.rect, pageWmm, pageHmm, pageSize };
+}
+async function tplBlobToDataUrl(blob) {
+  const buf = new Uint8Array(await blob.arrayBuffer());
+  let bin = '';
+  for (let i = 0; i < buf.length; i += 32768) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 32768));
+  return 'data:' + (blob.type || 'image/jpeg') + ';base64,' + btoa(bin);
+}
 async function tplUploadFiles(inp) {
   const files = [...(inp.files || [])]; inp.value = '';
   if (!files.length || !guardTrWrite()) return;
   if (!state.demo && !state.transfersReady) { toast('قسم التحويلات غير مفعّل بعد على قاعدة البيانات — القوالب تُحفظ بعد تشغيل ملف ترحيل v5.17.'); return; }
   let added = 0;
-  for (const file of files) {
+  const docxFiles = files.filter(f => /\.docx$/i.test(f.name))
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  const otherFiles = files.filter(f => !/\.docx$/i.test(f.name));
+  /* ملفات Word معاً = صفحات قالب واحد بالترتيب */
+  if (docxFiles.length) {
+    const isForm4 = docxFiles.some(f => /form\s*_?\s*4|نموذج\s*٤|نموذج\s*4/i.test(f.name));
+    const draft = { id: 'draft-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), file: null,
+      fileName: docxFiles.map(f => f.name).join(' + '),
+      name: isForm4 ? 'نموذج ٤' : docxFiles[0].name.replace(/\.[^.]+$/, ''),
+      bank_name: bulkSuggestBank(docxFiles.map(f => f.name).join(' '), ''),
+      form_type: isForm4 ? 'form4' : 'transfer_request',
+      kind: 'image', definition: { kind: 'image', fields: [] }, pageImages: [], _bgBlobs: [], error: '' };
+    try {
+      const allFields = [], bgRects = [];
+      for (let i = 0; i < docxFiles.length; i++) {
+        if (docxFiles[i].size > 15 * 1024 * 1024) throw new Error('ملف Word أكبر من 15 ميجا: ' + docxFiles[i].name);
+        const pg = await tplParseDocxFile(docxFiles[i], i + 1);
+        allFields.push(...pg.fields); bgRects.push(pg.bgRect);
+        draft._bgBlobs.push({ blob: pg.bgBlob, ext: pg.bgExt });
+        draft.pageImages.push(await tplBlobToDataUrl(pg.bgBlob));
+        draft.definition.pageSize = pg.pageSize;
+        draft.definition.pageWmm = pg.pageWmm; draft.definition.pageHmm = pg.pageHmm;
+      }
+      draft.definition.fields = tplAssignKeys(allFields);
+      draft.definition.pageCount = docxFiles.length;
+      draft.definition.bgRects = bgRects;
+      draft.error = 'قيم المثال حُذفت نهائياً ولن تُحفظ — راجع عنوان كل خانة وربطها فوق صورة النموذج (اسحب للضبط، احذف الزائد، أضف الناقص)، واكتب اسم البنك واسم القالب كاملاً (مثال: نموذج ٤ — بنك التجاري وفا).';
+      if (!allFields.length) draft.error = 'لم أجد مربعات نص في ملف Word — انقر على صورة الصفحة لوضع الخانات بنفسك.';
+    } catch (e) { draft.error = e.message || 'تعذّرت قراءة ملف Word.'; logErr('tplUploadDocx', e); }
+    state.tplDrafts.push(draft); added++;
+  }
+  for (const file of otherFiles) {
     const draft = { id: 'draft-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), file, fileName: file.name,
       name: file.name.replace(/\.[^.]+$/, ''), bank_name: bulkSuggestBank(file.name, ''), form_type: /نموذج\s*4|form\s*4/i.test(file.name) ? 'form4' : 'transfer_request',
       kind: /\.pdf$/i.test(file.name) ? 'pdf' : 'excel', definition: { fields: [] }, pageImages: [], error: '' };
@@ -9308,13 +9572,13 @@ function tplBindOptions(sel) {
 function renderTplDraft() {
   const q = $('tplDraftQueue'), body = $('tplDraftBody'); if (!q || !body) return;
   q.innerHTML = state.tplDrafts.map((d, i) =>
-    '<button class="sm ' + (i === state._tplDraftIdx ? 'ok' : 'ghost') + '" onclick="state._tplDraftIdx=' + i + ';renderTplDraft()">' + (d.kind === 'pdf' ? '📕' : '📗') + ' ' + esc(d.fileName) + '</button>').join('')
-    || '<span class="muted">لا مسودات — ارفع ملف Excel أو PDF من بطاقة «نماذج البنك».</span>';
+    '<button class="sm ' + (i === state._tplDraftIdx ? 'ok' : 'ghost') + '" onclick="state._tplDraftIdx=' + i + ';renderTplDraft()">' + (d.kind === 'pdf' ? '📕' : d.kind === 'image' ? '📘' : '📗') + ' ' + esc(d.fileName) + '</button>').join('')
+    || '<span class="muted">لا مسودات — ارفع ملف Excel أو PDF أو Word من بطاقة «نماذج البنك».</span>';
   const d = tplDraft();
   if (!d) { body.innerHTML = '<div class="muted">كل المسودات حُفظت أو تُركت ✅</div>'; return; }
   const fields = d.definition.fields || [];
   const rows = fields.map((f, i) => '<tr>'
-    + '<td><input value="' + esc(f.label) + '" onchange="tplFieldSet(' + i + ',\'label\',this.value)" /></td>'
+    + '<td><input value="' + esc(f.label) + '" onchange="tplFieldSet(' + i + ',\'label\',this.value)" />' + (f.placeholder ? '<div class="muted" style="font-size:11px">' + esc(f.placeholder) + '</div>' : '') + '</td>'
     + '<td>' + (d.kind === 'excel'
         ? '<input value="' + esc(f.cell || '') + '" style="direction:ltr" onchange="tplFieldSet(' + i + ',\'cell\',this.value.toUpperCase())" />'
         : '<span class="muted" style="font-size:12px">صفحة ' + (f.page || 1) + ' — ' + fmt(f.x, 1) + '%، ' + fmt(f.y, 1) + '%</span>') + '</td>'
@@ -9324,7 +9588,7 @@ function renderTplDraft() {
     + '<td style="text-align:center"><input type="checkbox" ' + (f.required ? 'checked' : '') + ' onchange="tplFieldSet(' + i + ',\'required\',this.checked)" /></td>'
     + '<td><button class="sm ghost" onclick="tplFieldDel(' + i + ')">🗑️</button></td></tr>').join('');
   let pdfEditor = '';
-  if (d.kind === 'pdf' && d.pageImages && d.pageImages.length) {
+  if ((d.kind === 'pdf' || d.kind === 'image') && d.pageImages && d.pageImages.length) {
     const pg = d._page || 1;
     const markers = fields.map((f, i) => (f.page || 1) === pg
       ? '<span class="tpl-marker" data-i="' + i + '" style="left:' + num(f.x) + '%;top:' + num(f.y) + '%" onpointerdown="tplMarkerDrag(event,' + i + ')">' + esc(f.label) + '</span>' : '').join('');
@@ -9341,7 +9605,7 @@ function renderTplDraft() {
     + '<div><label>البنك *</label><input id="tplBank" list="trBankList" value="' + esc(d.bank_name) + '" style="width:100%" onchange="tplDraft().bank_name=this.value" /></div>'
     + '<div><label>نوع النموذج</label><select id="tplType" style="width:100%" onchange="tplDraft().form_type=this.value">'
     + Object.entries(TPL_TYPE_LBL).map(([k, v]) => '<option value="' + k + '"' + (d.form_type === k ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></div>'
-    + '<div><label>الملف</label><div class="muted">' + (d.kind === 'pdf' ? '📕 PDF' : '📗 Excel') + ' — ' + esc(d.fileName) + ' — ' + fmt(fields.length, 0) + ' خانة</div></div>'
+    + '<div><label>الملف</label><div class="muted">' + (d.kind === 'pdf' ? '📕 PDF' : d.kind === 'image' ? '📘 Word/صورة' : '📗 Excel') + ' — ' + esc(d.fileName) + ' — ' + fmt(fields.length, 0) + ' خانة' + (d.kind === 'image' ? ' — ' + fmt((d.definition.pageCount || 1), 0) + ' صفحة' : '') + '</div></div>'
     + '</div>'
     + pdfEditor
     + '<div class="tblwrap" style="margin-top:10px;max-height:320px;overflow:auto"><table class="tpl-fields-tbl"><thead><tr><th>عنوان الخانة</th><th>' + (d.kind === 'excel' ? 'خلية القيمة' : 'الموضع') + '</th><th>تُملأ من</th><th>النوع</th><th>إلزامية</th><th></th></tr></thead><tbody>'
@@ -9398,13 +9662,26 @@ async function saveTplDraft() {
     const rec = { id: d.editId || ('d-tpl-' + Date.now()), name: d.name, bank_name: d.bank_name, form_type: d.form_type,
       kind: d.kind, file_name: d.fileName, definition };
     if (d.kind === 'excel' && d._aoa) definition.aoa = d._aoa;
-    if (d.kind === 'pdf') definition.pageImages = d.pageImages;
+    if (d.kind === 'pdf' || d.kind === 'image') definition.pageImages = d.pageImages;
     const ex = state.bankTemplates.findIndex(t => String(t.id) === String(rec.id));
     if (ex >= 0) state.bankTemplates[ex] = rec; else state.bankTemplates.push(rec);
     toast('حُفظ القالب (تجريبي — لا يُحفظ على الخادم) ✅');
   } else {
     let filePath = d.file_path || null;
+    const uploadedPaths = [];
     try {
+      if (d.kind === 'image' && d._bgBlobs && d._bgBlobs.length && !d.editId) {
+        /* تُرفع صورة خلفية النموذج فقط — ملف Word الأصلي بقيم المثال لا يُرفع أبداً */
+        definition.pageImagePaths = [];
+        for (let i = 0; i < d._bgBlobs.length; i++) {
+          const bp = state.org + '/templates/' + bkStamp() + '-form-p' + (i + 1) + '.' + d._bgBlobs[i].ext;
+          const upb = await db.storage.from('transfer-docs').upload(bp, d._bgBlobs[i].blob, { contentType: d._bgBlobs[i].blob.type || undefined });
+          if (upb.error) throw upb.error;
+          definition.pageImagePaths.push(bp); uploadedPaths.push(bp);
+        }
+        delete definition.pageImages;
+        filePath = definition.pageImagePaths[0];
+      }
       if (d.file && !d.editId) {
         filePath = state.org + '/templates/' + bkStamp() + '-' + d.fileName.replace(/[^\w.\-]+/g, '_');
         const up = await db.storage.from('transfer-docs').upload(filePath, d.file, { contentType: d.file.type || undefined });
@@ -9422,6 +9699,7 @@ async function saveTplDraft() {
       toast('حُفظ قالب «' + d.name + '» ✅');
     } catch (e) {
       logErr('saveTplDraft', e);
+      if (uploadedPaths.length) { try { await db.storage.from('transfer-docs').remove(uploadedPaths); } catch (x) {} }
       if (filePath && d.file && !d.editId) { try { await db.storage.from('transfer-docs').remove([filePath]); } catch (x) {} }
       toast(MISSING_TABLE(e) || /kind|file_path|file_name|column/i.test(e.message || '')
         ? 'حفظ القوالب من ملفات يحتاج تفعيل ملف ترحيل v5.18 على قاعدة البيانات أولاً — المسودة محفوظة هنا حتى التفعيل.'
@@ -9441,10 +9719,10 @@ async function editBankTemplate(id) {
   const draft = { id: 'draft-edit-' + tp.id, editId: tp.id, file: null, fileName: tp.file_name || tp.name,
     name: tp.name, bank_name: tp.bank_name || '', form_type: tp.form_type || 'other', kind: tplKind(tp),
     definition: JSON.parse(JSON.stringify(tp.definition || { fields: [] })), pageImages: [], file_path: tp.file_path || null, error: '' };
-  if (draft.kind === 'pdf') {
+  if (draft.kind === 'pdf' || draft.kind === 'image') {
     draft.pageImages = (tp.definition && tp.definition.pageImages) || state._tplPageCache[tp.id] || [];
-    if (!draft.pageImages.length && tp.file_path && !state.demo) {
-      try { draft.pageImages = await tplFetchPdfImages(tp); } catch (e) { draft.error = 'تعذّر تحميل صورة صفحات النموذج — عدّل الخانات من الجدول.'; }
+    if (!draft.pageImages.length && !state.demo) {
+      try { draft.pageImages = await tplFetchPageImages(tp); } catch (e) { draft.error = 'تعذّر تحميل صورة صفحات النموذج — عدّل الخانات من الجدول.'; }
     }
   }
   if (draft.kind === 'excel' && tp.definition && tp.definition.aoa) draft._aoa = tp.definition.aoa;
@@ -9475,17 +9753,33 @@ async function deleteBankTemplate(id) {
   state.bankTemplates = state.bankTemplates.filter(x => String(x.id) !== String(id));
   if (!state.demo) {
     const shared = tp.file_path && (state.bankTemplates || []).some(x => x.file_path === tp.file_path);
-    if (tp.file_path && !shared) { try { await db.storage.from('transfer-docs').remove([tp.file_path]); } catch (e) {} }
+    const imgPaths = ((tp.definition || {}).pageImagePaths || []).filter(pp =>
+      !(state.bankTemplates || []).some(x => (((x.definition || {}).pageImagePaths) || []).includes(pp)));
+    if (imgPaths.length) { try { await db.storage.from('transfer-docs').remove(imgPaths); } catch (e) {} }
+    if (tp.file_path && !shared && !imgPaths.includes(tp.file_path)) { try { await db.storage.from('transfer-docs').remove([tp.file_path]); } catch (e) {} }
     const { error } = await db.from('bank_form_templates').delete().eq('id', id).eq('org_id', state.org);
     if (error) { logErr('deleteBankTemplate', error); toast('تعذّر الحذف على الخادم — حدّث الصفحة.'); }
   }
   toast('حُذف القالب'); renderTransfers();
 }
-/* جلب صور صفحات قالب PDF من ملفه الأصلي */
-async function tplFetchPdfImages(tp) {
+/* جلب صور صفحات القالب: صور خلفية محفوظة (Word) أو رسم صفحات PDF الأصلي */
+async function tplFetchPageImages(tp) {
   if (state._tplPageCache[tp.id]) return state._tplPageCache[tp.id];
   if (tp.definition && tp.definition.pageImages) return tp.definition.pageImages;
-  if (!tp.file_path || state.demo) return [];
+  if (state.demo) return [];
+  const paths = (tp.definition && tp.definition.pageImagePaths) || [];
+  if (paths.length) {
+    const imgs = [];
+    for (const pp of paths) {
+      const { data, error } = await db.storage.from('transfer-docs').createSignedUrl(pp, 3600);
+      if (error || !data) throw new Error('signed url');
+      const blob = await (await fetch(data.signedUrl)).blob();
+      imgs.push(await tplBlobToDataUrl(blob));
+    }
+    state._tplPageCache[tp.id] = imgs;
+    return imgs;
+  }
+  if (!tp.file_path) return [];
   const { data, error } = await db.storage.from('transfer-docs').createSignedUrl(tp.file_path, 3600);
   if (error || !data) throw new Error('signed url');
   const buf = await (await fetch(data.signedUrl)).arrayBuffer();
@@ -9538,30 +9832,38 @@ const BULK_FIELDS = {
   bl_no: ['البوليصة', 'رقم البوليصة', 'b/l', 'bl_no']
 };
 const BULK_FIELD_LBL = { supplier_name: 'المورد/المستفيد', amount: 'المبلغ', currency: 'العملة', transfer_date: 'التاريخ', ref: 'المرجع/رقم التحويل', stage: 'الحالة', bank_name: 'البنك', purpose: 'البيان', lc_number: 'الاعتماد', invoice_no: 'الفاتورة', bl_no: 'البوليصة' };
-const BULK_BANKS = ['بنك مصر', 'البنك الأهلي', 'الأهلي', 'كريدي أجريكول', 'البنك التجاري الدولي', 'CIB', 'قطر الوطني', 'QNB', 'HSBC', 'بنك الإسكندرية', 'بنك القاهرة', 'المصرف المتحد', 'بنك فيصل', 'أبوظبي الأول', 'FAB', 'البركة', 'بنك الاستثمار العربي'];
+const BULK_BANKS = ['بنك مصر', 'البنك الأهلي', 'الأهلي', 'كريدي أجريكول', 'البنك التجاري الدولي', 'CIB', 'قطر الوطني', 'QNB', 'HSBC', 'بنك الإسكندرية', 'بنك القاهرة', 'المصرف المتحد', 'بنك فيصل', 'أبوظبي الأول', 'FAB', 'البركة', 'بنك الاستثمار العربي', 'التجاري وفا', 'Attijariwafa', 'Wafa', 'وفا'];
 function bulkSuggestBank(fileName, text) {
   const hay = (String(fileName || '') + ' ' + String(text || '')).replace(/[-_]+/g, ' ');
   const hit = BULK_BANKS.find(b => hay.toLowerCase().includes(b.toLowerCase()));
-  if (hit) return hit === 'الأهلي' ? 'البنك الأهلي' : hit;
+  if (hit) {
+    if (hit === 'الأهلي') return 'البنك الأهلي';
+    if (['التجاري وفا', 'Attijariwafa', 'Wafa', 'وفا'].includes(hit)) return 'بنك التجاري وفا (Attijariwafa)';
+    return hit;
+  }
+  if (/mouvements/i.test(String(fileName || ''))) return 'بنك التجاري وفا (Attijariwafa)';
   const m = String(fileName || '').replace(/\.[^.]+$/, '').match(/(?:بنك|bank)[\s_-]*([A-Za-z؀-ۿ]+)/i);
   return m ? ('بنك ' + m[1]) : '';
 }
-function bulkDupKey(r) {
-  return [r.bank_name, r.ref || r.epay_ref || r.invoice_no || '', Math.round(num(r.amount) * 100), r.transfer_date || '']
-    .map(v => String(v || '').trim().toLowerCase()).join('|');
-}
-function bulkExistingKey(t) {
-  return [t.bank_name, t.epay_ref || t.invoice_no || '', Math.round(num(t.amount) * 100), t.transfer_date || '']
-    .map(v => String(v || '').trim().toLowerCase()).join('|');
-}
+function bulkDupKey(r) { return trMergeKey(r); }
+function bulkExistingKey(t) { return trMergeKey(t); }
+/* تصنيف صفوف الرفع الجماعي للدمج: جديد / معدّل / مكررة بلا تغيير */
 function bulkMarkDuplicates(rows, existing) {
-  const keys = new Set((existing || []).map(bulkExistingKey));
-  const seen = new Set();
-  rows.forEach(r => {
-    const k = bulkDupKey(r.rec);
-    r.dup = keys.has(k) || seen.has(k);
-    if (r.dup) r.include = false;
-    seen.add(k);
+  const okRows = (rows || []).filter(r => !r.error);
+  const plan = trMergePlan(existing || [], okRows.map(r => r.rec));
+  const insSet = new Set(plan.inserts), updSet = new Set(plan.updates.map(u => u.rec));
+  /* trMergePlan يعيد نسخاً — نطابق بالترتيب عبر الهوية والعدّ */
+  const counts = { ins: new Map(), upd: new Map() };
+  plan.inserts.forEach(r => counts.ins.set(trMergeKey(r), (counts.ins.get(trMergeKey(r)) || 0) + 1));
+  plan.updates.forEach(u => counts.upd.set(trMergeKey(u.rec), (counts.upd.get(trMergeKey(u.rec)) || 0) + 1));
+  (rows || []).forEach(r => {
+    if (r.error) { r.status = 'error'; r.dup = false; r.include = false; return; }
+    const k = trMergeKey(r.rec);
+    if ((counts.ins.get(k) || 0) > 0) { counts.ins.set(k, counts.ins.get(k) - 1); r.status = 'new'; }
+    else if ((counts.upd.get(k) || 0) > 0) { counts.upd.set(k, counts.upd.get(k) - 1); r.status = 'changed'; }
+    else r.status = 'unchanged';
+    r.dup = r.status === 'unchanged';
+    r.include = r.status === 'new' || r.status === 'changed';
   });
   return rows;
 }
@@ -9636,9 +9938,17 @@ function bulkParsePdfLines(lines, bankName) {
   return rows;
 }
 async function bulkUploadFiles(inp) {
-  const files = [...(inp.files || [])]; inp.value = '';
-  if (!files.length || !guardTrWrite()) return;
+  const picked = [...(inp.files || [])]; inp.value = '';
+  if (!picked.length || !guardTrWrite()) return;
   if (!state.demo && !state.transfersReady) { toast('قسم التحويلات غير مفعّل بعد على قاعدة البيانات — الرفع الجماعي متاح بعد تشغيل ملف ترحيل v5.17.'); return; }
+  let files = picked;
+  try {
+    const ex = await expandUploadFiles(picked);
+    files = ex.files;
+    state.bulkSkipped = ex.skipped;
+    if (ex.skipped.some(x => /RAR/.test(x.reason))) toast(ZIP_RAR_MSG, 7000);
+  } catch (e) { logErr('bulkUploadZip', e); toast(e.message || 'تعذّر فك ملف ZIP.', 7000); return; }
+  if (!files.length) { toast('لا ملفات Excel/PDF صالحة في المرفوع.'); return; }
   for (const file of files) {
     const bf = { _file: file, id: 'bulk-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), fileName: file.name,
       kind: /\.pdf$/i.test(file.name) ? 'pdf' : 'excel', bank_name: bulkSuggestBank(file.name, ''),
@@ -9678,9 +9988,14 @@ function bulkFileById(id) { return state.bulkFiles.find(f => f.id === id) || nul
 function renderBulkFiles() {
   const body = $('bulkBody'); if (!body) return;
   if (!state.bulkFiles.length) { body.innerHTML = '<div class="muted">لا ملفات — اختر شيتات حركات البنوك من زر «رفع جماعي».</div>'; return; }
-  body.innerHTML = state.bulkFiles.map(bf => {
+  const skippedHtml = (state.bulkSkipped && state.bulkSkipped.length)
+    ? '<div class="muted" style="margin-bottom:8px">تُخطي من المضغوط: '
+      + state.bulkSkipped.map(x => esc(x.name) + ' (' + esc(x.reason) + ')').join(' — ') + '</div>' : '';
+  body.innerHTML = skippedHtml + state.bulkFiles.map(bf => {
     const inc = bf.rows.filter(r => r.include).length;
-    const dup = bf.rows.filter(r => r.dup).length;
+    const dup = bf.rows.filter(r => r.status === 'unchanged').length;
+    const chg = bf.rows.filter(r => r.status === 'changed').length;
+    const nw = bf.rows.filter(r => r.status === 'new').length;
     const errs = bf.rows.filter(r => r.error).length;
     const mapHtml = bf.kind === 'excel' && bf.head.length
       ? '<div class="row" style="margin:8px 0">' + Object.keys(BULK_FIELDS).map(f =>
@@ -9695,16 +10010,19 @@ function renderBulkFiles() {
           + '<td>' + esc(r.rec.supplier_name || '—') + '</td><td>' + fmt(r.rec.amount) + ' ' + esc(r.rec.currency) + '</td>'
           + '<td>' + esc(r.rec.transfer_date || '—') + '</td><td>' + esc(r.rec.ref || '—') + '</td>'
           + '<td>' + esc(TR_STAGE_LBL[r.rec.stage] || r.rec.stage) + '</td>'
-          + '<td>' + (r.dup ? '<span class="badge" style="background:#d97706">مكرر</span>' : '') + (r.error ? '<span class="low">' + esc(r.error) + '</span>' : '') + '</td></tr>').join('')
+          + '<td>' + (r.status === 'new' ? '<span class="badge" style="background:#16a34a">جديد</span>'
+            : r.status === 'changed' ? '<span class="badge" style="background:#d97706">معدّل — سيُحدَّث</span>'
+            : r.status === 'unchanged' ? '<span class="badge" style="background:#64748b">مكررة بلا تغيير</span>' : '')
+            + (r.error ? '<span class="low">' + esc(r.error) + '</span>' : '') + '</td></tr>').join('')
         + '</tbody></table></div>' : '';
     return '<div class="bulk-file"><h3>' + (bf.kind === 'pdf' ? '📕' : '📗') + ' ' + esc(bf.fileName) + '</h3>'
       + (bf.error ? '<div class="msg" style="background:#fef2f2">⚠️ ' + esc(bf.error)
           + ' <button class="sm sec" onclick="bulkLearnFile(\'' + bf.id + '\')">🎓 علّم البرنامج صيغة هذا الكشف</button></div>' : '')
       + (bf.matchedAcctId ? '<div class="muted" style="font-size:12px">✅ صيغة كشف متعلمة — سيُحفظ الكشف أيضاً في حسابه بالبنوك والحسابات.</div>' : '')
       + '<div class="row"><label>البنك <input list="trBankList" value="' + esc(bf.bank_name) + '" onchange="bulkSetBank(\'' + bf.id + '\',this.value)" /></label>'
-      + '<span class="muted">' + fmt(bf.rows.length, 0) + ' صف — سيُضمَّن ' + fmt(inc, 0)
-      + (dup ? ' — مكرر ' + fmt(dup, 0) : '') + (errs ? ' — أخطاء ' + fmt(errs, 0) : '') + '</span>'
-      + (bf.applied ? '<span class="badge" style="background:#16a34a">طُبّق: أُضيف ' + fmt(bf.applied.added, 0) + '</span>'
+      + '<span class="muted">' + fmt(bf.rows.length, 0) + ' صف — جديد ' + fmt(nw, 0) + ' — معدّل ' + fmt(chg, 0)
+      + ' — مكررة بلا تغيير ' + fmt(dup, 0) + (errs ? ' — أخطاء ' + fmt(errs, 0) : '') + ' — سيُضمَّن ' + fmt(inc, 0) + '</span>'
+      + (bf.applied ? '<span class="badge" style="background:#16a34a">طُبّق: أُضيف ' + fmt(bf.applied.added, 0) + ' — عُدّل ' + fmt(bf.applied.updated || 0, 0) + '</span>'
           : '<button class="sm ghost" onclick="bulkCancelFile(\'' + bf.id + '\')">إلغاء هذا الملف</button>')
       + '</div>' + mapHtml + table + '</div>';
   }).join('');
@@ -9733,46 +10051,58 @@ async function bulkApplyAll() {
   if (!pending.length) { toast('لا صفوف مختارة للتطبيق.'); return; }
   const summary = [];
   for (const bf of pending) {
-    if (!bf.bank_name) { summary.push({ file: bf.fileName, added: 0, skipped: bf.rows.length, errors: 1, note: 'بلا بنك — حدّد البنك أولاً' }); continue; }
-    const chosen = bf.rows.filter(r => r.include).map(r => ({ ...r.rec, bank_name: bf.bank_name }));
+    if (!bf.bank_name) { summary.push({ file: bf.fileName, added: 0, updated: 0, skipped: bf.rows.length, errors: 1, note: 'بلا بنك — حدّد البنك أولاً' }); continue; }
+    const chosen = bf.rows.filter(r => r.include).map(r => ({ ...r.rec, bank_name: bf.bank_name, bank_ref: (r.rec.bank_ref || r.rec.ref || '').trim() || null }));
     const skipped = bf.rows.length - chosen.length;
     const errs = bf.rows.filter(r => r.error).length;
     const current = state.demo ? state.transfers.map(t => ({ ...t })) : await bkFetchAll('foreign_transfers');
-    let added = 0, bad = 0;
+    const plan = trMergePlan(current, chosen);
+    let added = 0, updated = 0, bad = 0;
     const applied = await bkGate({
       title: 'رفع جماعي — ' + bf.fileName, fileName: bf.fileName,
       groups: [{
         section: 'transfers', title: 'حركات بنك ' + bf.bank_name + ' — ' + bf.fileName,
-        oldRows: current, newRows: chosen, mode: 'append',
-        keyFn: r => bulkDupKey(r),
-        labelFn: r => (r.supplier_name || '') + ' — ' + fmt(r.amount) + ' ' + (r.currency || '') + (r.ref ? ' — ' + r.ref : ''),
-        fields: [{ k: 'amount', label: 'المبلغ', num: 1 }],
+        oldRows: current, newRows: chosen, mode: 'merge',
+        keyFn: r => trMergeKey(r),
+        labelFn: r => (r.supplier_name || '') + ' — ' + fmt(r.amount) + ' ' + (r.currency || '') + (trRefOf(r) ? ' — ' + trRefOf(r) : ''),
+        fields: TR_MERGE_FIELDS,
         backupCols: Object.keys(TR_FIELD_LBL).map(f => ({ k: f, label: TR_FIELD_LBL[f], w: 150, num: f === 'amount' || f === 'epay_amount' })),
-        note: 'استيراد جماعي من ملف ' + bf.fileName + ' — تُضاف الحركات المختارة فقط، والمكرر مستبعد افتراضياً.'
+        missingLabel: 'غير موجود في الملف الجديد — يبقى كما هو',
+        note: 'دمج من ملف ' + bf.fileName + ': الجديد يُضاف، والمعدّل يُحدَّث في مكانه، والمكررة بلا تغيير تُتخطى.'
       }],
       apply: async () => {
-        const recs = chosen.map(r => {
-          const { ref, ...rest } = r;
-          return { ...rest, notes: ('استيراد جماعي من ملف ' + bf.fileName + (ref ? ' — مرجع ' + ref : '')).trim() };
-        });
+        const note = 'استيراد جماعي من ملف ' + bf.fileName;
         if (state.demo) {
-          recs.forEach(rec => {
-            const nt = { id: 'd-tr-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), created_at: new Date().toISOString(), ...rec };
-            state.transfers.unshift(nt);
+          plan.inserts.forEach(rec => {
+            const { ref, ...rest } = rec;
+            const nt = { id: 'd-tr-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), created_at: new Date().toISOString(),
+              ...rest, notes: (rest.notes || note) };
+            state.transfers.unshift(nt); added++;
             state.transferEvents.unshift({ id: 'd-ev-' + Date.now() + '-' + Math.floor(Math.random() * 1e6),
-              transfer_id: nt.id, kind: 'note', body: 'استيراد جماعي من ملف ' + bf.fileName, created_at: new Date().toISOString(), created_by_name: bkMyName() });
-            added++;
+              transfer_id: nt.id, kind: 'note', body: note, created_at: new Date().toISOString(), created_by_name: bkMyName() });
+          });
+          plan.updates.forEach(u => {
+            const ex = state.transfers.find(t => String(t.id) === String(u.old.id));
+            if (ex) { Object.assign(ex, u.rec); updated++; }
           });
           return;
         }
-        const ins = recs.map(rec => ({ org_id: state.org, created_by: state.myId || null, ...rec }));
-        const r = await insertBatches('foreign_transfers', ins, 200);
-        added = r.ok; bad = ins.length - r.ok;
-        if (added) await loadTransfers();
-        /* حدث متابعة لكل تحويل مضاف — يُربط بأقرب مطابقة بالمفتاح */
-        for (const rec of recs) {
-          const t = state.transfers.find(x => bulkExistingKey(x) === bulkDupKey({ ...rec, ref: '' }) || (x.supplier_name === rec.supplier_name && num(x.amount) === num(rec.amount) && x.bank_name === rec.bank_name));
-          if (t) await trInsertEvent(t.id, 'note', 'استيراد جماعي من ملف ' + bf.fileName);
+        if (plan.inserts.length) {
+          const ins = plan.inserts.map(rec => {
+            const { ref, ...rest } = rec;
+            return { org_id: state.org, created_by: state.myId || null, ...rest, notes: rest.notes || note };
+          });
+          const r = await trInsertTransfers(ins);
+          added = r.ok; bad += ins.length - r.ok;
+        }
+        if (plan.updates.length) {
+          const r = await trUpsertTransfers(plan.updates.map(u => ({ ...u.rec, id: u.old.id, org_id: state.org })));
+          updated = r.ok; bad += r.bad;
+        }
+        if (added || updated) await loadTransfers();
+        for (const rec of [...plan.inserts, ...plan.updates.map(u => u.rec)]) {
+          const t = state.transfers.find(x => trMergeKey(x) === trMergeKey(rec));
+          if (t) await trInsertEvent(t.id, 'note', note + (plan.updates.some(u => trMergeKey(u.rec) === trMergeKey(rec)) ? ' — تحديث بيانات' : ''));
         }
       }
     });
@@ -9784,16 +10114,16 @@ async function bulkApplyAll() {
           if (acct && parsed.lines.length) await hubSaveStatement(acct, parsed.lines, bf.fileName);
         } catch (e) { logErr('bulkSaveStatement', e); }
       }
-      bf.applied = { added, skipped, errors: errs + bad };
-      summary.push({ file: bf.fileName, added, skipped, errors: errs + bad });
+      bf.applied = { added, updated, skipped, errors: errs + bad };
+      summary.push({ file: bf.fileName, added, updated, skipped, errors: errs + bad });
     } else {
-      summary.push({ file: bf.fileName, added: 0, skipped: bf.rows.length, errors: 0, note: 'أُلغي عند مراجعة الفروق' });
+      summary.push({ file: bf.fileName, added: 0, updated: 0, skipped: bf.rows.length, errors: 0, note: 'أُلغي عند مراجعة الفروق' });
     }
     renderBulkFiles();
   }
   const el = $('bulkSummary');
   if (el) el.innerHTML = '<h3 style="margin:6px 0">📋 تقرير الرفع الجماعي</h3><div class="mini-list">'
-    + summary.map(x => '<div class="mini-row"><span>' + esc(x.file) + (x.note ? ' — ' + esc(x.note) : '') + '</span><b>أُضيف ' + fmt(x.added, 0) + ' • تُخطي ' + fmt(x.skipped, 0) + ' • أخطاء ' + fmt(x.errors, 0) + '</b></div>').join('')
+    + summary.map(x => '<div class="mini-row"><span>' + esc(x.file) + (x.note ? ' — ' + esc(x.note) : '') + '</span><b>جديد ' + fmt(x.added, 0) + ' • معدّل ' + fmt(x.updated || 0, 0) + ' • تُخطي ' + fmt(x.skipped, 0) + ' • أخطاء ' + fmt(x.errors, 0) + '</b></div>').join('')
     + '</div>';
   renderTransfers();
   toast('انتهى الرفع الجماعي — راجع التقرير 📋');
@@ -9923,7 +10253,8 @@ function linesOfAccount(acctId) {
     .sort((a, b) => String(a.line_date || '').localeCompare(String(b.line_date || '')));
 }
 function stmtLineKey(l) {
-  return [l.account_id || '', l.line_date || '', Math.round(num(l.debit) * 100), Math.round(num(l.credit) * 100),
+  return [l.account_id || '', String(l.code || '').trim().toLowerCase(), l.line_date || '',
+    Math.round(num(l.debit) * 100), Math.round(num(l.credit) * 100),
     String(l.reference || '').trim().toLowerCase(), String(l.description || '').trim().toLowerCase()].join('|');
 }
 async function loadHub() {
@@ -9935,6 +10266,8 @@ async function loadHub() {
     ]);
     state.banks = bk; state.bankAccounts = ac; state.stmtFormats = fm;
     state.bankStatements = st; state.stmtLines = ln; state.hubReady = true;
+    try { state.bankCheques = await bkFetchAll('bank_cheques'); }
+    catch (e2) { state.bankCheques = state.bankCheques || []; } /* قبل ترحيل v5.19 */
   } catch (e) {
     logErr('loadHub', e);
     state.hubReady = false;
@@ -9944,14 +10277,20 @@ async function loadHub() {
 
 /* ---------- اكتشاف صيغة كشف حساب من مثال ---------- */
 const STMT_HDR = {
-  date: ['التاريخ', 'تاريخ الحركة', 'date', 'value date', 'تاريخ القيمة'],
-  desc: ['البيان', 'الوصف', 'التفاصيل', 'بيان', 'description', 'narration', 'details', 'الحركة'],
-  ref: ['المرجع', 'رقم المرجع', 'رقم العملية', 'reference', 'ref', 'transaction id'],
+  date: ['التاريخ', 'تاريخ الحركة', 'date', 'operation date', 'transaction date', 'posting date'],
+  valuedate: ['value date', 'تاريخ القيمة'],
+  code: ['code', 'الكود', 'كود الحركة'],
+  desc: ['البيان', 'الوصف', 'التفاصيل', 'بيان', 'description', 'narration', 'details', 'الحركة', 'transaction description'],
+  ref: ['المرجع', 'رقم المرجع', 'رقم العملية', 'reference', 'ref', 'transaction id', 'transaction reference'],
   debit: ['مدين', 'debit', 'مسحوب', 'صادر'],
   credit: ['دائن', 'credit', 'مودع', 'وارد'],
   amount: ['المبلغ', 'amount', 'القيمة'],
-  balance: ['الرصيد', 'balance', 'الرصيد الحالي']
+  balance: ['الرصيد', 'balance', 'الرصيد الحالي', 'running balance']
 };
+function stmtFileCode(fileName) {
+  const m = String(fileName || '').match(/mouvements?\s+([A-Za-z]{2,5})\b/i);
+  return m ? m[1].toUpperCase() : '';
+}
 function stmtDetectExcel(aoa, fileName) {
   let headIdx = -1, best = 0, mapping = {};
   for (let r = 0; r < Math.min(aoa.length, 15); r++) {
@@ -9979,13 +10318,14 @@ function stmtDetectExcel(aoa, fileName) {
   }
   const dateFmt = sampleDates.some(x => /^\d{4}[-/]/.test(x)) ? 'YYYY-MM-DD'
     : sampleDates.some(x => /^\d{1,2}[-/]\d{1,2}[-/]\d{4}/.test(x)) ? 'DD/MM/YYYY' : 'تلقائي';
+  const fileCode = stmtFileCode(fileName);
   return {
-    kind: 'excel', bank_name: bank, headIdx,
+    kind: 'excel', bank_name: bank, headIdx, file_code: fileCode,
     head: headIdx >= 0 ? (aoa[headIdx] || []).map(v => String(v ?? '').trim()) : [],
     mapping, date_format: dateFmt,
     sign: (mapping.debit !== undefined && mapping.credit !== undefined) ? 'debit_out' : 'signed',
     account_no: acctM ? acctM[0] : '', currency: ccyM ? ccyM[1].toUpperCase() : 'EGP',
-    account_name: acctNameM ? ('حساب ' + acctNameM[1]) : 'حساب جاري',
+    account_name: acctNameM ? ('حساب ' + acctNameM[1]) : (fileCode || 'حساب جاري'),
     found: headIdx >= 0 && mapping.date !== undefined && (mapping.debit !== undefined || mapping.amount !== undefined)
   };
 }
@@ -10008,6 +10348,7 @@ function stmtLinesFromExcel(aoa, det) {
       line_date: date,
       description: String(m.desc !== undefined ? (row[m.desc] ?? '') : '').trim(),
       reference: String(m.ref !== undefined ? (row[m.ref] ?? '') : '').trim(),
+      code: String(m.code !== undefined ? (row[m.code] ?? '') : '').trim(),
       debit, credit,
       balance: m.balance !== undefined && String(row[m.balance] ?? '').trim() !== '' ? parseAmount(row[m.balance]) : null
     });
@@ -10044,14 +10385,26 @@ async function stmtParseFile(file) {
 function stmtMatchFormat(det, fileName) {
   const fmts = state.stmtFormats || [];
   if (!fmts.length) return null;
+  const fileCode = (det && det.file_code) || stmtFileCode(fileName);
+  if (fileCode) {
+    /* كود الحساب في اسم الملف (BUS/CHQ/...) يربط بحسابه المتعلم فقط —
+       عناوين كل الحسابات متشابهة فلا مطابقة بالعناوين وحدها */
+    return fmts.find(f => f.mapping && String(f.mapping.file_code || '').toUpperCase() === fileCode) || null;
+  }
+  if (det && det.account_no) {
+    const byNo = fmts.find(f => f.mapping && normAcctNo(f.mapping.account_no) === normAcctNo(det.account_no));
+    if (byNo) return byNo;
+  }
   const byBank = det.bank_name ? fmts.find(f => {
     const b = bankById(f.bank_id);
-    return b && b.name.trim().toLowerCase() === det.bank_name.trim().toLowerCase();
+    return b && b.name.trim().toLowerCase() === det.bank_name.trim().toLowerCase()
+      && !(f.mapping && f.mapping.file_code);
   }) : null;
   if (byBank) return byBank;
   if (det.head && det.head.length) {
     let bestF = null, bestScore = 0;
     fmts.forEach(f => {
+      if (f.mapping && f.mapping.file_code) return;
       const head = (f.mapping && f.mapping.head) || [];
       const score = head.filter(h => h && det.head.map(normImportHeader).includes(normImportHeader(h))).length;
       if (score > bestScore) { bestScore = score; bestF = f; }
@@ -10086,8 +10439,15 @@ function renderHub() {
           + ' <span class="muted" style="direction:ltr">' + esc(maskAcctNo(a.account_no)) + '</span></div>'
           + '<div class="muted" style="font-size:12px">' + (last
               ? 'آخر كشف: ' + esc(last.period_from || '—') + ' ← ' + esc(last.period_to || '—')
-                + (last.closing_balance !== null && last.closing_balance !== undefined ? ' — رصيد إقفال ' + fmt(last.closing_balance) + ' ' + esc(a.currency || '') : '')
-              : 'لا كشوف مستوردة بعد') + '</div></div>';
+                + ' — ' + fmt(linesOfAccount(a.id).length, 0) + ' حركة'
+                + (last.closing_balance !== null && last.closing_balance !== undefined ? ' — رصيد إقفال ' + fmt(last.closing_balance) + ' ' + esc(a.currency || '') : ' — بلا رصيد إقفال (لا عمود رصيد)')
+              : 'لا كشوف مستوردة بعد')
+          + (a.available_balance !== null && a.available_balance !== undefined
+              ? ' — متاح ' + fmt(a.available_balance) + ' ' + esc(a.currency || '')
+                + (a.balance_as_of ? ' (' + esc(a.balance_as_of) + ')' : '') : '')
+          + (() => { const un = chequesOfAccount(a.id).filter(c => c.status === 'unpaid');
+              return un.length ? ' — 🧾 شيكات غير مدفوعة ' + fmt(un.length, 0) + ' بإجمالي ' + fmt(un.reduce((x, c) => x + num(c.amount), 0)) : ''; })()
+          + '</div></div>';
       }).join('') || '<div class="muted" style="padding:6px 10px">لا حسابات — علّم صيغة كشف لهذا البنك فيُنشأ حسابه.</div>';
       return '<div class="hub-bank"><div class="hub-bank-head" onclick="toggleHubBank(\'' + esc(b.id) + '\')">'
         + bankLogoHtml(b, 42)
@@ -10107,28 +10467,58 @@ function renderHubAccount() {
   if (!a) { el.innerHTML = ''; return; }
   const b = bankById(a.bank_id);
   const last = lastStatementOf(a.id);
-  const lines = last ? linesOfAccount(a.id).filter(l => String(l.statement_id) === String(last.id)) : linesOfAccount(a.id);
+  const lines = linesOfAccount(a.id); /* كل الحركات المدمجة عبر الكشوف اليومية */
   const rows = lines.map(l => '<tr><td style="white-space:nowrap">' + esc(l.line_date || '—') + '</td><td>' + esc(l.description || '—')
     + '</td><td>' + esc(l.reference || '—') + '</td><td>' + (num(l.debit) ? fmt(l.debit) : '—') + '</td><td>'
     + (num(l.credit) ? fmt(l.credit) : '—') + '</td><td>' + (l.balance === null || l.balance === undefined ? '—' : fmt(l.balance)) + '</td></tr>').join('');
   el.innerHTML = '<h3 style="margin:12px 0 6px">' + bankLogoHtml(b, 28) + ' ' + esc(b ? b.name : '') + ' — ' + esc(a.name)
     + ' <span class="muted" style="direction:ltr">' + esc(maskAcctNo(a.account_no)) + '</span> ' + esc(a.currency || '') + '</h3>'
     + '<div class="row no-print">'
-    + '<label class="sm ok" style="cursor:pointer;padding:6px 12px;border-radius:6px">⬆️ استيراد كشف جديد<input type="file" accept=".xlsx,.xls,.csv,.pdf" class="hide" onchange="hubImportForAccount(this,\'' + esc(a.id) + '\')" /></label>'
+    + '<label class="sm ok" style="cursor:pointer;padding:6px 12px;border-radius:6px">⬆️ استيراد كشف جديد<input type="file" multiple accept=".xlsx,.xls,.csv,.pdf,.zip,.rar" class="hide" onchange="hubImportForAccount(this,\'' + esc(a.id) + '\')" /></label>'
     + '<button class="sm sec" onclick="hubOpenInBankrec(\'' + esc(a.id) + '\')">🏦 فتح في التسوية البنكية</button>'
     + (canHubWrite() && state.role === 'manager' || state.demo ? '<button class="sm ghost" onclick="deleteHubAccount(\'' + esc(a.id) + '\')">🗑️ حذف الحساب</button>' : '')
     + '</div>'
     + '<div class="muted" style="margin-top:6px">' + (last
         ? 'آخر كشف مستورد: ' + esc(last.period_from || '—') + ' ← ' + esc(last.period_to || '—')
-          + (last.source_file ? ' — من ملف ' + esc(last.source_file) : '') + ' — ' + fmt(lines.length, 0) + ' حركة'
+          + (last.source_file ? ' — من ملف ' + esc(last.source_file) : '') + ' — ' + fmt(lines.length, 0) + ' حركة مدمجة'
+          + (last.closing_balance !== null && last.closing_balance !== undefined ? ' — رصيد إقفال ' + fmt(last.closing_balance) : '')
         : 'لا كشوف بعد — استورد أول كشف وسيُحفظ هنا.') + '</div>'
+    + '<div class="row no-print" style="margin-top:6px"><label class="muted">رصيد افتتاحي (لكشوف بلا عمود رصيد) '
+    + '<input id="hubOpening" type="number" step="any" value="' + (a.opening_balance === null || a.opening_balance === undefined ? '' : a.opening_balance) + '" style="width:140px" /></label>'
+    + '<button class="sm sec" onclick="saveHubOpening(\'' + esc(a.id) + '\')">💾 حفظ الافتتاحي</button>'
+    + (a.available_balance !== null && a.available_balance !== undefined
+        ? '<span class="muted">متاح ' + fmt(a.available_balance) + ' — فعلي ' + fmt(a.actual_balance) + ' ' + esc(a.currency || '')
+          + (a.balance_as_of ? ' بتاريخ ' + esc(a.balance_as_of) : '') + '</span>' : '')
+    + '</div>'
+    + (() => { const chqs = chequesOfAccount(a.id);
+        if (!chqs.length) return '';
+        const un = chqs.filter(c => c.status === 'unpaid');
+        return '<h3 style="margin:12px 0 6px">🧾 الشيكات — غير مدفوعة ' + fmt(un.length, 0)
+          + ' بإجمالي ' + fmt(un.reduce((x, c) => x + num(c.amount), 0)) + ' ' + esc(a.currency || '') + '</h3>'
+          + '<div class="tblwrap" style="max-height:240px;overflow:auto"><table><thead><tr><th>رقم الشيك</th><th>المبلغ</th><th>الحالة</th><th>تاريخ الصرف</th></tr></thead><tbody>'
+          + chqs.slice().sort((x, y) => String(y.paid_date || '').localeCompare(String(x.paid_date || '')))
+            .map(c => '<tr><td>' + esc(c.cheque_no) + '</td><td>' + fmt(c.amount) + ' ' + esc(c.currency || '') + '</td><td>'
+              + (c.status === 'paid' ? '✅ مدفوع' : '⏳ غير مدفوع') + '</td><td>' + esc(c.paid_date || '—') + '</td></tr>').join('')
+          + '</tbody></table></div>'; })()
     + (lines.length ? '<div class="tblwrap" style="max-height:320px;overflow:auto;margin-top:8px"><table><thead><tr><th>التاريخ</th><th>البيان</th><th>المرجع</th><th>مدين (صادر)</th><th>دائن (وارد)</th><th>الرصيد</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '');
+}
+async function saveHubOpening(acctId) {
+  const a = acctById(acctId); if (!a || !guardHubWrite()) return;
+  const v = $('hubOpening') ? $('hubOpening').value : '';
+  a.opening_balance = v === '' ? null : num(v);
+  if (!state.demo) {
+    const { error } = await db.from('bank_accounts').update({ opening_balance: a.opening_balance })
+      .eq('id', a.id).eq('org_id', state.org);
+    if (error) { logErr('saveHubOpening', error); toast('حفظ الرصيد الافتتاحي يحتاج ترحيل v5.19 أولاً.'); return; }
+  }
+  toast('حُفظ الرصيد الافتتاحي — سيُحسب إقفال الكشوف بلا عمود رصيد منه + صافي الحركات ✅');
+  renderHub();
 }
 function hubOpenInBankrec(acctId) {
   const a = acctById(acctId); if (!a) return;
   const b = bankById(a.bank_id);
   const last = lastStatementOf(a.id);
-  const lines = last ? linesOfAccount(a.id).filter(l => String(l.statement_id) === String(last.id)) : linesOfAccount(a.id);
+  const lines = linesOfAccount(a.id); /* كل الحركات المدمجة */
   brState.bank = lines.map(l => brNewRow('bank', {
     date: l.line_date, ref: l.reference, desc: l.description,
     amount: num(l.debit) || num(l.credit), dir: num(l.debit) ? 'out' : 'in'
@@ -10157,80 +10547,129 @@ async function deleteHubAccount(id) {
   renderHub();
 }
 
-/* ---------- حفظ كشف مستورد (باكب+فروق+أرشيف bankrec + منع تكرار) ---------- */
+/* ---------- حفظ كشف مستورد: دمج وتحديث بلا حذف (باكب+فروق+أرشيف bankrec) ---------- */
 async function hubSaveStatement(acct, lines, sourceFile) {
   const existing = linesOfAccount(acct.id);
-  const existKeys = new Set(existing.map(stmtLineKey));
-  const fresh = [], dup = [];
-  lines.forEach(l => {
-    const rec = { ...l, account_id: acct.id };
-    if (existKeys.has(stmtLineKey(rec))) dup.push(rec);
-    else { fresh.push(rec); existKeys.add(stmtLineKey(rec)); }
-  });
-  const dates = lines.map(l => l.line_date).filter(Boolean).sort();
-  const withBal = lines.filter(l => l.balance !== null && l.balance !== undefined);
+  const plan = stmtMergePlan(existing, lines, acct.id);
+  const merged = stmtPlanApplyVirtual(existing, plan);
+  const dates = merged.map(l => l.line_date).filter(Boolean).sort();
+  const withBal = merged.filter(l => l.balance !== null && l.balance !== undefined && l.line_date)
+    .sort((a, b) => String(a.line_date).localeCompare(String(b.line_date)));
+  const netMerged = merged.reduce((a, l) => a + num(l.credit) - num(l.debit), 0);
   const stmt = {
     account_id: acct.id, period_from: dates[0] || null, period_to: dates[dates.length - 1] || null,
-    opening_balance: null,
-    closing_balance: withBal.length ? withBal[withBal.length - 1].balance : null,
+    opening_balance: (acct.opening_balance === null || acct.opening_balance === undefined) ? null : num(acct.opening_balance),
+    /* بلا عمود رصيد (وفا): الإقفال = افتتاحي يدخله المستخدم + صافي الحركات، وإلا غير معروف */
+    closing_balance: withBal.length ? withBal[withBal.length - 1].balance
+      : (acct.opening_balance === null || acct.opening_balance === undefined ? null
+        : Math.round((num(acct.opening_balance) + netMerged) * 100) / 100),
     source_file: sourceFile || ''
   };
-  let added = 0;
+  let added = 0, updated = 0, errors = 0;
   const applied = await bkGate({
     title: 'كشف حساب — ' + (bankById(acct.bank_id) || {}).name + ' / ' + acct.name, fileName: sourceFile,
     groups: [{
       section: 'bankrec', title: 'حركات كشف ' + acct.name,
-      oldRows: existing, newRows: fresh, mode: 'append',
-      keyFn: r => stmtLineKey(r),
+      oldRows: existing, newRows: lines.map(l => ({ ...l, account_id: acct.id })), mode: 'merge',
+      keyFn: r => stmtMergeKey(r),
       labelFn: r => (r.line_date || '—') + ' — ' + (r.description || r.reference || '—') + ' — ' + fmt(num(r.debit) || num(r.credit)),
-      fields: [{ k: 'debit', label: 'مدين', num: 1 }, { k: 'credit', label: 'دائن', num: 1 }],
+      fields: STMT_MERGE_FIELDS,
       backupCols: [{ k: 'line_date', label: 'التاريخ', w: 120 }, { k: 'description', label: 'البيان', w: 340 },
         { k: 'reference', label: 'المرجع', w: 160 }, { k: 'debit', label: 'مدين', w: 140, num: 1 },
         { k: 'credit', label: 'دائن', w: 140, num: 1 }, { k: 'balance', label: 'الرصيد', w: 140, num: 1 }],
-      note: 'سيُحفظ الكشف وحركاته في حساب «' + acct.name + '»' + (dup.length ? ' — ' + dup.length + ' حركة مكررة ستُتخطى.' : '.')
+      missingLabel: 'غير موجود في الكشف الجديد — يبقى كما هو',
+      note: 'دمج في حساب «' + acct.name + '»: جديدة ' + plan.inserts.length + ' — معدّلة ' + plan.updates.length
+        + ' — مكررة بلا تغيير ' + plan.unchanged + ' — قديمة غير موجودة في الجديد تبقى كما هي (' + plan.preserved + ').'
     }],
     apply: async () => {
+      if (!plan.inserts.length && !plan.updates.length) return; /* إعادة رفع نفس الكشف: لا شيء يتغير */
       if (state.demo) {
-        const st = { id: 'd-stmt-' + Date.now(), created_at: new Date().toISOString(), ...stmt };
-        state.bankStatements.push(st);
-        fresh.forEach(l => { state.stmtLines.push({ id: 'd-line-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), statement_id: st.id, ...l }); added++; });
+        let st = (state.bankStatements || []).find(x => String(x.account_id) === String(acct.id)
+          && x.period_from === stmt.period_from && x.period_to === stmt.period_to);
+        if (st) Object.assign(st, stmt);
+        else { st = { id: 'd-stmt-' + Date.now(), created_at: new Date().toISOString(), ...stmt }; state.bankStatements.push(st); }
+        plan.inserts.forEach(l => {
+          state.stmtLines.push({ id: 'd-line-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), statement_id: st.id, ...l });
+          added++;
+        });
+        plan.updates.forEach(u => {
+          const ex = state.stmtLines.find(x => String(x.id) === String(u.old.id));
+          if (ex) { Object.assign(ex, u.rec); updated++; }
+        });
         return;
       }
-      const ins = await db.from('bank_statements').insert({ org_id: state.org, ...stmt }).select('*').single();
-      if (ins.error) throw ins.error;
-      state.bankStatements.push(ins.data);
-      const rowsIns = fresh.map(l => ({ org_id: state.org, statement_id: ins.data.id, line_key: stmtLineKey(l), ...l }));
-      const r = await insertBatches('bank_statement_lines', rowsIns, 200);
-      added = r.ok;
+      let st = (state.bankStatements || []).find(x => String(x.account_id) === String(acct.id)
+        && x.period_from === stmt.period_from && x.period_to === stmt.period_to);
+      if (st) {
+        const up = await db.from('bank_statements').update(stmt).eq('id', st.id).eq('org_id', state.org).select('*').single();
+        if (up.error) throw up.error;
+        Object.assign(st, up.data);
+      } else {
+        const ins = await db.from('bank_statements').insert({ org_id: state.org, ...stmt }).select('*').single();
+        if (ins.error) throw ins.error;
+        st = ins.data; state.bankStatements.push(st);
+      }
+      if (plan.inserts.length) {
+        const rowsIns = plan.inserts.map(l => ({ org_id: state.org, statement_id: st.id, line_key: stmtLineKey(l), ...l }));
+        let r = await insertBatches('bank_statement_lines', rowsIns, 200);
+        if (r.ok < rowsIns.length && rowsIns.some(x => x.code) && (r.errs || []).some(m => /code/.test(m))) {
+          /* قبل ترحيل v5.19: تُحفظ الحركات بلا عمود الكود */
+          r = await insertBatches('bank_statement_lines', rowsIns.map(x => { const { code, ...rest } = x; return rest; }), 200);
+        }
+        added = r.ok; errors += rowsIns.length - r.ok;
+      }
+      for (const u of plan.updates) {
+        const rec = { line_date: u.rec.line_date, description: u.rec.description, reference: u.rec.reference,
+          code: u.rec.code || null,
+          debit: u.rec.debit, credit: u.rec.credit, balance: u.rec.balance, line_key: stmtLineKey(u.rec) };
+        let { error } = await db.from('bank_statement_lines').update(rec).eq('id', u.old.id).eq('org_id', state.org);
+        if (error && /code/.test(error.message || '')) {
+          const { code, ...rest } = rec;
+          ({ error } = await db.from('bank_statement_lines').update(rest).eq('id', u.old.id).eq('org_id', state.org));
+        }
+        if (error) { logErr('hubSaveStatementUpdate', error); errors++; } else updated++;
+      }
       await loadHub();
     }
   });
-  return { applied, added, dup: dup.length };
+  return { applied, added, updated, unchanged: plan.unchanged, preserved: plan.preserved, dup: plan.unchanged, errors };
 }
 async function hubImportForAccount(inp, acctId) {
-  const file = inp.files && inp.files[0]; inp.value = '';
+  const picked = [...(inp.files || [])]; inp.value = '';
   const acct = acctById(acctId);
-  if (!file || !acct || !guardHubWrite()) return;
+  if (!picked.length || !acct || !guardHubWrite()) return;
   try {
-    const parsed = await stmtParseFile(file);
-    /* صيغة متعلمة لهذا الحساب/البنك: تُستخدم بلا أسئلة ربط */
+    const ex = await expandUploadFiles(picked);
+    if (ex.skipped.some(x => /RAR/.test(x.reason))) toast(ZIP_RAR_MSG, 7000);
+    if (!ex.files.length) { toast('لا ملفات Excel/PDF صالحة في المرفوع.'); return; }
     const fmtProfile = (state.stmtFormats || []).find(f => String(f.account_id) === String(acct.id))
       || (state.stmtFormats || []).find(f => String(f.bank_id) === String(acct.bank_id));
-    let lines = parsed.lines;
-    if (fmtProfile && parsed.aoa && fmtProfile.mapping && fmtProfile.mapping.kind === 'excel') {
-      lines = stmtLinesFromExcel(parsed.aoa, fmtProfile.mapping);
-      toast('استُخدمت صيغة الكشف المتعلمة لهذا البنك — بلا أسئلة ربط ✅');
+    let totA = 0, totU = 0, totDup = 0;
+    for (const file of ex.files) {
+      const parsed = await stmtParseFile(file);
+      let lines = parsed.lines;
+      if (fmtProfile && parsed.aoa && fmtProfile.mapping && fmtProfile.mapping.kind === 'excel') {
+        lines = stmtLinesFromExcel(parsed.aoa, fmtProfile.mapping);
+      }
+      if (!lines.length) { toast('لم أجد حركات في ' + file.name + ' — إن كانت صيغة جديدة علّم البرنامج إياها.'); continue; }
+      const res = await hubSaveStatement(acct, lines, file.name);
+      if (res.applied) { totA += res.added; totU += res.updated; totDup += res.unchanged; }
     }
-    if (!lines.length) { toast('لم أجد حركات في الملف — إن كانت صيغة جديدة علّم البرنامج إياها من «علّم البرنامج صيغة كشف بنك».'); return; }
-    const res = await hubSaveStatement(acct, lines, file.name);
-    if (res.applied) toast('حُفظ الكشف: أُضيف ' + res.added + ' حركة' + (res.dup ? ' وتُخطي ' + res.dup + ' مكررة' : '') + ' ✅');
+    toast('حُفظ الكشف بالدمج: جديدة ' + totA + ' — معدّلة ' + totU + ' — مكررة بلا تغيير ' + totDup + ' ✅');
     renderHub();
   } catch (e) { logErr('hubImportForAccount', e); toast(e.message || 'تعذّر استيراد الكشف.'); }
 }
 /* استيراد ملفات من المركز: مطابقة للصيغ المتعلمة، والمجهول يُعرض تعليمه */
 async function hubImportFiles(inp) {
-  const files = [...(inp.files || [])]; inp.value = '';
-  if (!files.length || !guardHubWrite()) return;
+  const picked = [...(inp.files || [])]; inp.value = '';
+  if (!picked.length || !guardHubWrite()) return;
+  let files = picked;
+  try {
+    const ex = await expandUploadFiles(picked);
+    files = ex.files;
+    if (ex.skipped.some(x => /RAR/.test(x.reason))) toast(ZIP_RAR_MSG, 7000);
+    if (!files.length) { toast('لا ملفات Excel/PDF صالحة في المرفوع.'); return; }
+  } catch (e) { logErr('hubImportZip', e); toast(e.message || 'تعذّر فك ملف ZIP.', 7000); return; }
   state._hubUnknown = [];
   let done = 0;
   for (const file of files) {
@@ -10309,6 +10748,7 @@ function renderLearn() {
     + '<div class="grid2" style="margin-top:10px">'
     + '<div><label>اسم البنك *</label><input id="learnBank" list="trBankList" value="' + esc(det.bank_name) + '" style="width:100%" /></div>'
     + '<div><label>اسم الحساب</label><input id="learnAcctName" value="' + esc(det.account_name) + '" style="width:100%" /></div>'
+    + '<div><label>كود الحساب في اسم الملف (مثل BUS/CHQ — يربط ملفات كل يوم بهذا الحساب)</label><input id="learnFileCode" value="' + esc(det.file_code || '') + '" style="width:100%;direction:ltr" /></div>'
     + '<div><label>رقم الحساب / IBAN (يُعرض مقنّعاً)</label><input id="learnAcctNo" value="' + esc(det.account_no) + '" style="width:100%;direction:ltr" /></div>'
     + '<div><label>العملة</label><input id="learnCcy" value="' + esc(det.currency) + '" maxlength="3" style="width:100%" /></div>'
     + '<div><label>اتفاقية الإشارة</label><select id="learnSign" style="width:100%">'
@@ -10322,6 +10762,7 @@ function renderLearn() {
         + learnMappingSelect('date', 'عمود التاريخ') + learnMappingSelect('desc', 'عمود البيان')
         + learnMappingSelect('ref', 'عمود المرجع') + learnMappingSelect('debit', 'عمود مدين')
         + learnMappingSelect('credit', 'عمود دائن') + learnMappingSelect('amount', 'عمود المبلغ')
+        + learnMappingSelect('code', 'عمود الكود')
         + learnMappingSelect('balance', 'عمود الرصيد') + '</div>' : '')
     + '<h3 style="margin:12px 0 6px">معاينة أول الحركات</h3>'
     + '<div class="tblwrap"><table><thead><tr><th>التاريخ</th><th>البيان</th><th>المرجع</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead><tbody>'
@@ -10348,8 +10789,9 @@ async function learnSave() {
   const ccy = (($('learnCcy') ? $('learnCcy').value : 'EGP').trim() || 'EGP').toUpperCase();
   L.det.sign = $('learnSign') ? $('learnSign').value : L.det.sign;
   if (L.aoa) L.lines = stmtLinesFromExcel(L.aoa, L.det);
+  const fileCode = (($('learnFileCode') ? $('learnFileCode').value : '') || '').trim().toUpperCase();
   const mapping = { kind: L.det.kind, head: L.det.head, headIdx: L.det.headIdx, mapping: L.det.mapping,
-    date_format: L.det.date_format, sign: L.det.sign };
+    date_format: L.det.date_format, sign: L.det.sign, file_code: fileCode, account_no: acctNo };
   try {
     let bank = (state.banks || []).find(b => b.name.trim().toLowerCase() === bankName.toLowerCase());
     let acct = bank ? acctsOfBank(bank.id).find(a => a.name === acctName && (a.account_no || '') === acctNo) : null;
@@ -10357,7 +10799,7 @@ async function learnSave() {
       if (!bank) { bank = { id: 'd-bank-' + Date.now(), name: bankName, logo_path: null,
         logo_url: L.logoFile ? URL.createObjectURL(L.logoFile) : '' }; state.banks.push(bank); }
       else if (L.logoFile) bank.logo_url = URL.createObjectURL(L.logoFile);
-      if (!acct) { acct = { id: 'd-acct-' + Date.now(), bank_id: bank.id, name: acctName, account_no: acctNo, currency: ccy }; state.bankAccounts.push(acct); }
+      if (!acct) { acct = { id: 'd-acct-' + Date.now(), bank_id: bank.id, name: acctName, code: fileCode, account_no: acctNo, currency: ccy }; state.bankAccounts.push(acct); }
       state.stmtFormats.push({ id: 'd-fmt-' + Date.now(), bank_id: bank.id, account_id: acct.id, mapping, example_file_name: L.fileName });
     } else {
       if (!state.hubReady) { toast('قسم البنوك والحسابات يحتاج تفعيل ملف ترحيل v5.18 أولاً.'); return; }
@@ -10375,9 +10817,11 @@ async function learnSave() {
         } else toast('حُفظت الصيغة، لكن تعذّر رفع الشعار — جرّب صورة أصغر.');
       }
       if (!acct) {
-        const r = await db.from('bank_accounts').insert({ org_id: state.org, bank_id: bank.id, name: acctName, account_no: acctNo || null, currency: ccy }).select('*').single();
+        let r = await db.from('bank_accounts').insert({ org_id: state.org, bank_id: bank.id, name: acctName, code: fileCode || null, account_no: acctNo || null, currency: ccy }).select('*').single();
+        if (r.error && /code/.test(r.error.message || ''))
+          r = await db.from('bank_accounts').insert({ org_id: state.org, bank_id: bank.id, name: acctName, account_no: acctNo || null, currency: ccy }).select('*').single();
         if (r.error) throw r.error;
-        acct = r.data; state.bankAccounts.push(acct);
+        acct = { ...r.data, code: fileCode }; state.bankAccounts.push(acct);
       }
       const rf = await db.from('statement_formats').insert({ org_id: state.org, bank_id: bank.id, account_id: acct.id, mapping, example_file_name: L.fileName }).select('*').single();
       if (rf.error) throw rf.error;
@@ -10423,6 +10867,879 @@ function seedDemoHub(dOff) {
   state.hubReady = true; state.hubAcctId = null; state.hubOpen = {};
 }
 
+
+
+/* ================= v5.19: كشوف البنك اليومية ZIP + دمج/تحديث بلا حذف =================
+   طلب محمود: «كشوف حساب البنك بتجينا يوميا بالصيغة دي يعني الملف ده جواه
+   اكسيلات و pdf فا عايز لما ارفع يعمل ابديت مع القديم و لو حاجة مكنتش
+   موجود في الجديد سيب القديم زي ماهو».
+   - قارئ ZIP مدمج بلا مكتبة جديدة: الدليل المركزي + ترويسات محلية،
+     store وdeflate عبر DecompressionStream('deflate-raw') الأصلية.
+   - الدمج: جديد يُضاف، معدّل يُحدَّث في مكانه، مكرر بلا تغيير يُتخطى،
+     والغائب من الملف الجديد يبقى كما هو — لا يُحذف شيء أبداً بسبب الغياب.
+   - ملفات RAR غير مدعومة (ZIP فقط) — موضّح في الواجهة. */
+const ZIP_MAX_FILE = 50 * 1024 * 1024;    /* حجم ملف ZIP نفسه */
+const ZIP_MAX_ENTRIES = 200;              /* عدد الملفات داخله */
+const ZIP_MAX_ENTRY = 20 * 1024 * 1024;   /* حجم الملف الواحد بعد الفك */
+const ZIP_MAX_TOTAL = 100 * 1024 * 1024;  /* مجموع الأحجام بعد الفك */
+const ZIP_OK_EXT = /\.(xlsx|xls|csv|pdf)$/i;
+function zipIsRarName(name) { return /\.rar$/i.test(String(name || '')); }
+function zipIsRarBytes(u8) {
+  return u8 && u8.length > 7 && u8[0] === 0x52 && u8[1] === 0x61 && u8[2] === 0x72 && u8[3] === 0x21;
+}
+const ZIP_RAR_MSG = 'ملفات RAR غير مدعومة — المضغوط المدعوم هو ZIP فقط. أعد ضغط الملفات بصيغة ZIP ثم ارفعها.';
+function zipDecodeName(bytes, utf8Flag) {
+  try {
+    if (utf8Flag) return new TextDecoder('utf-8').decode(bytes);
+    const s = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    return s;
+  } catch (e) {
+    try { return new TextDecoder('windows-1256').decode(bytes); }
+    catch (e2) { return new TextDecoder('utf-8').decode(bytes); }
+  }
+}
+async function zipInflate(bytes) {
+  if (typeof DecompressionStream === 'undefined')
+    throw new Error('متصفحك لا يدعم فك ضغط ZIP داخل الصفحة — جرّب Chrome أو Edge حديثاً، أو فك الضغط وارفع الملفات مباشرة.');
+  const ds = new DecompressionStream('deflate-raw');
+  const stream = new Blob([bytes]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+/* فك ZIP من ArrayBuffer — يعيد {entries:[{name,data}], skipped:[{name,reason}]} */
+async function zipParse(buf) {
+  const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  if (zipIsRarBytes(u8)) throw new Error(ZIP_RAR_MSG);
+  if (u8.length > ZIP_MAX_FILE) throw new Error('ملف ZIP أكبر من ' + Math.round(ZIP_MAX_FILE / 1048576) + ' ميجا — قسّمه أو ارفع ملفاته مباشرة.');
+  if (u8.length < 22) throw new Error('الملف ليس ZIP صالحاً أو تالف — تأكد من الملف وحاول مجدداً.');
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  /* البحث عن سجل نهاية الدليل المركزي EOCD من آخر الملف */
+  let eocd = -1;
+  const scanFrom = Math.max(0, u8.length - (65536 + 22));
+  for (let i = u8.length - 22; i >= scanFrom; i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('الملف ليس ZIP صالحاً أو تالف — لم أجد دليل ملفاته. تأكد أنه ZIP (لا RAR) وحاول مجدداً.');
+  const totalEntries = dv.getUint16(eocd + 10, true);
+  const cdSize = dv.getUint32(eocd + 12, true);
+  const cdOffset = dv.getUint32(eocd + 16, true);
+  if (totalEntries === 0xFFFF || cdSize === 0xFFFFFFFF || cdOffset === 0xFFFFFFFF)
+    throw new Error('ملف ZIP ضخم بصيغة Zip64 غير مدعوم — قسّمه لملفات أصغر أو ارفع ملفاته مباشرة.');
+  if (totalEntries > ZIP_MAX_ENTRIES)
+    throw new Error('داخل ZIP أكثر من ' + ZIP_MAX_ENTRIES + ' ملف — قسّمه على دفعات أصغر.');
+  const entries = [], skipped = [];
+  let p = cdOffset, totalOut = 0;
+  for (let n = 0; n < totalEntries; n++) {
+    if (p + 46 > u8.length || dv.getUint32(p, true) !== 0x02014b50)
+      throw new Error('ملف ZIP تالف — دليل ملفاته غير مكتمل.');
+    const flags = dv.getUint16(p + 8, true);
+    const method = dv.getUint16(p + 10, true);
+    const compSize = dv.getUint32(p + 20, true);
+    const size = dv.getUint32(p + 24, true);
+    const nameLen = dv.getUint16(p + 28, true);
+    const extraLen = dv.getUint16(p + 30, true);
+    const commentLen = dv.getUint16(p + 32, true);
+    const localOff = dv.getUint32(p + 42, true);
+    const name = zipDecodeName(u8.subarray(p + 46, p + 46 + nameLen), !!(flags & 0x800)).replace(/\\/g, '/');
+    p += 46 + nameLen + extraLen + commentLen;
+    const base = name.split('/').filter(Boolean).pop() || name;
+    if (name.endsWith('/')) { skipped.push({ name, reason: 'مجلد' }); continue; }
+    if (name.includes('__MACOSX/') || base.startsWith('.')) { skipped.push({ name, reason: 'ملف نظام/مخفي' }); continue; }
+    if (flags & 0x1) { skipped.push({ name, reason: 'ملف مشفّر بكلمة مرور — لا يمكن فكه هنا' }); continue; }
+    if (compSize === 0xFFFFFFFF || size === 0xFFFFFFFF || localOff === 0xFFFFFFFF) {
+      skipped.push({ name, reason: 'Zip64 غير مدعوم' }); continue;
+    }
+    if (size > ZIP_MAX_ENTRY) { skipped.push({ name, reason: 'أكبر من ' + Math.round(ZIP_MAX_ENTRY / 1048576) + ' ميجا بعد الفك' }); continue; }
+    totalOut += size;
+    if (totalOut > ZIP_MAX_TOTAL) throw new Error('مجموع ملفات ZIP بعد الفك أكبر من ' + Math.round(ZIP_MAX_TOTAL / 1048576) + ' ميجا — قسّمه على دفعات.');
+    if (method !== 0 && method !== 8) { skipped.push({ name, reason: 'طريقة ضغط غير مدعومة (' + method + ')' }); continue; }
+    /* الترويسة المحلية: تخطي الاسم والإضافات للوصول للبيانات */
+    if (localOff + 30 > u8.length || dv.getUint32(localOff, true) !== 0x04034b50) {
+      skipped.push({ name, reason: 'ترويسة محلية تالفة' }); continue;
+    }
+    const lNameLen = dv.getUint16(localOff + 26, true);
+    const lExtraLen = dv.getUint16(localOff + 28, true);
+    const dataStart = localOff + 30 + lNameLen + lExtraLen;
+    const comp = u8.subarray(dataStart, dataStart + compSize);
+    if (comp.length < compSize) { skipped.push({ name, reason: 'بيانات ناقصة — الملف تالف' }); continue; }
+    try {
+      const data = method === 0 ? new Uint8Array(comp) : await zipInflate(comp);
+      entries.push({ name, size: data.length, method, data });
+    } catch (e) {
+      if (/DecompressionStream|لا يدعم فك/.test(e.message || '')) throw e;
+      skipped.push({ name, reason: 'تعذّر فك ضغطه — قد يكون تالفاً' });
+    }
+  }
+  return { entries, skipped };
+}
+function zipEntryFile(entry) {
+  const data = entry.data;
+  return {
+    name: entry.name, size: data.length,
+    arrayBuffer: async () => data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength)
+  };
+}
+/* توسيع ملف ZIP إلى ملفات قابلة للمعالجة (Excel/PDF) — ZIP متداخل مستوى واحد */
+async function zipExpandFile(file, depth) {
+  depth = depth || 0;
+  const buf = await file.arrayBuffer();
+  const { entries, skipped } = await zipParse(buf);
+  const files = [];
+  for (const en of entries) {
+    if (/\.zip$/i.test(en.name)) {
+      if (depth >= 1) { skipped.push({ name: en.name, reason: 'ZIP داخل ZIP — يُفك مستوى واحد فقط' }); continue; }
+      const inner = await zipExpandFile(zipEntryFile(en), depth + 1);
+      inner.files.forEach(f => { f.name = en.name.replace(/\.zip$/i, '') + '/' + f.name; files.push(f); });
+      inner.skipped.forEach(s => skipped.push(s));
+      continue;
+    }
+    if (zipIsRarName(en.name)) { skipped.push({ name: en.name, reason: 'RAR غير مدعوم — ZIP فقط' }); continue; }
+    if (!ZIP_OK_EXT.test(en.name)) {
+      skipped.push({ name: en.name, reason: 'امتداد غير مدعوم (المقبول: Excel/CSV/PDF)' });
+      continue;
+    }
+    files.push(zipEntryFile(en));
+  }
+  return { files, skipped };
+}
+/* توسيع قائمة ملفات مرفوعة: ZIP يُفك، RAR يُرفض برسالة واضحة، والباقي كما هو */
+async function expandUploadFiles(files) {
+  const out = [], skipped = [];
+  for (const file of files || []) {
+    if (zipIsRarName(file.name)) { skipped.push({ name: file.name, reason: ZIP_RAR_MSG }); continue; }
+    if (/\.zip$/i.test(file.name)) {
+      const ex = await zipExpandFile(file);
+      ex.files.forEach(f => out.push(f));
+      ex.skipped.forEach(s => skipped.push({ name: file.name + ' ← ' + s.name, reason: s.reason }));
+    } else out.push(file);
+  }
+  return { files: out, skipped };
+}
+
+/* ---------- دمج حركات كشف الحساب: هوية بالمرجع إن وُجد ---------- */
+function stmtMergeKey(l) {
+  /* المرجع وحده لا يكفي (يتكرر في ملفات وفا) — الهوية مركّبة:
+     حساب + كود + مرجع + تاريخ + بيان؛ المبلغ/الرصيد قابلان للتحديث */
+  const acct = String(l.account_id || '');
+  const ref = String(l.reference || '').trim().toLowerCase();
+  const code = String(l.code || '').trim().toLowerCase();
+  const desc = String(l.description || '').trim().toLowerCase();
+  if (ref || code) return [acct, code, ref, l.line_date || '', desc].join('|');
+  return [acct, l.line_date || '', Math.round(num(l.debit) * 100), Math.round(num(l.credit) * 100), desc].join('|');
+}
+const STMT_MERGE_FIELDS = [
+  { k: 'line_date', label: 'التاريخ' }, { k: 'description', label: 'البيان' },
+  { k: 'reference', label: 'المرجع' }, { k: 'code', label: 'الكود' }, { k: 'debit', label: 'مدين', num: 1 },
+  { k: 'credit', label: 'دائن', num: 1 }, { k: 'balance', label: 'الرصيد', num: 1 }
+];
+function mergeValEmpty(v) { return v === null || v === undefined || String(v).trim() === ''; }
+/* خطة دمج: inserts / updates (قديم+مدمج+تغييرات) / unchanged — والغائب لا يُمس */
+function stmtMergePlan(existing, lines, acctId) {
+  const groups = new Map();
+  (existing || []).forEach(r => {
+    const k = stmtMergeKey(r);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(r);
+  });
+  const seen = new Map();
+  const inserts = [], updates = []; let unchanged = 0;
+  (lines || []).forEach(l => {
+    const rec = { ...l, account_id: acctId };
+    const k = stmtMergeKey(rec);
+    const idx = seen.get(k) || 0; seen.set(k, idx + 1);
+    const old = (groups.get(k) || [])[idx];
+    if (!old) { inserts.push(rec); return; }
+    const merged = { ...old }, changes = [];
+    STMT_MERGE_FIELDS.forEach(f => {
+      if (mergeValEmpty(rec[f.k])) return; /* فارغ في الجديد = يبقى القديم */
+      if (!bkValEq(old[f.k], rec[f.k], f.num)) {
+        changes.push({ label: f.label, from: old[f.k], to: rec[f.k], num: !!f.num });
+        merged[f.k] = rec[f.k];
+      }
+    });
+    if (changes.length) updates.push({ old, rec: merged, changes });
+    else unchanged++;
+  });
+  return { inserts, updates, unchanged,
+    preserved: Math.max(0, (existing || []).length - updates.length - unchanged) };
+}
+function stmtPlanApplyVirtual(existing, plan) {
+  const updById = new Map(plan.updates.map(u => [String(u.old.id), u.rec]));
+  return [...(existing || []).map(r => updById.get(String(r.id)) || r), ...plan.inserts];
+}
+
+/* ---------- دمج التحويلات: هوية بالبنك+مرجع البنك ---------- */
+function trLegacyRef(t) {
+  if (t && t.bank_ref) return String(t.bank_ref).trim();
+  const m = String((t && t.notes) || '').match(/مرجع\s+([^\s—]+)/);
+  return m ? m[1].trim() : '';
+}
+function trRefOf(r) { return String((r && (r.bank_ref || r.ref)) || '').trim() || trLegacyRef(r); }
+function trMergeKey(r) {
+  const bank = String(r.bank_name || '').trim().toLowerCase();
+  const ref = trRefOf(r).toLowerCase();
+  if (ref) return bank + '|ref|' + ref;
+  return [bank, Math.round(num(r.amount) * 100), r.transfer_date || '',
+    String(r.supplier_name || '').trim().toLowerCase()].join('|');
+}
+const TR_MERGE_FIELDS = [
+  { k: 'supplier_name', label: 'المورد' }, { k: 'bank_name', label: 'البنك' },
+  { k: 'amount', label: 'المبلغ', num: 1 }, { k: 'currency', label: 'العملة' },
+  { k: 'transfer_date', label: 'تاريخ التحويل' }, { k: 'purpose', label: 'البيان/الغرض' },
+  { k: 'lc_number', label: 'الاعتماد' }, { k: 'invoice_no', label: 'الفاتورة' },
+  { k: 'bl_no', label: 'البوليصة' }, { k: 'bank_ref', label: 'مرجع البنك' }
+];
+function trMergePlan(existing, recs) {
+  const groups = new Map();
+  (existing || []).forEach(r => {
+    const k = trMergeKey(r);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(r);
+  });
+  const seen = new Map();
+  const inserts = [], updates = []; let unchanged = 0;
+  (recs || []).forEach(r => {
+    const rec = { ...r };
+    if (!rec.bank_ref && rec.ref) rec.bank_ref = String(rec.ref).trim();
+    const k = trMergeKey(rec);
+    const idx = seen.get(k) || 0; seen.set(k, idx + 1);
+    const old = (groups.get(k) || [])[idx];
+    if (!old) { inserts.push(rec); return; }
+    const merged = { ...old }, changes = [];
+    TR_MERGE_FIELDS.forEach(f => {
+      if (mergeValEmpty(rec[f.k])) return;
+      if (f.k === 'amount' && !(num(rec.amount) > 0)) return;
+      if (!bkValEq(old[f.k], rec[f.k], f.num)) {
+        changes.push({ label: f.label, from: old[f.k], to: rec[f.k], num: !!f.num });
+        merged[f.k] = rec[f.k];
+      }
+    });
+    /* المرحلة تتقدم فقط — لا ترجع بتحويل تقدّم يدوياً لمرحلة أقدم في الشيت */
+    if (rec.stage && trStageIdx(rec.stage) > trStageIdx(old.stage)) {
+      changes.push({ label: 'المرحلة', from: TR_STAGE_LBL[old.stage] || old.stage, to: TR_STAGE_LBL[rec.stage] || rec.stage });
+      merged.stage = rec.stage; merged.stage_since = today();
+    }
+    if (changes.length) updates.push({ old, rec: merged, changes });
+    else unchanged++;
+  });
+  return { inserts, updates, unchanged,
+    preserved: Math.max(0, (existing || []).length - updates.length - unchanged) };
+}
+/* إدخال تحويلات مع bank_ref — قبل ترحيل v5.19 يرجع لحفظ المرجع في الملاحظات */
+async function trInsertTransfers(ins) {
+  let r = await insertBatches('foreign_transfers', ins, 200);
+  if (r.ok < ins.length && ins.some(x => x.bank_ref) && (r.errs || []).some(m => /bank_ref/.test(m))) {
+    const stripped = ins.map(x => {
+      const { bank_ref, ...rest } = x;
+      return { ...rest, notes: ((rest.notes || '') + (bank_ref ? ' — مرجع ' + bank_ref : '')).trim() || null };
+    });
+    r = await insertBatches('foreign_transfers', stripped, 200);
+  }
+  return r;
+}
+async function trUpsertTransfers(updates) {
+  let ok = 0, bad = 0;
+  for (let i = 0; i < updates.length; i += 200) {
+    const slice = updates.slice(i, i + 200);
+    let { error } = await db.from('foreign_transfers').upsert(slice, { onConflict: 'id' });
+    if (error && /bank_ref/.test(error.message || '')) {
+      const stripped = slice.map(x => { const { bank_ref, ...rest } = x; return rest; });
+      ({ error } = await db.from('foreign_transfers').upsert(stripped, { onConflict: 'id' }));
+    }
+    if (error) { logErr('trUpsertTransfers', error); bad += slice.length; } else ok += slice.length;
+  }
+  return { ok, bad };
+}
+
+/* ---------- تصنيف ملفات كشوف اليوم بمحتواها لا بامتدادها ---------- */
+const DAILY_KIND_LBL = {
+  mouvements: 'حركات وفا (mouvements)', activity: 'حركة حساب (Account Activity)',
+  statement: 'كشف حساب (Account Statement)', 'txn-summary': 'ملخص حركات (Transaction Summary)',
+  'summary-balances': 'أرصدة حسابات (Account Summary)', cheque: 'شيكات (Cheque Paid)',
+  'cae-pdf': 'ملخص أرصدة كريدي أجريكول (PDF)', 'list-accounts': 'قائمة حسابات وفا',
+  'pdf-statement': 'كشف PDF', 'excel-statement': 'كشف Excel', unknown: 'صيغة غير معروفة'
+};
+function parseCsvText(text) {
+  const rows = []; let row = [], cell = '', inQ = false;
+  const s = String(text || '').replace(/^\ufeff/, '');
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (inQ) {
+      if (c === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else inQ = false; }
+      else cell += c;
+    } else if (c === '"') inQ = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && s[i + 1] === '\n') i++;
+      row.push(cell); cell = '';
+      if (row.some(v => String(v).trim() !== '')) rows.push(row);
+      row = [];
+    } else cell += c;
+  }
+  row.push(cell);
+  if (row.some(v => String(v).trim() !== '')) rows.push(row);
+  return rows;
+}
+function dailyDate(v) {
+  const s = String(v || '').trim();
+  const months = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' };
+  let m = s.match(/^(\d{1,2})[- ]([A-Za-z]{3,})[- ](\d{4})/);
+  if (m && months[m[2].slice(0, 3).toLowerCase()])
+    return m[3] + '-' + months[m[2].slice(0, 3).toLowerCase()] + '-' + m[1].padStart(2, '0');
+  m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+  if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+  return parseSheetDate(s);
+}
+function dailyAmt(v) {
+  const s = String(v ?? '').trim();
+  if (!s || /^-\s*-$/.test(s) || s === '*') return 0;
+  return parseAmount(s);
+}
+function normAcctNo(v) { return String(v || '').replace(/[\s"]/g, '').trim(); }
+function acctByNumber(no) {
+  const n = normAcctNo(no);
+  if (!n) return null;
+  const exact = (state.bankAccounts || []).find(a => normAcctNo(a.account_no) === n);
+  if (exact) return exact;
+  const base = n.replace(/-\d+$/, '');
+  const cands = (state.bankAccounts || []).filter(a => normAcctNo(a.account_no).replace(/-\d+$/, '') === base);
+  return cands.length === 1 ? cands[0] : null;
+}
+function dailySignatureBank(kind) {
+  const f = (state.stmtFormats || []).find(x => x.mapping && x.mapping.signature === kind && x.mapping.bank_name);
+  return f ? f.mapping.bank_name : '';
+}
+function dailySignatureAccount(kind) {
+  const f = (state.stmtFormats || []).find(x => x.mapping && x.mapping.signature === kind && x.account_id);
+  return f ? acctById(f.account_id) : null;
+}
+function linesFromTable(aoa, headIdx, col) {
+  const out = [];
+  for (let r = headIdx + 1; r < aoa.length; r++) {
+    const row = aoa[r] || [];
+    const date = dailyDate(col.date !== undefined ? row[col.date] : '');
+    const debit = Math.abs(dailyAmt(col.debit !== undefined ? row[col.debit] : 0));
+    const credit = Math.abs(dailyAmt(col.credit !== undefined ? row[col.credit] : 0));
+    if (!date || (!debit && !credit)) continue;
+    out.push({
+      line_date: date,
+      description: String(col.desc !== undefined ? (row[col.desc] ?? '') : '').replace(/\s+/g, ' ').trim(),
+      reference: String(col.ref !== undefined ? (row[col.ref] ?? '') : '').trim(),
+      code: String(col.code !== undefined ? (row[col.code] ?? '') : '').trim(),
+      debit, credit,
+      balance: col.balance !== undefined && String(row[col.balance] ?? '').trim() !== '' && String(row[col.balance]).trim() !== '*'
+        ? dailyAmt(row[col.balance]) : null
+    });
+  }
+  return out;
+}
+function headCols(head, spec) {
+  const col = {};
+  Object.entries(spec).forEach(([f, al]) => {
+    const i = head.findIndex(h => al.map(normImportHeader).includes(normImportHeader(h)));
+    if (i >= 0) col[f] = i;
+  });
+  return col;
+}
+/* تصنيف ملف واحد من محتواه — يعيد وجهته وبياناته المستخلصة */
+async function dailyClassifyFile(file) {
+  const item = { file, fileName: file.name, kind: 'unknown', bankName: '', acctId: null,
+    accountKey: '', accountNo: '', currency: '', lines: [], balances: [], cheques: [],
+    plan: null, error: '', applied: null, needsBank: false, opening: null, closing: null };
+  const buf = await file.arrayBuffer();
+  const u8 = new Uint8Array(buf);
+  const isPdf = /\.pdf$/i.test(file.name) || (u8[0] === 0x25 && u8[1] === 0x50);
+  const isXlsx = u8[0] === 0x50 && u8[1] === 0x4B; /* PK — حتى لو الامتداد .xls */
+  if (isPdf) {
+    const lines = await brPdfLines(buf);
+    if (!lines.length) { item.error = 'PDF بلا نص — ممسوح ضوئياً على الأرجح، لا قراءة ضوئية (OCR).'; return item; }
+    const cae = brParseCaeSummary(lines);
+    if (cae) {
+      item.kind = 'cae-pdf'; item.bankName = 'كريدي أجريكول';
+      cae.sections.forEach(sec => sec.accounts.forEach(a => item.balances.push({
+        account_no: a.acct, name: a.desc, currency: a.cur, type: sec.label,
+        available: a.bal, actual: a.bal })));
+      return item;
+    }
+    item.kind = 'pdf-statement';
+    item.lines = stmtLinesFromPdf(lines);
+    const acct = dailySignatureAccount(item.kind);
+    if (acct) { item.acctId = acct.id; item.bankName = (bankById(acct.bank_id) || {}).name || ''; }
+    if (!item.lines.length) item.error = 'لم أجد حركات في PDF.';
+    return item;
+  }
+  if (isXlsx || /\.(xlsx|xls)$/i.test(file.name)) {
+    if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت.');
+    const wb = XLSX.read(buf, { type: 'array' });
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+    item._aoa = aoa;
+    const flat = aoa.slice(0, 16).flat().join(' ');
+    if (/Synthesis of your accounts|Account wording/i.test(flat)) {
+      item.kind = 'list-accounts'; item.bankName = 'بنك التجاري وفا (Attijariwafa)';
+      const hi = aoa.findIndex(r => r.some(c => /Account wording/i.test(String(c))));
+      const col = headCols((aoa[hi] || []).map(String), {
+        no: ['Account number'], name: ['Account wording'], bal: ['Balance'], ccy: ['Currency'] });
+      const ccyMap = { 'EGYPTIAN POUND': 'EGP', 'US DOLLAR': 'USD', EURO: 'EUR' };
+      for (let r = hi + 1; r < aoa.length; r++) {
+        const row = aoa[r] || [];
+        const no = normAcctNo(row[col.no]);
+        const name = String(row[col.name] ?? '').trim();
+        if (!no || !name) continue;
+        const ccyRaw = String(row[col.ccy] ?? '').trim().toUpperCase();
+        item.balances.push({ account_no: no, name, currency: ccyMap[ccyRaw] || ccyRaw.slice(0, 3) || 'EGP',
+          type: '', available: dailyAmt(row[col.bal]), actual: dailyAmt(row[col.bal]) });
+      }
+      return item;
+    }
+    const det = stmtDetectExcel(aoa, file.name);
+    item.det = det;
+    const isMouv = /mouvements/i.test(file.name) || (det.mapping.code !== undefined && det.mapping.date !== undefined);
+    if (det.found) {
+      item.kind = isMouv ? 'mouvements' : 'excel-statement';
+      item.bankName = det.bank_name || (isMouv ? 'بنك التجاري وفا (Attijariwafa)' : '');
+      item.accountKey = det.file_code || '';
+      item.accountNo = det.account_no || '';
+      item.currency = det.currency || '';
+      item.lines = stmtLinesFromExcel(aoa, det);
+      const fmtProfile = stmtMatchFormat(det, file.name);
+      const acct = fmtProfile ? (acctById(fmtProfile.account_id) || acctsOfBank(fmtProfile.bank_id)[0])
+        : (det.account_no ? acctByNumber(det.account_no) : null);
+      if (acct) { item.acctId = acct.id; item.bankName = (bankById(acct.bank_id) || {}).name || item.bankName; }
+      if (!item.lines.length) item.error = 'لا حركات مكتشفة في الملف.';
+      return item;
+    }
+    item.error = 'صيغة Excel غير معروفة — علّم البرنامج صيغتها أولاً.';
+    return item;
+  }
+  /* نص/CSV */
+  const text = new TextDecoder('utf-8').decode(u8);
+  if (/Account Activity/i.test(text.slice(0, 2000))) {
+    item.kind = 'activity';
+    const acctM = text.match(/Account Number:\s*,?\s*"?([\d\-]+)"?/i);
+    const ccyM = text.match(/Account Currency:\s*,?\s*([A-Z]{3})/i);
+    const openM = text.match(/Opening Balance:\s*,?\s*"?(-?[\d,]+\.?\d*)"?/i);
+    const closeM = text.match(/Closing Balance:\s*,?\s*"?(-?[\d,]+\.?\d*)"?/i);
+    item.accountNo = acctM ? normAcctNo(acctM[1]) : '';
+    item.currency = ccyM ? ccyM[1].toUpperCase() : '';
+    item.opening = openM ? dailyAmt(openM[1]) : null;
+    item.closing = closeM ? dailyAmt(closeM[1]) : null;
+    const aoa = parseCsvText(text);
+    const hi = aoa.findIndex(r => r.some(c => /Transaction Date/i.test(String(c))) && r.some(c => /^Debit$/i.test(String(c).trim())));
+    if (hi >= 0) {
+      const head = (aoa[hi] || []).map(x => String(x).trim());
+      const col = headCols(head, {
+        date: ['Transaction Date'], ref: ['Transaction Reference No.', 'Transaction Reference'],
+        code: ['User Reference No:', 'User Reference No'], desc: ['Description'],
+        debit: ['Debit'], credit: ['Credit'], balance: ['Balance'] });
+      item.lines = linesFromTable(aoa, hi, col);
+    }
+    if (!item.lines.length) {
+      /* نسخة مفصولة بـ Tab بدل الفواصل */
+      const rawLines = text.split(/\r?\n/);
+      const thi = rawLines.findIndex(l => /Transaction Date/i.test(l) && /Debit/i.test(l) && l.includes('\t'));
+      if (thi >= 0) {
+        const head = rawLines[thi].split('\t').map(x => x.trim());
+        const col = headCols(head, {
+          date: ['Transaction Date'], ref: ['Transaction Reference No.', 'Transaction Reference'],
+          code: ['User Reference No:', 'User Reference No'], desc: ['Description'],
+          debit: ['Debit'], credit: ['Credit'], balance: ['Balance'] });
+        item.lines = linesFromTable(rawLines.slice(thi).map(l => l.split('\t')), 0, col);
+      }
+    }
+    const acct = item.accountNo ? acctByNumber(item.accountNo) : dailySignatureAccount(item.kind);
+    if (acct) { item.acctId = acct.id; item.bankName = (bankById(acct.bank_id) || {}).name || ''; }
+    item.bankName = item.bankName || dailySignatureBank(item.kind);
+    if (!item.lines.length) item.error = 'لا حركات مكتشفة في ملف Account Activity.';
+    return item;
+  }
+  const aoa = parseCsvText(text);
+  if (!aoa.length) { item.error = 'ملف فارغ أو غير مقروء.'; return item; }
+  /* كتلة ترويسة قبل الجدول (Account Number : / Account Name :) */
+  let headIdx = aoa.findIndex(r => r.some(c => /^(Transaction Date|Debit|Cheque Number|CIF|Customer Name)$/i.test(String(c).trim())));
+  const preText = aoa.slice(0, Math.max(headIdx, 0)).flat().join(' ');
+  const acctPreM = preText.match(/Account Number\s*:\s*([\d\-]+)/i);
+  if (headIdx < 0) headIdx = 0;
+  const head = (aoa[headIdx] || []).map(x => String(x).trim());
+  const headTxt = head.join('|').toLowerCase();
+  const col = headCols(head, {
+    date: ['Transaction Date', 'Date'], desc: ['Narration', 'Transaction Description', 'Description'],
+    ref: ['Transaction Reference', 'Reference'], debit: ['Debit'], credit: ['Credit'],
+    balance: ['Running Balance', 'Balance'], no: ['Account Number'], name: ['Account Name'],
+    ccy: ['Currency', 'Account Currency'], type: ['Account Type'],
+    avail: ['Effective Available Balance', 'Available Balance'], actual: ['Actual Balance'],
+    chequeNo: ['Cheque Number'], chequeAmt: ['Cheque Amount'], chequeStatus: ['Cheque Status'],
+    chequeDate: ['Cheque Paid Date']
+  });
+  if (/cheque number/.test(headTxt) && /cheque status/.test(headTxt)) {
+    item.kind = 'cheque';
+    for (let r = headIdx + 1; r < aoa.length; r++) {
+      const row = aoa[r] || [];
+      const no = String(row[col.chequeNo] ?? '').trim();
+      if (!no) continue;
+      item.cheques.push({
+        account_no: normAcctNo(row[col.no]), cheque_no: no,
+        amount: Math.abs(dailyAmt(row[col.chequeAmt])),
+        currency: String(row[col.ccy] ?? 'EGP').trim().toUpperCase() || 'EGP',
+        status: /unpaid/i.test(String(row[col.chequeStatus] ?? '')) ? 'unpaid' : 'paid',
+        paid_date: dailyDate(row[col.chequeDate])
+      });
+    }
+    item.bankName = dailySignatureBank(item.kind);
+    item.needsBank = !item.bankName;
+    return item;
+  }
+  if (/effective available balance/.test(headTxt) || (/available balance/.test(headTxt) && /actual balance/.test(headTxt))) {
+    item.kind = 'summary-balances';
+    for (let r = headIdx + 1; r < aoa.length; r++) {
+      const row = aoa[r] || [];
+      const no = normAcctNo(row[col.no]);
+      if (!no) continue;
+      item.balances.push({
+        account_no: no, name: String(row[col.name] ?? '').trim() || 'حساب',
+        currency: String(row[col.ccy] ?? 'EGP').trim().toUpperCase() || 'EGP',
+        type: String(row[col.type] ?? '').trim(),
+        available: dailyAmt(row[col.avail]),
+        actual: col.actual !== undefined ? dailyAmt(row[col.actual]) : dailyAmt(row[col.avail])
+      });
+    }
+    item.bankName = dailySignatureBank(item.kind);
+    item.needsBank = !item.bankName;
+    return item;
+  }
+  if (col.date !== undefined && (col.debit !== undefined || col.credit !== undefined)) {
+    item.kind = /narration/.test(headTxt) ? 'statement' : 'txn-summary';
+    item.lines = linesFromTable(aoa, headIdx, col);
+    item.accountNo = acctPreM ? normAcctNo(acctPreM[1])
+      : (col.no !== undefined && aoa[headIdx + 1] ? normAcctNo(aoa[headIdx + 1][col.no]) : '');
+    const acct = (item.accountNo && acctByNumber(item.accountNo)) || dailySignatureAccount(item.kind);
+    if (acct) { item.acctId = acct.id; item.bankName = (bankById(acct.bank_id) || {}).name || ''; }
+    item.bankName = item.bankName || dailySignatureBank(item.kind);
+    if (!item.lines.length) item.error = 'لا حركات مكتشفة في الملف.';
+    return item;
+  }
+  item.error = 'صيغة غير معروفة — علّم البرنامج صيغتها أو تخطَّ الملف.';
+  return item;
+}
+/* خطط دمج الأرصدة والشيكات (عدّات معاينة + تطبيق) */
+function balancesMergePlan(bankId, balances) {
+  const existing = bankId ? acctsOfBank(bankId) : [];
+  let added = 0, updated = 0, unchanged = 0;
+  (balances || []).forEach(b => {
+    const ex = existing.find(a => normAcctNo(a.account_no) === normAcctNo(b.account_no));
+    if (!ex) added++;
+    else if (Math.abs(num(ex.available_balance) - num(b.available)) > 0.004
+      || Math.abs(num(ex.actual_balance) - num(b.actual)) > 0.004
+      || (b.name && ex.name !== b.name)) updated++;
+    else unchanged++;
+  });
+  return { added, updated, unchanged };
+}
+state.bankCheques = [];
+function chequesOfAccount(acctId) {
+  return (state.bankCheques || []).filter(c => String(c.account_id) === String(acctId));
+}
+function chequeMergePlan(cheques) {
+  let added = 0, updated = 0, unchanged = 0, unknownAcct = 0;
+  (cheques || []).forEach(c => {
+    const acct = acctByNumber(c.account_no);
+    if (!acct) { unknownAcct++; return; }
+    const ex = chequesOfAccount(acct.id).find(x => String(x.cheque_no) === String(c.cheque_no));
+    if (!ex) added++;
+    else if (ex.status !== c.status || Math.abs(num(ex.amount) - num(c.amount)) > 0.004
+      || String(ex.paid_date || '') !== String(c.paid_date || '')) updated++;
+    else unchanged++;
+  });
+  return { added, updated, unchanged, unknownAcct };
+}
+async function dailyApplyBalances(item) {
+  /* إنشاء/تحديث حسابات البنك بأرصدتها — الغائب يبقى كما هو */
+  let bank = (state.banks || []).find(b => b.name.trim().toLowerCase() === item.bankName.trim().toLowerCase());
+  const todayStr = today();
+  const applyLocal = () => {
+    if (!bank) { bank = { id: 'd-bank-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), name: item.bankName, logo_path: null, logo_url: '' }; state.banks.push(bank); }
+    let added = 0, updated = 0, unchanged = 0;
+    item.balances.forEach(b => {
+      let ex = acctsOfBank(bank.id).find(a => normAcctNo(a.account_no) === normAcctNo(b.account_no));
+      if (!ex) {
+        ex = { id: 'd-acct-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), bank_id: bank.id,
+          name: b.name, account_no: b.account_no, currency: b.currency, acct_type: b.type || '',
+          available_balance: b.available, actual_balance: b.actual, balance_as_of: todayStr };
+        state.bankAccounts.push(ex); added++;
+      } else if (Math.abs(num(ex.available_balance) - num(b.available)) > 0.004
+        || Math.abs(num(ex.actual_balance) - num(b.actual)) > 0.004 || (b.name && ex.name !== b.name)) {
+        ex.name = b.name || ex.name; ex.currency = b.currency || ex.currency;
+        ex.acct_type = b.type || ex.acct_type;
+        ex.available_balance = b.available; ex.actual_balance = b.actual; ex.balance_as_of = todayStr;
+        updated++;
+      } else unchanged++;
+    });
+    return { added, updated, unchanged };
+  };
+  if (state.demo) return applyLocal();
+  if (!bank) {
+    const r = await db.from('banks').insert({ org_id: state.org, name: item.bankName }).select('*').single();
+    if (r.error) throw r.error;
+    bank = r.data; state.banks.push(bank);
+  }
+  let added = 0, updated = 0, unchanged = 0;
+  for (const b of item.balances) {
+    const ex = acctsOfBank(bank.id).find(a => normAcctNo(a.account_no) === normAcctNo(b.account_no));
+    const rec = { name: b.name, currency: b.currency, acct_type: b.type || null,
+      available_balance: b.available, actual_balance: b.actual, balance_as_of: todayStr };
+    if (!ex) {
+      let r = await db.from('bank_accounts').insert({ org_id: state.org, bank_id: bank.id, account_no: b.account_no, ...rec }).select('*').single();
+      if (r.error && /available_balance|actual_balance|balance_as_of|acct_type/.test(r.error.message || '')) {
+        r = await db.from('bank_accounts').insert({ org_id: state.org, bank_id: bank.id, account_no: b.account_no, name: b.name, currency: b.currency }).select('*').single();
+        if (!r.error) toast('أُنشئت الحسابات — حفظ الأرصدة يحتاج ترحيل v5.19.');
+      }
+      if (r.error) throw r.error;
+      state.bankAccounts.push({ ...r.data, ...rec }); added++;
+    } else if (Math.abs(num(ex.available_balance) - num(b.available)) > 0.004
+      || Math.abs(num(ex.actual_balance) - num(b.actual)) > 0.004 || (b.name && ex.name !== b.name)) {
+      let { error } = await db.from('bank_accounts').update(rec).eq('id', ex.id).eq('org_id', state.org);
+      if (error && /available_balance|actual_balance|balance_as_of|acct_type/.test(error.message || ''))
+        ({ error } = await db.from('bank_accounts').update({ name: b.name, currency: b.currency }).eq('id', ex.id).eq('org_id', state.org));
+      if (error) throw error;
+      Object.assign(ex, rec); updated++;
+    } else unchanged++;
+  }
+  /* تذكّر بنك هذه الصيغة للغد */
+  try {
+    await db.from('statement_formats').insert({ org_id: state.org, bank_id: bank.id, account_id: null,
+      mapping: { signature: item.kind, bank_name: item.bankName }, example_file_name: item.fileName });
+    state.stmtFormats.push({ id: 'fmt-' + Date.now(), bank_id: bank.id, account_id: null,
+      mapping: { signature: item.kind, bank_name: item.bankName } });
+  } catch (e) { logErr('dailySignatureSave', e); }
+  return { added, updated, unchanged };
+}
+async function dailyApplyCheques(item) {
+  let added = 0, updated = 0, unchanged = 0, errors = 0;
+  for (const c of item.cheques) {
+    const acct = acctByNumber(c.account_no);
+    if (!acct) { errors++; continue; }
+    const ex = chequesOfAccount(acct.id).find(x => String(x.cheque_no) === String(c.cheque_no));
+    if (!ex) {
+      const rec = { account_id: acct.id, cheque_no: c.cheque_no, amount: c.amount,
+        currency: c.currency, status: c.status, paid_date: c.paid_date || null };
+      if (state.demo) {
+        state.bankCheques.push({ id: 'd-chq-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), ...rec });
+        added++;
+      } else {
+        const r = await db.from('bank_cheques').insert({ org_id: state.org, ...rec }).select('*').single();
+        if (r.error) { logErr('dailyChequeIns', r.error); errors++; }
+        else { state.bankCheques.push(r.data); added++; }
+      }
+    } else if (ex.status !== c.status || Math.abs(num(ex.amount) - num(c.amount)) > 0.004
+      || String(ex.paid_date || '') !== String(c.paid_date || '')) {
+      const rec = { amount: c.amount, currency: c.currency, status: c.status, paid_date: c.paid_date || null };
+      if (state.demo) { Object.assign(ex, rec); updated++; }
+      else {
+        const { error } = await db.from('bank_cheques').update(rec).eq('id', ex.id).eq('org_id', state.org);
+        if (error) { logErr('dailyChequeUpd', error); errors++; }
+        else { Object.assign(ex, rec); updated++; }
+      }
+    } else unchanged++;
+  }
+  return { added, updated, unchanged, errors };
+}
+
+/* ---------- رفع كشوف اليوم (ZIP) من مركز البنوك والحسابات ---------- */
+state.dailyZip = null;
+async function dailyZipUpload(inp) {
+  const picked = [...(inp.files || [])]; inp.value = '';
+  if (!picked.length || !guardHubWrite()) return;
+  if (picked.some(f => zipIsRarName(f.name))) { toast(ZIP_RAR_MSG, 7000); return; }
+  try {
+    const ex = await expandUploadFiles(picked);
+    const items = [];
+    const virtual = {};
+    for (const f of ex.files) {
+      let item;
+      try { item = await dailyClassifyFile(f); }
+      catch (e) {
+        logErr('dailyClassify', e);
+        item = { file: f, fileName: f.name, kind: 'unknown', bankName: '', acctId: null,
+          lines: [], balances: [], cheques: [], plan: null, error: e.message || 'تعذّرت قراءة الملف.', applied: null };
+      }
+      if (item.lines && item.lines.length && item.acctId) {
+        if (!virtual[item.acctId]) virtual[item.acctId] = linesOfAccount(item.acctId).map(l => ({ ...l }));
+        item.plan = stmtMergePlan(virtual[item.acctId], item.lines, item.acctId);
+        virtual[item.acctId] = stmtPlanApplyVirtual(virtual[item.acctId], item.plan);
+      }
+      items.push(item);
+    }
+    state.dailyZip = { zipName: picked.map(f => f.name).join(' + '), items, skipped: ex.skipped, summary: null };
+    renderDailyZip();
+    $('dailyZipModal').classList.add('show');
+  } catch (e) { logErr('dailyZipUpload', e); toast(e.message || 'تعذّر فك ملف ZIP.', 7000); }
+}
+function dailyItemCounts(it) {
+  if (it.plan) return { added: it.plan.inserts.length, updated: it.plan.updates.length, unchanged: it.plan.unchanged };
+  if (it.balances && it.balances.length) {
+    const bank = (state.banks || []).find(b => b.name.trim().toLowerCase() === (it.bankName || '').trim().toLowerCase());
+    return balancesMergePlan(bank ? bank.id : null, it.balances);
+  }
+  if (it.cheques && it.cheques.length) return chequeMergePlan(it.cheques);
+  if (it.lines && it.lines.length) return { added: it.lines.length, updated: 0, unchanged: 0 };
+  return { added: 0, updated: 0, unchanged: 0 };
+}
+function renderDailyZip() {
+  const body = $('dailyZipBody'); if (!body) return;
+  const dz = state.dailyZip;
+  if (!dz) { body.innerHTML = ''; return; }
+  const acctOpts = (sel) => '<option value="">— اربط بحساب موجود —</option>'
+    + (state.bankAccounts || []).map(a => '<option value="' + esc(a.id) + '"' + (String(sel) === String(a.id) ? ' selected' : '') + '>'
+      + esc(((bankById(a.bank_id) || {}).name || '') + ' — ' + a.name + (a.code ? ' (' + a.code + ')' : '')) + '</option>').join('');
+  const groups = new Map();
+  dz.items.forEach((it, i) => {
+    const acct = it.acctId ? acctById(it.acctId) : null;
+    const bankLbl = it.bankName || (acct ? (bankById(acct.bank_id) || {}).name : '') || 'بنك غير معروف بعد';
+    const acctLbl = acct ? acct.name : (it.accountKey ? 'كود ' + it.accountKey : it.accountNo ? 'حساب ' + maskAcctNo(it.accountNo) : '—');
+    const key = bankLbl + '||' + acctLbl;
+    if (!groups.has(key)) groups.set(key, { bankLbl, acctLbl, rows: [] });
+    groups.get(key).rows.push({ it, i });
+  });
+  let h = '<div class="muted">ملفات اليوم: <b>' + esc(dz.zipName) + '</b> — ' + fmt(dz.items.length, 0) + ' ملف مصنّف بمحتواه. '
+    + 'الدمج: الجديد يُضاف، والمعدّل يُحدَّث في مكانه، والمكررة تُتخطى، '
+    + '<b>والبيانات القديمة غير الموجودة في ملفات اليوم تبقى كما هي — لا يُحذف شيء</b>. '
+    + 'قبل تطبيق كل ملف حركات يُحفظ باكب وتظهر فروقه كالمعتاد.</div>';
+  groups.forEach(g => {
+    h += '<h3 style="margin:14px 0 6px;font-size:15px">🏦 ' + esc(g.bankLbl) + ' — ' + esc(g.acctLbl) + '</h3>'
+      + '<div class="tblwrap"><table><thead><tr><th>الملف</th><th>النوع</th><th>نتيجة الدمج المتوقعة</th><th>الحالة / الربط</th></tr></thead><tbody>';
+    g.rows.forEach(({ it, i }) => {
+      const c = dailyItemCounts(it);
+      const needsMap = !it.applied && it.lines && it.lines.length && !it.acctId;
+      h += '<tr><td>' + esc(it.fileName) + '</td><td>' + esc(DAILY_KIND_LBL[it.kind] || it.kind) + '</td>'
+        + '<td><span class="badge" style="background:#16a34a">جديد ' + fmt(c.added, 0) + '</span> '
+        + '<span class="badge" style="background:#d97706">معدّل ' + fmt(c.updated, 0) + '</span> '
+        + '<span class="badge" style="background:#64748b">مكرر بلا تغيير ' + fmt(c.unchanged, 0) + '</span>'
+        + (c.unknownAcct ? ' <span class="badge" style="background:#dc2626">حساب غير معروف ' + fmt(c.unknownAcct, 0) + '</span>' : '') + '</td>'
+        + '<td>' + (it.applied
+            ? '<span class="badge" style="background:#16a34a">طُبّق: +' + fmt(it.applied.added, 0) + ' / عدّل ' + fmt(it.applied.updated, 0) + '</span>'
+            : needsMap
+              ? '<span class="low">' + esc(it.accountKey ? 'كود ' + it.accountKey + ' غير مربوط بحساب بعد' : 'الحساب غير مربوط بعد') + '</span>'
+                + '<div class="row" style="margin-top:4px"><select id="dzAcct' + i + '">' + acctOpts('') + '</select>'
+                + '<input id="dzBank' + i + '" list="trBankList" placeholder="أو بنك جديد" value="' + esc(it.bankName || '') + '" style="width:150px" />'
+                + '<input id="dzName' + i + '" placeholder="اسم الحساب" value="' + esc(it.accountKey || '') + '" style="width:120px" />'
+                + '<button class="sm sec" onclick="dailyMapAccount(' + i + ')">🔗 اربط واحفظ</button></div>'
+              : it.needsBank && !it.applied
+                ? '<span class="low">حدّد بنك هذه الحسابات أول مرة:</span>'
+                  + '<div class="row" style="margin-top:4px"><input id="dzBank' + i + '" list="trBankList" placeholder="اسم البنك" value="' + esc(it.bankName || '') + '" style="width:180px" />'
+                  + '<button class="sm sec" onclick="dailySetBank(' + i + ')">🔗 تأكيد البنك</button></div>'
+                : it.error ? '<span class="low">' + esc(it.error) + '</span>'
+                  + (it.kind === 'unknown' ? ' <button class="sm sec" onclick="dailyZipLearn(' + i + ')">🎓 علّم صيغته</button>' : '')
+                : '<span class="muted">جاهز</span>')
+        + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+  });
+  if (dz.skipped.length) h += '<div class="muted" style="margin-top:8px">تُخطي: '
+    + dz.skipped.map(s => esc(s.name) + ' (' + esc(s.reason) + ')').join(' — ') + '</div>';
+  if (dz.summary) h += '<h3 style="margin:12px 0 6px">📋 تقرير كشوف اليوم</h3><div class="mini-list">'
+    + dz.summary.map(x => '<div class="mini-row"><span>' + esc(x.file) + (x.note ? ' — ' + esc(x.note) : '') + '</span>'
+      + '<b>جديد ' + fmt(x.added, 0) + ' • معدّل ' + fmt(x.updated, 0) + ' • مكرر ' + fmt(x.unchanged, 0) + ' • أخطاء ' + fmt(x.errors, 0) + '</b></div>').join('')
+    + '</div>';
+  body.innerHTML = h;
+}
+function dailySetBank(i) {
+  const dz = state.dailyZip; if (!dz || !dz.items[i]) return;
+  const v = ($('dzBank' + i) ? $('dzBank' + i).value : '').trim();
+  if (!v) { toast('اكتب اسم البنك أولاً.'); return; }
+  dz.items[i].bankName = v; dz.items[i].needsBank = false;
+  renderDailyZip();
+}
+async function dailyMapAccount(i) {
+  const dz = state.dailyZip; if (!dz || !dz.items[i] || !guardHubWrite()) return;
+  const it = dz.items[i];
+  const selId = $('dzAcct' + i) ? $('dzAcct' + i).value : '';
+  try {
+    let acct = selId ? acctById(selId) : null;
+    if (!acct) {
+      const bankName = ($('dzBank' + i) ? $('dzBank' + i).value : '').trim() || it.bankName;
+      const acctName = ($('dzName' + i) ? $('dzName' + i).value : '').trim() || it.accountKey || 'حساب جاري';
+      if (!bankName) { toast('اختر حساباً موجوداً أو اكتب اسم البنك لإنشاء حساب.'); return; }
+      let bank = (state.banks || []).find(b => b.name.trim().toLowerCase() === bankName.toLowerCase());
+      if (state.demo) {
+        if (!bank) { bank = { id: 'd-bank-' + Date.now(), name: bankName, logo_path: null, logo_url: '' }; state.banks.push(bank); }
+        acct = { id: 'd-acct-' + Date.now(), bank_id: bank.id, name: acctName, code: it.accountKey || '',
+          account_no: it.accountNo || '', currency: it.currency || 'EGP' };
+        state.bankAccounts.push(acct);
+      } else {
+        if (!bank) {
+          const r = await db.from('banks').insert({ org_id: state.org, name: bankName }).select('*').single();
+          if (r.error) throw r.error;
+          bank = r.data; state.banks.push(bank);
+        }
+        let r = await db.from('bank_accounts').insert({ org_id: state.org, bank_id: bank.id, name: acctName,
+          code: it.accountKey || null, account_no: it.accountNo || null, currency: it.currency || 'EGP' }).select('*').single();
+        if (r.error && /code/.test(r.error.message || ''))
+          r = await db.from('bank_accounts').insert({ org_id: state.org, bank_id: bank.id, name: acctName,
+            account_no: it.accountNo || null, currency: it.currency || 'EGP' }).select('*').single();
+        if (r.error) throw r.error;
+        acct = { ...r.data, code: it.accountKey || '' };
+        state.bankAccounts.push(acct);
+      }
+    }
+    it.acctId = acct.id;
+    it.bankName = (bankById(acct.bank_id) || {}).name || it.bankName;
+    /* تذكّر الربط: كود اسم الملف / رقم الحساب / صيغة الملف → هذا الحساب */
+    const mapping = { signature: it.kind, bank_name: it.bankName,
+      file_code: it.accountKey || '', account_no: it.accountNo || '' };
+    if (state.demo) {
+      state.stmtFormats.push({ id: 'd-fmt-' + Date.now(), bank_id: acct.bank_id, account_id: acct.id, mapping, example_file_name: it.fileName });
+    } else {
+      try {
+        await db.from('statement_formats').insert({ org_id: state.org, bank_id: acct.bank_id, account_id: acct.id,
+          mapping, example_file_name: it.fileName });
+        state.stmtFormats.push({ id: 'fmt-' + Date.now(), bank_id: acct.bank_id, account_id: acct.id, mapping });
+      } catch (e) { logErr('dailyMapSave', e); }
+    }
+    it.plan = stmtMergePlan(linesOfAccount(acct.id), it.lines, acct.id);
+    it.error = '';
+    toast('🔗 رُبط ' + (it.accountKey ? 'كود ' + it.accountKey : 'الحساب') + ' بـ«' + acct.name + '» — سيتعرف عليه تلقائياً كل يوم');
+    renderDailyZip(); renderHub();
+  } catch (e) { logErr('dailyMapAccount', e); toast('تعذّر الربط — حاول مجدداً.'); }
+}
+function dailyZipLearn(i) {
+  const dz = state.dailyZip;
+  if (dz && dz.items[i]) { closeV5Modal('dailyZipModal'); learnStart(dz.items[i].file); }
+}
+async function dailyZipApplyAll() {
+  const dz = state.dailyZip;
+  if (!dz || !guardHubWrite()) return;
+  const summary = [];
+  for (const it of dz.items) {
+    if (it.applied) { summary.push({ file: it.fileName, ...it.applied, errors: it.applied.errors || 0 }); continue; }
+    try {
+      if (it.balances && it.balances.length) {
+        if (!it.bankName) { summary.push({ file: it.fileName, added: 0, updated: 0, unchanged: 0, errors: 1, note: 'حدّد البنك أولاً' }); continue; }
+        const res = await dailyApplyBalances(it);
+        it.applied = { ...res, errors: 0 };
+        summary.push({ file: it.fileName, ...it.applied });
+      } else if (it.cheques && it.cheques.length) {
+        const res = await dailyApplyCheques(it);
+        it.applied = res;
+        summary.push({ file: it.fileName, ...res });
+      } else if (it.lines && it.lines.length && it.acctId) {
+        const acct = acctById(it.acctId);
+        const res = await hubSaveStatement(acct, it.lines, it.fileName);
+        if (res.applied) {
+          it.applied = { added: res.added, updated: res.updated, unchanged: res.unchanged, errors: res.errors || 0 };
+          summary.push({ file: it.fileName, ...it.applied });
+        } else summary.push({ file: it.fileName, added: 0, updated: 0, unchanged: 0, errors: 0, note: 'أُلغي عند مراجعة الفروق' });
+      } else {
+        summary.push({ file: it.fileName, added: 0, updated: 0, unchanged: 0, errors: 1,
+          note: it.error || 'غير مربوط بحساب بعد' });
+      }
+    } catch (e) {
+      logErr('dailyApply', e);
+      summary.push({ file: it.fileName, added: 0, updated: 0, unchanged: 0, errors: 1, note: 'تعذّر التطبيق' });
+    }
+    renderDailyZip();
+  }
+  dz.summary = summary;
+  renderDailyZip(); renderHub();
+  toast('انتهى رفع كشوف اليوم — راجع التقرير 📋');
+}
 
 /* ================= v5.17: تسويق شاشة الدخول — كاروسيل مميزات + شبكة بطاقات =================
    مساحات إعلانية بهوية SigmaFlow في أول شاشة. نموذج الدخول أولاً دائماً؛ على الموبايل
