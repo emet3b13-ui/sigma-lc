@@ -1,9 +1,9 @@
-/* SigmaFlow — Service Worker بسيط (v5.5)
+/* SigmaFlow — Service Worker بسيط (v5.11)
    النطاق: نفس مجلد التطبيق (يُسجَّل بمسار نسبي ./sw.js من index.html).
    - التنقل (الصفحات): الأحدث من الشبكة أولاً، والكاش احتياطياً عند انقطاع الاتصال.
    - الملفات الثابتة (الشعار/الأيقونات/المانيفست): من الكاش أولاً.
    - أي إصدار جديد يمسح الكاش القديم عند التفعيل. */
-const CACHE = 'sigma-lc-v5.5';
+const CACHE = 'sigma-lc-v5.11';
 const SHELL = [
   './index.html',
   './manifest.webmanifest',

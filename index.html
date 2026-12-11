@@ -133,6 +133,13 @@
   body.role-viewer .tab[data-tab="import"],body.role-viewer #p-import{display:none!important}
   body:not(.role-manager) .tab[data-tab="users"],body:not(.role-manager) #p-users{display:none!important}
   body:not(.role-manager) .tab[data-tab="control"],body:not(.role-manager) #p-control{display:none!important}
+  body.role-viewer .tab[data-tab="bankrec"],body.role-viewer #p-bankrec{display:none!important}
+  body.role-logistics .tab[data-tab="bankrec"],body.role-logistics #p-bankrec{display:none!important}
+  /* v5.7: التسوية البنكية — شبكة الإدخال عمودان على الشاشات الكبيرة وعمود واحد على الموبايل */
+  .br-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  @media(max-width:700px){.br-grid{grid-template-columns:1fr}}
+  .br-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+  @media(max-width:700px){.br-kpis{grid-template-columns:repeat(2,1fr)}}
 
   /* ===== الجولة 2: وضع ليلي / كلمة مرور / سلايدشو / إشعارات / دعم / تحكم ===== */
   body.dark{--bg:#0e1116;--card:#171b24;--card2:#1d2230;--ink:#e8ecf3;--mut:#9aa4b5;--line:#262d3b;--pri:#12161f;--acc:#2dd4bf;--on-acc:#052e28;--acc2:#3b82f6;--acc3:#8b5cf6;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
@@ -445,7 +452,7 @@
   <button class="ubar-arrow" id="ubarArrowR" title="التمرير لليمين" aria-label="التمرير لليمين" onclick="ubarScroll(1)">›</button>
   <div class="ubar-scroll" id="ubarScroll">
     <button class="ubar-item active" data-tab="dash" onclick="switchTab('dash')"><span class="ic">📊</span>المراقبة</button>
-    <button class="ubar-item" data-tab="lc" onclick="switchTab('lc')"><span class="ic">📑</span>الاعتمادات</button>
+    <button class="ubar-item" data-tab="lctrack" onclick="switchTab('lctrack')"><span class="ic">📑</span>متابعة الاعتمادات</button>
     <button class="ubar-item" data-tab="stock" onclick="switchTab('stock')"><span class="ic">📦</span>الأرصدة</button>
     <button class="ubar-item" data-tab="moves" onclick="switchTab('moves')"><span class="ic">🔁</span>الحركات</button>
     <button class="ubar-item" data-tab="items" onclick="switchTab('items')"><span class="ic">🏷️</span>الأصناف</button>
@@ -454,9 +461,9 @@
     <button class="ubar-item" data-tab="audit" onclick="switchTab('audit')"><span class="ic">🕘</span>السجل</button>
     <button class="ubar-item" data-tab="users" onclick="switchTab('users')"><span class="ic">👥</span>المستخدمون</button>
     <button class="ubar-item" data-tab="control" onclick="switchTab('control')"><span class="ic">⚙️</span>التحكم</button>
-    <button class="ubar-item" data-tab="logistics" onclick="switchTab('logistics')"><span class="ic">🚚</span>اللوجستيات</button>
     <button class="ubar-item" data-tab="analysis" onclick="switchTab('analysis')"><span class="ic">💡</span>تحليل وتوصيات</button>
     <button class="ubar-item" data-tab="finstmt" onclick="switchTab('finstmt')"><span class="ic">📈</span>القوائم المالية</button>
+    <button class="ubar-item" data-tab="bankrec" onclick="switchTab('bankrec')"><span class="ic">🏦</span>التسوية البنكية</button>
   </div>
   <button class="ubar-arrow" id="ubarArrowL" title="التمرير لليسار" aria-label="التمرير لليسار" onclick="ubarScroll(-1)">‹</button>
   <button class="ubar-sound" id="ubarSoundBtn" title="صوت تمرير الشريط — تشغيل/كتم" aria-label="كتم أو تشغيل صوت تمرير الشريط" onclick="toggleUbarSound()">🔊</button>
@@ -490,7 +497,7 @@
       <div class="row"><input id="suName" placeholder="الاسم الكامل" style="flex:1" /></div>
       <div class="row"><input id="suEmail" type="email" placeholder="البريد الإلكتروني" style="flex:1" /></div>
       <div class="row"><span class="pw-wrap" style="flex:1"><input id="suPass" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="new-password" style="width:100%" /><button type="button" class="eye-btn" onclick="togglePw('suPass',this)" title="إظهار / إخفاء">👁️</button></span></div>
-      <div class="row"><select id="suRole"><option value="accountant">محاسب</option><option value="viewer">مشاهد</option><option value="logistics">مسؤولة اللوجستيكس</option><option value="cfo">المدير المالي</option><option value="finance_manager">مدير القطاع المالي</option></select><button class="ok" onclick="registerMember()">تسجيل</button></div>
+      <div class="row"><select id="suRole"><option value="accountant">محاسب</option><option value="viewer">مشاهد</option><option value="logistics">مسؤولة اللوجستيكس</option><option value="cfo">المدير المالي</option><option value="finance_manager">مدير القطاع المالي</option><option value="accounts_manager">مدير حسابات</option><option value="cust_accountant">محاسب عملاء</option><option value="ext_sup_eng">محاسب موردين خارجيين (هندسي)</option><option value="ext_sup_ind">محاسب موردين خارجيين (صناعي)</option></select><button class="ok" onclick="registerMember()">تسجيل</button></div>
       <div class="muted">بعد التسجيل يراجع المدير طلبك ويفعّله من شاشة المستخدمين — لن ترى البيانات قبل الموافقة.</div>
     </div>
     <div id="pendingMsg" class="msg hide" style="margin-top:12px;background:#fef3c7">⏳ حسابك بانتظار موافقة المدير — لن تظهر البيانات قبل التفعيل من شاشة المستخدمين.</div>
@@ -502,7 +509,7 @@
     <div id="demoBanner" class="msg hide">🧪 <b>وضع تجريبي</b> — بيانات تجريبية للعرض فقط، ولا يُحفظ أي تعديل. <button class="sm bad" onclick="exitDemo()">خروج من الوضع التجريبي</button></div>
     <div class="tabs">
       <div class="tab active" data-tab="dash">لوحة المراقبة</div>
-      <div class="tab" data-tab="lc">الاعتمادات والتكاليف</div>
+      <div class="tab" data-tab="lctrack">📑 متابعة الاعتمادات</div>
       <div class="tab" data-tab="stock">أرصدة المخازن</div>
       <div class="tab" data-tab="moves">حركة الأصناف</div>
       <div class="tab" data-tab="items">دليل الأصناف</div>
@@ -511,9 +518,9 @@
       <div class="tab" data-tab="audit">سجل التعديلات</div>
       <div class="tab" data-tab="users">المستخدمين</div>
       <div class="tab" data-tab="control">لوحة التحكم</div>
-      <div class="tab" data-tab="logistics">تقرير لوجستي</div>
       <div class="tab" data-tab="analysis">💡 تحليل وتوصيات</div>
       <div class="tab" data-tab="finstmt">📈 تحليل القوائم المالية</div>
+      <div class="tab" data-tab="bankrec">🏦 التسوية البنكية</div>
     </div>
 
     <!-- ========== لوحة المراقبة ========== -->
@@ -534,12 +541,7 @@
             <div class="slide-cap" id="slideCap">ميناء الحاويات — بداية رحلة كل اعتماد مستندي</div>
             <div class="slide-dots" id="slideDots"></div>
           </div>
-          <div class="grid2">
-            <div class="card"><h2>إجمالي التكلفة الشهرية (ج.م)</h2><div class="chartbox"><canvas id="chMonthly"></canvas></div></div>
-            <div class="card"><h2>توزيع عناصر التكلفة الإضافية</h2><div class="chartbox"><canvas id="chBreak"></canvas></div></div>
-            <div class="card"><h2>حركة المخازن الشهرية (وارد / منصرف)</h2><div class="chartbox"><canvas id="chMoves"></canvas></div></div>
-            <div class="card"><h2>أعلى 8 اعتمادات تكلفة</h2><div class="chartbox"><canvas id="chTop"></canvas></div></div>
-          </div>
+          <div class="card"><h2>حركة المخازن الشهرية (وارد / منصرف)</h2><div class="chartbox"><canvas id="chMoves"></canvas></div></div>
           <div class="card">
             <h2>📊 نشاط الحركات — آخر 14 يوماً</h2>
             <div class="act-bars" id="actBars"></div>
@@ -555,23 +557,7 @@
           </div>
         </div>
         <div class="dash-side">
-<aside class="card side">
-  <h2>💱 أسعار العملات</h2>
-  <div class="customs">
-    <div class="muted">سعر الدولار الجمركي</div>
-    <div class="v" id="customsVal">—</div>
-    <div class="muted" id="customsMeta"></div>
-    <div class="row w-only" style="margin:8px 0 0">
-      <input type="date" id="cuDate" style="width:135px" />
-      <input type="number" step="any" id="cuRate" placeholder="السعر" style="width:90px" />
-      <button class="ok sm" onclick="saveCustoms()">حفظ</button>
-    </div>
-  </div>
-  <table class="fxtbl"><tbody id="fxList"></tbody></table>
-  <div class="muted" id="fxMeta" style="margin:8px 0"></div>
-  <button class="sec sm" onclick="fetchFx()">تحديث الآن</button>
-  <div class="muted" style="margin-top:8px">الأسعار سعر السوق الوسيط للاسترشاد، وليست سعر البنك المركزي أو البنوك. الين مقابل 100 وحدة.</div>
-</aside>
+
           <div class="card cal-card">
             <h2>📅 التقويم</h2>
             <div class="cal-head"><button class="sm ghost" onclick="calNav(-1)">◀</button><b id="calTitle"></b><button class="sm ghost" onclick="calNav(1)">▶</button></div>
@@ -582,8 +568,17 @@
       </div>
     </div>
 
-    <!-- ========== الاعتمادات ========== -->
-    <div id="p-lc" class="panel">
+    <!-- ========== متابعة الاعتمادات (v5.8: تجمع كل أقسام الاعتمادات) ========== -->
+    <div id="p-lctrack" class="panel">
+      <div class="card" id="lcStatusCard">
+        <h2>📑 حالة الاعتمادات <button class="sm ghost helpq" onclick="openHelp('lctrack')" title="تعليمات هذا التبويب">؟</button></h2>
+        <div class="row no-print">
+          <button class="sec sm" onclick="openTour('lctrack')">؟ كيف تعمل هذه الشاشة</button>
+          <button class="ghost sm" onclick="printReport('lctrack')">🖨️ طباعة / PDF</button>
+        </div>
+        <div class="kpis" id="lcStatusKpis" style="margin-top:10px"></div>
+        <div id="lcPipeline" style="margin-top:10px"></div>
+      </div>
       <div class="card">
         <h2>استيراد من ملف إكسل (شيت 2026)</h2>
         <div class="row">
@@ -592,7 +587,7 @@
         </div>
       </div>
       <div class="card">
-        <h2>تقرير الاعتمادات وتكلفتها <button class="sm ghost helpq" onclick="openHelp('lc')" title="تعليمات هذا التبويب">؟</button></h2>
+        <h2>تقرير الاعتمادات وتكلفتها <button class="sm ghost helpq" onclick="openHelp('lctrack')" title="تعليمات هذا التبويب">؟</button></h2>
         <div class="row">
           <input id="lcSearch" placeholder="بحث: اعتماد / شهادة إفراج / ملاحظات" oninput="debouncedLcReload()" style="min-width:260px" />
           <label class="muted">من <input type="date" id="lcFrom" onchange="loadLCs(0).then(renderLC)" /></label>
@@ -604,8 +599,8 @@
           </select>
           <button class="sec" onclick="loadLCs().then(renderAll)">تحديث</button>
           <button class="ok" onclick="exportLC()">تصدير Excel</button>
-          <button class="ghost" onclick="printReport('lc')">🖨️ طباعة / PDF</button>
-          <button class="sec sm" onclick="openTour('lc')">؟ كيف يعمل هذا التقرير</button>
+          <button class="ghost" onclick="printReport('lctrack')">🖨️ طباعة / PDF</button>
+          <button class="sec sm" onclick="openTour('lctrack')">؟ كيف يعمل هذا التقرير</button>
         </div>
         <div id="lcCrumbs" class="crumbs"></div>
         <div id="lcDrillBox"></div>
@@ -622,6 +617,66 @@
           <button class="ghost sm" onclick="lcPage(-1)">◀ السابق</button>
           <button class="ghost sm" onclick="lcPage(1)">التالي ▶</button>
         </div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h2>إجمالي التكلفة الشهرية (ج.م)</h2><div class="chartbox"><canvas id="chMonthly"></canvas></div></div>
+        <div class="card"><h2>توزيع عناصر التكلفة الإضافية</h2><div class="chartbox"><canvas id="chBreak"></canvas></div></div>
+      </div>
+      <div class="card"><h2>أعلى 8 اعتمادات تكلفة</h2><div class="chartbox"><canvas id="chTop"></canvas></div></div>
+      <div class="card" id="lcLogCard">
+        <h2>🚚 تقرير لوجستي — شركات الشحن والتأمين ووسائل الشحن <button class="sm ghost helpq" onclick="openHelp('lctrack')" title="تعليمات هذا التبويب">؟</button></h2>
+        <div class="row no-print">
+          <button class="sec sm" onclick="openTour('lctrack')">؟ كيف يعمل هذا التقرير</button>
+          <button class="ghost sm" onclick="printReport('lctrack')">🖨️ طباعة / PDF</button>
+        </div>
+        <div class="muted" id="logNote">يُحسب من الشحنات السابقة المسجلة في الاعتمادات. أضف شركة الشحن وشركة التأمين ووسيلة الشحن من «تعديل» أي اعتماد لتظهر المقارنة هنا.</div>
+        <div id="logCrumbs" class="crumbs"></div>
+        <div id="logBody" style="margin-top:12px">جاري التحميل...</div>
+      </div>
+      <div class="card">
+        <h2>🧮 تقدير تكلفة شحنة قادمة</h2>
+        <div class="row">
+          <input id="lgGoods" type="number" step="any" placeholder="قيمة البضاعة (ج.م)" style="min-width:180px" />
+          <select id="lgMethod"><option value="">أي وسيلة (المتوسط العام)</option><option value="بحري">بحري</option><option value="جوي">جوي</option><option value="بري">بري</option></select>
+          <select id="lgCompany"><option value="">أي شركة شحن (المتوسط العام)</option></select>
+          <button class="ok" onclick="estimateShipment()">احسب التقدير</button>
+        </div>
+        <div id="lgResult" class="msg" style="margin-top:10px">أدخل قيمة البضاعة لعرض التقدير.</div>
+      </div>
+      <div class="card">
+        <h2>⚠️ تنبيهات لوجستية</h2>
+        <div id="logAlerts">—</div>
+      </div>
+      <div class="card" id="lcFxCard">
+        <h2>💱 أسعار العملات والدولار الجمركي</h2>
+  <div class="customs">
+    <div class="muted">سعر الدولار الجمركي</div>
+    <div class="v" id="customsVal">—</div>
+    <div class="muted" id="customsMeta"></div>
+    <div class="row w-only" style="margin:8px 0 0">
+      <input type="date" id="cuDate" style="width:135px" />
+      <input type="number" step="any" id="cuRate" placeholder="السعر" style="width:90px" />
+      <button class="ok sm" onclick="saveCustoms()">حفظ</button>
+    </div>
+  </div>
+  <table class="fxtbl"><tbody id="fxList"></tbody></table>
+  <div class="muted" id="fxMeta" style="margin:8px 0"></div>
+  <button class="sec sm" onclick="fetchFx()">تحديث الآن</button>
+  <div class="muted" style="margin-top:8px">الأسعار سعر السوق الوسيط للاسترشاد، وليست سعر البنك المركزي أو البنوك. الين مقابل 100 وحدة.</div>
+      </div>
+      <div class="card">
+        <h2>💵 استيراد سعر الدولار الجمركي</h2>
+        <p class="muted">عمودان: التاريخ، سعر الدولار الجمركي. السعر الأحدث يظهر في الشريط أعلى الصفحة وشاشة متابعة الاعتمادات.</p>
+        <div class="row">
+          <button class="sec" onclick="downloadCustomsTemplate()">⬇ القالب</button>
+          <input type="file" accept=".xlsx,.xls,.csv" onchange="importCustomsXlsx(event)" />
+        </div>
+      </div>
+      <div class="card" id="lcAlertsCard">
+        <h2>⚠️ تنبيهات الاعتمادات</h2>
+        <div class="muted">توصيات متعلقة بالاعتمادات من قواعد التحليل (شحن مرتفع، اعتماد بلا تأمين، شركة شحن أغلى من المتوسط، تركّز مورد) — ليست ذكاءً اصطناعياً ولا استشارة مهنية.</div>
+        <div id="lcAlertsSummary" style="margin-top:10px"></div>
+        <div id="lcAlertsList" style="margin-top:10px"></div>
       </div>
     </div>
 
@@ -757,9 +812,10 @@
             <input id="sName" placeholder="اسم المورد" />
             <input id="sCountry" placeholder="الدولة" style="width:100px" />
             <input id="sPhone" placeholder="الهاتف" style="width:110px" />
+            <select id="sSector" style="width:120px" title="قطاع المورد"><option value="">القطاع: —</option><option value="eng">هندسي</option><option value="ind">صناعي</option></select>
             <button class="ok sm" onclick="addPartner('suppliers')">إضافة</button>
           </div>
-          <div class="tblwrap"><table><thead><tr><th>الكود</th><th>المورد</th><th>الدولة</th><th>الهاتف</th><th></th></tr></thead><tbody id="spBody"></tbody></table></div>
+          <div class="tblwrap"><table><thead><tr><th>الكود</th><th>المورد</th><th>الدولة</th><th>الهاتف</th><th>القطاع</th><th></th></tr></thead><tbody id="spBody"></tbody></table></div>
         </div>
       </div>
     </div>
@@ -796,27 +852,12 @@
         </div>
       </div>
 
-      <div class="grid2">
-        <div class="card">
-          <h2>🔁 حركات مخزنية تفصيلية</h2>
-          <p class="muted">كود الصنف، النوع (وارد/منصرف/تسوية)، التاريخ، الكمية، تكلفة الوحدة، المخزن، رقم الاعتماد، المرجع، ملاحظات. إعادة الرفع تُضيف الحركات مرة أخرى.</p>
-          <div class="row">
-            <button class="sec" onclick="downloadMovesTemplate()">⬇ القالب</button>
-            <input type="file" accept=".xlsx,.xls,.csv" onchange="importMovesXlsx(event)" />
-          </div>
-        </div>
-        <div class="card">
-          <h2>💵 سعر الدولار الجمركي</h2>
-          <p class="muted">عمودان: التاريخ، سعر الدولار الجمركي. السعر الأحدث يظهر في الشريط والشاشة الجانبية.</p>
-          <div class="row">
-            <button class="sec" onclick="downloadCustomsTemplate()">⬇ القالب</button>
-            <input type="file" accept=".xlsx,.xls,.csv" onchange="importCustomsXlsx(event)" />
-          </div>
-        </div>
-        <div class="card">
-          <h2>📑 الاعتمادات المستندية</h2>
-          <p class="muted">نفس ملف الإكسل المعتاد (شيت 2026، الأعمدة A:T).</p>
-          <div class="row"><input type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelUpload(event)" /></div>
+      <div class="card">
+        <h2>🔁 حركات مخزنية تفصيلية</h2>
+        <p class="muted">كود الصنف، النوع (وارد/منصرف/تسوية)، التاريخ، الكمية، تكلفة الوحدة، المخزن، رقم الاعتماد، المرجع، ملاحظات. إعادة الرفع تُضيف الحركات مرة أخرى.</p>
+        <div class="row">
+          <button class="sec" onclick="downloadMovesTemplate()">⬇ القالب</button>
+          <input type="file" accept=".xlsx,.xls,.csv" onchange="importMovesXlsx(event)" />
         </div>
       </div>
     </div>
@@ -826,8 +867,8 @@
     <div id="p-control" class="panel">
       <div class="card">
         <h2>⚙️ لوحة التحكم — صلاحيات الصفحات والأدوار</h2>
-        <div class="muted">تحكم في كل صفحة في التطبيق: من يراها، ومن يكتب فيها، ومن يحذف، ومن يصدّر. تُحفظ في جدول page_permissions (المشرف فقط). الأدوار الستة: المشرف (كل شيء)، المحاسب (كتابة بلا حذف وبلا مستخدمين/تحكم)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، المشاهد (عرض فقط).</div>
-        <div class="tblwrap" style="margin-top:12px"><table class="perm-tbl"><thead><tr><th>الشاشة</th><th>مشرف</th><th>محاسب</th><th>المدير المالي</th><th>مدير القطاع المالي</th><th>مسؤولة اللوجستيكس</th><th>مشاهد</th></tr></thead><tbody id="permBody"><tr><td colspan="7" class="muted">جاري التحميل...</td></tr></tbody></table></div>
+        <div class="muted">مصفوفة «شاشات كل دور»: تحكم في كل صفحة في التطبيق — من يراها، ومن يكتب فيها، ومن يحذف، ومن يصدّر. تُحفظ في جدول page_permissions (المشرف فقط) وتُطبَّق فوراً. الأدوار العشرة: المشرف (كل شيء)، المحاسب (كتابة بلا حذف وبلا مستخدمين/تحكم)، مدير الحسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب العملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط)، المشاهد (عرض فقط).</div>
+        <div class="tblwrap" style="margin-top:12px"><table class="perm-tbl"><thead><tr><th>الشاشة</th><th>مشرف</th><th>محاسب</th><th>مدير حسابات</th><th>محاسب عملاء</th><th>المدير المالي</th><th>مدير القطاع المالي</th><th>مسؤولة اللوجستيكس</th><th>محاسب موردين (هندسي)</th><th>محاسب موردين (صناعي)</th><th>مشاهد</th></tr></thead><tbody id="permBody"><tr><td colspan="11" class="muted">جاري التحميل...</td></tr></tbody></table></div>
       </div>
       <div class="card" id="settingsCard">
         <h2>⚙️ الإعدادات — بيانات الشركة والشعار <button class="sm ghost helpq" onclick="openHelp('control')" title="تعليمات هذا التبويب">؟</button></h2>
@@ -853,6 +894,18 @@
         </div>
         <div class="muted">رفع شعار جديد يحفظه على هذا المتصفح فقط (تجاوز محلي)، و«استعادة شعار سيجما الأصلي» يرجع images/logo.jpg.</div>
       </div>
+      <div class="card" id="thresholdsCard">
+        <h2>📊 عتبات التنبيهات المئوية</h2>
+        <div class="muted">للمشرف فقط. النسب التي تُحسب عليها التنبيهات والتوصيات — تُحفظ على هذا المتصفح وتُطبَّق فوراً في كل مكان (شاشة «متابعة الاعتمادات»، تبويب «تحليل وتوصيات»، والشريط المتحرك).</div>
+        <div style="margin-top:10px;display:grid;gap:10px">
+          <label>نسبة الشحن المرتفع (%)<br /><span class="muted">تنبيه «شحن مرتفع» عندما يتجاوز الشحن هذه النسبة من قيمة البضاعة.</span><br /><input id="thFreight" type="number" min="1" max="100" step="0.5" style="width:120px" /></label>
+          <label>شركة شحن أغلى من المتوسط (%)<br /><span class="muted">تنبيه عندما يتجاوز متوسط شحن الشركة المتوسط العام بهذه النسبة.</span><br /><input id="thShipper" type="number" min="1" max="200" step="1" style="width:120px" /></label>
+          <label>تركّز مورد واحد (%)<br /><span class="muted">تنبيه عندما تتجاوز اعتمادات مورد واحد هذه النسبة من إجمالي قيمة الاعتمادات.</span><br /><input id="thSupplier" type="number" min="1" max="100" step="1" style="width:120px" /></label>
+          <label>رسوم إدارية/تخليص مرتفعة (%)<br /><span class="muted">توصية عندما تتجاوز رسوم اعتماد الإدارية والتخليص متوسط الاعتمادات بهذه النسبة.</span><br /><input id="thAdmin" type="number" min="1" max="500" step="1" style="width:120px" /></label>
+          <label>نسبة التحميل الحمراء (%)<br /><span class="muted">نسبة التحميل في تقرير التكلفة تظهر بالأحمر عندما تتجاوز هذه النسبة.</span><br /><input id="thOverhead" type="number" min="1" max="100" step="0.5" style="width:120px" /></label>
+        </div>
+        <div class="row" style="margin-top:10px"><button class="ok" onclick="saveThresholds()">💾 حفظ العتبات</button><button class="ghost" onclick="resetThresholds()">استعادة الافتراضي</button><span class="muted" id="thSaveMsg"></span></div>
+      </div>
       <div class="card" id="newsCard">
         <h2>📰 أخبار الشحن</h2>
         <div class="muted">أخبار يكتبها المدير بنفسه وتظهر في الشريط المتحرك أعلى الصفحة مع أسعار العملات. لا يوجد مصدر أخبار خارجي متصل — يمكن لاحقاً ربط خدمة أخبار.</div>
@@ -869,34 +922,6 @@
       </div>
     </div>
 
-    <!-- ========== تقرير لوجستي ========== -->
-    <div id="p-logistics" class="panel">
-      <div class="card">
-        <h2>🚚 تقرير لوجستي — شركات الشحن والتأمين ووسائل الشحن <button class="sm ghost helpq" onclick="openHelp('logistics')" title="تعليمات هذا التبويب">؟</button></h2>
-        <div class="row no-print">
-          <button class="sec sm" onclick="openTour('logistics')">؟ كيف يعمل هذا التقرير</button>
-          <button class="ghost sm" onclick="printReport('logistics')">🖨️ طباعة / PDF</button>
-        </div>
-        <div class="muted" id="logNote">يُحسب من الشحنات السابقة المسجلة في الاعتمادات. أضف شركة الشحن وشركة التأمين ووسيلة الشحن من «تعديل» أي اعتماد لتظهر المقارنة هنا.</div>
-        <div id="logCrumbs" class="crumbs"></div>
-        <div id="logBody" style="margin-top:12px">جاري التحميل...</div>
-      </div>
-      <div class="card">
-        <h2>🧮 تقدير تكلفة شحنة قادمة</h2>
-        <div class="row">
-          <input id="lgGoods" type="number" step="any" placeholder="قيمة البضاعة (ج.م)" style="min-width:180px" />
-          <select id="lgMethod"><option value="">أي وسيلة (المتوسط العام)</option><option value="بحري">بحري</option><option value="جوي">جوي</option><option value="بري">بري</option></select>
-          <select id="lgCompany"><option value="">أي شركة شحن (المتوسط العام)</option></select>
-          <button class="ok" onclick="estimateShipment()">احسب التقدير</button>
-        </div>
-        <div id="lgResult" class="msg" style="margin-top:10px">أدخل قيمة البضاعة لعرض التقدير.</div>
-      </div>
-      <div class="card">
-        <h2>⚠️ تنبيهات لوجستية</h2>
-        <div id="logAlerts">—</div>
-      </div>
-    </div>
-
     <!-- ========== المستخدمين ========== -->
     <div id="p-users" class="panel">
       <div class="card">
@@ -904,7 +929,7 @@
         <div class="row">
           <input id="usEmail" type="email" placeholder="البريد الإلكتروني" style="min-width:240px" />
           <span class="pw-wrap"><input id="usPass" type="password" placeholder="كلمة المرور الأولية (6 أحرف على الأقل)" autocomplete="new-password" style="min-width:220px" /><button type="button" class="eye-btn" onclick="togglePw('usPass',this)" title="إظهار / إخفاء">👁️</button></span>
-          <select id="usRole"><option value="accountant">محاسب</option><option value="viewer">مشاهد</option><option value="logistics">مسؤولة اللوجستيكس</option><option value="cfo">المدير المالي</option><option value="finance_manager">مدير القطاع المالي</option><option value="manager">مشرف</option></select>
+          <select id="usRole"><option value="accountant">محاسب</option><option value="viewer">مشاهد</option><option value="logistics">مسؤولة اللوجستيكس</option><option value="cfo">المدير المالي</option><option value="finance_manager">مدير القطاع المالي</option><option value="accounts_manager">مدير حسابات</option><option value="cust_accountant">محاسب عملاء</option><option value="ext_sup_eng">محاسب موردين خارجيين (هندسي)</option><option value="ext_sup_ind">محاسب موردين خارجيين (صناعي)</option><option value="manager">مشرف</option></select>
           <button class="ok" onclick="addUser()">إضافة مستخدم</button>
         </div>
         <div class="muted">يُنشأ المستخدم من هنا (المدير فقط) — كلمة المرور الأولية يغيّرها المستخدم بعد أول دخول. التعطيل يمنع الدخول فوراً.</div>
@@ -921,13 +946,11 @@
     <div id="p-analysis" class="panel">
       <div class="card">
         <h2>💡 تحليل وتوصيات <button class="sm ghost helpq" onclick="openHelp('analysis')" title="تعليمات هذا التبويب">؟</button></h2>
-        <div class="muted">توصيات مبنية على قواعد من بياناتك الحالية — ليست ذكاءً اصطناعياً ولا استشارة مهنية. تُحسب من الاعتمادات والحركات والأرصدة المحمّلة.</div>
+        <div class="muted">توصيات مبنية على قواعد من بياناتك الحالية — ليست ذكاءً اصطناعياً ولا استشارة مهنية. تُحسب من الحركات والأرصدة المحمّلة.</div>
         <div class="row no-print" style="margin-top:10px">
           <select id="anTypeFilter" onchange="renderAnalysis()">
             <option value="all">كل الأنواع</option>
             <option value="stock">مخزون</option>
-            <option value="cost">تكاليف</option>
-            <option value="supplier">موردون</option>
           </select>
           <select id="anPriFilter" onchange="renderAnalysis()">
             <option value="all">كل الأولويات</option>
@@ -964,6 +987,79 @@
           <div class="row"><select id="fsAccountSel" onchange="renderFsAccount()"><option value="">— اختر حساباً —</option></select></div>
           <div id="fsAccountBox"></div>
         </div>
+      </div>
+    </div>
+
+    <!-- ========== التسوية البنكية ========== -->
+    <div id="p-bankrec" class="panel">
+      <div class="card">
+        <h2>🏦 التسوية البنكية <button class="sm ghost helpq" onclick="openHelp('bankrec')" title="تعليمات هذا التبويب">؟</button></h2>
+        <div class="muted">طابق كشف حساب البنك مع دفتر الأستاذ على 3 مستويات (تامة / قوية / محتملة بقرارك)، واكتشف الإيداعات بالطريق والشيكات القائمة والعمولات غير المسجلة، ثم اطبع كشف تسوية يوازن لصفر. كشف البنك يُرفع Excel أو CSV أو PDF (ملخص أرصدة أو كشف حركات). البيانات تُحفظ في الجلسة فقط ولا تُرسل إلى قاعدة البيانات.</div>
+        <div class="row" style="margin-top:10px">
+          <label class="muted">اسم البنك <input id="brBank" placeholder="مثال: بنك مصر — حساب جاري" style="width:210px" /></label>
+          <label class="muted">من <input id="brFrom" type="date" /></label>
+          <label class="muted">إلى <input id="brTo" type="date" /></label>
+          <label class="muted">فترة السماح (أيام) <input id="brTol" type="number" min="0" max="30" value="3" style="width:70px" /></label>
+          <label class="muted">الرصيد الافتتاحي (ج.م) <input id="brOpen" type="number" step="any" value="50000" style="width:120px" /></label>
+        </div>
+        <div class="row">
+          <label class="muted">رصيد نهاية الكشف (اختياري — من كشف البنك) <input id="brStmtEnd" type="number" step="any" placeholder="يُحسب من الحركات إن تُرك فارغاً" style="width:150px" /></label>
+          <label class="muted">رصيد الدفاتر (اختياري) <input id="brBookEnd" type="number" step="any" placeholder="يُحسب من الحركات إن تُرك فارغاً" style="width:150px" /></label>
+        </div>
+        <div class="row">
+          <button class="ok" onclick="brRun()">▶️ تشغيل المطابقة</button>
+          <button class="sec" onclick="brLoadDemo()">🧪 جرّب بيانات تجريبية</button>
+          <button class="ghost" onclick="brClear()">🗑️ مسح البيانات</button>
+          <button class="ghost" onclick="brExport()">⬇️ تصدير كشف التسوية Excel</button>
+          <button class="ghost" onclick="printReport('bankrec')">🖨️ طباعة / PDF</button>
+        </div>
+        <div id="brStatus" class="muted" style="margin-top:6px">لم تُدخل بيانات بعد — ارفع كشف البنك وحركات الدفتر، أو جرّب البيانات التجريبية.</div>
+        <div class="br-grid no-print">
+          <div class="card" style="margin:0">
+            <h3 style="margin:0 0 8px;font-size:14px">🏦 كشف حساب البنك <span id="brBankCount" class="muted"></span></h3>
+            <div class="row">
+              <input type="file" id="brStmtFile" accept=".xlsx,.xls,.csv,.pdf" onchange="brUploadFile(event,'bank')" />
+              <button class="sm sec" onclick="brTogglePaste('bank')">📋 لصق من جدول</button>
+            </div>
+            <div class="muted" style="margin-top:6px">📄 يقبل أيضاً ملف PDF: ملخص أرصدة CAE Banki Business (يملأ رصيد الكشف بعد المعاينة) أو كشف حركات تفصيلي (يُضاف للحركات بعد المعاينة) — المعالجة داخل المتصفح فقط ولا يغادر الملف جهازك.</div>
+            <div id="brPasteBank" class="hide" style="margin-top:8px">
+              <textarea id="brPasteBankTxt" rows="4" style="width:100%" placeholder="الصق سطوراً — سطر لكل حركة بهذا الشكل: التاريخ | المرجع | البيان | المبلغ | وارد/صادر"></textarea>
+              <div class="row" style="margin-top:6px"><button class="sm ok" onclick="brDoPaste('bank')">إضافة الملصوق</button><button class="sm ghost" onclick="brTogglePaste('bank')">إلغاء</button></div>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <input id="brBankDate" type="date" style="width:138px" />
+              <input id="brBankRef" placeholder="المرجع" style="width:100px" />
+              <input id="brBankDesc" placeholder="البيان" style="flex:1" />
+              <input id="brBankAmt" type="number" step="any" placeholder="المبلغ" style="width:105px" />
+              <select id="brBankDir" style="width:95px"><option value="in">وارد</option><option value="out">صادر</option></select>
+              <button class="sm ok" onclick="brAddManual('bank')">➕ إضافة</button>
+            </div>
+            <div id="brBankTable" style="margin-top:8px"></div>
+          </div>
+          <div class="card" style="margin:0">
+            <h3 style="margin:0 0 8px;font-size:14px">📒 دفتر الأستاذ — حساب البنك <span id="brLedgerCount" class="muted"></span></h3>
+            <div class="row">
+              <input type="file" id="brLedgerFile" accept=".xlsx,.xls,.csv,.pdf" onchange="brUploadFile(event,'ledger')" />
+              <button class="sm sec" onclick="brTogglePaste('ledger')">📋 لصق من جدول</button>
+            </div>
+            <div id="brPasteLedger" class="hide" style="margin-top:8px">
+              <textarea id="brPasteLedgerTxt" rows="4" style="width:100%" placeholder="الصق سطوراً — سطر لكل حركة بهذا الشكل: التاريخ | المرجع | البيان | المبلغ | وارد/صادر"></textarea>
+              <div class="row" style="margin-top:6px"><button class="sm ok" onclick="brDoPaste('ledger')">إضافة الملصوق</button><button class="sm ghost" onclick="brTogglePaste('ledger')">إلغاء</button></div>
+            </div>
+            <div class="row" style="margin-top:8px">
+              <input id="brLedgerDate" type="date" style="width:138px" />
+              <input id="brLedgerRef" placeholder="المرجع" style="width:100px" />
+              <input id="brLedgerDesc" placeholder="البيان" style="flex:1" />
+              <input id="brLedgerAmt" type="number" step="any" placeholder="المبلغ" style="width:105px" />
+              <select id="brLedgerDir" style="width:95px"><option value="in">وارد</option><option value="out">صادر</option></select>
+              <button class="sm ok" onclick="brAddManual('ledger')">➕ إضافة</button>
+            </div>
+            <div id="brLedgerTable" style="margin-top:8px"></div>
+          </div>
+        </div>
+        <div id="brKpis"></div>
+        <div id="brResults"></div>
+        <div id="brStatement"></div>
       </div>
     </div>
 
@@ -1010,20 +1106,20 @@
     <div class="muted" style="margin-bottom:10px">خطوات قصيرة لكل شاشة — مبنية على مميزات التطبيق الحقيقية فقط.</div>
     <div id="helpBody">
       <div class="help-sec" id="help-login"><h3>🔐 تسجيل الدخول والتسجيل والوضع التجريبي</h3><ol><li>اكتب بريدك وكلمة المرور ثم «دخول». إن نسيت كلمة المرور اضغط «نسيت كلمة المرور؟» بعد كتابة بريدك.</li><li>عضو جديد؟ اضغط «تسجيل عضو جديد»، املأ الاسم والبريد وكلمة المرور واختر الدور — حسابك يبقى بانتظار موافقة المدير قبل رؤية البيانات.</li><li>للتجربة بلا حساب: اضغط «🧪 جرّب الوضع التجريبي» — بيانات للعرض فقط ولا يُحفظ أي تعديل.</li></ol></div>
-      <div class="help-sec" id="help-dash"><h3>📊 لوحة المراقبة</h3><ol><li>تعرض إجمالي قيمة الاعتمادات والتكلفة وقيمة المخزون والأصناف تحت حد الطلب.</li><li>اضغط على أي كارت رقم لينقلك إلى التبويب ذي الصلة (الاعتمادات أو الأرصدة).</li><li>التقويم: اضغط على يوم لعرض اعتماداته وحركاته. «؟ كيف يعمل هذا التقرير» يشرح كل رقم.</li></ol></div>
-      <div class="help-sec" id="help-lc"><h3>📑 الاعتمادات والتكاليف</h3><ol><li>ابحث برقم الاعتماد أو شهادة الإفراج — تظهر اقتراحات أثناء الكتابة.</li><li>فلتر بالتاريخ والعملة، وبدّل بين «عرض تفصيلي» و«عرض مجمّع حسب الاعتماد».</li><li>زر «تفاصيل» يعرض فواتير الاعتماد وتكلفته. زر «تعديل» يفتح نافذة التعديل (مسؤولة اللوجستيكس تعدل حقول الشحن فقط)، و«حذف» للمدير فقط مع تأكيد — والتعديل والحذف يُسجَّلان في سجل التعديلات.</li><li>استيراد الاعتمادات من Excel: ارفع ملف شيت 2026 من أعلى نفس الشاشة.</li></ol></div>
+      <div class="help-sec" id="help-dash"><h3>📊 لوحة المراقبة</h3><ol><li>تعرض إجمالي قيمة الاعتمادات والتكلفة وقيمة المخزون والأصناف تحت حد الطلب.</li><li>اضغط على أي كارت رقم لينقلك إلى التبويب ذي الصلة (متابعة الاعتمادات أو الأرصدة).</li><li>التقويم: اضغط على يوم لعرض اعتماداته وحركاته. «؟ كيف يعمل هذا التقرير» يشرح كل رقم.</li></ol></div>
+      <div class="help-sec" id="help-lctrack"><h3>📑 متابعة الاعتمادات</h3><ol><li>أعلى الشاشة: حالة الاعتمادات وخط المراحل (مسجلة ← لها شحن ← استُلمت أصنافها).</li><li>ابحث برقم الاعتماد أو شهادة الإفراج — تظهر اقتراحات أثناء الكتابة. فلتر بالتاريخ والعملة، وبدّل بين «عرض تفصيلي» و«عرض مجمّع حسب الاعتماد».</li><li>زر «تفاصيل» يعرض فواتير الاعتماد وتكلفته. زر «تعديل» يفتح نافذة التعديل (مسؤولة اللوجستيكس تعدل حقول الشحن فقط)، و«حذف» للمدير فقط مع تأكيد — والتعديل والحذف يُسجَّلان في سجل التعديلات.</li><li>استيراد الاعتمادات من Excel: ارفع ملف شيت 2026 من أعلى نفس الشاشة. سعر الدولار الجمركي يُحفظ من قسم العملات أو يُستورد من Excel.</li><li>قسم الشحنات يقارن شركات الشحن والتأمين ووسائل الشحن، والمقدّر يحتاج 3 شحنات سابقة على الأقل. التنبيهات: شحن أعلى من الحد المحدد، اعتماد بلا تأمين، شركة أغلى من المتوسط، تركّز مورد، ولا شحنات من 30 يوماً — والعتبات المئوية قابلة للتعديل من لوحة التحكم (المشرف فقط).</li></ol></div>
       <div class="help-sec" id="help-stock"><h3>📦 أرصدة المخازن</h3><ol><li>اختر مخزناً من الفلتر لعرض أرصدته فقط، أو اتركه «كل المخازن».</li><li>فعّل «الأصناف تحت حد الطلب فقط» لعرض النواقص.</li><li>الرصيد الافتتاحي يُسجَّل كنوع «افتتاحي» منفصل عن الوارد — لا يضخّم الوارد.</li><li>زر «كارت الصنف» يعرض حركات الصنف، والضغط على الصف يعرض تفاصيله.</li></ol></div>
       <div class="help-sec" id="help-moves"><h3>🔁 حركة الأصناف</h3><ol><li>لتسجيل حركة: اختر الصنف والنوع (وارد/منصرف/تسوية/افتتاحي) والكمية وتكلفة الوحدة والمخزن ثم «حفظ الحركة».</li><li>في التسوية أدخل كمية موجبة للزيادة أو سالبة للعجز.</li><li>فلتر السجل بالصنف أو النوع أو رقم الاعتماد أو التاريخ. عند اختيار صنف معين يظهر شريط ملخص برصيده وقيمته ومتوسط تكلفته.</li></ol></div>
       <div class="help-sec" id="help-items"><h3>🏷️ دليل الأصناف</h3><ol><li>أضف صنفاً بالكود والاسم والوحدة والتصنيف وحد الطلب، أو عدّل صنفاً موجوداً بزر «تعديل».</li><li>رتّب القائمة من القائمة المنسدلة: الاسم (أ-ي/ي-أ) أو الأحدث/الأقدم أولاً.</li><li>لا يمكن حذف صنف له حركات.</li></ol></div>
       <div class="help-sec" id="help-partners"><h3>🤝 الموردين والمخازن</h3><ol><li>أضف مخزناً أو مورداً بالكود والاسم (والموقع/الدولة/الهاتف)، والحذف للمدير فقط.</li><li>ابحث في القائمتين من خانة البحث أعلى الشاشة. الضغط على صف يعرض تفاصيل المخزن أو المورد.</li></ol></div>
-      <div class="help-sec" id="help-import"><h3>⬆️ استيراد Excel</h3><ol><li>حمّل القالب المناسب ثم املأه وارفعه — الصف الذي كوده موجود يُحدَّث والجديد يُضاف.</li><li>كشف الأرصدة: اكتب اسم المخزن وفترة الكشف، وعلّم «تضمين الرصيد الافتتاحي» عند أول رفع فقط.</li><li>الحركات التفصيلية والدولار الجمركي لكل منها قالب وملف خاص.</li></ol></div>
+      <div class="help-sec" id="help-import"><h3>⬆️ استيراد Excel</h3><ol><li>حمّل القالب المناسب ثم املأه وارفعه — الصف الذي كوده موجود يُحدَّث والجديد يُضاف.</li><li>كشف الأرصدة: اكتب اسم المخزن وفترة الكشف، وعلّم «تضمين الرصيد الافتتاحي» عند أول رفع فقط.</li><li>الحركات التفصيلية لها قالب وملف خاص.</li></ol></div>
       <div class="help-sec" id="help-audit"><h3>🕘 سجل التعديلات</h3><ol><li>يعرض آخر 200 حركة: من عدّل، ومتى، وماذا تغيّر — من كل الجداول.</li><li>اضغط «تحديث» لإعادة تحميل السجل.</li></ol></div>
       <div class="help-sec" id="help-users"><h3>👥 المستخدمون</h3><ol><li>للمدير فقط: أضف مستخدماً بالبريد وكلمة مرور أولية ودور — يُنشأ الحساب مباشرة من هنا.</li><li>غيّر دور أي مستخدم من القائمة المنسدلة، وفعّل/عطّل حسابه بزر «تفعيل/تعطيل».</li><li>المدير يقدر يغيّر صورة أي مستخدم بزر «📷 صورة» بجانب اسمه.</li></ol></div>
-      <div class="help-sec" id="help-control"><h3>⚙️ لوحة التحكم والصلاحيات والأدوار الستة</h3><ol><li>الأدوار: مشرف (كل شيء)، محاسب (كتابة بلا حذف وبلا مستخدمين/تحكم)، المدير المالي (عرض وتصدير)، مدير القطاع المالي (عرض وتصدير بلا سجل تعديلات)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، مشاهد (عرض فقط).</li><li>من جدول الصلاحيات علّم/ألغِ العرض والكتابة والحذف والتصدير لكل دور في كل شاشة.</li><li>قسم «الإعدادات»: غيّر اسم الشركة وبياناتها (التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) والشعار — للمدير فقط.</li><li>قسم «أخبار الشحن»: أضف أخباراً تظهر في الشريط المتحرك، وفعّلها أو أوقفها أو احذفها.</li><li>الأعضاء المعلّقون يظهرون هنا بانتظار الموافقة — فعّلهم من شاشة المستخدمين.</li></ol></div>
-      <div class="help-sec" id="help-logistics"><h3>🚚 التقرير اللوجستي</h3><ol><li>يقارن متوسط الشحن والتأمين حسب شركة الشحن وشركة التأمين ووسيلة الشحن — من الشحنات المسجلة فقط.</li><li>أدخل شركة الشحن ووسيلة الشحن من «تعديل» أي اعتماد لتظهر المقارنة.</li><li>المقدّر يحتاج 3 شحنات سابقة على الأقل لنفس الاختيار — أقل من ذلك تظهر رسالة «لا توجد بيانات كافية».</li><li>التنبيهات: شحن أعلى من 25% من قيمة البضاعة، اعتماد بلا تأمين، شركة أغلى من المتوسط بـ20%+، ولا شحنات من 30 يوماً.</li></ol></div>
-      <div class="help-sec" id="help-analysis"><h3>💡 تحليل وتوصيات</h3><ol><li>قواعد من بياناتك: أصناف راكدة وتحت حد الطلب ومخزون زائد، وشحنات مكلفة واعتمادات بلا تأمين وتركّز موردين.</li><li>كل توصية فيها الأولوية والرقم الذي يثبتها والتوفير التقديري وزر يفتح الشاشة ذات الصلة.</li><li>فلتر بالنوع والأولوية، واضغط «تحديث التحليل» بعد أي تعديل في البيانات.</li></ol></div>
+      <div class="help-sec" id="help-control"><h3>⚙️ لوحة التحكم والصلاحيات والأدوار العشرة</h3><ol><li>الأدوار: مشرف (كل شيء)، محاسب (كتابة بلا حذف وبلا مستخدمين/تحكم)، مدير حسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب عملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي (عرض وتصدير)، مدير القطاع المالي (عرض وتصدير بلا سجل تعديلات)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط — هندسي/صناعي)، مشاهد (عرض فقط).</li><li>دورا مورّدي الخارجيين يريان موردي قطاعهما واعتماداته فقط: صنّف كل مورد (هندسي/صناعي) من جدول الموردين — المورد غير المصنّف يظهر للجميع حتى تُصنَّف البيانات التاريخية.</li><li>من جدول الصلاحيات علّم/ألغِ العرض والكتابة والحذف والتصدير لكل دور في كل شاشة.</li><li>قسم «الإعدادات»: غيّر اسم الشركة وبياناتها (التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) والشعار — للمدير فقط.</li><li>قسم «عتبات التنبيهات المئوية»: غيّر نسب التنبيهات (الشحن المرتفع، الشركة الأغلى، تركّز المورد، الرسوم المرتفعة، نسبة التحميل الحمراء) — للمشرف فقط، تُحفظ على المتصفح وتُطبَّق فوراً في كل مكان.</li><li>قسم «أخبار الشحن»: أضف أخباراً تظهر في الشريط المتحرك، وفعّلها أو أوقفها أو احذفها.</li><li>الأعضاء المعلّقون يظهرون هنا بانتظار الموافقة — فعّلهم من شاشة المستخدمين.</li></ol></div>
+      <div class="help-sec" id="help-analysis"><h3>💡 تحليل وتوصيات</h3><ol><li>قواعد من بياناتك: أصناف راكدة وتحت حد الطلب ومخزون زائد.</li><li>كل توصية فيها الأولوية والرقم الذي يثبتها والتوفير التقديري وزر يفتح الشاشة ذات الصلة.</li><li>فلتر بالنوع والأولوية، واضغط «تحديث التحليل» بعد أي تعديل في البيانات.</li></ol></div>
       <div class="help-sec" id="help-finstmt"><h3>📈 تحليل القوائم المالية</h3><ol><li>ارفع قائمة الدخل أو الميزانية Excel أو PDF — يُكتشف نوعها تلقائياً وتُطابق بنودها مع بنود معيارية.</li><li>راجع الصفوف غير المطابقة وصحّح ربطها يدوياً من القائمة المنسدلة لكل صف.</li><li>النسب والرأي والتوصيات تُحسب فقط من البنود المتوفرة، وإلا تظهر «لا توجد بيانات كافية».</li><li>من «فحص حساب معين» اختر أي بند لعرض تحليله المركّز. البيانات تُحفظ في الجلسة فقط.</li></ol></div>
-      <div class="help-sec" id="help-print"><h3>🖨️ الطباعة / PDF</h3><ol><li>زر «🖨️ طباعة / PDF» في لوحة المراقبة والاعتمادات والأرصدة واللوجستيات والتحليل والقوائم المالية.</li><li>المطبوع يحمل شعار سيجما واسم الشركة وبياناتها وتاريخ الطباعة والفلاتر النشطة.</li><li>من نافذة الطباعة اختر «حفظ كـ PDF» لحفظ نسخة.</li></ol></div>
+      <div class="help-sec" id="help-bankrec"><h3>🏦 التسوية البنكية</h3><ol><li>ارفع كشف البنك وحركات دفتر الأستاذ (Excel أو CSV)، أو الصق سطوراً بصيغة: التاريخ | المرجع | البيان | المبلغ | وارد/صادر — أو أدخل سطراً يدوياً. كما يقبل كشف البنك ملف PDF: ملخص أرصدة (CAE Banki Business) يملأ رصيد الكشف بعد المعاينة، أو كشف حركات تفصيلي يُضاف للحركات بعد المعاينة — المعالجة داخل المتصفح فقط ولا يغادر الملف جهازك. إن كان الملف يستخدم عمودي «مدين/دائن» يُقرأان تلقائياً (في كشف البنك: مدين = صادر، دائن = وارد؛ وفي الدفتر: مدين = وارد، دائن = صادر).</li><li>اضغط «تشغيل المطابقة»: تامة = نفس المبلغ والاتجاه والمرجع والتاريخ ضمن فترة السماح؛ قوية = نفس المبلغ والاتجاه والتاريخ ضمن فترة السماح بلا مرجع مطابق؛ محتملة = نفس المبلغ بتاريخ خارج فترة السماح، أو نفس المرجع بمبلغ مختلف — وتُعتمد أو تُرفض بقرارك.</li><li>الحركات غير المطابقة تُصنَّف تلقائياً: إيداع بالطريق (في الدفتر فقط — وارد)، شيك قائم (في الدفتر فقط — صادر)، عمولة/فائدة غير مسجلة (في البنك فقط)، حركة مكررة، وفرق مبلغ أو تاريخ.</li><li>كشف التسوية: رصيد البنك + إيداعات بالطريق − شيكات قائمة = الرصيد المعدل؛ ويقابله رصيد الدفاتر بعد إضافة الفوائد وخصم العمولات وتصحيح فروق المبالغ — والفرق النهائي يجب أن يكون صفراً. البيانات تُحفظ في الجلسة فقط.</li><li>صدّر كشف التسوية إلى Excel أو اطبعه — الطباعة تشمل التبويب المفتوح فقط.</li></ol></div>
+      <div class="help-sec" id="help-print"><h3>🖨️ الطباعة / PDF</h3><ol><li>زر «🖨️ طباعة / PDF» في لوحة المراقبة ومتابعة الاعتمادات والأرصدة والتحليل والقوائم المالية والتسوية البنكية.</li><li>المطبوع يحمل شعار سيجما واسم الشركة وبياناتها وتاريخ الطباعة والفلاتر النشطة.</li><li>من نافذة الطباعة اختر «حفظ كـ PDF» لحفظ نسخة.</li></ol></div>
       <div class="help-sec" id="help-notif"><h3>🔔 الإشعارات والمحادثات</h3><ol><li>الجرس أعلى الصفحة يعرض إشعارات التعديلات والأعضاء الجدد ونقص المخزون — تظهر أثناء فتح الصفحة فقط.</li><li>زر 💬 العائم يفتح رسائل الدعم: اختر مستخدماً واكتب رسالة أو أرسل صورة أو ملفاً أو رسالة صوتية.</li><li>عند النزول لتحت يظهر شريط تنقل سريع بأهم التبويبات — اضغط أي زر فيه للانتقال فوراً. ويمكنك سحب زر 💬 لأي مكان في الشاشة (يُحفظ مكانه بعد التحديث)، وتصغيره بزر «−» حتى لا يغطي شيئاً، والضغط على النقطة الصغيرة يعيده. وشريط التنقل نفسه يُسحب من مقبض «⋮⋮» في طرفه لأي مكان في الشاشة (يُحفظ مكانه)، وزر «↺» يعيده لموضعه الافتراضي.</li><li>اضغط على اسمك/صورتك في الهيدر لفتح «الملف الشخصي»: تغيير صورتك وكلمة المرور.</li></ol></div>
     </div>
     <div class="row" style="margin-top:14px"><button class="ghost" onclick="closeV5Modal('helpModal')">إغلاق</button></div>
@@ -1057,6 +1153,15 @@
     <h2 id="mdTitle" style="margin-top:0"></h2>
     <dl id="mdBody"></dl>
     <div class="row" style="margin-top:16px"><button class="ghost" onclick="closeModal()">إغلاق</button></div>
+  </div>
+</div>
+<!-- v5.9: معاينة سحب PDF لكشف البنك -->
+<div class="modal" id="brPdfModal" onclick="if(event.target===this)brPdfClose()">
+  <div class="box" style="max-width:780px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="brPdfClose()">✕</button>
+    <h2 id="brPdfTitle" style="margin-top:0">📄 معاينة ملف PDF</h2>
+    <div id="brPdfBody"></div>
+    <div class="row" id="brPdfFoot" style="margin-top:14px"></div>
   </div>
 </div>
 <div class="modal" id="lcEditModal" onclick="if(event.target===this)closeLcEdit()">
@@ -1136,13 +1241,34 @@ function fillSelect(el, values, first) {
 const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' || /does not exist|schema cache/i.test(e.message || ''));
 
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
-const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي' };
-const ALL_ROLES = ['manager', 'accountant', 'cfo', 'finance_manager', 'logistics', 'viewer'];
-state.role = null;          // 'manager' | 'accountant' | 'viewer'
+const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)' };
+const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'viewer'];
+state.role = null;          // أحد الأدوار العشرة (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
 function canWrite() { if (state.demo) return false; return state.roleReady && (state.role === 'manager' || state.role === 'accountant'); } // can_write = مدير/محاسب فقط
 function canEditShipping() { return state.role === 'manager' || state.role === 'accountant' || state.role === 'logistics'; } // تعديل حقول الشحن فقط
 function canDelete() { if (state.demo) return false; return state.roleReady && state.role === 'manager'; }
+
+/* v5.11: نطاق القطاع لدوري مورّدي الخارجيين — القطاع على المورّد، والاعتماد يرث قطاع مورّده (supplier_id أو اسم المورّد)؛ غير المصنّف يظهر للجميع حتى تُصنَّف البيانات التاريخية. */
+const SECTOR_LBL = { eng: 'هندسي', ind: 'صناعي' };
+const ROLE_SECTOR = { ext_sup_eng: 'eng', ext_sup_ind: 'ind' };
+function roleSector(role) { return ROLE_SECTOR[role] || null; }
+function supplierSector(s) { return (s && (s.sector === 'eng' || s.sector === 'ind')) ? s.sector : null; }
+function lcSector(r) {
+  if (!r) return null;
+  const sups = state.suppliers || [];
+  if (r.supplier_id) { const byId = sups.find(x => String(x.id) === String(r.supplier_id)); if (byId) return supplierSector(byId); }
+  if (r.supplier) { const byName = sups.find(x => (x.name || '').trim() === String(r.supplier).trim()); if (byName) return supplierSector(byName); }
+  return null;
+}
+function lcVisibleForRole(r, role) {
+  const sec = roleSector(role || state.role);
+  if (!sec) return true;
+  const s = lcSector(r);
+  return s === null || s === sec;
+}
+function visibleLcs() { return (state.lcs || []).filter(r => lcVisibleForRole(r)); }
+function visibleSuppliers() { const sec = roleSector(state.role); if (!sec) return state.suppliers || []; return (state.suppliers || []).filter(s => supplierSector(s) === null || supplierSector(s) === sec); }
 function guardWrite() {
   if (state.demo) { toast('هذه نسخة تجريبية — سجّل الدخول للتعديل.'); return false; }
   if (canWrite()) return true;
@@ -1167,6 +1293,10 @@ function renderRoleUI() {
   document.body.classList.toggle('role-logistics', state.roleReady && state.role === 'logistics');
   document.body.classList.toggle('role-cfo', state.roleReady && state.role === 'cfo');
   document.body.classList.toggle('role-finance_manager', state.roleReady && state.role === 'finance_manager');
+  document.body.classList.toggle('role-cust_accountant', state.roleReady && state.role === 'cust_accountant');
+  document.body.classList.toggle('role-accounts_manager', state.roleReady && state.role === 'accounts_manager');
+  document.body.classList.toggle('role-ext_sup_eng', state.roleReady && state.role === 'ext_sup_eng');
+  document.body.classList.toggle('role-ext_sup_ind', state.roleReady && state.role === 'ext_sup_ind');
   applyPagePerms();
 }
 async function loadRole() {
@@ -1256,6 +1386,7 @@ async function loadAudit() {
 
 /* ============ التبويبات ============ */
 function switchTab(name) {
+  if (state.roleReady && !state.demo && !canView(name)) { toast('هذه الشاشة غير متاحة لدورك — راجع المدير.'); return; }
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
   document.querySelectorAll('.ubar-item').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
   document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
@@ -1264,9 +1395,10 @@ function switchTab(name) {
   if (name === 'audit') loadAudit();
   if (name === 'users') loadUsers();
   if (name === 'control') renderControl();
-  if (name === 'logistics') renderLogistics();
+  if (name === 'lctrack') { renderLC(); renderLogistics(); renderLcCosts(); renderLcStatus(); renderLcAlerts(); }
   if (name === 'analysis') renderAnalysis();
   if (name === 'finstmt') renderFsPanel();
+  if (name === 'bankrec') renderBrPanel();
   centerUbarItem(name);
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
@@ -1636,7 +1768,7 @@ async function loadAll() {
   if (!state.stockReady) setMsg('البيانات غير متاحة حالياً، تواصل مع المدير');
   renderAll();
 }
-function renderAll() { renderDash(); renderLC(); renderStock(); renderMoves(); renderItems(); renderPartners(); refreshLists(); renderTicker(); }
+function renderAll() { renderDash(); renderLC(); renderLcStatus(); renderLcAlerts(); renderStock(); renderMoves(); renderItems(); renderPartners(); refreshLists(); renderTicker(); if ($('p-lctrack') && $('p-lctrack').classList.contains('active')) renderLcCosts(); }
 
 /* ============ حسابات المخزون ============ */
 function computeBalances(wh) {
@@ -1696,8 +1828,8 @@ function mkChart(id, cfg) {
   state.charts[id] = new Chart($(id), cfg);
 }
 function renderDash() {
-  const lcs = state.lcs;
-  const srvLc = state.serverTotals && state.serverTotals.lcOk ? state.serverTotals.lc : null;
+  const lcs = visibleLcs(); // v5.11: أرقام الاعتمادات مقيّدة بقطاع الدور؛ ومجموعات السيرفر للمنظمة كاملة فتُتجاهل لدوري المورّدين
+  const srvLc = (state.serverTotals && state.serverTotals.lcOk && !roleSector(state.role)) ? state.serverTotals.lc : null;
   const lcCount = srvLc ? num(srvLc.lc_count) : new Set(lcs.map(r => r.lc_number)).size;
   const totEgp = srvLc ? num(srvLc.tot_egp) : lcs.reduce((s, r) => s + num(r.amount_egp), 0);
   const totOther = srvLc ? num(srvLc.tot_other) : lcs.reduce((s, r) => s + num(r.other_costs_total), 0);
@@ -1730,17 +1862,6 @@ function renderDash() {
     `<div class="kpi"><div class="ic purple">📦</div><div class="l">قيمة المخزون (ج.م)</div><div class="v">${fmt(stockVal, 0)}</div><div class="sub">${fmt(monMoves, 0)} حركة هذا الشهر</div></div>` +
     `<div class="kpi ${lowCnt ? 'bad' : 'ok'}"><div class="ic red">⚠️</div><div class="l">أصناف تحت حد الطلب</div><div class="v">${fmt(lowCnt, 0)}</div><div class="sub">من أصل ${fmt(bal.length, 0)} صنف</div></div>`;
 
-  // شهري
-  const byM = {};
-  lcs.forEach(r => { const m = monthOf(r.invoice_date); if (m) byM[m] = (byM[m] || 0) + num(r.total_cost); });
-  const ms = Object.keys(byM).sort();
-  mkChart('chMonthly', { type: 'bar', data: { labels: ms, datasets: [{ label: 'إجمالي التكلفة', data: ms.map(m => byM[m]), backgroundColor: '#2563eb' }] }, options: { maintainAspectRatio: false } });
-
-  // عناصر التكلفة
-  const parts = {};
-  lcs.forEach(r => Object.entries(costParts(r)).forEach(([k, v]) => parts[k] = (parts[k] || 0) + v));
-  mkChart('chBreak', { type: 'doughnut', data: { labels: Object.keys(parts), datasets: [{ data: Object.values(parts), backgroundColor: ['#1d4ed8', '#2563eb', '#0ea5e9', '#16a34a', '#d97706', '#dc2626'] }] }, options: { maintainAspectRatio: false } });
-
   // حركة المخازن
   const mi = {}, mo = {};
   state.moves.forEach(m => {
@@ -1754,16 +1875,64 @@ function renderDash() {
     { label: 'وارد (قيمة)', data: mm.map(k => mi[k] || 0), borderColor: '#2563eb', tension: .3 },
     { label: 'منصرف (قيمة)', data: mm.map(k => mo[k] || 0), borderColor: '#dc2626', tension: .3 } ] }, options: { maintainAspectRatio: false } });
 
-  // أعلى اعتمادات
-  const g = groupByLC(lcs).sort((a, b) => b.total_cost - a.total_cost).slice(0, 8);
-  mkChart('chTop', { type: 'bar', data: { labels: g.map(x => x.lc_number), datasets: [{ label: 'التكلفة', data: g.map(x => x.total_cost), backgroundColor: '#1d4ed8' }] }, options: { indexAxis: 'y', maintainAspectRatio: false } });
-
   // نواقص
   const low = bal.filter(b => b.low).sort((a, b) => (a.bal - a.min) - (b.bal - b.min));
   if (lowCnt > 0) maybeNotifyLowStock(lowCnt);
   $('lowBody').innerHTML = low.length ? low.map(b => `<tr class="clickable" onclick="openItemDetail('${b.item.id}')"><td>${esc(b.item.code)}</td><td>${esc(b.item.name)}</td><td class="low">${fmt(b.bal, 3)}</td><td>${fmt(b.min, 3)}</td><td>${fmt(b.min - b.bal, 3)}</td></tr>`).join('') : '<tr><td colspan="5" class="muted">لا توجد أصناف تحت حد الطلب.</td></tr>';
   renderPortfolio(); renderCalendar(); renderActivity(); renderHistTab(state._histTab || 'hist');
   wireKpiClicks();
+}
+
+/* ================= v5.8: شاشة متابعة الاعتمادات — رسوم التكاليف + الحالة + التنبيهات ================= */
+function renderLcCosts() {
+  const lcs = visibleLcs();
+  const byM = {};
+  lcs.forEach(r => { const m = monthOf(r.invoice_date); if (m) byM[m] = (byM[m] || 0) + num(r.total_cost); });
+  const ms = Object.keys(byM).sort();
+  mkChart('chMonthly', { type: 'bar', data: { labels: ms, datasets: [{ label: 'إجمالي التكلفة', data: ms.map(m => byM[m]), backgroundColor: '#2563eb' }] }, options: { maintainAspectRatio: false } });
+  const parts = {};
+  lcs.forEach(r => Object.entries(costParts(r)).forEach(([k, v]) => parts[k] = (parts[k] || 0) + v));
+  mkChart('chBreak', { type: 'doughnut', data: { labels: Object.keys(parts), datasets: [{ data: Object.values(parts), backgroundColor: ['#1d4ed8', '#2563eb', '#0ea5e9', '#16a34a', '#d97706', '#dc2626'] }] }, options: { maintainAspectRatio: false } });
+  const g = groupByLC(lcs).sort((a, b) => b.total_cost - a.total_cost).slice(0, 8);
+  mkChart('chTop', { type: 'bar', data: { labels: g.map(x => x.lc_number), datasets: [{ label: 'التكلفة', data: g.map(x => x.total_cost), backgroundColor: '#1d4ed8' }] }, options: { indexAxis: 'y', maintainAspectRatio: false } });
+}
+function renderLcStatus() {
+  const k = $('lcStatusKpis'); if (!k) return;
+  const rows = visibleLcs();
+  const lcCount = new Set(rows.map(r => r.lc_number)).size;
+  const totEgp = rows.reduce((s, r) => s + num(r.amount_egp), 0);
+  const totCost = rows.reduce((s, r) => s + num(r.total_cost), 0);
+  const overhead = totEgp > 0 ? (totCost - totEgp) / totEgp * 100 : 0;
+  const noIns = new Set(rows.filter(r => num(r.total_cost) > 0 && num(r.insurance_cost) === 0).map(r => r.lc_number)).size;
+  const noShip = new Set(rows.filter(r => !(r.shipping_company || '').trim() && !(r.shipping_method || '').trim()).map(r => r.lc_number)).size;
+  k.innerHTML =
+    `<div class="kpi"><div class="l">عدد الاعتمادات</div><div class="v">${fmt(lcCount, 0)}</div><div class="sub">${fmt(rows.length, 0)} فاتورة</div></div>` +
+    `<div class="kpi"><div class="l">إجمالي قيمة البضاعة (ج.م)</div><div class="v">${fmt(totEgp, 0)}</div></div>` +
+    `<div class="kpi"><div class="l">إجمالي التكلفة (ج.م)</div><div class="v">${fmt(totCost, 0)}</div></div>` +
+    `<div class="kpi"><div class="l">متوسط نسبة التحميل</div><div class="v">${fmt(overhead, 1)}%</div></div>` +
+    `<div class="kpi ${noIns ? 'bad' : 'ok'}"><div class="l">اعتمادات بلا تأمين</div><div class="v">${fmt(noIns, 0)}</div></div>` +
+    `<div class="kpi ${noShip ? 'bad' : 'ok'}"><div class="l">اعتمادات بلا شركة/وسيلة شحن</div><div class="v">${fmt(noShip, 0)}</div></div>`;
+  const pl = $('lcPipeline');
+  if (pl) {
+    const withShip = new Set(rows.filter(r => (r.shipping_company || '').trim() || (r.shipping_method || '').trim()).map(r => r.lc_number)).size;
+    const visNums = new Set(rows.map(r => r.lc_number));
+    const received = new Set((state.moves || []).filter(m => m.movement_type === 'in' && m.lc_number && visNums.has(m.lc_number)).map(m => m.lc_number)).size;
+    const chip = (t) => `<span style="display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:bold">${t}</span>`;
+    pl.innerHTML = `<div class="muted" style="margin-bottom:6px">خط المراحل (حسب الاعتماد):</div>` +
+      `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">` +
+      chip('📑 مسجلة: ' + fmt(lcCount, 0)) + '<span>←</span>' +
+      chip('🚚 لها شركة/وسيلة شحن: ' + fmt(withShip, 0)) + '<span>←</span>' +
+      chip('📦 استُلمت منها أصناف: ' + fmt(received, 0)) + '</div>';
+  }
+}
+function renderLcAlerts() {
+  const list = $('lcAlertsList'), sum = $('lcAlertsSummary'); if (!list) return;
+  const recs = computeAnalysis().filter(r => r.type === 'cost' || r.type === 'supplier');
+  const high = recs.filter(r => r.pri === 'high').length;
+  const pot = recs.reduce((s, r) => s + (r.save || 0), 0);
+  if (sum) sum.innerHTML = `<div class="kpis"><div class="kpi"><div class="l">تنبيهات الاعتمادات</div><div class="v">${fmt(recs.length, 0)}</div></div><div class="kpi"><div class="l">عالية الأولوية</div><div class="v">${fmt(high, 0)}</div></div><div class="kpi"><div class="l">التوفير المحتمل التقديري (ج.م)</div><div class="v">${fmt(pot, 0)}</div></div></div>`;
+  const priLbl = { high: 'عالية', med: 'متوسطة', low: 'منخفضة' };
+  list.innerHTML = recs.length ? recs.map(r => `<div class="rec-card pri-${r.pri}"><div class="row" style="margin-bottom:4px"><b style="flex:1">${esc(r.title)}</b><span class="pri-tag">${priLbl[r.pri]}</span></div><div>${esc(r.problem)}</div><div class="muted">${esc(r.num)}</div>${r.save ? `<div><b>التوفير/الأثر التقديري: ${fmt(r.save)} ج.م</b></div>` : ''}<div class="row" style="margin-top:8px"><button class="sm ok" onclick="${r.action}">${esc(r.actionLabel)}</button></div></div>`).join('') : '<div class="muted">لا توجد تنبيهات اعتمادات حالياً ✅</div>';
 }
 
 /* ============ الاعتمادات ============ */
@@ -1786,7 +1955,7 @@ function groupByLC(rows) {
   return [...m.values()].map(g => ({ ...g, release_cert_no: [...g.release_cert_no].filter(Boolean).join(' ، '), fx_rate: g.foreign_amount ? g.amount_egp / g.foreign_amount : 0 }));
 }
 function filteredLCs() {
-  return state.lcs.slice(); // الفلاتر (تاريخ/عملة/بحث) تُطبَّق على السيرفر في loadLCs — الصفحة الحالية جاهزة هنا
+  return visibleLcs(); // v5.11: الفلترة القطاعية تتم على الصفحة المحمّلة؛ والفلاتر (تاريخ/عملة/بحث) تُطبَّق على السيرفر في loadLCs
 }
 function renderLC() {
   fillSelect($('lcCur'), uniq(state.lcs.map(r => r.currency)), 'كل العملات');
@@ -1805,18 +1974,21 @@ function renderLC() {
     <td>${esc(r.lc_number)}</td><td>${esc(r.release_cert_no)}</td><td>${esc(r.invoice_date)}</td><td>${esc(r.currency)}</td>
     <td>${fmt(r.foreign_amount)}</td><td>${fmt(r.fx_rate, 4)}</td><td>${fmt(r.amount_egp)}</td>
     <td>${fmt(r.other_costs_total)}</td><td>${fmt(r.total_cost)}</td>
-    <td class="${r.overhead > 25 ? 'low' : ''}">${fmt(r.overhead, 1)}%</td>
+    <td class="${r.overhead > getThresholds().overhead ? 'low' : ''}">${fmt(r.overhead, 1)}%</td>
     <td><button class="sm ghost" onclick="event.stopPropagation();showDetail(${i})">تفاصيل</button>${!grouped && r.id && canWrite() ? ` <button class="sm ghost" onclick="event.stopPropagation();editLCRow('${r.id}')">تعديل</button>` : ''}${!grouped && r.id && canDelete() ? ` <button class="sm bad" onclick="event.stopPropagation();deleteLCRow('${r.id}')">حذف</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="11" class="muted">لا توجد بيانات.</td></tr>';
   const s = (k) => rows.reduce((a, r) => a + num(r[k]), 0);
   $('lcFoot').innerHTML = `<tr><td colspan="6">إجمالي الصفحة (${rows.length} صف)</td><td>${fmt(s('amount_egp'))}</td><td>${fmt(s('other_costs_total'))}</td><td>${fmt(s('total_cost'))}</td><td>${fmt(s('amount_egp') ? ((s('total_cost') - s('amount_egp')) / s('amount_egp')) * 100 : 0, 1)}%</td><td></td></tr>`;
   const pi = $('lcPageInfo');
   if (pi) {
-    const total = state.lcTotal || rows.length, fromN = total ? (state.lcPage || 0) * 1000 + 1 : 0, toN = Math.min(total, ((state.lcPage || 0) + 1) * 1000);
+    const secScoped = !!roleSector(state.role); // v5.11: الفلترة القطاعية على الصفحة المحمّلة، فالعدد هو عدد الصفوف الظاهرة
+    const total = secScoped ? rows.length : (state.lcTotal || rows.length);
+    const fromN = secScoped ? (rows.length ? 1 : 0) : (total ? (state.lcPage || 0) * 1000 + 1 : 0);
+    const toN = secScoped ? rows.length : Math.min(total, ((state.lcPage || 0) + 1) * 1000);
     pi.textContent = total ? `عرض ${fromN}–${toN} من ${total}` : 'لا توجد بيانات.';
   }
   const ltn = $('lcTotalsNote');
   if (ltn) {
-    const srvLc = state.serverTotals && state.serverTotals.lcOk ? state.serverTotals.lc : null;
+    const srvLc = (state.serverTotals && state.serverTotals.lcOk && !roleSector(state.role)) ? state.serverTotals.lc : null;
     ltn.textContent = srvLc ? `الإجمالي الكلي من السيرفر — القيمة بالجنيه: ${fmt(srvLc.tot_egp)} — إجمالي التكلفة: ${fmt(srvLc.tot_cost)}` : (state.totalsEstimated ? 'الإجماليات تقديرية — تعذّر حسابها من السيرفر' : '');
   }
 }
@@ -1915,7 +2087,7 @@ async function deleteLCRow(id) {
   await loadLCs(); await fetchServerTotals(); renderAll();
 }
 function exportLC() {
-  if (!canExport('lc')) { toast('التصدير غير مسموح لدورك.'); return; }
+  if (!canExport('lctrack')) { toast('التصدير غير مسموح لدورك.'); return; }
   const rows = (state.lcView || []).map(r => Object.fromEntries(LC_COLS.map(c => [c[1], r[c[0]] ?? ''])));
   downloadXlsx(rows, 'الاعتمادات', 'letters_of_credit.xlsx');
 }
@@ -2194,7 +2366,7 @@ function refreshLists() {
   const cur = $('mvItem').value; $('mvItem').innerHTML = '<option value="">— اختر الصنف —</option>' + opts; $('mvItem').value = cur;
   const cf = $('mfItem').value; $('mfItem').innerHTML = '<option value="">كل الأصناف</option>' + opts; $('mfItem').value = cf;
   $('whList').innerHTML = uniq([...state.moves.map(m => m.warehouse), ...(state.warehouses || []).map(w => w.name)]).map(w => `<option value="${esc(w)}">`).join('');
-  $('lcList').innerHTML = uniq(state.lcs.map(r => r.lc_number)).map(l => `<option value="${esc(l)}">`).join('');
+  $('lcList').innerHTML = uniq(visibleLcs().map(r => r.lc_number)).map(l => `<option value="${esc(l)}">`).join('');
   $('catList').innerHTML = uniq(state.items.map(i => i.category)).map(c => `<option value="${esc(c)}">`).join('');
 }
 
@@ -2321,7 +2493,16 @@ function renderPartners() {
   const q = $('ptSearch').value.trim().toLowerCase();
   const f = (a) => a.filter(x => !q || JSON.stringify(x).toLowerCase().includes(q));
   $('whBody').innerHTML = f(state.warehouses).map(w => `<tr class="clickable" onclick="openWarehouseDetail('${w.id}')"><td>${esc(w.code)}</td><td>${esc(w.name)}</td><td>${esc(w.location)}</td><td>${canDelete() ? `<button class="sm bad" onclick="event.stopPropagation();delPartner('warehouses','${w.id}')">حذف</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">لا توجد مخازن.</td></tr>';
-  $('spBody').innerHTML = f(state.suppliers).map(s => `<tr class="clickable" onclick="openSupplierDetail('${s.id}')"><td>${esc(s.code)}</td><td>${esc(s.name)}</td><td>${esc(s.country)}</td><td>${esc(s.phone)}</td><td>${canDelete() ? `<button class="sm bad" onclick="event.stopPropagation();delPartner('suppliers','${s.id}')">حذف</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">لا يوجد موردين.</td></tr>';
+  $('spBody').innerHTML = f(visibleSuppliers()).map(s => `<tr class="clickable" onclick="openSupplierDetail('${s.id}')"><td>${esc(s.code)}</td><td>${esc(s.name)}</td><td>${esc(s.country)}</td><td>${esc(s.phone)}</td><td>${canWrite() ? `<select onchange="event.stopPropagation();setSupplierSector('${s.id}',this.value)" title="قطاع المورد"><option value="">—</option><option value="eng" ${supplierSector(s) === 'eng' ? 'selected' : ''}>هندسي</option><option value="ind" ${supplierSector(s) === 'ind' ? 'selected' : ''}>صناعي</option></select>` : esc(SECTOR_LBL[supplierSector(s)] || '—')}</td><td>${canDelete() ? `<button class="sm bad" onclick="event.stopPropagation();delPartner('suppliers','${s.id}')">حذف</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">لا يوجد موردين.</td></tr>';
+}
+async function setSupplierSector(id, val) {
+  const sector = (val === 'eng' || val === 'ind') ? val : null;
+  if (state.demo) { const s = (state.suppliers || []).find(x => String(x.id) === String(id)); if (s) s.sector = sector; toast('تم حفظ القطاع (تجريبي — لا يُحفظ)'); renderPartners(); return; }
+  if (!guardWrite()) { renderPartners(); return; }
+  const { error } = await db.from('suppliers').update({ sector }).eq('id', id);
+  if (error) { logErr('setSupplierSector', error); setMsg('تعذّر حفظ القطاع — نفّذ ملف ترحيل v5.11 في قاعدة البيانات أولاً (عمود sector).'); renderPartners(); return; }
+  const s = (state.suppliers || []).find(x => String(x.id) === String(id)); if (s) s.sector = sector;
+  toast('تم حفظ القطاع'); renderPartners();
 }
 async function addPartner(kind) {
   if (!guardWrite()) return;
@@ -2332,8 +2513,18 @@ async function addPartner(kind) {
   if (!rec.code || !rec.name) { setMsg('الكود والاسم مطلوبان.'); return; }
   const { error } = await db.from(kind).upsert(rec, { onConflict: 'org_id,code' });
   if (error) { logErr('savePartner', error); setMsg('تعذّر الحفظ — حاول مجدداً.'); return; }
+  let sectorNote = '';
+  if (kind === 'suppliers') {
+    const sec = ($('sSector') && $('sSector').value) || '';
+    if (sec === 'eng' || sec === 'ind') {
+      const { error: secErr } = await db.from('suppliers').update({ sector: sec }).eq('org_id', state.org).eq('code', rec.code);
+      if (secErr) sectorNote = ' — القطاع لم يُحفظ: نفّذ ملف ترحيل v5.11 في قاعدة البيانات أولاً.';
+      else { const s = (state.suppliers || []).find(x => x.code === rec.code); if (s) s.sector = sec; }
+    }
+  }
   ['wCode', 'wName', 'wLoc', 'sCode', 'sName', 'sCountry', 'sPhone'].forEach(id => $(id).value = '');
-  toast('تم الحفظ'); await loadPartners(); renderAll();
+  if ($('sSector')) $('sSector').value = '';
+  toast('تم الحفظ' + sectorNote); await loadPartners(); renderAll();
 }
 async function delPartner(kind, id) {
   if (!guardDelete()) return;
@@ -2619,7 +2810,7 @@ const DEMO_DATA = {
     { id: 'd-wh-1', code: 'WH-01', name: 'المخزن الرئيسي', location: 'المصنع' },
     { id: 'd-wh-2', code: 'WH-02', name: 'منتج نهائى', location: 'المصنع' }
   ],
-  suppliers: [ { id: 'd-sp-1', code: 'SUP-001', name: 'مورد تجريبي', country: 'الصين', phone: '' } ],
+  suppliers: [ { id: 'd-sp-1', code: 'SUP-001', name: 'مورد تجريبي', country: 'الصين', phone: '', sector: 'eng' } ],
   moves: [
     { id: 'd-mv-1', item_id: 'd-it-1', movement_type: 'open', movement_date: '2026-01-01', qty: 10, unit_cost: 100, warehouse: 'المخزن الرئيسي', lc_number: '', ref_no: 'open', notes: 'رصيد افتتاحي' },
     { id: 'd-mv-2', item_id: 'd-it-1', movement_type: 'in', movement_date: '2026-01-15', qty: 20, unit_cost: 110, warehouse: 'المخزن الرئيسي', lc_number: 'LC-2026-001', ref_no: '', notes: '' },
@@ -2676,11 +2867,11 @@ async function changeUserRole(id, role) {
 
 /* (د) لوحة التحكم — صلاحيات الصفحات */
 const SCREENS = [
-  ['dash', 'لوحة المراقبة'], ['lc', 'الاعتمادات والتكاليف'], ['stock', 'أرصدة المخازن'],
+  ['dash', 'لوحة المراقبة'], ['lctrack', 'متابعة الاعتمادات'], ['stock', 'أرصدة المخازن'],
   ['moves', 'حركة الأصناف'], ['items', 'دليل الأصناف'], ['partners', 'الموردين والمخازن'],
   ['import', 'استيراد من Excel'], ['audit', 'سجل التعديلات'], ['users', 'المستخدمين'],
-  ['logistics', 'تقرير لوجستي'], ['control', 'لوحة التحكم'],
-  ['analysis', 'تحليل وتوصيات'], ['finstmt', 'تحليل القوائم المالية']
+  ['control', 'لوحة التحكم'],
+  ['analysis', 'تحليل وتوصيات'], ['finstmt', 'تحليل القوائم المالية'], ['bankrec', 'التسوية البنكية']
 ];
 const PERM_DEFAULTS = {
   manager: { view: true, write: true, del: true, exp: true },
@@ -2694,10 +2885,13 @@ function permFor(role, screen) {
   const p = (state.pagePerms || {})[role + '|' + screen];
   if (p) return { view: !!p.can_view, write: !!p.can_write, del: !!p.can_delete, exp: !!p.can_export };
   if (role === 'accountant' && (screen === 'users' || screen === 'control')) return { view: false, write: false, del: false, exp: false };
-  if (role === 'cfo') { const ok = ['dash', 'lc', 'stock', 'moves', 'items', 'logistics', 'audit', 'analysis', 'finstmt'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
-  if (role === 'finance_manager') { const ok = ['dash', 'lc', 'stock', 'moves', 'items', 'logistics', 'analysis', 'finstmt'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
-  if (role === 'logistics') { const ok = ['dash', 'logistics', 'lc', 'moves', 'stock', 'partners', 'analysis'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
-  if (role === 'viewer') return { view: ['dash', 'lc', 'stock', 'moves', 'items'].includes(screen), write: false, del: false, exp: false };
+  if (role === 'cfo') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'audit', 'analysis', 'finstmt', 'bankrec'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
+  if (role === 'finance_manager') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'analysis', 'finstmt', 'bankrec'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
+  if (role === 'logistics') { const ok = ['dash', 'lctrack', 'moves', 'stock', 'partners', 'analysis'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
+  if (role === 'cust_accountant') { const ok = ['dash', 'lctrack', 'finstmt', 'bankrec'].includes(screen); return { view: ok, write: false, del: false, exp: ['finstmt', 'bankrec'].includes(screen) }; }
+  if (role === 'accounts_manager') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'partners', 'analysis', 'finstmt', 'bankrec', 'audit'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
+  if (role === 'ext_sup_eng' || role === 'ext_sup_ind') { const ok = ['lctrack', 'partners'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
+  if (role === 'viewer') return { view: ['dash', 'lctrack', 'stock', 'moves', 'items'].includes(screen), write: false, del: false, exp: false };
   return PERM_DEFAULTS[role] || PERM_DEFAULTS.viewer;
 }
 function canView(screen) { if (state.demo) return true; return permFor(state.role, screen).view; }
@@ -2722,7 +2916,10 @@ function applyPagePerms() {
   document.querySelectorAll('.ubar-item').forEach(t => { t.style.display = canView(t.dataset.tab) ? '' : 'none'; });
   ubarSyncLayout(); /* v5.3: أعد توسيط الأيقونات بعد إخفاء/إظهار التبويبات حسب الدور */
   const active = document.querySelector('.tab.active');
-  if (active && active.style.display === 'none') document.querySelector('.tab[data-tab="dash"]').click();
+  if (active && active.style.display === 'none') {
+    const first = [...document.querySelectorAll('.tab')].find(x => x.style.display !== 'none');
+    if (first) first.click();
+  }
 }
 async function savePerm(role, screen, field, value) {
   if (state.role !== 'manager') return;
@@ -2746,7 +2943,7 @@ function renderControl() {
     pb.innerHTML = pend.length ? pend.map(u => `<tr><td>${esc(u.display_name || String(u.user_id || '').slice(0, 8))}</td><td>${esc(ROLE_LBL[u.role] || u.role || '')}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>⏳ بانتظار الموافقة</td></tr>`).join('') : '<tr><td colspan="4" class="muted">لا يوجد أعضاء بانتظار الموافقة.</td></tr>';
   }
   loadUsers().catch(() => {});
-  renderNewsAdmin(); fillOrgSettings();
+  renderNewsAdmin(); fillOrgSettings(); fillThresholdInputs();
 }
 
 /* (هـ) سلايدشو الحسابات والجمارك */
@@ -2980,7 +3177,7 @@ function logStats(rows) {
 }
 function renderLogistics() {
   const body = $('logBody'); if (!body) return;
-  const rows = state.lcs || [];
+  const rows = visibleLcs();
   const withShip = rows.filter(r => (r.shipping_company || '').trim() || (r.shipping_method || '').trim());
   const totalGoods = rows.reduce((s, r) => s + num(r.amount_egp), 0);
   const totalFreight = rows.reduce((s, r) => s + num(r.freight_cost), 0);
@@ -3023,7 +3220,7 @@ function estimateShipment() {
   const method = $('lgMethod').value, company = $('lgCompany').value;
   const res = $('lgResult');
   if (!goods || goods <= 0) { res.textContent = 'أدخل قيمة بضاعة صحيحة أولاً.'; return; }
-  const rows = (state.lcs || []).filter(r => (!method || r.shipping_method === method) && (!company || r.shipping_company === company));
+  const rows = visibleLcs().filter(r => (!method || r.shipping_method === method) && (!company || r.shipping_company === company));
   if (rows.length < 3) {
     res.textContent = 'لا توجد بيانات كافية لهذا الاختيار (شحنات مسجلة: ' + rows.length + ' — يلزم 3 على الأقل). جرّب اختياراً أوسع، أو سجّل المزيد من الشحنات مع شركة الشحن ووسيلة الشحن.';
     return;
@@ -3048,16 +3245,16 @@ function updateGreeting() {
 }
 function globalSearchGo() {
   const q = ($('globalSearch').value || '').trim();
-  switchTab('lc');
+  switchTab('lctrack');
   if (q) { $('lcSearch').value = q; debouncedLcReload(); }
 }
-function goNewLC() { switchTab('lc'); setTimeout(() => { const f = $('excelFile'); if (f) f.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); }, 50); }
-function goLogistics() { switchTab('logistics'); }
+function goNewLC() { switchTab('lctrack'); setTimeout(() => { const f = $('excelFile'); if (f) f.focus(); window.scrollTo({ top: 0, behavior: 'smooth' }); }, 50); }
+function goLogistics() { switchTab('lctrack'); setTimeout(() => { const el = $('lcLogCard'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
 
 /* أرقام لوحة المراقبة (من إجماليات السيرفر عند توفرها — لا أرقام مكتوبة يدوياً) */
 function dashNumbers() {
-  const lcs = state.lcs;
-  const srvLc = state.serverTotals && state.serverTotals.lcOk ? state.serverTotals.lc : null;
+  const lcs = visibleLcs(); // v5.11: انظر renderDash
+  const srvLc = (state.serverTotals && state.serverTotals.lcOk && !roleSector(state.role)) ? state.serverTotals.lc : null;
   const lcCount = srvLc ? num(srvLc.lc_count) : new Set(lcs.map(r => r.lc_number)).size;
   const totEgp = srvLc ? num(srvLc.tot_egp) : lcs.reduce((s, r) => s + num(r.amount_egp), 0);
   const totCost = srvLc ? num(srvLc.tot_cost) : lcs.reduce((s, r) => s + num(r.total_cost), 0);
@@ -3093,7 +3290,7 @@ const CAL_DOW = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء
 const CAL_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 function calEventDays() {
   const s = new Set();
-  (state.lcs || []).forEach(r => { if (r.invoice_date) s.add(r.invoice_date); });
+  visibleLcs().forEach(r => { if (r.invoice_date) s.add(r.invoice_date); });
   (state.moves || []).forEach(m => { if (m.movement_date) s.add(m.movement_date); });
   return s;
 }
@@ -3130,7 +3327,7 @@ function renderCalDay() {
   const box = $('calDayList'); if (!box) return;
   const ds = state.calSel;
   if (!ds) { box.innerHTML = '<div class="muted">اضغط على يوم لعرض اعتماداته وحركاته.</div>'; return; }
-  const lcs = (state.lcs || []).filter(r => r.invoice_date === ds);
+  const lcs = visibleLcs().filter(r => r.invoice_date === ds);
   const mvs = (state.moves || []).filter(m => m.movement_date === ds);
   const idx = Object.fromEntries((state.items || []).map(i => [i.id, i]));
   if (!lcs.length && !mvs.length) { box.innerHTML = `<div class="muted">لا توجد اعتمادات أو حركات في ${ds}.</div>`; return; }
@@ -3207,7 +3404,7 @@ function showDetailModal(title, html) { $('mdTitle').textContent = title; $('mdB
 function lcSuggestions(q) {
   q = (q || '').trim().toLowerCase(); if (!q) return [];
   const out = [], seen = new Set();
-  (state.lcs || []).forEach(r => {
+  visibleLcs().forEach(r => {
     [['lc', r.lc_number], ['cert', r.release_cert_no]].forEach(([kind, v]) => {
       if (v && String(v).toLowerCase().includes(q) && !seen.has(kind + ':' + v)) { seen.add(kind + ':' + v); out.push({ kind, value: String(v) }); }
     });
@@ -3252,17 +3449,14 @@ function openTour(tab) {
       <li><b>إجمالي التكلفة (ج.م):</b> قيمة البضاعة + كل المصاريف الأخرى (جمارك، شحن، تأمين، بنكية، تخليص).</li>
       <li><b>قيمة المخزون (ج.م):</b> مجموع قيمة الأرصدة الحالية (رصيد × متوسط التكلفة).</li>
       <li><b>أصناف تحت حد الطلب:</b> أصناف رصيدها أقل من حد الطلب المسجل في دليل الأصناف.</li></ul>
-      <p>الرسوم البيانية: التكلفة الشهرية، توزيع عناصر التكلفة، حركة المخازن. التقويم: نقاط على الأيام التي فيها اعتمادات أو حركات — اضغط على يوم لعرضها.</p>`,
-    lc: `<p><b>تقرير الاعتمادات وتكلفتها:</b></p><ul>
-      <li>كل صف = فاتورة اعتماد. <b>نسبة التحميل %</b> = (إجمالي التكلفة − قيمة البضاعة) ÷ قيمة البضاعة — لو تجاوزت 25% تظهر بالأحمر.</li>
-      <li><b>عرض مجمّع حسب الاعتماد</b> يجمع فواتير نفس الاعتماد في صف واحد مع فواتيره.</li>
-      <li>الإجماليات أسفل الجدول للصفحة الحالية، والإجمالي الكلي من السيرفر يظهر في السطر تحت الجدول.</li>
-      <li>ابحث برقم الاعتماد أو شهادة الإفراج أو ملاحظات — وتظهر اقتراحات أثناء الكتابة.</li></ul>`,
-    logistics: `<p><b>التقرير اللوجستي</b> يقارن شركات الشحن والتأمين ووسائل الشحن من الشحنات المسجلة:</p><ul>
-      <li><b>متوسط الشحن / شحنة</b> و<b>الشحن % من قيمة البضاعة</b> محسوبة من الاعتمادات المحمّلة.</li>
-      <li><b>المقدّر:</b> يقدّر شحنة قادمة من متوسطات الشحنات السابقة — ويحتاج <b>3 شحنات سابقة على الأقل</b> لنفس الاختيار، وإلا تظهر رسالة «لا توجد بيانات كافية».</li>
-      <li><b>المقارنة بين الشركات</b> تحتاج إدخال شركة الشحن ووسيلة الشحن من «تعديل» أي اعتماد — الشحنات بلا شركة/وسيلة تُحسب في المتوسط العام فقط.</li>
-      <li><b>التنبيهات:</b> شحن أعلى من 25% من قيمة البضاعة، اعتماد بلا تأمين، شركة أغلى من المتوسط بـ20%+، ولا شحنات من 30 يوماً.</li></ul>`
+      <p>الرسوم البيانية: حركة المخازن الشهرية. التقويم: نقاط على الأيام التي فيها اعتمادات أو حركات — اضغط على يوم لعرضها.</p>`,
+    lctrack: `<p><b>شاشة متابعة الاعتمادات</b> تجمع كل ما يخص الاعتمادات في مكان واحد:</p><ul>
+      <li><b>حالة الاعتمادات:</b> عدد الاعتمادات والفواتير وإجمالي قيمة البضاعة والتكلفة ومتوسط نسبة التحميل، وخط المراحل (مسجلة ← لها شحن ← استُلمت أصنافها).</li>
+      <li><b>تقرير الاعتمادات وتكلفتها:</b> كل صف = فاتورة اعتماد. <b>نسبة التحميل %</b> = (إجمالي التكلفة − قيمة البضاعة) ÷ قيمة البضاعة — لو تجاوزت ${getThresholds().overhead}% تظهر بالأحمر. <b>عرض مجمّع حسب الاعتماد</b> يجمع فواتير نفس الاعتماد في صف واحد مع فواتيره. ابحث برقم الاعتماد أو شهادة الإفراج أو ملاحظات — وتظهر اقتراحات أثناء الكتابة.</li>
+      <li><b>تكاليف الاعتمادات:</b> التكلفة الشهرية، توزيع عناصر التكلفة، وأعلى 8 اعتمادات تكلفة.</li>
+      <li><b>الشحنات واللوجستيات:</b> مقارنة شركات الشحن والتأمين ووسائل الشحن من الشحنات المسجلة، ومقدّر تكلفة شحنة قادمة (يحتاج 3 شحنات سابقة على الأقل لنفس الاختيار).</li>
+      <li><b>الدولار الجمركي وأسعار العملات:</b> السعر الجمركي يُحفظ من قسم العملات أو يُستورد من Excel.</li>
+      <li><b>التنبيهات:</b> شحن أعلى من ${getThresholds().freight}% من قيمة البضاعة، اعتماد بلا تأمين، شركة أغلى من المتوسط بـ${getThresholds().shipper}%+، تركّز مورد، ولا شحنات من 30 يوماً.</li></ul>`
   };
   $('tourBody').innerHTML = t[tab] || t.dash;
   openV5Modal('tourModal');
@@ -3302,24 +3496,66 @@ function openNewsModal(id) {
   openV5Modal('newsModal');
 }
 
+/* ================= v5.10: عتبات التنبيهات المئوية — قابلة للتعديل من لوحة التحكم ================= */
+/* العتبات المئوية الثابتة سابقاً في محرك قواعد «تحليل وتوصيات» (computeAnalysis + logAlertsList)
+   وفي تلوين نسبة التحميل في تقرير التكلفة. القيم الافتراضية هي القيم التاريخية للنسخ السابقة.
+   تُحفظ تعديلات المشرف في localStorage (مفتاح sigma_alert_thresholds) وتُطبَّق فوراً في كل مكان. */
+const ALERT_THRESHOLDS_KEY = 'sigma_alert_thresholds';
+const ALERT_THRESHOLDS_DEFAULT = { freight: 25, shipper: 20, supplier: 60, admin: 50, overhead: 25 };
+function getThresholds() {
+  let t = {};
+  try { t = JSON.parse(lsGet(ALERT_THRESHOLDS_KEY) || '{}') || {}; } catch (e) { t = {}; }
+  const out = {};
+  Object.keys(ALERT_THRESHOLDS_DEFAULT).forEach(k => { const v = num(t[k]); out[k] = (v > 0 && v <= 1000) ? v : ALERT_THRESHOLDS_DEFAULT[k]; });
+  return out;
+}
+function fillThresholdInputs() {
+  const th = getThresholds();
+  [['thFreight', 'freight'], ['thShipper', 'shipper'], ['thSupplier', 'supplier'], ['thAdmin', 'admin'], ['thOverhead', 'overhead']].forEach(([id, k]) => { const el = $(id); if (el) el.value = th[k]; });
+}
+function saveThresholds() {
+  if (state.role !== 'manager') { toast('تعديل العتبات للمشرف فقط.'); return; }
+  const d = ALERT_THRESHOLDS_DEFAULT;
+  const read = (id, def) => { const v = num($(id) ? $(id).value : ''); return (v > 0 && v <= 1000) ? v : def; };
+  const th = { freight: read('thFreight', d.freight), shipper: read('thShipper', d.shipper), supplier: read('thSupplier', d.supplier), admin: read('thAdmin', d.admin), overhead: read('thOverhead', d.overhead) };
+  lsSet(ALERT_THRESHOLDS_KEY, JSON.stringify(th));
+  fillThresholdInputs();
+  const m = $('thSaveMsg'); if (m) m.textContent = 'تم الحفظ ✅ — أُعيد حساب التنبيهات والتوصيات فوراً.';
+  refreshAlerts();
+  toast('تم حفظ عتبات التنبيهات ✅');
+}
+function resetThresholds() {
+  if (state.role !== 'manager') { toast('تعديل العتبات للمشرف فقط.'); return; }
+  lsSet(ALERT_THRESHOLDS_KEY, JSON.stringify(ALERT_THRESHOLDS_DEFAULT));
+  fillThresholdInputs();
+  const m = $('thSaveMsg'); if (m) m.textContent = 'تمت استعادة القيم الافتراضية ✅';
+  refreshAlerts();
+  toast('تمت استعادة عتبات التنبيهات الافتراضية ✅');
+}
+function refreshAlerts() {
+  renderAnalysis(); renderLcAlerts(); renderLC(); renderLogistics(); renderTicker();
+  if ($('p-lctrack') && $('p-lctrack').classList.contains('active')) renderLcCosts();
+}
+
 /* ================= v5 (j): تنبيهات لوجستية مشتركة ================= */
 function logAlertsList() {
-  const rows = state.lcs || []; const out = [];
+  const rows = visibleLcs(); const out = [];
+  const th = getThresholds();
   const totalFreight = rows.reduce((s, r) => s + num(r.freight_cost), 0);
   const st = logStats(rows);
   rows.forEach(r => {
-    if (num(r.amount_egp) > 0 && num(r.freight_cost) / num(r.amount_egp) > 0.25) out.push({ text: `شحن اعتماد ${r.lc_number} يتجاوز 25% من قيمة البضاعة (${fmt(num(r.freight_cost) / num(r.amount_egp) * 100, 1)}%).`, lc: r.lc_number });
+    if (num(r.amount_egp) > 0 && num(r.freight_cost) / num(r.amount_egp) > th.freight / 100) out.push({ text: `شحن اعتماد ${r.lc_number} يتجاوز ${th.freight}% من قيمة البضاعة (${fmt(num(r.freight_cost) / num(r.amount_egp) * 100, 1)}%).`, lc: r.lc_number });
     if (num(r.total_cost) > 0 && num(r.insurance_cost) === 0) out.push({ text: `اعتماد ${r.lc_number} بلا تأمين (تكلفة التأمين = صفر).`, lc: r.lc_number });
   });
   const avgFreight = rows.length ? totalFreight / rows.length : 0;
-  st.ship.forEach(g => { if (avgFreight > 0 && (g.freight / g.n) > avgFreight * 1.2) out.push({ text: `متوسط شحن «${g.name}» أعلى من المتوسط العام بنسبة ${fmt(((g.freight / g.n) / avgFreight - 1) * 100, 0)}%.`, lc: '' }); });
+  st.ship.forEach(g => { if (avgFreight > 0 && (g.freight / g.n) > avgFreight * (1 + th.shipper / 100)) out.push({ text: `متوسط شحن «${g.name}» أعلى من المتوسط العام بنسبة ${fmt(((g.freight / g.n) / avgFreight - 1) * 100, 0)}%.`, lc: '' }); });
   const lastDate = rows.map(r => r.invoice_date || '').filter(Boolean).sort().pop();
   if (lastDate) { const days = Math.floor((Date.now() - new Date(lastDate).getTime()) / 86400000); if (days > 30) out.push({ text: `لا توجد شحنات منذ ${days} يوماً (آخر شحنة ${lastDate}).`, lc: '' }); }
   return out;
 }
 function openLogAlert(lc) {
-  if (lc) { switchTab('lc'); $('lcSearch').value = lc; debouncedLcReload(); }
-  else switchTab('logistics');
+  if (lc) { switchTab('lctrack'); $('lcSearch').value = lc; debouncedLcReload(); }
+  else { switchTab('lctrack'); setTimeout(() => { const el = $('lcAlertsCard'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
 }
 
 /* ================= v5 (o,p,q): بيانات الشركة ================= */
@@ -3388,13 +3624,14 @@ function openCompanyModal() {
 }
 
 /* ================= v5 (g): الطباعة ================= */
-const PRINT_TITLES = { dash: 'لوحة المراقبة', lc: 'تقرير الاعتمادات وتكلفتها', stock: 'أرصدة المخازن', logistics: 'التقرير اللوجستي', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية' };
+const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' };
 function printReport(tab) {
   const t = $('printTitle'); if (t) t.textContent = PRINT_TITLES[tab] || 'تقرير';
   const f = [];
-  if (tab === 'lc') { const s = $('lcSearch').value.trim(); if (s) f.push('بحث: ' + s); const a = $('lcFrom').value, b = $('lcTo').value; if (a || b) f.push('الفترة: ' + (a || '…') + ' ← ' + (b || '…')); const c = $('lcCur').value; if (c) f.push('العملة: ' + c); }
+  if (tab === 'lctrack') { const s = $('lcSearch').value.trim(); if (s) f.push('بحث: ' + s); const a = $('lcFrom').value, b = $('lcTo').value; if (a || b) f.push('الفترة: ' + (a || '…') + ' ← ' + (b || '…')); const c = $('lcCur').value; if (c) f.push('العملة: ' + c); }
   if (tab === 'stock') { const w = $('stWh').value; if (w) f.push('المخزن: ' + w); if ($('stLow').checked) f.push('تحت حد الطلب فقط'); }
-  if (tab === 'logistics') f.push('من الشحنات المسجلة في الاعتمادات');
+  if (tab === 'lctrack') f.push('من الشحنات المسجلة في الاعتمادات');
+  if (tab === 'bankrec') { const b = $('brBank').value.trim(); if (b) f.push('البنك: ' + b); const a = $('brFrom').value, c = $('brTo').value; if (a || c) f.push('الفترة: ' + (a || '…') + ' ← ' + (c || '…')); }
   const pf = $('printFilters'); if (pf) pf.textContent = f.length ? ('الفلاتر: ' + f.join(' • ')) : '';
   const pd = $('printDate'); if (pd) pd.textContent = 'تاريخ الطباعة: ' + new Date().toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
   renderOrgInfo();
@@ -3433,8 +3670,8 @@ function renderMvBanner() {
 function wireKpiClicks() {
   const cards = document.querySelectorAll('#kpis .kpi');
   const go = [
-    () => { switchTab('lc'); },
-    () => { switchTab('lc'); },
+    () => { switchTab('lctrack'); },
+    () => { switchTab('lctrack'); },
     () => { switchTab('stock'); },
     () => { const c = $('stLow'); if (c) c.checked = true; switchTab('stock'); renderStock(); }
   ];
@@ -3453,7 +3690,7 @@ function renderLcCrumbs() {
   el.innerHTML = 'مسار التقرير: <b>' + (lv === 1 ? 'ملخص' : lv === 2 ? 'مفصّل' : 'بند') + '</b> — ملخص ← تفصيل ← بند ' + (lv > 1 ? `<button class="sm ghost" onclick="setLcDrill(${lv - 1})">◀ رجوع</button>` : '') + (lv === 1 ? `<button class="sm ghost" onclick="setLcDrill(2)">عرض التفصيل ←</button>` : '');
 }
 function lcSummaryHtml() {
-  const rows = state.lcs || [];
+  const rows = visibleLcs();
   const totEgp = rows.reduce((s, r) => s + num(r.amount_egp), 0);
   const totCost = rows.reduce((s, r) => s + num(r.total_cost), 0);
   const byCur = {}; rows.forEach(r => { const k = r.currency || '—'; byCur[k] = byCur[k] || { n: 0, v: 0, c: 0 }; byCur[k].n++; byCur[k].v += num(r.amount_egp); byCur[k].c += num(r.total_cost); });
@@ -3514,7 +3751,7 @@ function renderLogCrumbs() {
   el.innerHTML = 'مسار التقرير: <b>' + (lv === 1 ? 'ملخص' : lv === 2 ? 'مفصّل' : 'بند') + '</b> — ملخص ← تفصيل ← بند ' + (lv > 1 ? `<button class="sm ghost" onclick="setLogDrill(${lv - 1})">◀ رجوع</button>` : '') + (lv === 1 ? `<button class="sm ghost" onclick="setLogDrill(2)">عرض التفصيل ←</button>` : '');
 }
 function logSummaryHtml() {
-  const rows = state.lcs || [];
+  const rows = visibleLcs();
   const totalGoods = rows.reduce((s, r) => s + num(r.amount_egp), 0);
   const totalFreight = rows.reduce((s, r) => s + num(r.freight_cost), 0);
   const totalIns = rows.reduce((s, r) => s + num(r.insurance_cost), 0);
@@ -3533,10 +3770,10 @@ function setLogDrill(level, key, kind) {
   const box = $('logBody');
   if (level === 1) { if (box) box.innerHTML = logSummaryHtml(); return; }
   if (level === 2) { renderLogistics(); return; }
-  const rows = (state.lcs || []).filter(r => (kind === 'ship' ? r.shipping_company === key : kind === 'ins' ? r.insurance_company === key : r.shipping_method === key));
+  const rows = visibleLcs().filter(r => (kind === 'ship' ? r.shipping_company === key : kind === 'ins' ? r.insurance_company === key : r.shipping_method === key));
   if (box) box.innerHTML = `<h3>${kind === 'ship' ? '🚚 شركة الشحن' : kind === 'ins' ? '🛡️ شركة التأمين' : '✈️ وسيلة الشحن'}: ${esc(key)}</h3><div class="muted">${rows.length} شحنة — اضغط على أي شحنة لعرض اعتمادها.</div><div class="tblwrap"><table><thead><tr><th>الاعتماد</th><th>التاريخ</th><th>قيمة البضاعة</th><th>الشحن</th><th>التأمين</th><th>إجمالي التكلفة</th></tr></thead><tbody>${rows.map(r => `<tr class="clickable" onclick="openLcByNumber('${esc(r.lc_number)}')"><td>${esc(r.lc_number)}</td><td>${esc(r.invoice_date || '')}</td><td>${fmt(r.amount_egp)}</td><td>${fmt(r.freight_cost)}</td><td>${fmt(r.insurance_cost)}</td><td>${fmt(r.total_cost)}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">لا توجد شحنات.</td></tr>'}</tbody></table></div>`;
 }
-function openLcByNumber(lc) { switchTab('lc'); $('lcSearch').value = lc; debouncedLcReload(); }
+function openLcByNumber(lc) { switchTab('lctrack'); $('lcSearch').value = lc; debouncedLcReload(); }
 
 /* ================= v5 (k): نوافذ التفاصيل ================= */
 function openItemDetail(id) {
@@ -3577,6 +3814,7 @@ function openFxHistory(code) {
 /* ================= v5 (m): تحليل وتوصيات — قواعد من البيانات ================= */
 function computeAnalysis() {
   const recs = [];
+  const th = getThresholds();
   const bal = computeBalances();
   const todayD = new Date();
   const daysAgo = (d) => { if (!d) return null; return Math.floor((todayD - new Date(d).getTime()) / 86400000); };
@@ -3600,35 +3838,35 @@ function computeAnalysis() {
     const dIn = daysAgo(lastIn);
     if (dIn !== null && dIn >= 180) recs.push({ type: 'stock', pri: 'low', title: 'صنف بلا وارد حديث: ' + b.item.name, problem: `آخر وارد منذ ${dIn} يوماً`, num: `الرصيد الحالي ${fmt(b.bal, 3)}`, save: 0, action: "switchTab('moves')", actionLabel: 'عرض الحركات' });
   });
-  const rows = state.lcs || [];
+  const rows = visibleLcs();
   const totalGoods = rows.reduce((s, r) => s + num(r.amount_egp), 0);
   rows.forEach(r => {
-    if (num(r.amount_egp) > 0 && num(r.freight_cost) / num(r.amount_egp) > 0.25) {
-      recs.push({ type: 'cost', pri: 'high', title: 'شحن مرتفع: اعتماد ' + r.lc_number, problem: `الشحن ${fmt(num(r.freight_cost) / num(r.amount_egp) * 100, 1)}% من قيمة البضاعة (الحد 25%)`, num: `الشحن ${fmt(r.freight_cost)} ج.م — خفضه إلى 25% يوفّر ${fmt(Math.max(0, num(r.freight_cost) - 0.25 * num(r.amount_egp)))} ج.م`, save: Math.max(0, num(r.freight_cost) - 0.25 * num(r.amount_egp)), action: "switchTab('logistics')", actionLabel: 'فتح التقرير اللوجستي' });
+    if (num(r.amount_egp) > 0 && num(r.freight_cost) / num(r.amount_egp) > th.freight / 100) {
+      recs.push({ type: 'cost', pri: 'high', title: 'شحن مرتفع: اعتماد ' + r.lc_number, problem: `الشحن ${fmt(num(r.freight_cost) / num(r.amount_egp) * 100, 1)}% من قيمة البضاعة (الحد ${th.freight}%)`, num: `الشحن ${fmt(r.freight_cost)} ج.م — خفضه إلى ${th.freight}% يوفّر ${fmt(Math.max(0, num(r.freight_cost) - (th.freight / 100) * num(r.amount_egp)))} ج.م`, save: Math.max(0, num(r.freight_cost) - (th.freight / 100) * num(r.amount_egp)), action: "switchTab('lctrack')", actionLabel: 'فتح متابعة الاعتمادات' });
     }
     if (num(r.total_cost) > 0 && num(r.insurance_cost) === 0) {
-      recs.push({ type: 'cost', pri: 'med', title: 'اعتماد بلا تأمين: ' + r.lc_number, problem: 'تكلفة التأمين = صفر — مخاطر بلا تغطية', num: `قيمة البضاعة ${fmt(r.amount_egp)} ج.م`, save: 0, action: "switchTab('lc')", actionLabel: 'فتح الاعتمادات' });
+      recs.push({ type: 'cost', pri: 'med', title: 'اعتماد بلا تأمين: ' + r.lc_number, problem: 'تكلفة التأمين = صفر — مخاطر بلا تغطية', num: `قيمة البضاعة ${fmt(r.amount_egp)} ج.م`, save: 0, action: "switchTab('lctrack')", actionLabel: 'فتح متابعة الاعتمادات' });
     }
   });
   const bySup = {}; rows.forEach(r => { const k = r.supplier || r.supplier_id; if (!k) return; bySup[k] = (bySup[k] || 0) + num(r.amount_egp); });
   const supEntries = Object.entries(bySup);
   if (rows.length && totalGoods > 0) {
-    if (!supEntries.length) recs.push({ type: 'supplier', pri: 'low', title: 'لا توجد بيانات كافية', problem: 'الاعتمادات المحمّلة لا تحمل حقل مورد — لا يمكن حساب تركّز الموردين. أضف المورد لكل اعتماد لتفعيل هذه القاعدة.', num: '', save: 0, action: "switchTab('lc')", actionLabel: 'فتح الاعتمادات', nodata: true });
-    else supEntries.forEach(([k, v]) => { if (v / totalGoods > 0.6) recs.push({ type: 'supplier', pri: 'high', title: 'تركّز مورد واحد: ' + k, problem: `${fmt(v / totalGoods * 100, 1)}% من قيمة الاعتمادات من مورد واحد (الحد 60%)`, num: `قيمة الاعتمادات ${fmt(v)} ج.م من إجمالي ${fmt(totalGoods)} ج.م`, save: 0, action: "switchTab('partners')", actionLabel: 'فتح الموردين' }); });
+    if (!supEntries.length) recs.push({ type: 'supplier', pri: 'low', title: 'لا توجد بيانات كافية', problem: 'الاعتمادات المحمّلة لا تحمل حقل مورد — لا يمكن حساب تركّز الموردين. أضف المورد لكل اعتماد لتفعيل هذه القاعدة.', num: '', save: 0, action: "switchTab('lctrack')", actionLabel: 'فتح متابعة الاعتمادات', nodata: true });
+    else supEntries.forEach(([k, v]) => { if (v / totalGoods > th.supplier / 100) recs.push({ type: 'supplier', pri: 'high', title: 'تركّز مورد واحد: ' + k, problem: `${fmt(v / totalGoods * 100, 1)}% من قيمة الاعتمادات من مورد واحد (الحد ${th.supplier}%)`, num: `قيمة الاعتمادات ${fmt(v)} ج.م من إجمالي ${fmt(totalGoods)} ج.م`, save: 0, action: "switchTab('partners')", actionLabel: 'فتح الموردين' }); });
   }
   const st = logStats(rows);
   const avgFreight = rows.length ? rows.reduce((s, r) => s + num(r.freight_cost), 0) / rows.length : 0;
-  st.ship.forEach(g => { if (avgFreight > 0 && (g.freight / g.n) > avgFreight * 1.2) recs.push({ type: 'cost', pri: 'med', title: 'شركة شحن أغلى من المتوسط: ' + g.name, problem: `متوسط شحنها ${fmt(g.freight / g.n)} مقابل متوسط عام ${fmt(avgFreight)} (+${fmt(((g.freight / g.n) / avgFreight - 1) * 100, 0)}%)`, num: `الفرق التقديري لكل شحنة ${fmt(g.freight / g.n - avgFreight)} ج.م × ${g.n} شحنة`, save: Math.max(0, (g.freight / g.n - avgFreight)) * g.n, action: "switchTab('logistics')", actionLabel: 'فتح التقرير اللوجستي' }); });
+  st.ship.forEach(g => { if (avgFreight > 0 && (g.freight / g.n) > avgFreight * (1 + th.shipper / 100)) recs.push({ type: 'cost', pri: 'med', title: 'شركة شحن أغلى من المتوسط: ' + g.name, problem: `متوسط شحنها ${fmt(g.freight / g.n)} مقابل متوسط عام ${fmt(avgFreight)} (+${fmt(((g.freight / g.n) / avgFreight - 1) * 100, 0)}%)`, num: `الفرق التقديري لكل شحنة ${fmt(g.freight / g.n - avgFreight)} ج.م × ${g.n} شحنة`, save: Math.max(0, (g.freight / g.n - avgFreight)) * g.n, action: "switchTab('lctrack')", actionLabel: 'فتح متابعة الاعتمادات' }); });
   if (rows.length >= 3) {
     const avgAdmin = rows.reduce((s, r) => s + num(r.admin_bank_fees) + num(r.clearance_cost), 0) / rows.length;
-    rows.forEach(r => { const v = num(r.admin_bank_fees) + num(r.clearance_cost); if (avgAdmin > 0 && v > avgAdmin * 1.5) recs.push({ type: 'cost', pri: 'low', title: 'رسوم إدارية/تخليص مرتفعة: اعتماد ' + r.lc_number, problem: `رسوم ${fmt(v)} ج.م مقابل متوسط ${fmt(avgAdmin)} ج.م`, num: `فرق ${fmt(v - avgAdmin)} ج.م`, save: Math.max(0, v - avgAdmin), action: "switchTab('lc')", actionLabel: 'فتح الاعتمادات' }); });
+    rows.forEach(r => { const v = num(r.admin_bank_fees) + num(r.clearance_cost); if (avgAdmin > 0 && v > avgAdmin * (1 + th.admin / 100)) recs.push({ type: 'cost', pri: 'low', title: 'رسوم إدارية/تخليص مرتفعة: اعتماد ' + r.lc_number, problem: `رسوم ${fmt(v)} ج.م مقابل متوسط ${fmt(avgAdmin)} ج.م`, num: `فرق ${fmt(v - avgAdmin)} ج.م`, save: Math.max(0, v - avgAdmin), action: "switchTab('lctrack')", actionLabel: 'فتح متابعة الاعتمادات' }); });
   }
   state.analysisRecs = recs;
   return recs;
 }
 function renderAnalysis() {
   const list = $('anList'), sum = $('anSummary'); if (!list) return;
-  const recs = computeAnalysis();
+  const recs = computeAnalysis().filter(r => r.type === 'stock'); // v5.8: توصيات التكاليف والموردين انتقلت إلى شاشة متابعة الاعتمادات
   const tf = $('anTypeFilter') ? $('anTypeFilter').value : 'all';
   const pf = $('anPriFilter') ? $('anPriFilter').value : 'all';
   const shown = recs.filter(r => (tf === 'all' || r.type === tf) && (pf === 'all' || r.pri === pf));
@@ -3899,6 +4137,673 @@ const _renderLogistics_v5 = renderLogistics;
 renderLogistics = function () { if (state.logDrill === 3) state.logDrill = 2; _renderLogistics_v5(); if (state.logDrill === 1) { const box = $('logBody'); if (box) box.innerHTML = logSummaryHtml(); } renderLogCrumbs(); };
 const _showDetail_v5 = showDetail;
 showDetail = function (i) { state.lcDrill = 3; renderLcCrumbs(); _showDetail_v5(i); };
+
+/* ================= v5.7: التسوية البنكية والمطابقة التلقائية ================= */
+/* بيانات الجلسة فقط (مثل «تحليل القوائم المالية») — لا تُرسل إلى قاعدة البيانات.
+   مستويات المطابقة (من فكرة بوست لينكدإن لـ Youssef Elkes Ebram — تنفيذنا الخاص):
+   - تامة: نفس المبلغ + نفس الاتجاه + نفس المرجع + التاريخ ضمن فترة السماح.
+   - قوية: نفس المبلغ + نفس الاتجاه + التاريخ ضمن فترة السماح (بلا مرجع مطابق).
+   - محتملة: نفس المبلغ لكن التاريخ خارج فترة السماح، أو نفس المرجع بمبلغ مختلف — بقرار المستخدم. */
+const brState = { bank: [], ledger: [], res: null, rejected: new Set(), approved: new Set(), seq: 0 };
+const BR_DIR_IN = ['وارد', 'إيداع', 'ايداع', 'مدين', 'in', 'deposit', 'credit', '+', 'داخل'];
+const BR_DIR_OUT = ['صادر', 'سحب', 'دائن', 'out', 'withdrawal', 'debit', '−', '-', 'خارج'];
+const BR_FEE_RE = /عمول|مصاريف بنك|رسوم|فوائد مدينة|خصم بنك|مصاريف إدارية/;
+const BR_INT_RE = /فوائد دائنة|فائدة دائنة|عائد دائن|فوائد دائن/;
+const BR_REASON_LBL = { dit: 'إيداع بالطريق', oc: 'شيك قائم', fee: 'عمولة/مصروف بنكي غير مسجل', interest: 'فوائد/عائد غير مسجل', unrec: 'حركة بنكية غير مسجلة في الدفاتر' };
+function brNum(v) {
+  if (v === null || v === undefined || v === '') return 0;
+  let s = String(v).trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،\s]/g, '').replace(/٬/g, '');
+  const n = Number(s);
+  return Number.isFinite(n) ? n : 0;
+}
+function brMoney(v) { return Math.round(brNum(v) * 100) / 100; }
+function brCents(v) { return Math.round(brNum(v) * 100); }
+function brNormDir(v) {
+  const s = String(v ?? '').trim().toLowerCase();
+  if (!s) return '';
+  if (BR_DIR_IN.some(w => s === w.toLowerCase())) return 'in';
+  if (BR_DIR_OUT.some(w => s === w.toLowerCase())) return 'out';
+  return '';
+}
+function brParseDate(v) {
+  if (v === null || v === undefined || v === '') return '';
+  if (typeof v === 'number') {
+    if (window.XLSX && XLSX.SSF && XLSX.SSF.parse_date_code) {
+      try { const d = XLSX.SSF.parse_date_code(v); if (d && d.y) return [d.y, String(d.m).padStart(2, '0'), String(d.d).padStart(2, '0')].join('-'); } catch (e) {}
+    }
+    if (v > 20000 && v < 60000) { const d = new Date(Math.round((v - 25569) * 86400 * 1000)); if (!isNaN(d)) return d.toISOString().slice(0, 10); }
+    return '';
+  }
+  const s = String(v).trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  let m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+  if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+  m = s.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/);
+  if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');
+  const d = new Date(s);
+  return isNaN(d) ? '' : d.toISOString().slice(0, 10);
+}
+function brDays(a, b) { const da = new Date(a), db = new Date(b); if (isNaN(da) || isNaN(db)) return null; return Math.round((db - da) / 86400000); }
+function brNewRow(src, r) {
+  return { id: src + '-' + (++brState.seq), src, date: brParseDate(r.date), ref: String(r.ref ?? '').trim(), desc: String(r.desc ?? '').trim(), amount: brMoney(r.amount), dir: (r.dir === 'in' || r.dir === 'out') ? r.dir : '', dup: false, notDup: false };
+}
+const BR_HDR = {
+  date: ['التاريخ', 'date', 'تاريخ الحركة', 'تاريخ'],
+  ref: ['المرجع', 'مرجع', 'رقم', 'رقم الشيك', 'شيك', 'ref', 'reference', 'رقم المرجع'],
+  desc: ['البيان', 'الوصف', 'التفاصيل', 'بيان', 'desc', 'description', 'narration', 'details'],
+  amount: ['المبلغ', 'amount', 'القيمة', 'المبلغ بالجنيه'],
+  dir: ['الاتجاه', 'النوع', 'type', 'direction', 'الحركة'],
+  debit: ['مدين', 'debit'],
+  credit: ['دائن', 'credit']
+};
+function brFindHeader(rows) {
+  for (let i = 0; i < Math.min(rows.length, 12); i++) {
+    const cells = (rows[i] || []).map(c => String(c ?? '').trim());
+    const hasDate = cells.some(c => BR_HDR.date.includes(c));
+    const hasAmt = cells.some(c => BR_HDR.amount.includes(c)) || cells.some(c => BR_HDR.debit.includes(c)) || cells.some(c => BR_HDR.credit.includes(c));
+    if (hasDate && hasAmt) return { idx: i, cells };
+  }
+  return null;
+}
+function brRowsFromSheet(rows, src) {
+  const h = brFindHeader(rows);
+  if (!h) return { rows: [], error: 'لم أجد صف عناوين (التاريخ والمبلغ) في الملف — تأكد من تنسيق الأعمدة.' };
+  const col = {};
+  h.cells.forEach((c, i) => { for (const k of Object.keys(BR_HDR)) if (BR_HDR[k].includes(c) && col[k] === undefined) col[k] = i; });
+  const out = [];
+  for (let i = h.idx + 1; i < rows.length; i++) {
+    const r = rows[i] || [];
+    const date = brParseDate(r[col.date]);
+    let amount = 0, dir = '';
+    if (col.debit !== undefined && col.credit !== undefined) {
+      const d = brNum(r[col.debit]), c = brNum(r[col.credit]);
+      if (d) { amount = d; dir = src === 'bank' ? 'out' : 'in'; }
+      else if (c) { amount = c; dir = src === 'bank' ? 'in' : 'out'; }
+      else continue;
+    } else {
+      amount = brNum(r[col.amount]);
+      if (!amount) continue;
+      if (col.dir !== undefined) dir = brNormDir(r[col.dir]);
+      if (!dir) dir = amount < 0 ? 'out' : 'in';
+      amount = Math.abs(amount);
+    }
+    if (!date && !r[col.ref] && !r[col.desc]) continue;
+    out.push(brNewRow(src, { date, ref: r[col.ref], desc: r[col.desc], amount, dir }));
+  }
+  return { rows: out, error: out.length ? '' : 'لم أجد حركات صالحة في الملف — تأكد أن صفوف الحركات تحت صف العناوين.' };
+}
+async function brUploadFile(e, src) {
+  const file = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!file) return;
+  if (/\.pdf$/i.test(file.name)) { brUploadPdf(file, src); return; }
+  const st = $('brStatus'); if (st) st.textContent = 'جاري قراءة الملف...';
+  try {
+    if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+    const parsed = brRowsFromSheet(rows, src);
+    if (parsed.error) throw new Error(parsed.error);
+    if (src === 'bank') brState.bank = brState.bank.concat(parsed.rows); else brState.ledger = brState.ledger.concat(parsed.rows);
+    brState.res = null;
+    renderBrPanel();
+    if (brState.bank.length && brState.ledger.length) brRun();
+    toast('تم تحميل ' + parsed.rows.length + ' حركة ✅');
+  } catch (err) { logErr('brUpload', err); if (st) st.textContent = 'خطأ: ' + (err.message || 'تعذّر قراءة الملف — جرّب نسخة Excel أو CSV.'); }
+}
+
+/* ---- v5.9: سحب البيانات من PDF لكشف البنك — كل المعالجة داخل المتصفح (الملف لا يغادر جهاز المستخدم) ---- */
+function brPdfWorker() {
+  try {
+    if (typeof pdfjsLib !== 'undefined' && pdfjsLib.GlobalWorkerOptions && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/build/pdf.worker.min.js';
+    }
+  } catch (e) {}
+}
+async function brPdfLines(buf) {
+  brPdfWorker();
+  if (typeof pdfjsLib === 'undefined') throw new Error('تعذّر قراءة ملف PDF — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
+  const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+  const lines = [];
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const pg = await pdf.getPage(p);
+    const tc = await pg.getTextContent();
+    const items = (tc.items || []).filter(it => it && it.str && String(it.str).trim() && it.transform);
+    items.sort((a, b) => b.transform[5] - a.transform[5] || a.transform[4] - b.transform[4]);
+    let cur = null;
+    const flush = () => { if (cur && cur.parts.length) lines.push(cur.parts.sort((a, b) => a.x - b.x).map(q => q.s).join(' ').replace(/\s+/g, ' ').trim()); cur = null; };
+    items.forEach(it => {
+      const y = it.transform[5];
+      if (!cur || Math.abs(y - cur.y) > 3) { flush(); cur = { y, parts: [] }; }
+      cur.parts.push({ x: it.transform[4], s: String(it.str) });
+    });
+    flush();
+  }
+  return lines.filter(Boolean);
+}
+/* محلّل ملخص أرصدة CAE Banki Business: أقسام (جارية/توفير، ودائع لأجل، قروض) + إجماليات */
+function brParseCaeSummary(lines) {
+  const txt = lines.join('\n');
+  if (!/Account Summary/i.test(txt)) return null;
+  const res = { type: 'summary', date: '', portfolio: {}, sections: [], valid: true };
+  const dm = txt.match(/(\d{2})-(\d{2})-(\d{4})/);
+  if (dm) res.date = dm[3] + '-' + dm[2] + '-' + dm[1];
+  const escRe = s2 => s2.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  [['Savings and Current Account', 'current'], ['Term Deposit Account', 'deposits'], ['Loan Account', 'loans']].forEach(pair => {
+    const m = txt.match(new RegExp('Total ' + escRe(pair[0]) + '\\s*:\\s*([\\d,]+\\.\\d{2})'));
+    if (m) res.portfolio[pair[1]] = brNum(m[1]);
+  });
+  const secNames = [
+    { re: /Current and Savings/i, key: 'current', label: 'حسابات جارية وتوفير' },
+    { re: /Term Deposits/i, key: 'deposits', label: 'ودائع لأجل' },
+    { re: /Loans/i, key: 'loans', label: 'قروض' }
+  ];
+  const acctRe = /^(\S+?)-\s+(.+?)\s+(EGP|USD|EUR|GBP|SAR|AED|CHF|JPY|CNY|KWD|QAR|BHD|OMR|JOD)\s+([\d,]+\.\d{2})\s+([\d,]+\.\d{2})\s*$/;
+  const totRe = /Total (?:Savings and Current Account|Term Deposit Account|Loan Account) \(EGP Equivalent\)\s+([\d,]+\.\d{2})\s*$/i;
+  let cur = null;
+  lines.forEach(ln => {
+    if (/Total/i.test(ln) && /EGP Equivalent/i.test(ln)) { const tm = ln.match(totRe); if (tm && cur) cur.total = brNum(tm[1]); return; }
+    const sec = secNames.find(x => x.re.test(ln));
+    if (sec && !/Total/i.test(ln)) { cur = { key: sec.key, label: sec.label, accounts: [], total: null, sumEq: 0, ok: false }; res.sections.push(cur); return; }
+    if (!cur) return;
+    const am = ln.match(acctRe);
+    if (am) cur.accounts.push({ acct: am[1], desc: am[2].trim(), cur: am[3], bal: brNum(am[4]), eq: brNum(am[5]) });
+  });
+  res.sections.forEach(s2 => {
+    s2.sumEq = brMoney(s2.accounts.reduce((a, x) => a + brNum(x.eq), 0));
+    s2.ok = s2.total !== null && s2.total !== undefined && Math.abs(s2.sumEq - brMoney(s2.total)) < 0.01;
+    if (!s2.ok) res.valid = false;
+  });
+  return res;
+}
+/* محلّل كشف حركات تفصيلي عام: سطر يبدأ بتاريخ + مبالغ في نهايته (مدين/دائن/رصيد) */
+function brParseStatementLines(lines) {
+  const rows = []; let skipped = 0, prevBal = null;
+  lines.forEach(ln => {
+    let m = ln.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})\b\s*(.*)$/);
+    let date = '', rest = '';
+    if (m) { date = m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0'); rest = m[4] || ''; }
+    else {
+      m = ln.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})\b\s*(.*)$/);
+      if (!m) { skipped++; return; }
+      date = m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0'); rest = m[4] || '';
+    }
+    const nums = (rest.match(/-?[\d,]+\.\d{2}/g) || []).map(brNum);
+    if (!nums.length) { skipped++; return; }
+    const desc = rest.replace(/(-?[\d,]+\.\d{2}\s*)+$/, '').replace(/[\s|]+$/g, '').trim();
+    let amount = 0, dir = '', bal = null;
+    if (nums.length >= 3) {
+      const debit = nums[nums.length - 3], credit = nums[nums.length - 2];
+      bal = nums[nums.length - 1];
+      if (debit) { amount = debit; dir = 'out'; }
+      else if (credit) { amount = credit; dir = 'in'; }
+      else { skipped++; return; }
+    } else if (nums.length === 2) {
+      amount = nums[0]; bal = nums[1];
+      if (prevBal !== null && prevBal !== undefined) {
+        const d = brMoney(bal - prevBal);
+        if (Math.abs(Math.abs(d) - amount) < 0.01) dir = d >= 0 ? 'in' : 'out';
+        else dir = d > 0 ? 'in' : (d < 0 ? 'out' : '');
+      }
+    } else { amount = nums[0]; }
+    if (!amount) { skipped++; return; }
+    if (bal !== null && bal !== undefined) prevBal = bal;
+    rows.push({ date, ref: '', desc, amount: brMoney(amount), dir, bal });
+  });
+  return { type: 'statement', rows, skipped, totalLines: lines.length };
+}
+async function brUploadPdf(file, src) {
+  const st = $('brStatus'); if (st) st.textContent = 'جاري قراءة ملف PDF...';
+  try {
+    const buf = await file.arrayBuffer();
+    const lines = await brPdfLines(buf);
+    if (!lines.length) throw new Error('لم أجد نصاً في ملف PDF — قد يكون الملف صورة ممسوحة ضوئياً؛ ارفع نسخة Excel أو CSV من نفس الكشف.');
+    const summary = brParseCaeSummary(lines);
+    if (summary) { if (src === 'ledger') throw new Error('هذا ملخص أرصدة وليس حركات — ارفعه من جهة «كشف حساب البنك».'); brShowPdfSummary(summary); return; }
+    const parsed = brParseStatementLines(lines);
+    if (!parsed.rows.length) throw new Error('لم أجد حركات في ملف PDF — تأكد أنه كشف حركات تفصيلي (سطور تبدأ بتاريخ وبها مبالغ) أو ارفع نسخة Excel.');
+    brShowPdfStatement(parsed, src);
+  } catch (err) { logErr('brPdf', err); if (st) st.textContent = 'خطأ: ' + (err.message || 'تعذّر قراءة ملف PDF.'); }
+}
+function brPdfClose() { brState.pdfPending = null; closeV5Modal('brPdfModal'); }
+function brShowPdfSummary(s) {
+  const egpCurrent = [];
+  s.sections.filter(x => x.key === 'current').forEach(x => x.accounts.forEach(a => { if (a.cur === 'EGP') egpCurrent.push(a); }));
+  egpCurrent.sort((a, b) => brNum(b.bal) - brNum(a.bal));
+  brState.pdfPending = { type: 'summary', data: s, egp: egpCurrent };
+  const totalAccts = s.sections.reduce((n, x) => n + x.accounts.length, 0);
+  let html = '<div class="muted">ملخص أرصدة — CAE Banki Business' + (s.date ? ' — بتاريخ ' + esc(s.date) : '') + ' — ' + totalAccts + ' حساباً في ' + s.sections.length + ' أقسام. هذا الملف فيه أرصدة فقط ولا يحتوي حركات، فلا يغذّي المطابقة مباشرة.</div>';
+  html += '<div class="tblwrap" style="margin-top:8px;max-height:340px;overflow:auto"><table><thead><tr><th>القسم</th><th>الحساب</th><th>الوصف</th><th>العملة</th><th>الرصيد الحالي</th><th>الرصيد المعادل (ج.م)</th></tr></thead><tbody>';
+  s.sections.forEach(sec => {
+    sec.accounts.forEach(a => {
+      html += '<tr><td>' + esc(sec.label) + '</td><td style="direction:ltr;text-align:left">' + esc(a.acct) + '</td><td>' + esc(a.desc) + '</td><td>' + esc(a.cur) + '</td><td style="direction:ltr;text-align:left">' + fmt(a.bal) + '</td><td style="direction:ltr;text-align:left">' + fmt(a.eq) + '</td></tr>';
+    });
+    html += '<tr><td colspan="5"><b>إجمالي ' + esc(sec.label) + '</b></td><td style="direction:ltr;text-align:left"><b>' + fmt(sec.total === null || sec.total === undefined ? sec.sumEq : sec.total) + '</b>' + (sec.ok ? ' ✅' : ' ⚠️') + '</td></tr>';
+  });
+  html += '</tbody></table></div>';
+  html += '<div class="muted" style="margin-top:6px">' + (s.valid ? '✅ إجماليات الأقسام مطابقة لمجموع حساباتها.' : '⚠️ أحد إجماليات الأقسام لا يطابق مجموع حساباته — راجع الملف.') + '</div>';
+  if (egpCurrent.length) {
+    html += '<div class="row" style="margin-top:10px"><label class="muted">الحساب الجاري بالجنيه <select id="brPdfAcct">' + egpCurrent.map((a, i) => '<option value="' + i + '">' + esc(a.acct) + ' — ' + esc(a.desc) + ' — ' + fmt(a.bal) + ' ج.م</option>').join('') + '</select></label></div>';
+  } else {
+    html += '<div class="msg" style="margin-top:10px;background:#fef2f2;color:#991b1b">لا يوجد حساب جارٍ بالجنيه في هذا الملخص — لا يمكن ملء رصيد الكشف منه.</div>';
+  }
+  $('brPdfTitle').textContent = '📄 معاينة ملخص الأرصدة (PDF)';
+  $('brPdfBody').innerHTML = html;
+  $('brPdfFoot').innerHTML = (egpCurrent.length ? '<button class="ok" onclick="brPdfConfirmSummary()">✅ استخدام رصيد الحساب الجاري بالجنيه كرصيد البنك حسب الكشف</button>' : '') + '<button class="ghost" onclick="brPdfClose()">إلغاء</button>';
+  $('brPdfModal').classList.add('show');
+}
+function brPdfConfirmSummary() {
+  const p = brState.pdfPending; if (!p || p.type !== 'summary') return;
+  const sel = $('brPdfAcct'); const a = p.egp[sel ? Number(sel.value) : 0]; if (!a) return;
+  $('brStmtEnd').value = brMoney(a.bal);
+  if (p.data.date) $('brTo').value = p.data.date;
+  if (!$('brBank').value.trim()) $('brBank').value = 'بنك كريدي أجريكول — حساب جاري';
+  brPdfClose();
+  toast('تم ملء رصيد البنك حسب الكشف من ملخص الأرصدة ✅ — أدخل حركات الكشف والدفتر ثم شغّل المطابقة.');
+}
+function brShowPdfStatement(parsed, src) {
+  brState.pdfPending = { type: 'statement', data: parsed, src };
+  const undet = parsed.rows.filter(r => !r.dir).length;
+  let html = '<div class="muted">كشف حركات تفصيلي (PDF) — ' + parsed.rows.length + ' حركة صالحة' + (parsed.skipped ? '، وتُرك ' + parsed.skipped + ' سطراً غير صالح (عناوين/إجماليات).' : '.') + (undet ? ' ' + undet + ' حركة لم يُحدَّد اتجاهها من تغيّر الرصيد — اختر وارد/صادر لها أدناه.' : '') + ' راجع الحركات قبل الإضافة.</div>';
+  html += '<div class="tblwrap" style="margin-top:8px;max-height:340px;overflow:auto"><table><thead><tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th><th>الاتجاه</th><th>الرصيد</th></tr></thead><tbody>';
+  parsed.rows.forEach((r, i) => {
+    const dirCell = r.dir ? (r.dir === 'in' ? 'وارد' : 'صادر') : '<select class="brPdfDirSel" data-idx="' + i + '" style="width:90px"><option value="in">وارد</option><option value="out">صادر</option></select>';
+    html += '<tr><td style="white-space:nowrap">' + esc(r.date) + '</td><td>' + esc(r.desc || '—') + '</td><td style="direction:ltr;text-align:left">' + fmt(r.amount) + '</td><td>' + dirCell + '</td><td style="direction:ltr;text-align:left">' + (r.bal === null || r.bal === undefined ? '—' : fmt(r.bal)) + '</td></tr>';
+  });
+  html += '</tbody></table></div>';
+  $('brPdfTitle').textContent = '📄 معاينة حركات كشف البنك (PDF)';
+  $('brPdfBody').innerHTML = html;
+  $('brPdfFoot').innerHTML = '<button class="ok" onclick="brPdfConfirmStatement()">✅ تأكيد — إضافة الحركات إلى ' + (src === 'bank' ? 'كشف البنك' : 'دفتر الأستاذ') + '</button><button class="ghost" onclick="brPdfClose()">إلغاء</button>';
+  $('brPdfModal').classList.add('show');
+}
+function brPdfConfirmStatement() {
+  const p = brState.pdfPending; if (!p || p.type !== 'statement') return;
+  const rows = p.data.rows.map((r, i) => {
+    let dir = r.dir;
+    if (!dir) { const sel = document.querySelector('.brPdfDirSel[data-idx="' + i + '"]'); dir = sel ? sel.value : 'in'; }
+    return brNewRow(p.src, { date: r.date, ref: r.ref || '', desc: r.desc, amount: r.amount, dir });
+  });
+  if (p.src === 'bank') brState.bank = brState.bank.concat(rows); else brState.ledger = brState.ledger.concat(rows);
+  const n = rows.length;
+  brPdfClose();
+  brState.res = null;
+  renderBrPanel();
+  if (brState.bank.length && brState.ledger.length) brRun();
+  toast('تمت إضافة ' + n + ' حركة من ملف PDF ✅');
+}
+
+function brTogglePaste(src) { const el = $(src === 'bank' ? 'brPasteBank' : 'brPasteLedger'); if (el) el.classList.toggle('hide'); }
+function brDoPaste(src) {
+  const txt = $(src === 'bank' ? 'brPasteBankTxt' : 'brPasteLedgerTxt');
+  const lines = (txt.value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  let added = 0;
+  lines.forEach(line => {
+    const parts = line.split(/\s*\|\s*/).length > 1 ? line.split(/\s*\|\s*/) : (line.split(/\t/).length > 1 ? line.split(/\t/) : line.split(/\s*;\s*/).length > 1 ? line.split(/\s*;\s*/) : line.split(/\s*,\s*/));
+    if (parts.length < 3) return;
+    const date = brParseDate(parts[0]);
+    let ref = '', desc = '', amount = 0, dir = '';
+    if (parts.length >= 5) { ref = parts[1] || ''; desc = parts[2] || ''; amount = brNum(parts[3]); dir = brNormDir(parts[4]); }
+    else if (parts.length === 4) { ref = parts[1] || ''; desc = parts[2] || ''; amount = brNum(parts[3]); }
+    else { desc = parts[1] || ''; amount = brNum(parts[2]); }
+    if (!dir) dir = amount < 0 ? 'out' : 'in';
+    amount = Math.abs(amount);
+    if (!amount) return;
+    const row = brNewRow(src, { date, ref, desc, amount, dir });
+    if (src === 'bank') brState.bank.push(row); else brState.ledger.push(row);
+    added++;
+  });
+  txt.value = '';
+  brTogglePaste(src);
+  brState.res = null;
+  renderBrPanel();
+  if (added && brState.bank.length && brState.ledger.length) brRun();
+  toast(added ? ('تمت إضافة ' + added + ' حركة ✅') : 'لم أجد سطوراً صالحة — الصيغة: التاريخ | المرجع | البيان | المبلغ | وارد/صادر');
+}
+function brAddManual(src) {
+  const p = src === 'bank' ? 'brBank' : 'brLedger';
+  const date = $(p + 'Date').value, ref = $(p + 'Ref').value.trim(), desc = $(p + 'Desc').value.trim();
+  const amount = brNum($(p + 'Amt').value), dir = $(p + 'Dir').value;
+  if (!amount) { toast('اكتب المبلغ أولاً.'); return; }
+  const row = brNewRow(src, { date: date || today(), ref, desc, amount, dir });
+  if (src === 'bank') brState.bank.push(row); else brState.ledger.push(row);
+  $(p + 'Ref').value = ''; $(p + 'Desc').value = ''; $(p + 'Amt').value = '';
+  brState.res = null;
+  renderBrPanel();
+  if (brState.bank.length && brState.ledger.length) brRun();
+}
+function brDeleteRow(src, id) {
+  if (src === 'bank') brState.bank = brState.bank.filter(r => r.id !== id); else brState.ledger = brState.ledger.filter(r => r.id !== id);
+  brState.res = null;
+  renderBrPanel();
+  if (brState.bank.length && brState.ledger.length) brRun();
+}
+function brUndup(src, id) {
+  const list = src === 'bank' ? brState.bank : brState.ledger;
+  const r = list.find(x => x.id === id); if (!r) return;
+  r.notDup = true;
+  brRun();
+  toast('تم اعتبارها حركة مستقلة — ستُعامل كحركة عادية في المطابقة.');
+}
+/* ---- محرك المطابقة (دالة نقية — قابلة للاختبار مباشرة) ---- */
+function brMatch(bank, ledger, tol, rejected, approved) {
+  rejected = rejected || new Set();
+  approved = approved || new Set();
+  const key = r => [r.date, brCents(r.amount), r.dir, (r.ref || r.desc || '').trim()].join('|');
+  const seenB = new Set(), seenL = new Set();
+  bank.forEach(r => { const k = key(r); r.dup = seenB.has(k) && !r.notDup; seenB.add(k); });
+  ledger.forEach(r => { const k = key(r); r.dup = seenL.has(k) && !r.notDup; seenL.add(k); });
+  const B = bank.filter(r => !r.dup), L = ledger.filter(r => !r.dup);
+  const used = new Set();
+  const pairs = [];
+  const dd = (a, b) => { const d = brDays(a, b); return d === null ? null : Math.abs(d); };
+  const rejKey = (b, l) => b.id + '|' + l.id;
+  const pick = (b, test, rankAmt) => {
+    let best = null, bestDd = 1e9, bestAmtDiff = 1e18;
+    L.forEach(l => {
+      if (used.has(l.id) || rejected.has(rejKey(b, l))) return;
+      const t = test(b, l);
+      if (!t) return;
+      if (rankAmt) {
+        if (t.amtDiff < bestAmtDiff || (t.amtDiff === bestAmtDiff && (t.dd === null ? 1e9 : t.dd) < bestDd)) { best = l; bestDd = t.dd === null ? 1e9 : t.dd; bestAmtDiff = t.amtDiff; }
+      } else if (t.dd !== null && t.dd < bestDd) { best = l; bestDd = t.dd; bestAmtDiff = t.amtDiff; }
+      else if (t.dd === null && t.amtDiff < bestAmtDiff) { best = l; bestAmtDiff = t.amtDiff; }
+    });
+    return best;
+  };
+  // (1) تامة: نفس المبلغ + الاتجاه + المرجع، والتاريخ ضمن فترة السماح (أو بلا تاريخ)
+  B.forEach(b => {
+    const l = pick(b, (x, y) => {
+      if (brCents(y.amount) !== brCents(x.amount) || y.dir !== x.dir) return null;
+      if (!x.ref || !y.ref || x.ref !== y.ref) return null;
+      const d = dd(x.date, y.date);
+      if (d !== null && d > tol) return null;
+      return { dd: d === null ? 0 : d, amtDiff: 0 };
+    });
+    if (l) { used.add(l.id); pairs.push({ bank: b, ledger: l, level: 'exact', kind: 'ref', decision: 'auto' }); }
+  });
+  // (2) قوية: نفس المبلغ + الاتجاه + التاريخ ضمن فترة السماح (بلا مرجع مطابق)
+  B.forEach(b => {
+    if (pairs.some(p => p.bank.id === b.id)) return;
+    const l = pick(b, (x, y) => {
+      if (brCents(y.amount) !== brCents(x.amount) || y.dir !== x.dir) return null;
+      const d = dd(x.date, y.date);
+      if (d === null || d > tol) return null;
+      return { dd: d, amtDiff: 0 };
+    });
+    if (l) { used.add(l.id); pairs.push({ bank: b, ledger: l, level: 'strong', kind: 'date', decision: 'auto' }); }
+  });
+  // (3) محتملة — فرق تاريخ: نفس المبلغ + الاتجاه، التاريخ خارج فترة السماح
+  B.forEach(b => {
+    if (pairs.some(p => p.bank.id === b.id)) return;
+    const l = pick(b, (x, y) => {
+      if (brCents(y.amount) !== brCents(x.amount) || y.dir !== x.dir) return null;
+      const d = dd(x.date, y.date);
+      if (d === null || d <= tol) return null;
+      return { dd: d, amtDiff: 0 };
+    });
+    if (l) { used.add(l.id); pairs.push({ bank: b, ledger: l, level: 'potential', kind: 'date', decision: approved.has(rejKey(b, l)) ? 'approved' : 'pending', dateDiff: dd(b.date, l.date) }); }
+  });
+  // (4) محتملة — فرق مبلغ: نفس المرجع + الاتجاه، المبلغ مختلف
+  B.forEach(b => {
+    if (pairs.some(p => p.bank.id === b.id)) return;
+    const l = pick(b, (x, y) => {
+      if (!x.ref || !y.ref || x.ref !== y.ref || y.dir !== x.dir) return null;
+      if (brCents(y.amount) === brCents(x.amount)) return null;
+      return { dd: dd(x.date, y.date), amtDiff: Math.abs(brCents(x.amount) - brCents(y.amount)) };
+    }, true);
+    if (l) { used.add(l.id); pairs.push({ bank: b, ledger: l, level: 'potential', kind: 'amount', decision: approved.has(rejKey(b, l)) ? 'approved' : 'pending', amtDiff: brMoney(brNum(b.amount) - brNum(l.amount)) }); }
+  });
+  const matchedBank = new Set(pairs.map(p => p.bank.id));
+  const matchedLedger = new Set(pairs.map(p => p.ledger.id));
+  const bankReason = b => (b.dir === 'out' && BR_FEE_RE.test(b.desc || '')) ? 'fee' : (b.dir === 'in' && BR_INT_RE.test(b.desc || '')) ? 'interest' : 'unrec';
+  const bankUnmatched = B.filter(b => !matchedBank.has(b.id)).map(b => ({ row: b, reason: bankReason(b) }));
+  const ledgerUnmatched = L.filter(l => !matchedLedger.has(l.id)).map(l => ({ row: l, reason: l.dir === 'in' ? 'dit' : 'oc' }));
+  const exact = pairs.filter(p => p.level === 'exact').length;
+  const strong = pairs.filter(p => p.level === 'strong').length;
+  const potPending = pairs.filter(p => p.level === 'potential' && p.decision === 'pending').length;
+  const potApproved = pairs.filter(p => p.level === 'potential' && p.decision === 'approved').length;
+  const matched = exact + strong + potApproved;
+  return {
+    pairs, bankUnmatched, ledgerUnmatched, bankRows: B, ledgerRows: L,
+    dupBank: bank.filter(r => r.dup).length, dupLedger: ledger.filter(r => r.dup).length,
+    stats: { totalBank: B.length, totalLedger: L.length, exact, strong, potPending, potApproved, matched, rate: B.length ? Math.round(matched / B.length * 1000) / 10 : 0, unmatchedBank: bankUnmatched.length, unmatchedLedger: ledgerUnmatched.length }
+  };
+}
+function brBuildStatement(res, open, stmtEnd, bookEnd) {
+  const sum = (rows, dir) => rows.reduce((s, r) => s + (r.dir === dir ? brNum(r.amount) : 0), 0);
+  const stmtComputed = brMoney(open + sum(res.bankRows, 'in') - sum(res.bankRows, 'out'));
+  const bookComputed = brMoney(open + sum(res.ledgerRows, 'in') - sum(res.ledgerRows, 'out'));
+  const hasStmtEnd = stmtEnd !== '' && stmtEnd !== null && stmtEnd !== undefined && Number.isFinite(brNum(stmtEnd));
+  const hasBookEnd = bookEnd !== '' && bookEnd !== null && bookEnd !== undefined && Number.isFinite(brNum(bookEnd));
+  const stmtBal = hasStmtEnd ? brMoney(stmtEnd) : stmtComputed;
+  const bookBal = hasBookEnd ? brMoney(bookEnd) : bookComputed;
+  const sumReason = (list, reason, dir) => list.filter(u => u.reason === reason && (!dir || u.row.dir === dir)).reduce((s, u) => s + brNum(u.row.amount), 0);
+  const dit = sumReason(res.ledgerUnmatched, 'dit');
+  const oc = sumReason(res.ledgerUnmatched, 'oc');
+  const fees = sumReason(res.bankUnmatched, 'fee');
+  const ints = sumReason(res.bankUnmatched, 'interest');
+  const otherIn = sumReason(res.bankUnmatched, 'unrec', 'in');
+  const otherOut = sumReason(res.bankUnmatched, 'unrec', 'out');
+  const amtCorr = res.pairs.filter(p => p.kind === 'amount').reduce((s, p) => s + (brNum(p.bank.amount) - brNum(p.ledger.amount)) * (p.bank.dir === 'in' ? 1 : -1), 0);
+  const adjBank = brMoney(stmtBal + dit - oc);
+  const adjBook = brMoney(bookBal + ints + otherIn - fees - otherOut + amtCorr);
+  const diff = brMoney(adjBank - adjBook);
+  return {
+    open: brMoney(open), stmtComputed, bookComputed, stmtBal, bookBal, hasStmtEnd, hasBookEnd,
+    dit, oc, fees, ints, otherIn, otherOut, amtCorr: brMoney(amtCorr),
+    ditN: res.ledgerUnmatched.filter(u => u.reason === 'dit').length,
+    ocN: res.ledgerUnmatched.filter(u => u.reason === 'oc').length,
+    feeN: res.bankUnmatched.filter(u => u.reason === 'fee').length,
+    intN: res.bankUnmatched.filter(u => u.reason === 'interest').length,
+    otherInN: res.bankUnmatched.filter(u => u.reason === 'unrec' && u.row.dir === 'in').length,
+    otherOutN: res.bankUnmatched.filter(u => u.reason === 'unrec' && u.row.dir === 'out').length,
+    amtN: res.pairs.filter(p => p.kind === 'amount').length,
+    adjBank, adjBook, diff
+  };
+}
+function brRun() {
+  if (!brState.bank.length && !brState.ledger.length) {
+    const st = $('brStatus'); if (st) st.textContent = 'لا توجد بيانات — ارفع كشف البنك وحركات الدفتر أولاً.';
+    return;
+  }
+  const tol = Math.max(0, brNum($('brTol').value) || 0);
+  const res = brMatch(brState.bank, brState.ledger, tol, brState.rejected, brState.approved);
+  const stt = brBuildStatement(res, brNum($('brOpen').value), $('brStmtEnd').value, $('brBookEnd').value);
+  brState.res = { res, stt };
+  renderBrPanel();
+  const s = res.stats;
+  const st = $('brStatus');
+  if (st) st.textContent = 'تمت المطابقة: ' + s.matched + ' مطابقة من ' + s.totalBank + ' حركة بنكية (' + s.rate + '%) — الفرق في كشف التسوية ' + fmt(stt.diff) + ' ج.م' + (stt.diff === 0 ? ' ✅' : ' — راجع الحركات غير المطابقة.');
+}
+function brDecidePotential(bankId, ledgerId, approve) {
+  if (!brState.res) return;
+  const p = brState.res.res.pairs.find(x => x.bank.id === bankId && x.ledger.id === ledgerId && x.level === 'potential');
+  if (!p) return;
+  if (approve) { brState.approved.add(bankId + '|' + ledgerId); brState.rejected.delete(bankId + '|' + ledgerId); brRun(); toast('تم اعتماد المطابقة ✅'); }
+  else {
+    brState.rejected.add(bankId + '|' + ledgerId);
+    brState.approved.delete(bankId + '|' + ledgerId);
+    brRun();
+    toast('تم رفض المطابقة — أصبحت الحركتان غير مطابقتين، ويمكن التراجع عن الرفض من أسفل جدول المطابقات المحتملة.');
+  }
+}
+function brClearRejected() { brState.rejected.clear(); brRun(); toast('تم التراجع عن كل قرارات الرفض.'); }
+function brShowRow(src, id) {
+  const list = src === 'bank' ? brState.bank : brState.ledger;
+  const r = list.find(x => x.id === id); if (!r) return;
+  const res = brState.res ? brState.res.res : null;
+  const pair = res ? res.pairs.find(p => (p.bank.id === id || p.ledger.id === id)) : null;
+  const unm = res ? (src === 'bank' ? res.bankUnmatched.find(u => u.row.id === id) : res.ledgerUnmatched.find(u => u.row.id === id)) : null;
+  const lvl = pair ? (pair.level === 'exact' ? 'مطابقة تامة' : pair.level === 'strong' ? 'مطابقة قوية' : 'مطابقة محتملة (' + (pair.decision === 'approved' ? 'معتمدة' : 'بانتظار قرارك') + ')') : (unm ? 'غير مطابقة — ' + (BR_REASON_LBL[unm.reason] || '') : 'لم تُطابق بعد');
+  showDetailModal('تفاصيل الحركة', '<dt>المصدر</dt><dd>' + (src === 'bank' ? 'كشف حساب البنك' : 'دفتر الأستاذ') + '</dd><dt>التاريخ</dt><dd>' + esc(r.date || '—') + '</dd><dt>المرجع</dt><dd>' + esc(r.ref || '—') + '</dd><dt>البيان</dt><dd>' + esc(r.desc || '—') + '</dd><dt>المبلغ</dt><dd>' + fmt(r.amount) + ' ج.م (' + (r.dir === 'in' ? 'وارد' : 'صادر') + ')</dd><dt>حالة المطابقة</dt><dd>' + esc(lvl) + '</dd>' + (r.dup ? '<dt>ملاحظة</dt><dd>⚠️ هذه الحركة مكررة — استُبعدت من الأرصدة.</dd>' : ''));
+}
+function brInputTable(src) {
+  const list = src === 'bank' ? brState.bank : brState.ledger;
+  if (!list.length) return '<div class="muted">لا توجد حركات بعد.</div>';
+  return '<div class="tblwrap" style="max-height:320px;overflow:auto"><table><thead><tr><th>التاريخ</th><th>المرجع</th><th>البيان</th><th>المبلغ</th><th>الاتجاه</th><th></th></tr></thead><tbody>' +
+    list.map(r => '<tr' + (r.dup ? ' style="opacity:.65"' : '') + '><td style="white-space:nowrap">' + esc(r.date || '—') + '</td><td>' + esc(r.ref || '—') + '</td><td>' + esc(r.desc || '—') + (r.dup ? ' <span class="muted">⚠️ مكررة</span>' : '') + '</td><td>' + fmt(r.amount) + '</td><td>' + (r.dir === 'in' ? 'وارد' : 'صادر') + '</td><td style="white-space:nowrap">' + (r.dup ? '<button class="sm sec" onclick="brUndup(\'' + src + '\',\'' + r.id + '\')">ليست مكررة</button> ' : '') + '<button class="sm bad" onclick="brDeleteRow(\'' + src + '\',\'' + r.id + '\')">✕</button></td></tr>').join('') +
+    '</tbody></table></div>';
+}
+function brPairRow(p) {
+  const b = p.bank, l = p.ledger;
+  const badge = p.level === 'exact' ? '✅ تامة' : p.level === 'strong' ? '🔵 قوية' : (p.decision === 'approved' ? '🟢 محتملة — معتمدة' : '🟡 محتملة — بانتظار قرارك');
+  const note = p.level === 'potential' ? (p.kind === 'date' ? 'فرق تاريخ ' + (p.dateDiff || '') + ' يوم' : 'فرق مبلغ ' + fmt(p.amtDiff) + ' ج.م') : '';
+  const ctl = p.level === 'potential' && p.decision === 'pending'
+    ? '<button class="sm ok" onclick="brDecidePotential(\'' + b.id + '\',\'' + l.id + '\',true)">✅ اعتماد</button> <button class="sm bad" onclick="brDecidePotential(\'' + b.id + '\',\'' + l.id + '\',false)">✕ رفض</button>' : '';
+  return '<tr><td>' + badge + '</td><td style="white-space:nowrap">' + esc(b.date || '—') + ' / ' + esc(l.date || '—') + '</td><td>' + esc(b.ref || '—') + '</td><td>' + esc(b.desc || '—') + '</td><td>' + fmt(b.amount) + '</td><td>' + (b.dir === 'in' ? 'وارد' : 'صادر') + '</td><td>' + esc(note) + '</td><td style="white-space:nowrap">' + ctl + '</td></tr>';
+}
+function brRenderResults() {
+  const k = $('brKpis'), r = $('brResults'), sEl = $('brStatement');
+  if (!k || !r || !sEl) return;
+  if (!brState.res) { k.innerHTML = ''; r.innerHTML = ''; sEl.innerHTML = ''; return; }
+  const res = brState.res.res, stt = brState.res.stt, s = res.stats;
+  k.innerHTML = '<div class="br-kpis">' +
+    '<div class="kpi"><div class="v">' + s.rate + '%</div><div class="sub">نسبة المطابقة (' + s.matched + ' من ' + s.totalBank + ' حركة بنكية)</div></div>' +
+    '<div class="kpi"><div class="v">' + s.exact + ' / ' + s.strong + '</div><div class="sub">مطابقة تامة / قوية</div></div>' +
+    '<div class="kpi"><div class="v">' + s.potPending + '</div><div class="sub">مطابقة محتملة بانتظار قرارك</div></div>' +
+    '<div class="kpi"><div class="v">' + s.unmatchedBank + ' / ' + s.unmatchedLedger + '</div><div class="sub">غير مطابقة — بنك / دفتر</div></div></div>';
+  const pot = res.pairs.filter(p => p.level === 'potential');
+  const matched = res.pairs.filter(p => p.level !== 'potential' || p.decision === 'approved');
+  let html = '';
+  html += '<h3 style="margin:14px 0 6px;font-size:14px">✅ المطابقات (' + matched.length + ')</h3>';
+  html += matched.length ? '<div class="tblwrap"><table><thead><tr><th>المستوى</th><th>التاريخ (بنك / دفتر)</th><th>المرجع</th><th>البيان</th><th>المبلغ</th><th>الاتجاه</th><th>ملاحظة</th><th></th></tr></thead><tbody>' + matched.map(brPairRow).join('') + '</tbody></table></div>' : '<div class="muted">لا توجد مطابقات بعد.</div>';
+  html += '<h3 style="margin:14px 0 6px;font-size:14px">🟡 مطابقات محتملة — تحتاج قرارك (' + pot.filter(p => p.decision === 'pending').length + ' بانتظار)</h3>';
+  html += pot.length ? '<div class="tblwrap"><table><thead><tr><th>المستوى</th><th>التاريخ (بنك / دفتر)</th><th>المرجع</th><th>البيان</th><th>المبلغ</th><th>الاتجاه</th><th>ملاحظة</th><th>القرار</th></tr></thead><tbody>' + pot.map(brPairRow).join('') + '</tbody></table></div>' : '<div class="muted">لا توجد مطابقات محتملة.</div>';
+  if (brState.rejected.size) html += '<div class="row" style="margin-top:6px"><span class="muted">قرارات رفض: ' + brState.rejected.size + '</span><button class="sm ghost" onclick="brClearRejected()">↩️ تراجع عن كل الرفض</button></div>';
+  html += '<h3 style="margin:14px 0 6px;font-size:14px">🏦 حركات بنكية غير مطابقة (' + res.bankUnmatched.length + ')</h3>';
+  html += res.bankUnmatched.length ? '<div class="tblwrap"><table><thead><tr><th>التاريخ</th><th>المرجع</th><th>البيان</th><th>المبلغ</th><th>الاتجاه</th><th>سبب عدم المطابقة</th></tr></thead><tbody>' + res.bankUnmatched.map(u => '<tr onclick="brShowRow(\'bank\',\'' + u.row.id + '\')" style="cursor:pointer"><td style="white-space:nowrap">' + esc(u.row.date || '—') + '</td><td>' + esc(u.row.ref || '—') + '</td><td>' + esc(u.row.desc || '—') + '</td><td>' + fmt(u.row.amount) + '</td><td>' + (u.row.dir === 'in' ? 'وارد' : 'صادر') + '</td><td><b>' + esc(BR_REASON_LBL[u.reason] || '') + '</b></td></tr>').join('') + '</tbody></table></div>' : '<div class="muted">كل حركات البنك مطابقة ✅</div>';
+  html += '<h3 style="margin:14px 0 6px;font-size:14px">📒 حركات دفتر غير مطابقة (' + res.ledgerUnmatched.length + ')</h3>';
+  html += res.ledgerUnmatched.length ? '<div class="tblwrap"><table><thead><tr><th>التاريخ</th><th>المرجع</th><th>البيان</th><th>المبلغ</th><th>الاتجاه</th><th>سبب عدم المطابقة</th></tr></thead><tbody>' + res.ledgerUnmatched.map(u => '<tr onclick="brShowRow(\'ledger\',\'' + u.row.id + '\')" style="cursor:pointer"><td style="white-space:nowrap">' + esc(u.row.date || '—') + '</td><td>' + esc(u.row.ref || '—') + '</td><td>' + esc(u.row.desc || '—') + '</td><td>' + fmt(u.row.amount) + '</td><td>' + (u.row.dir === 'in' ? 'وارد' : 'صادر') + '</td><td><b>' + esc(BR_REASON_LBL[u.reason] || '') + '</b></td></tr>').join('') + '</tbody></table></div>' : '<div class="muted">كل حركات الدفتر مطابقة ✅</div>';
+  if (res.dupBank + res.dupLedger) html += '<div class="muted" style="margin-top:8px">⚠️ حركات مكررة مستبعدة من الأرصدة: ' + res.dupBank + ' في كشف البنك، ' + res.dupLedger + ' في الدفتر — راجعها من جداول الإدخال أعلاه (زر «ليست مكررة» إن كانت حركة مستقلة فعلاً).</div>';
+  r.innerHTML = html;
+  const line = (label, val, bold) => '<tr><td>' + label + '</td><td style="text-align:left;direction:ltr">' + (val === '' ? '' : fmt(val)) + '</td></tr>';
+  let sh = '<h3 style="margin:14px 0 6px;font-size:14px">📊 كشف التسوية البنكية</h3>';
+  sh += '<div class="muted" style="margin-bottom:6px">' + esc(($('brBank').value || 'البنك').trim()) + ' — الفترة ' + esc(($('brFrom').value || '…') + ' ← ' + ($('brTo').value || '…')) + ' — الأرصدة محسوبة من الحركات بعد استبعاد المكرر.</div>';
+  sh += '<div class="tblwrap"><table><thead><tr><th>البند</th><th>المبلغ (ج.م)</th></tr></thead><tbody>';
+  sh += line('رصيد البنك حسب الكشف', stt.stmtBal, true);
+  sh += line('(+) إيداعات بالطريق (' + stt.ditN + ' حركة)', stt.dit);
+  sh += line('(−) شيكات قائمة (' + stt.ocN + ' حركة)', -stt.oc);
+  sh += '<tr><td><b>الرصيد المعدل للبنك</b></td><td style="text-align:left;direction:ltr"><b>' + fmt(stt.adjBank) + '</b></td></tr>';
+  sh += line('رصيد الدفاتر', stt.bookBal, true);
+  sh += line('(+) فوائد/عوائد غير مسجلة (' + stt.intN + ' حركة)', stt.ints);
+  sh += line('(+) حركات بنكية واردة غير مسجلة (' + stt.otherInN + ' حركة)', stt.otherIn);
+  sh += line('(−) عمولات/مصروفات بنكية غير مسجلة (' + stt.feeN + ' حركة)', -stt.fees);
+  sh += line('(−) حركات بنكية صادرة غير مسجلة (' + stt.otherOutN + ' حركة)', -stt.otherOut);
+  sh += line('(+/−) تصحيح فروق مبالغ (' + stt.amtN + ' حركة)', stt.amtCorr);
+  sh += '<tr><td><b>الرصيد المعدل للدفاتر</b></td><td style="text-align:left;direction:ltr"><b>' + fmt(stt.adjBook) + '</b></td></tr>';
+  sh += '<tr><td><b>الفرق (يجب أن يكون صفراً)</b></td><td style="text-align:left;direction:ltr"><b style="color:' + (stt.diff === 0 ? '#16a34a' : '#dc2626') + '">' + fmt(stt.diff) + (stt.diff === 0 ? ' ✅' : '') + '</b></td></tr>';
+  sh += '</tbody></table></div>';
+  if (stt.hasStmtEnd && brMoney(stt.stmtComputed) !== brMoney(stt.stmtBal)) sh += '<div class="muted" style="margin-top:6px">⚠️ الرصيد المحسوب من حركات الكشف (' + fmt(stt.stmtComputed) + ') يختلف عن رصيد الكشف المدخل (' + fmt(stt.stmtBal) + ') — راجع الحركات المكررة أو الناقصة.</div>';
+  if (stt.hasBookEnd && brMoney(stt.bookComputed) !== brMoney(stt.bookBal)) sh += '<div class="muted" style="margin-top:6px">⚠️ الرصيد المحسوب من حركات الدفتر (' + fmt(stt.bookComputed) + ') يختلف عن رصيد الدفاتر المدخل (' + fmt(stt.bookBal) + ') — راجع الحركات المكررة أو الناقصة.</div>';
+  if (stt.diff !== 0) sh += '<div class="msg" style="margin-top:8px;background:#fef2f2;color:#991b1b">يوجد فرق غير مسوّى ' + fmt(stt.diff) + ' ج.م — راجع الحركات غير المطابقة أعلاه (مطابقة محتملة مرفوضة أو حركة بنكية غير مسجلة).</div>';
+  sEl.innerHTML = sh;
+}
+function renderBrPanel() {
+  const bc = $('brBankCount'); if (bc) bc.textContent = brState.bank.length ? '(' + brState.bank.length + ' حركة)' : '';
+  const lc = $('brLedgerCount'); if (lc) lc.textContent = brState.ledger.length ? '(' + brState.ledger.length + ' حركة)' : '';
+  const bt = $('brBankTable'); if (bt) bt.innerHTML = brInputTable('bank');
+  const lt = $('brLedgerTable'); if (lt) lt.innerHTML = brInputTable('ledger');
+  const bd = $('brBankDate'); if (bd && !bd.value) bd.value = today();
+  const ld = $('brLedgerDate'); if (ld && !ld.value) ld.value = today();
+  brRenderResults();
+}
+function brExport() {
+  if (!brState.res) { toast('شغّل المطابقة أولاً.'); return; }
+  const stt = brState.res.stt, s = brState.res.res.stats;
+  const rows = [
+    { البند: 'البنك', المبلغ: ($('brBank').value || '').trim() },
+    { البند: 'الفترة', المبلغ: ($('brFrom').value || '') + ' ← ' + ($('brTo').value || '') },
+    { البند: 'نسبة المطابقة', المبلغ: s.rate + '%' },
+    { البند: 'رصيد البنك حسب الكشف', المبلغ: stt.stmtBal },
+    { البند: '(+) إيداعات بالطريق (' + stt.ditN + ')', المبلغ: stt.dit },
+    { البند: '(−) شيكات قائمة (' + stt.ocN + ')', المبلغ: -stt.oc },
+    { البند: 'الرصيد المعدل للبنك', المبلغ: stt.adjBank },
+    { البند: 'رصيد الدفاتر', المبلغ: stt.bookBal },
+    { البند: '(+) فوائد/عوائد غير مسجلة (' + stt.intN + ')', المبلغ: stt.ints },
+    { البند: '(+) حركات بنكية واردة غير مسجلة (' + stt.otherInN + ')', المبلغ: stt.otherIn },
+    { البند: '(−) عمولات/مصروفات بنكية غير مسجلة (' + stt.feeN + ')', المبلغ: -stt.fees },
+    { البند: '(−) حركات بنكية صادرة غير مسجلة (' + stt.otherOutN + ')', المبلغ: -stt.otherOut },
+    { البند: '(+/−) تصحيح فروق مبالغ (' + stt.amtN + ')', المبلغ: stt.amtCorr },
+    { البند: 'الرصيد المعدل للدفاتر', المبلغ: stt.adjBook },
+    { البند: 'الفرق (يجب أن يكون صفراً)', المبلغ: stt.diff }
+  ];
+  downloadXlsx(rows, 'التسوية البنكية', 'bank-reconciliation.xlsx');
+}
+function brClear() {
+  brState.bank = []; brState.ledger = []; brState.res = null; brState.rejected.clear(); brState.approved.clear(); brState.pdfPending = null;
+  const st = $('brStatus'); if (st) st.textContent = 'تم مسح البيانات — ارفع كشف البنك وحركات الدفتر، أو جرّب البيانات التجريبية.';
+  renderBrPanel();
+}
+/* ---- البيانات التجريبية: بنك مصر — حساب جاري، ديسمبر 2026، رصيد افتتاحي 50,000 ---- */
+const BR_DEMO_BANK = [
+  ['2026-12-01', 'تحويل 1001', 'تحويل وارد من عميل النيل للتجارة', 25000, 'in'],
+  ['2026-12-02', 'شيك 4501', 'شيك صادر — مورد الخامات المتحدة', 18000, 'out'],
+  ['2026-12-03', 'تحويل 1002', 'تحويل وارد من عميل الدلتا', 32000, 'in'],
+  ['2026-12-04', 'شيك 4502', 'شيك صادر — مرتبات نوفمبر', 45000, 'out'],
+  ['2026-12-05', 'تحويل 1003', 'إيداع نقدي — مبيعات نقدية', 9500, 'in'],
+  ['2026-12-05', 'تحويل 8812', 'تحويل وارد — عميل جديد (تأخر القيد)', 3200, 'in'],
+  ['2026-12-06', 'شيك 4503', 'شيك صادر — إيجار المخزن', 12000, 'out'],
+  ['2026-12-07', 'تحويل 1004', 'تحويل وارد من عميل الصعيد', 27500, 'in'],
+  ['2026-12-08', 'شيك 4504', 'شيك صادر — كهرباء ومياه', 3400, 'out'],
+  ['2026-12-09', 'تحويل 1005', 'تحويل وارد من عميل الإسكندرية', 41000, 'in'],
+  ['2026-12-10', 'شيك 4505', 'شيك صادر — مورد التغليف', 8700, 'out'],
+  ['2026-12-11', 'تحويل 1006', 'إيداع نقدي — مبيعات نقدية', 6300, 'in'],
+  ['2026-12-12', 'شيك 4506', 'شيك صادر — صيانة معدات', 5200, 'out'],
+  ['2026-12-13', 'تحويل 1007', 'تحويل وارد من عميل النيل للتجارة', 19000, 'in'],
+  ['2026-12-14', 'شيك 4507', 'شيك صادر — تأمينات اجتماعية', 7800, 'out'],
+  ['2026-12-15', 'تحويل 1008', 'تحويل وارد من عميل الدلتا', 22000, 'in'],
+  ['2026-12-16', 'شيك 4508', 'شيك صادر — نقل وشحن', 4600, 'out'],
+  ['2026-12-17', 'تحويل 1009', 'تحويل وارد من عميل الصعيد', 15000, 'in'],
+  ['2026-12-19', 'شيك 4509', 'شيك صادر — مورد قطع الغيار', 11000, 'out'],
+  ['2026-12-21', 'تحويل 1010', 'تحويل وارد من عميل الإسكندرية', 28000, 'in'],
+  ['2026-12-22', 'شيك 4521', 'شيك صادر — مورد الخامات المتحدة', 7500, 'out'],
+  ['2026-12-03', 'تحويل 1002', 'تحويل وارد من عميل الدلتا', 32000, 'in'],
+  ['2026-12-31', '', 'عمولة بنكية شهرية', 350, 'out'],
+  ['2026-12-31', '', 'فوائد دائنة على الحساب الجاري', 800, 'in']
+];
+const BR_DEMO_LEDGER = [
+  ['2026-12-01', 'تحويل 1001', 'تحويل وارد من عميل النيل للتجارة', 25000, 'in'],
+  ['2026-12-02', 'شيك 4501', 'شيك صادر — مورد الخامات المتحدة', 18000, 'out'],
+  ['2026-12-03', 'تحويل 1002', 'تحويل وارد من عميل الدلتا', 32000, 'in'],
+  ['2026-12-04', 'شيك 4502', 'شيك صادر — مرتبات نوفمبر', 45000, 'out'],
+  ['2026-12-05', 'تحويل 1003', 'إيداع نقدي — مبيعات نقدية', 9500, 'in'],
+  ['2026-12-12', 'تحويل 8812', 'تحويل وارد — عميل جديد (تأخر القيد)', 3200, 'in'],
+  ['2026-12-06', 'شيك 4503', 'شيك صادر — إيجار المخزن', 12000, 'out'],
+  ['2026-12-07', 'تحويل 1004', 'تحويل وارد من عميل الصعيد', 27500, 'in'],
+  ['2026-12-08', 'شيك 4504', 'شيك صادر — كهرباء ومياه', 3400, 'out'],
+  ['2026-12-09', 'تحويل 1005', 'تحويل وارد من عميل الإسكندرية', 41000, 'in'],
+  ['2026-12-10', 'شيك 4505', 'شيك صادر — مورد التغليف', 8700, 'out'],
+  ['2026-12-11', 'تحويل 1006', 'إيداع نقدي — مبيعات نقدية', 6300, 'in'],
+  ['2026-12-12', 'شيك 4506', 'شيك صادر — صيانة معدات', 5200, 'out'],
+  ['2026-12-13', 'تحويل 1007', 'تحويل وارد من عميل النيل للتجارة', 19000, 'in'],
+  ['2026-12-14', 'شيك 4507', 'شيك صادر — تأمينات اجتماعية', 7800, 'out'],
+  ['2026-12-15', 'تحويل 1008', 'تحويل وارد من عميل الدلتا', 22000, 'in'],
+  ['2026-12-16', 'شيك 4508', 'شيك صادر — نقل وشحن', 4600, 'out'],
+  ['2026-12-18', 'قيد 2091', 'تحويل وارد من عميل الصعيد', 15000, 'in'],
+  ['2026-12-20', '', 'شيك صادر — مورد قطع الغيار', 11000, 'out'],
+  ['2026-12-23', 'قيد 2094', 'تحويل وارد من عميل الإسكندرية', 28000, 'in'],
+  ['2026-12-22', 'شيك 4521', 'شيك صادر — مورد الخامات المتحدة', 7450, 'out'],
+  ['2026-12-28', 'تحصيل 7710', 'تحصيل شيك عميل — إيداع بالطريق', 12000, 'in'],
+  ['2026-12-30', '', 'إيداع نقدي — مبيعات 30 ديسمبر', 8500, 'in'],
+  ['2026-12-27', 'شيك 4523', 'شيك صادر — مورد الخامات المتحدة', 15000, 'out'],
+  ['2026-12-29', 'شيك 4524', 'شيك صادر — إيجار مكتب', 4000, 'out']
+];
+function brLoadDemo() {
+  brState.bank = BR_DEMO_BANK.map(r => brNewRow('bank', { date: r[0], ref: r[1], desc: r[2], amount: r[3], dir: r[4] }));
+  brState.ledger = BR_DEMO_LEDGER.map(r => brNewRow('ledger', { date: r[0], ref: r[1], desc: r[2], amount: r[3], dir: r[4] }));
+  brState.rejected.clear();
+  brState.approved.clear();
+  brState.res = null;
+  $('brBank').value = 'بنك مصر — حساب جاري';
+  $('brFrom').value = '2026-12-01';
+  $('brTo').value = '2026-12-31';
+  $('brTol').value = 3;
+  $('brOpen').value = 50000;
+  $('brStmtEnd').value = '';
+  $('brBookEnd').value = '';
+  brRun();
+  toast('تم تحميل البيانات التجريبية ✅ — جرّب اعتماد/رفض المطابقات المحتملة.');
+}
 
 /* ============ بدء التشغيل ============ */
 /* v5.1: سحب زر الدعم نُقل إلى initSupportDock() أعلاه — مع حفظ الموضع في localStorage وزر تصغير وتمييز الضغطة عن السحب. */
