@@ -69,6 +69,11 @@
   .msg{padding:12px;border-radius:12px;background:#f1f5f9;border:1px solid var(--line);font-size:13px;white-space:pre-line;margin-bottom:12px}
   .muted{font-size:12px;color:var(--mut)}
   .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;color:#fff}
+  .sector-badge{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px;font-weight:bold;margin-inline-start:5px;white-space:nowrap}
+  .sector-eng{background:#dbeafe;color:#1e40af}.sector-ind{background:#ffedd5;color:#9a3412}.sector-none{background:#e5e7eb;color:#6b7280}
+  body.dark .sector-eng{background:#1e3a5f;color:#bfdbfe}body.dark .sector-ind{background:#4a2c14;color:#fed7aa}body.dark .sector-none{background:#374151;color:#d1d5db}
+  .classify-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+  .classify-row .grow{flex:1;min-width:180px}.classify-row select{min-width:200px;max-width:100%}
   .b-in{background:var(--ok)} .b-out{background:var(--bad)} .b-adj{background:var(--warn)} .b-open{background:#0284c7}
   .low{color:var(--bad);font-weight:bold}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
@@ -131,8 +136,7 @@
   body.role-viewer .w-only{display:none!important}
   body.role-cfo .w-only,body.role-finance_manager .w-only,body.role-logistics .w-only{display:none!important}
   body.role-viewer .tab[data-tab="import"],body.role-viewer #p-import{display:none!important}
-  body:not(.role-manager) .tab[data-tab="users"],body:not(.role-manager) #p-users{display:none!important}
-  body:not(.role-manager) .tab[data-tab="control"],body:not(.role-manager) #p-control{display:none!important}
+  body:not(.role-manager) .tab[data-tab="control"],body:not(.role-manager) #p-control{display:none!important} /* v5.13: لوحة الأدمن للمشرف فقط (المستخدمون داخلها) */
   body.role-viewer .tab[data-tab="bankrec"],body.role-viewer #p-bankrec{display:none!important}
   body.role-logistics .tab[data-tab="bankrec"],body.role-logistics #p-bankrec{display:none!important}
   /* v5.7: التسوية البنكية — شبكة الإدخال عمودان على الشاشات الكبيرة وعمود واحد على الموبايل */
@@ -209,6 +213,28 @@
   body.dark .mrow.me{background:#0f766e}
   .mrow img{max-width:100%;border-radius:6px}
   .perm-tbl td,.perm-tbl th{white-space:normal;font-size:12px}
+  /* ===== v5.13: لوحة الأدمن — تنقّل أقسام + صور إعلانات + تسجيل صوتي ===== */
+  .admin-nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .admin-chip{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:99px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+  .admin-chip:hover{border-color:var(--acc)}
+  .admin-chip.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8;font-weight:bold}
+  body.dark .admin-chip.on{background:#0f766e;border-color:#0f766e}
+  .slide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+  .slide-thumb{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card2)}
+  .slide-thumb img{width:100%;height:96px;object-fit:cover;display:block}
+  .slide-thumb .st-bar{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 8px;font-size:11px}
+  .slide-thumb .st-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left}
+  .rec-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#dc2626;animation:recBlink 1s infinite;vertical-align:middle}
+  @keyframes recBlink{0%,100%{opacity:1}50%{opacity:.25}}
+  #voiceRecBar,#voicePrevBar{display:flex;align-items:center;gap:8px;margin-bottom:6px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card2);flex-wrap:wrap}
+  #voicePrevBar audio{height:34px;max-width:100%;flex:1;min-width:140px}
+  #notifSendBox{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+  #notifSendBox input,#notifSendBox textarea,#notifSendBox select{width:100%;margin-bottom:6px;box-sizing:border-box}
+  .ni-kind{font-size:11px;color:var(--mut)}
+  /* ===== v5.14: أرشيف النسخ الاحتياطية + نافذة الفروق ===== */
+  .bk-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  #bkDiffModal .box{max-width:860px}
+  #bkDiffBody .badge{font-size:12px;padding:4px 10px}
   .bar{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden}
   .bar i{display:block;height:100%;background:var(--acc)}
   body.dark .bar{background:#232a38}
@@ -422,7 +448,18 @@
     <button class="ghost sm hide" id="logoutBtn" onclick="logout()">خروج</button>
   </div>
 </header>
-<div id="notifPanel"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔔 الإشعارات</b><button class="sm ghost" onclick="markAllRead()">تعليم الكل كمقروء</button><button type="button" class="x-close inline" aria-label="إغلاق" title="إغلاق" onclick="document.getElementById('notifPanel').classList.remove('show')">✕</button></div><div id="notifList" style="margin-top:8px"></div><div class="muted" style="margin-top:8px">تظهر الإشعارات أثناء فتح الصفحة فقط (تنبيهات سجل التعديلات + الأعضاء الجدد + نقص المخزون).</div></div>
+<div id="notifPanel"><div style="display:flex;justify-content:space-between;align-items:center"><b>🔔 الإشعارات</b><button class="sm ghost" onclick="markAllRead()">تعليم الكل كمقروء</button><button type="button" class="x-close inline" aria-label="إغلاق" title="إغلاق" onclick="document.getElementById('notifPanel').classList.remove('show')">✕</button></div><div id="notifList" style="margin-top:8px"></div>
+<div id="notifSendBox">
+  <button class="sm sec" onclick="toggleBellSend()">✉️ إرسال إشعار لزميل</button>
+  <div id="bellSendForm" class="hide" style="margin-top:8px">
+    <select id="bellSendTarget" onchange="bellSendTargetChange()"><option value="user">زميل معين</option><option value="all" id="bellSendAllOpt" class="hide">📣 كل المستخدمين (للمشرف فقط)</option></select>
+    <select id="bellSendUser"></select>
+    <input id="bellSendTitle" placeholder="عنوان الإشعار" maxlength="120" />
+    <textarea id="bellSendBody" placeholder="نص الإشعار (اختياري)" rows="2"></textarea>
+    <button class="sm ok" onclick="sendBellNotif()">إرسال الإشعار</button>
+  </div>
+</div>
+<div class="muted" style="margin-top:8px">إشعارات داخلية بين المستخدمين تصل للجرس داخل التطبيق (وليست إشعارات دفع على الهاتف)، إضافة إلى تنبيهات التعديلات والأعضاء الجدد ونقص المخزون.</div></div>
 <div id="profileMenu" class="hide" style="position:fixed;top:60px;left:16px;width:min(340px,92vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.25);z-index:80;padding:14px">
   <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="document.getElementById('profileMenu').classList.add('hide')">✕</button>
   <b>👤 الملف الشخصي</b>
@@ -459,8 +496,8 @@
     <button class="ubar-item" data-tab="partners" onclick="switchTab('partners')"><span class="ic">🤝</span>الموردون</button>
     <button class="ubar-item" data-tab="import" onclick="switchTab('import')"><span class="ic">⬆️</span>الاستيراد</button>
     <button class="ubar-item" data-tab="audit" onclick="switchTab('audit')"><span class="ic">🕘</span>السجل</button>
-    <button class="ubar-item" data-tab="users" onclick="switchTab('users')"><span class="ic">👥</span>المستخدمون</button>
-    <button class="ubar-item" data-tab="control" onclick="switchTab('control')"><span class="ic">⚙️</span>التحكم</button>
+    <button class="ubar-item" data-tab="archive" onclick="switchTab('archive')"><span class="ic">🗄️</span>الأرشيف</button>
+    <button class="ubar-item" data-tab="control" onclick="switchTab('control')"><span class="ic">🛡️</span>الأدمن</button>
     <button class="ubar-item" data-tab="analysis" onclick="switchTab('analysis')"><span class="ic">💡</span>تحليل وتوصيات</button>
     <button class="ubar-item" data-tab="finstmt" onclick="switchTab('finstmt')"><span class="ic">📈</span>القوائم المالية</button>
     <button class="ubar-item" data-tab="bankrec" onclick="switchTab('bankrec')"><span class="ic">🏦</span>التسوية البنكية</button>
@@ -516,8 +553,8 @@
       <div class="tab" data-tab="partners">الموردين والمخازن</div>
       <div class="tab" data-tab="import">استيراد من Excel</div>
       <div class="tab" data-tab="audit">سجل التعديلات</div>
-      <div class="tab" data-tab="users">المستخدمين</div>
-      <div class="tab" data-tab="control">لوحة التحكم</div>
+      <div class="tab" data-tab="archive">🗄️ أرشيف النسخ الاحتياطية</div>
+      <div class="tab" data-tab="control">🛡️ لوحة الأدمن</div>
       <div class="tab" data-tab="analysis">💡 تحليل وتوصيات</div>
       <div class="tab" data-tab="finstmt">📈 تحليل القوائم المالية</div>
       <div class="tab" data-tab="bankrec">🏦 التسوية البنكية</div>
@@ -583,13 +620,17 @@
         <h2>استيراد من ملف إكسل (شيت 2026)</h2>
         <div class="row">
           <input id="excelFile" type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelUpload(event)" />
-          <span class="muted">الأعمدة بنفس ترتيب الملف الحالي (A:T). يتم تحديث الصف إن وُجد مسبقاً (upsert).</span>
+          <span class="muted">الأعمدة الأساسية بنفس ترتيب الملف الحالي (A:T)، ويتم تحديث الصف إن وُجد مسبقاً. يمكن إضافة عمود «المورّد» في أي موضع؛ وإن لم يوجد فلن تُمسح أسماء المورّدين المحفوظة.</span>
         </div>
+      </div>
+      <div class="card no-print hide" id="lcClassifyCard">
+        <h2>🏷️ تصنيف مورّدي الاعتمادات</h2>
+        <div id="lcClassifyBody"></div>
       </div>
       <div class="card">
         <h2>تقرير الاعتمادات وتكلفتها <button class="sm ghost helpq" onclick="openHelp('lctrack')" title="تعليمات هذا التبويب">؟</button></h2>
         <div class="row">
-          <input id="lcSearch" placeholder="بحث: اعتماد / شهادة إفراج / ملاحظات" oninput="debouncedLcReload()" style="min-width:260px" />
+          <input id="lcSearch" placeholder="بحث: اعتماد / شهادة إفراج / مورّد / ملاحظات" oninput="debouncedLcReload()" style="min-width:260px" />
           <label class="muted">من <input type="date" id="lcFrom" onchange="loadLCs(0).then(renderLC)" /></label>
           <label class="muted">إلى <input type="date" id="lcTo" onchange="loadLCs(0).then(renderLC)" /></label>
           <select id="lcCur" onchange="loadLCs(0).then(renderLC)"><option value="">كل العملات</option></select>
@@ -863,13 +904,82 @@
     </div>
 
 
-    <!-- ========== لوحة التحكم (المدير) ========== -->
+    <!-- ========== v5.13: لوحة الأدمن (المشرف فقط) — المستخدمون + الصلاحيات + الإعلانات + الإشعارات + الإعدادات ========== -->
     <div id="p-control" class="panel">
       <div class="card">
-        <h2>⚙️ لوحة التحكم — صلاحيات الصفحات والأدوار</h2>
-        <div class="muted">مصفوفة «شاشات كل دور»: تحكم في كل صفحة في التطبيق — من يراها، ومن يكتب فيها، ومن يحذف، ومن يصدّر. تُحفظ في جدول page_permissions (المشرف فقط) وتُطبَّق فوراً. الأدوار العشرة: المشرف (كل شيء)، المحاسب (كتابة بلا حذف وبلا مستخدمين/تحكم)، مدير الحسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب العملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط)، المشاهد (عرض فقط).</div>
+        <h2>🛡️ لوحة الأدمن <button class="sm ghost helpq" onclick="openHelp('control')" title="تعليمات هذا التبويب">؟</button></h2>
+        <div class="muted">تحكم كامل من مكان واحد: المستخدمون وصلاحياتهم، إظهار/إخفاء الشاشات لكل دور، صور الإعلانات، إرسال إشعارات داخلية، وإعدادات الشركة. للمشرف فقط.</div>
+        <div class="admin-nav" id="adminNav">
+          <button class="admin-chip" data-admin-sec="users" onclick="switchAdminSection('users')">👥 المستخدمون</button>
+          <button class="admin-chip" data-admin-sec="perms" onclick="switchAdminSection('perms')">🔐 صلاحيات الشاشات</button>
+          <button class="admin-chip" data-admin-sec="slides" onclick="switchAdminSection('slides')">🖼️ صور الإعلانات</button>
+          <button class="admin-chip" data-admin-sec="notify" onclick="switchAdminSection('notify')">🔔 إرسال إشعار</button>
+          <button class="admin-chip" data-admin-sec="settings" onclick="switchAdminSection('settings')">⚙️ الإعدادات</button>
+        </div>
+      </div>
+      <div class="admin-sec" id="adminSec-users">
+      <div class="card">
+        <h2>👥 المستخدمون <button class="sm ghost helpq" onclick="openHelp('control')" title="تعليمات هذا التبويب">؟</button></h2>
+        <div class="row">
+          <input id="usEmail" type="email" placeholder="البريد الإلكتروني" style="min-width:240px" />
+          <span class="pw-wrap"><input id="usPass" type="password" placeholder="كلمة المرور الأولية (6 أحرف على الأقل)" autocomplete="new-password" style="min-width:220px" /><button type="button" class="eye-btn" onclick="togglePw('usPass',this)" title="إظهار / إخفاء">👁️</button></span>
+          <select id="usRole"><option value="accountant">محاسب</option><option value="viewer">مشاهد</option><option value="logistics">مسؤولة اللوجستيكس</option><option value="cfo">المدير المالي</option><option value="finance_manager">مدير القطاع المالي</option><option value="accounts_manager">مدير حسابات</option><option value="cust_accountant">محاسب عملاء</option><option value="ext_sup_eng">محاسب موردين خارجيين (هندسي)</option><option value="ext_sup_ind">محاسب موردين خارجيين (صناعي)</option><option value="manager">مشرف</option></select>
+          <button class="ok" onclick="addUser()">إضافة مستخدم</button>
+        </div>
+        <div class="muted">يُنشأ المستخدم من هنا (المدير فقط) — كلمة المرور الأولية يغيّرها المستخدم بعد أول دخول. التعطيل يمنع الدخول فوراً.</div>
+        <div class="tblwrap" style="margin-top:12px">
+          <table>
+            <thead><tr><th>المستخدم</th><th>الدور</th><th>تاريخ الإضافة</th><th>الحالة</th><th></th></tr></thead>
+            <tbody id="usBody"><tr><td colspan="5" class="muted">—</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>👥 تفعيل الأعضاء المعلّقين</h2>
+        <div class="muted">الأعضاء الجدد المسجلين ذاتياً يظهرون هنا بانتظار الموافقة — فعّلهم من قسم «المستخدمون» في نفس لوحة الأدمن (زر «تفعيل») ويمكنك تغيير دورهم من نفس القسم.</div>
+        <div class="tblwrap" style="margin-top:12px"><table><thead><tr><th>العضو</th><th>الدور المطلوب</th><th>تاريخ التسجيل</th><th>الحالة</th></tr></thead><tbody id="pendingBody"><tr><td colspan="4" class="muted">—</td></tr></tbody></table></div>
+      </div>
+      </div>
+      <div class="admin-sec hide" id="adminSec-perms">
+      <div class="card">
+        <h2>🔐 صلاحيات الشاشات — من يرى ماذا</h2>
+        <div class="muted">مصفوفة «شاشات كل دور»: تحكم في كل صفحة في التطبيق — من يراها، ومن يكتب فيها، ومن يحذف، ومن يصدّر. تُحفظ في جدول page_permissions (المشرف فقط) وتُطبَّق فوراً. الأدوار العشرة: المشرف (كل شيء)، المحاسب (كتابة بلا حذف وبلا لوحة أدمن)، مدير الحسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب العملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط)، المشاهد (عرض فقط).</div>
         <div class="tblwrap" style="margin-top:12px"><table class="perm-tbl"><thead><tr><th>الشاشة</th><th>مشرف</th><th>محاسب</th><th>مدير حسابات</th><th>محاسب عملاء</th><th>المدير المالي</th><th>مدير القطاع المالي</th><th>مسؤولة اللوجستيكس</th><th>محاسب موردين (هندسي)</th><th>محاسب موردين (صناعي)</th><th>مشاهد</th></tr></thead><tbody id="permBody"><tr><td colspan="11" class="muted">جاري التحميل...</td></tr></tbody></table></div>
       </div>
+      </div>
+      <div class="admin-sec hide" id="adminSec-slides">
+      <div class="card" id="slidesCard">
+        <h2>🖼️ صور الإعلانات (شرائح لوحة المراقبة)</h2>
+        <div class="muted">الصور المرفوعة هنا تظهر في شريحة «من عالم الاعتمادات والجمارك» في لوحة المراقبة بدل الصور الافتراضية، بترتيب رفعها. إن لم توجد صور مرفوعة تظهر الصور الافتراضية الأربع. الحد الأقصى للصورة الواحدة 5 ميجا.</div>
+        <div class="row" style="margin-top:10px">
+          <label class="sm sec" style="cursor:pointer;padding:6px 12px;border-radius:6px">⬆️ رفع صور إعلانات<input type="file" id="slideFile" accept="image/*" multiple class="hide" onchange="uploadSlides(event)" /></label>
+          <span class="muted" id="slidesMsg"></span>
+        </div>
+        <div id="slidesGrid" class="slide-grid"></div>
+      </div>
+      </div>
+      <div class="admin-sec hide" id="adminSec-notify">
+      <div class="card" id="notifyCard">
+        <h2>🔔 إرسال إشعار داخلي</h2>
+        <div class="muted">يصل الإشعار إلى جرس الإشعارات داخل التطبيق عند المستخدمين المستهدفين (إشعار داخلي، وليس إشعار دفع على الهاتف).</div>
+        <div class="row" style="margin-top:10px"><input id="ntTitle" placeholder="عنوان الإشعار" maxlength="120" style="flex:1;min-width:240px" /></div>
+        <div class="row"><textarea id="ntBody" placeholder="نص الإشعار (اختياري)" rows="3" style="flex:1;min-width:240px"></textarea></div>
+        <div class="row">
+          <label>إلى: <select id="ntTarget" onchange="ntTargetChange()">
+            <option value="all">📣 كل المستخدمين</option>
+            <option value="role">دور معين</option>
+            <option value="user">مستخدم معين</option>
+          </select></label>
+          <label id="ntRoleWrap" class="hide">الدور: <select id="ntRole"></select></label>
+          <label id="ntUserWrap" class="hide">المستخدم: <select id="ntUser"></select></label>
+          <button class="ok" onclick="sendAdminNotif()">إرسال الإشعار</button>
+          <span class="muted" id="ntMsg"></span>
+        </div>
+        <h3 style="margin:16px 0 6px;font-size:14px">📤 آخر الإشعارات المرسلة</h3>
+        <div id="ntSentList"><div class="muted">—</div></div>
+      </div>
+      </div>
+      <div class="admin-sec hide" id="adminSec-settings">
       <div class="card" id="settingsCard">
         <h2>⚙️ الإعدادات — بيانات الشركة والشعار <button class="sm ghost helpq" onclick="openHelp('control')" title="تعليمات هذا التبويب">؟</button></h2>
         <div class="muted">للمشرف فقط. اسم الشركة وبياناتها تظهر في الهيدر وشاشة الدخول والتقارير المطبوعة.</div>
@@ -915,30 +1025,6 @@
         </div>
         <div id="newsAdminList" style="margin-top:8px"></div>
       </div>
-      <div class="card">
-        <h2>👥 تفعيل الأعضاء المعلّقين</h2>
-        <div class="muted">الأعضاء الجدد المسجلين ذاتياً يظهرون هنا بانتظار الموافقة — فعّلهم من شاشة المستخدمين (زر «تفعيل») ويمكنك تغيير دورهم من نفس الشاشة.</div>
-        <div class="tblwrap" style="margin-top:12px"><table><thead><tr><th>العضو</th><th>الدور المطلوب</th><th>تاريخ التسجيل</th><th>الحالة</th></tr></thead><tbody id="pendingBody"><tr><td colspan="4" class="muted">—</td></tr></tbody></table></div>
-      </div>
-    </div>
-
-    <!-- ========== المستخدمين ========== -->
-    <div id="p-users" class="panel">
-      <div class="card">
-        <h2>👥 المستخدمون <button class="sm ghost helpq" onclick="openHelp('users')" title="تعليمات هذا التبويب">؟</button></h2>
-        <div class="row">
-          <input id="usEmail" type="email" placeholder="البريد الإلكتروني" style="min-width:240px" />
-          <span class="pw-wrap"><input id="usPass" type="password" placeholder="كلمة المرور الأولية (6 أحرف على الأقل)" autocomplete="new-password" style="min-width:220px" /><button type="button" class="eye-btn" onclick="togglePw('usPass',this)" title="إظهار / إخفاء">👁️</button></span>
-          <select id="usRole"><option value="accountant">محاسب</option><option value="viewer">مشاهد</option><option value="logistics">مسؤولة اللوجستيكس</option><option value="cfo">المدير المالي</option><option value="finance_manager">مدير القطاع المالي</option><option value="accounts_manager">مدير حسابات</option><option value="cust_accountant">محاسب عملاء</option><option value="ext_sup_eng">محاسب موردين خارجيين (هندسي)</option><option value="ext_sup_ind">محاسب موردين خارجيين (صناعي)</option><option value="manager">مشرف</option></select>
-          <button class="ok" onclick="addUser()">إضافة مستخدم</button>
-        </div>
-        <div class="muted">يُنشأ المستخدم من هنا (المدير فقط) — كلمة المرور الأولية يغيّرها المستخدم بعد أول دخول. التعطيل يمنع الدخول فوراً.</div>
-        <div class="tblwrap" style="margin-top:12px">
-          <table>
-            <thead><tr><th>المستخدم</th><th>الدور</th><th>تاريخ الإضافة</th><th>الحالة</th><th></th></tr></thead>
-            <tbody id="usBody"><tr><td colspan="5" class="muted">—</td></tr></tbody>
-          </table>
-        </div>
       </div>
     </div>
 
@@ -1063,6 +1149,21 @@
       </div>
     </div>
 
+    <!-- ========== v5.14: أرشيف النسخ الاحتياطية ========== -->
+    <div id="p-archive" class="panel">
+      <div class="card">
+        <h2>🗄️ أرشيف النسخ الاحتياطية <button class="sm ghost helpq" onclick="openHelp('archive')" title="تعليمات هذا التبويب">؟</button></h2>
+        <div class="muted">قبل تطبيق أي شيت جديد يُحفظ باكب النسخة السابقة هنا تلقائياً كملف Excel منظم جاهز على الطباعة، مقسماً حسب القسم. كل دور يرى باكب أقسامه، والمشرف يرى الكل، ومن رفع شيتاً يرى باكبه دائماً. الحذف للمشرف فقط.</div>
+        <div class="row no-print" style="margin-top:10px">
+          <input id="bkSearch" placeholder="بحث بالتاريخ أو الاسم أو القسم" oninput="renderArchiveList()" style="min-width:240px" />
+          <button class="sec sm" onclick="loadArchive()">🔄 تحديث</button>
+          <button class="ghost sm" onclick="printReport('archive')">🖨️ طباعة / PDF</button>
+        </div>
+        <div class="bk-chips no-print" id="bkChips"></div>
+        <div id="bkArchiveBody"><div class="muted">جاري التحميل...</div></div>
+      </div>
+    </div>
+
     <!-- ========== سجل التعديلات ========== -->
     <div id="p-audit" class="panel">
       <div class="card">
@@ -1107,20 +1208,20 @@
     <div id="helpBody">
       <div class="help-sec" id="help-login"><h3>🔐 تسجيل الدخول والتسجيل والوضع التجريبي</h3><ol><li>اكتب بريدك وكلمة المرور ثم «دخول». إن نسيت كلمة المرور اضغط «نسيت كلمة المرور؟» بعد كتابة بريدك.</li><li>عضو جديد؟ اضغط «تسجيل عضو جديد»، املأ الاسم والبريد وكلمة المرور واختر الدور — حسابك يبقى بانتظار موافقة المدير قبل رؤية البيانات.</li><li>للتجربة بلا حساب: اضغط «🧪 جرّب الوضع التجريبي» — بيانات للعرض فقط ولا يُحفظ أي تعديل.</li></ol></div>
       <div class="help-sec" id="help-dash"><h3>📊 لوحة المراقبة</h3><ol><li>تعرض إجمالي قيمة الاعتمادات والتكلفة وقيمة المخزون والأصناف تحت حد الطلب.</li><li>اضغط على أي كارت رقم لينقلك إلى التبويب ذي الصلة (متابعة الاعتمادات أو الأرصدة).</li><li>التقويم: اضغط على يوم لعرض اعتماداته وحركاته. «؟ كيف يعمل هذا التقرير» يشرح كل رقم.</li></ol></div>
-      <div class="help-sec" id="help-lctrack"><h3>📑 متابعة الاعتمادات</h3><ol><li>أعلى الشاشة: حالة الاعتمادات وخط المراحل (مسجلة ← لها شحن ← استُلمت أصنافها).</li><li>ابحث برقم الاعتماد أو شهادة الإفراج — تظهر اقتراحات أثناء الكتابة. فلتر بالتاريخ والعملة، وبدّل بين «عرض تفصيلي» و«عرض مجمّع حسب الاعتماد».</li><li>زر «تفاصيل» يعرض فواتير الاعتماد وتكلفته. زر «تعديل» يفتح نافذة التعديل (مسؤولة اللوجستيكس تعدل حقول الشحن فقط)، و«حذف» للمدير فقط مع تأكيد — والتعديل والحذف يُسجَّلان في سجل التعديلات.</li><li>استيراد الاعتمادات من Excel: ارفع ملف شيت 2026 من أعلى نفس الشاشة. سعر الدولار الجمركي يُحفظ من قسم العملات أو يُستورد من Excel.</li><li>قسم الشحنات يقارن شركات الشحن والتأمين ووسائل الشحن، والمقدّر يحتاج 3 شحنات سابقة على الأقل. التنبيهات: شحن أعلى من الحد المحدد، اعتماد بلا تأمين، شركة أغلى من المتوسط، تركّز مورد، ولا شحنات من 30 يوماً — والعتبات المئوية قابلة للتعديل من لوحة التحكم (المشرف فقط).</li></ol></div>
+      <div class="help-sec" id="help-lctrack"><h3>📑 متابعة الاعتمادات</h3><ol><li>أعلى الشاشة: حالة الاعتمادات وخط المراحل (مسجلة ← لها شحن ← استُلمت أصنافها).</li><li>ابحث برقم الاعتماد أو شهادة الإفراج — تظهر اقتراحات أثناء الكتابة. فلتر بالتاريخ والعملة، وبدّل بين «عرض تفصيلي» و«عرض مجمّع حسب الاعتماد».</li><li>زر «تفاصيل» يعرض فواتير الاعتماد وتكلفته. زر «تعديل» يفتح نافذة التعديل (مسؤولة اللوجستيكس تعدل حقول الشحن فقط)، و«حذف» للمدير فقط مع تأكيد — والتعديل والحذف يُسجَّلان في سجل التعديلات.</li><li>استيراد الاعتمادات من Excel: ارفع ملف شيت 2026 من أعلى نفس الشاشة. سعر الدولار الجمركي يُحفظ من قسم العملات أو يُستورد من Excel.</li><li>قسم الشحنات يقارن شركات الشحن والتأمين ووسائل الشحن، والمقدّر يحتاج 3 شحنات سابقة على الأقل. التنبيهات: شحن أعلى من الحد المحدد، اعتماد بلا تأمين، شركة أغلى من المتوسط، تركّز مورد، ولا شحنات من 30 يوماً — والعتبات المئوية قابلة للتعديل من لوحة الأدمن (المشرف فقط).</li></ol></div>
       <div class="help-sec" id="help-stock"><h3>📦 أرصدة المخازن</h3><ol><li>اختر مخزناً من الفلتر لعرض أرصدته فقط، أو اتركه «كل المخازن».</li><li>فعّل «الأصناف تحت حد الطلب فقط» لعرض النواقص.</li><li>الرصيد الافتتاحي يُسجَّل كنوع «افتتاحي» منفصل عن الوارد — لا يضخّم الوارد.</li><li>زر «كارت الصنف» يعرض حركات الصنف، والضغط على الصف يعرض تفاصيله.</li></ol></div>
       <div class="help-sec" id="help-moves"><h3>🔁 حركة الأصناف</h3><ol><li>لتسجيل حركة: اختر الصنف والنوع (وارد/منصرف/تسوية/افتتاحي) والكمية وتكلفة الوحدة والمخزن ثم «حفظ الحركة».</li><li>في التسوية أدخل كمية موجبة للزيادة أو سالبة للعجز.</li><li>فلتر السجل بالصنف أو النوع أو رقم الاعتماد أو التاريخ. عند اختيار صنف معين يظهر شريط ملخص برصيده وقيمته ومتوسط تكلفته.</li></ol></div>
       <div class="help-sec" id="help-items"><h3>🏷️ دليل الأصناف</h3><ol><li>أضف صنفاً بالكود والاسم والوحدة والتصنيف وحد الطلب، أو عدّل صنفاً موجوداً بزر «تعديل».</li><li>رتّب القائمة من القائمة المنسدلة: الاسم (أ-ي/ي-أ) أو الأحدث/الأقدم أولاً.</li><li>لا يمكن حذف صنف له حركات.</li></ol></div>
       <div class="help-sec" id="help-partners"><h3>🤝 الموردين والمخازن</h3><ol><li>أضف مخزناً أو مورداً بالكود والاسم (والموقع/الدولة/الهاتف)، والحذف للمدير فقط.</li><li>ابحث في القائمتين من خانة البحث أعلى الشاشة. الضغط على صف يعرض تفاصيل المخزن أو المورد.</li></ol></div>
       <div class="help-sec" id="help-import"><h3>⬆️ استيراد Excel</h3><ol><li>حمّل القالب المناسب ثم املأه وارفعه — الصف الذي كوده موجود يُحدَّث والجديد يُضاف.</li><li>كشف الأرصدة: اكتب اسم المخزن وفترة الكشف، وعلّم «تضمين الرصيد الافتتاحي» عند أول رفع فقط.</li><li>الحركات التفصيلية لها قالب وملف خاص.</li></ol></div>
       <div class="help-sec" id="help-audit"><h3>🕘 سجل التعديلات</h3><ol><li>يعرض آخر 200 حركة: من عدّل، ومتى، وماذا تغيّر — من كل الجداول.</li><li>اضغط «تحديث» لإعادة تحميل السجل.</li></ol></div>
-      <div class="help-sec" id="help-users"><h3>👥 المستخدمون</h3><ol><li>للمدير فقط: أضف مستخدماً بالبريد وكلمة مرور أولية ودور — يُنشأ الحساب مباشرة من هنا.</li><li>غيّر دور أي مستخدم من القائمة المنسدلة، وفعّل/عطّل حسابه بزر «تفعيل/تعطيل».</li><li>المدير يقدر يغيّر صورة أي مستخدم بزر «📷 صورة» بجانب اسمه.</li></ol></div>
-      <div class="help-sec" id="help-control"><h3>⚙️ لوحة التحكم والصلاحيات والأدوار العشرة</h3><ol><li>الأدوار: مشرف (كل شيء)، محاسب (كتابة بلا حذف وبلا مستخدمين/تحكم)، مدير حسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب عملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي (عرض وتصدير)، مدير القطاع المالي (عرض وتصدير بلا سجل تعديلات)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط — هندسي/صناعي)، مشاهد (عرض فقط).</li><li>دورا مورّدي الخارجيين يريان موردي قطاعهما واعتماداته فقط: صنّف كل مورد (هندسي/صناعي) من جدول الموردين — المورد غير المصنّف يظهر للجميع حتى تُصنَّف البيانات التاريخية.</li><li>من جدول الصلاحيات علّم/ألغِ العرض والكتابة والحذف والتصدير لكل دور في كل شاشة.</li><li>قسم «الإعدادات»: غيّر اسم الشركة وبياناتها (التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) والشعار — للمدير فقط.</li><li>قسم «عتبات التنبيهات المئوية»: غيّر نسب التنبيهات (الشحن المرتفع، الشركة الأغلى، تركّز المورد، الرسوم المرتفعة، نسبة التحميل الحمراء) — للمشرف فقط، تُحفظ على المتصفح وتُطبَّق فوراً في كل مكان.</li><li>قسم «أخبار الشحن»: أضف أخباراً تظهر في الشريط المتحرك، وفعّلها أو أوقفها أو احذفها.</li><li>الأعضاء المعلّقون يظهرون هنا بانتظار الموافقة — فعّلهم من شاشة المستخدمين.</li></ol></div>
+      <div class="help-sec" id="help-control"><h3>🛡️ لوحة الأدمن (المشرف فقط)</h3><ol><li>لوحة واحدة بخمسة أقسام: 👥 المستخدمون، 🔐 صلاحيات الشاشات، 🖼️ صور الإعلانات، 🔔 إرسال إشعار، ⚙️ الإعدادات — تنقّل بينها من الأزرار أعلى اللوحة.</li><li><b>المستخدمون:</b> أضف مستخدماً بالبريد وكلمة مرور أولية ودور — يُنشأ الحساب مباشرة. غيّر دور أي مستخدم من القائمة المنسدلة، وفعّل/عطّل حسابه بزر «تفعيل/تعطيل» (التعطيل يمنع الدخول فوراً)، وغيّر صورته بزر «📷 صورة». الأعضاء المسجلون ذاتياً يظهرون بانتظار الموافقة حتى تفعّلهم من هنا.</li><li><b>صلاحيات الشاشات:</b> مصفوفة «شاشات كل دور» — علّم/ألغِ العرض والكتابة والحذف والتصدير لكل دور في كل شاشة، وتُطبَّق فوراً. الأدوار العشرة: مشرف (كل شيء)، محاسب (كتابة بلا حذف وبلا لوحة أدمن)، مدير حسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب عملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط — هندسي/صناعي؛ المورد غير المصنّف يظهر للجميع حتى تُصنَّف البيانات)، مشاهد (عرض فقط).</li><li><b>صور الإعلانات:</b> ارفع صوراً تظهر في شريحة لوحة المراقبة بدل الصور الافتراضية (بترتيب الرفع، حتى 5 ميجا للصورة)، واحذف أي صورة بزر «حذف». إن لم توجد صور مرفوعة تظهر الافتراضية.</li><li><b>إرسال إشعار:</b> أرسل إشعاراً داخلياً لكل المستخدمين أو لدور معين أو لمستخدم معين — يصل إلى جرس الإشعارات داخل التطبيق، وتظهر قائمة بآخر ما أرسلته وعدد من قرأه.</li><li><b>الإعدادات:</b> اسم الشركة وبياناتها (التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) والشعار؛ عتبات التنبيهات المئوية (الشحن المرتفع، الشركة الأغلى، تركّز المورد، الرسوم المرتفعة، نسبة التحميل الحمراء) تُحفظ على المتصفح وتُطبَّق فوراً؛ وأخبار الشحن التي تظهر في الشريط المتحرك.</li></ol></div>
       <div class="help-sec" id="help-analysis"><h3>💡 تحليل وتوصيات</h3><ol><li>قواعد من بياناتك: أصناف راكدة وتحت حد الطلب ومخزون زائد.</li><li>كل توصية فيها الأولوية والرقم الذي يثبتها والتوفير التقديري وزر يفتح الشاشة ذات الصلة.</li><li>فلتر بالنوع والأولوية، واضغط «تحديث التحليل» بعد أي تعديل في البيانات.</li></ol></div>
       <div class="help-sec" id="help-finstmt"><h3>📈 تحليل القوائم المالية</h3><ol><li>ارفع قائمة الدخل أو الميزانية Excel أو PDF — يُكتشف نوعها تلقائياً وتُطابق بنودها مع بنود معيارية.</li><li>راجع الصفوف غير المطابقة وصحّح ربطها يدوياً من القائمة المنسدلة لكل صف.</li><li>النسب والرأي والتوصيات تُحسب فقط من البنود المتوفرة، وإلا تظهر «لا توجد بيانات كافية».</li><li>من «فحص حساب معين» اختر أي بند لعرض تحليله المركّز. البيانات تُحفظ في الجلسة فقط.</li></ol></div>
       <div class="help-sec" id="help-bankrec"><h3>🏦 التسوية البنكية</h3><ol><li>ارفع كشف البنك وحركات دفتر الأستاذ (Excel أو CSV)، أو الصق سطوراً بصيغة: التاريخ | المرجع | البيان | المبلغ | وارد/صادر — أو أدخل سطراً يدوياً. كما يقبل كشف البنك ملف PDF: ملخص أرصدة (CAE Banki Business) يملأ رصيد الكشف بعد المعاينة، أو كشف حركات تفصيلي يُضاف للحركات بعد المعاينة — المعالجة داخل المتصفح فقط ولا يغادر الملف جهازك. إن كان الملف يستخدم عمودي «مدين/دائن» يُقرأان تلقائياً (في كشف البنك: مدين = صادر، دائن = وارد؛ وفي الدفتر: مدين = وارد، دائن = صادر).</li><li>اضغط «تشغيل المطابقة»: تامة = نفس المبلغ والاتجاه والمرجع والتاريخ ضمن فترة السماح؛ قوية = نفس المبلغ والاتجاه والتاريخ ضمن فترة السماح بلا مرجع مطابق؛ محتملة = نفس المبلغ بتاريخ خارج فترة السماح، أو نفس المرجع بمبلغ مختلف — وتُعتمد أو تُرفض بقرارك.</li><li>الحركات غير المطابقة تُصنَّف تلقائياً: إيداع بالطريق (في الدفتر فقط — وارد)، شيك قائم (في الدفتر فقط — صادر)، عمولة/فائدة غير مسجلة (في البنك فقط)، حركة مكررة، وفرق مبلغ أو تاريخ.</li><li>كشف التسوية: رصيد البنك + إيداعات بالطريق − شيكات قائمة = الرصيد المعدل؛ ويقابله رصيد الدفاتر بعد إضافة الفوائد وخصم العمولات وتصحيح فروق المبالغ — والفرق النهائي يجب أن يكون صفراً. البيانات تُحفظ في الجلسة فقط.</li><li>صدّر كشف التسوية إلى Excel أو اطبعه — الطباعة تشمل التبويب المفتوح فقط.</li></ol></div>
+      <div class="help-sec" id="help-archive"><h3>🗄️ أرشيف النسخ الاحتياطية</h3><ol><li>عند رفع أي شيت جديد (اعتمادات، تسوية بنكية، قوائم مالية، دولار جمركي، مخازن/أصناف/موردين، أرصدة، حركات) يُحفظ باكب النسخة السابقة تلقائياً قبل التطبيق، وتظهر نافذة بالفروق بين النسختين (جديد/معدّل/غير موجود/بدون تغيير) — اختر «تطبيق الاستيراد» أو «إلغاء».</li><li>الباكب ملف Excel منظم جاهز على الطباعة، محفوظ في الأرشيف مقسماً حسب القسم. كل دور يرى باكب أقسامه فقط، والمشرف يرى الكل، ومن رفع الشيت يرى باكبه دائماً.</li><li>من الأرشيف: «تنزيل» لأي نسخة، «طباعة» لطباعتها مباشرة، والحذف للمشرف فقط.</li><li>إن تعذّر حفظ الباكب في الأرشيف (غير مفعّل بعد مثلاً) ينزل ملف الباكب على جهازك تلقائياً بدلاً من ذلك حتى لا يضيع.</li></ol></div>
       <div class="help-sec" id="help-print"><h3>🖨️ الطباعة / PDF</h3><ol><li>زر «🖨️ طباعة / PDF» في لوحة المراقبة ومتابعة الاعتمادات والأرصدة والتحليل والقوائم المالية والتسوية البنكية.</li><li>المطبوع يحمل شعار سيجما واسم الشركة وبياناتها وتاريخ الطباعة والفلاتر النشطة.</li><li>من نافذة الطباعة اختر «حفظ كـ PDF» لحفظ نسخة.</li></ol></div>
-      <div class="help-sec" id="help-notif"><h3>🔔 الإشعارات والمحادثات</h3><ol><li>الجرس أعلى الصفحة يعرض إشعارات التعديلات والأعضاء الجدد ونقص المخزون — تظهر أثناء فتح الصفحة فقط.</li><li>زر 💬 العائم يفتح رسائل الدعم: اختر مستخدماً واكتب رسالة أو أرسل صورة أو ملفاً أو رسالة صوتية.</li><li>عند النزول لتحت يظهر شريط تنقل سريع بأهم التبويبات — اضغط أي زر فيه للانتقال فوراً. ويمكنك سحب زر 💬 لأي مكان في الشاشة (يُحفظ مكانه بعد التحديث)، وتصغيره بزر «−» حتى لا يغطي شيئاً، والضغط على النقطة الصغيرة يعيده. وشريط التنقل نفسه يُسحب من مقبض «⋮⋮» في طرفه لأي مكان في الشاشة (يُحفظ مكانه)، وزر «↺» يعيده لموضعه الافتراضي.</li><li>اضغط على اسمك/صورتك في الهيدر لفتح «الملف الشخصي»: تغيير صورتك وكلمة المرور.</li></ol></div>
+      <div class="help-sec" id="help-notif"><h3>🔔 الإشعارات والمحادثات</h3><ol><li>الجرس أعلى الصفحة يعرض الإشعارات الداخلية بين المستخدمين (من المشرف أو من زميل، ورسائل المحادثات الجديدة) إضافة إلى تنبيهات التعديلات والأعضاء الجدد ونقص المخزون. النقطة الحمراء بعدد غير المقروء، وفتح الجرس يعلّم الإشعارات الداخلية كمقروءة.</li><li>من الجرس نفسه: «✉️ إرسال إشعار لزميل» يرسل إشعاراً داخلياً لأي زميل (والمشرف يقدر يرسل لكل المستخدمين).</li><li>زر 💬 العائم يفتح الرسائل: اختر مستخدماً واكتب رسالة أو أرسل صورة أو ملفاً، أو اضغط «🎤 صوت» لتسجيل رسالة صوتية (حتى 3 دقائق) — اسمعها قبل الإرسال ثم «إرسال الصوت» أو «إلغاء».</li><li>يمكنك سحب زر 💬 لأي مكان في الشاشة (يُحفظ مكانه بعد التحديث) وتصغيره بزر «−» حتى لا يغطي شيئاً، والضغط على النقطة الصغيرة يعيده.</li><li>اضغط على اسمك/صورتك في الهيدر لفتح «الملف الشخصي»: تغيير صورتك وكلمة المرور.</li></ol></div>
     </div>
     <div class="row" style="margin-top:14px"><button class="ghost" onclick="closeV5Modal('helpModal')">إغلاق</button></div>
   </div>
@@ -1141,7 +1242,7 @@
     <h2 style="margin-top:0">🏢 بيانات الشركة</h2>
     <div id="companyBody"></div>
     <div class="row" style="margin-top:14px">
-      <button class="ok" id="companyEditBtn" onclick="closeV5Modal('companyModal');switchTab('control');setTimeout(()=>{const c=document.getElementById('settingsCard');if(c)c.scrollIntoView({behavior:'smooth'})},80)">✏️ تعديل البيانات</button>
+      <button class="ok" id="companyEditBtn" onclick="closeV5Modal('companyModal');switchTab('control');switchAdminSection('settings');setTimeout(()=>{const c=document.getElementById('settingsCard');if(c)c.scrollIntoView({behavior:'smooth'})},80)">✏️ تعديل البيانات</button>
       <button class="ghost" onclick="closeV5Modal('companyModal')">إغلاق</button>
     </div>
   </div>
@@ -1164,6 +1265,21 @@
     <div class="row" id="brPdfFoot" style="margin-top:14px"></div>
   </div>
 </div>
+<!-- v5.14: فروق الشيت الجديد قبل التطبيق -->
+<div class="modal" id="bkDiffModal" onclick="if(event.target===this)bkCancel()">
+  <div class="box">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="bkCancel()">✕</button>
+    <h2 id="bkDiffTitle" style="margin-top:0">🔍 فروق الشيت الجديد</h2>
+    <div id="bkDiffBody"></div>
+    <div class="row" style="margin-top:16px">
+      <button class="ok" onclick="bkConfirm()">✅ تطبيق الاستيراد</button>
+      <button class="ghost" onclick="bkCancel()">إلغاء</button>
+      <button class="sec" onclick="bkDownloadDiff()">⬇️ تنزيل تقرير الفروق</button>
+      <button class="sec" id="bkDiffBackupBtn" onclick="bkDownloadBackup()">⬇️ تنزيل الباكب</button>
+    </div>
+    <div class="muted">الإلغاء أو ✕ أو Escape: لا يُطبَّق شيء من الشيت الجديد.</div>
+  </div>
+</div>
 <div class="modal" id="lcEditModal" onclick="if(event.target===this)closeLcEdit()">
   <div class="box">
     <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeLcEdit()">✕</button>
@@ -1177,6 +1293,8 @@
     <div class="row"><input id="leOther" type="number" step="any" placeholder="مصاريف أخرى (الإجمالي)" style="flex:1" /><input id="leTotal" type="number" step="any" placeholder="إجمالي التكلفة" style="flex:1" /></div>
     <div class="row"><input id="leInputVat" type="number" step="any" placeholder="ضريبة المدخلات" style="flex:1" /><input id="leVat" type="number" step="any" placeholder="ضريبة القيمة المضافة" style="flex:1" /><input id="leWht" type="number" step="any" placeholder="خصم وإضافة (WHT)" style="flex:1" /></div>
     <div class="row"><input id="leShipCo" placeholder="شركة الشحن" style="flex:1" /><input id="leInsCo" placeholder="شركة التأمين" style="flex:1" /><select id="leMethod" style="flex:1"><option value="">وسيلة الشحن — غير محددة</option><option value="بحري">بحري</option><option value="جوي">جوي</option><option value="بري">بري</option></select></div>
+    <div class="row"><input id="leSupplier" list="supplierList" placeholder="المورّد" style="flex:1" autocomplete="off" /><datalist id="supplierList"></datalist></div>
+    <div class="muted" style="margin:-4px 0 8px">اختر من المورّدين المسجلين عشان يرث الاعتماد قطاع المورّد (هندسي/صناعي)</div>
     <div class="row"><input id="leNotes" placeholder="ملاحظات" style="flex:1" /></div>
     <div class="row" style="margin-top:16px"><button class="ok" onclick="saveLCRow()">حفظ التعديل</button><button class="ghost" onclick="closeLcEdit()">إلغاء</button></div>
     <div class="muted">التعديل يُسجَّل تلقائياً في سجل التعديلات.</div>
@@ -1191,11 +1309,13 @@
     <div id="chatMain">
       <div id="chatMsgs"><div class="muted">اختر مستخدماً من القائمة لبدء المحادثة.</div></div>
       <div style="padding:8px;border-top:1px solid var(--line)">
+        <div id="voiceRecBar" class="hide"><span class="rec-dot"></span><b>جارٍ التسجيل</b><span id="voiceTimer">0:00</span><span class="muted">(الحد الأقصى 3 دقائق)</span><button class="sm bad" onclick="stopVoice()">⏹ إيقاف</button></div>
+        <div id="voicePrevBar" class="hide"><audio id="voicePrevAudio" controls></audio><button class="sm ok" onclick="sendVoice()">إرسال الصوت</button><button class="sm ghost" onclick="cancelVoice()">إلغاء</button></div>
         <div class="row" style="margin-bottom:6px"><input id="chatText" placeholder="اكتب رسالة..." style="flex:1" onkeydown="if(event.key==='Enter')sendChatText()" /></div>
         <div class="row" style="margin-bottom:0">
           <button class="sm ok" onclick="sendChatText()">إرسال</button>
+          <button class="sm sec" id="voiceBtn" onclick="toggleVoice()" title="تسجيل رسالة صوتية">🎤 صوت</button>
           <label class="sm ghost" style="cursor:pointer;padding:4px 9px;border-radius:6px">🖼️ صورة<input type="file" id="chatImg" accept="image/*" class="hide" onchange="sendChatFile(this,'image')" /></label>
-          <button class="sm sec" id="voiceBtn" onclick="toggleVoice()">🎙️ تسجيل صوتي</button>
           <label class="sm ghost" style="cursor:pointer;padding:4px 9px;border-radius:6px">📎 ملف<input type="file" id="chatFile" class="hide" onchange="sendChatFile(this,'file')" /></label>
         </div>
       </div>
@@ -1211,7 +1331,9 @@ const SUPABASE_KEY = 'sb_publishable_W7QMFZOo8MmCKS_fYkJREQ_YszddBm2'; // مفت
 const DEFAULT_ORG_NAME = 'اعتمادات 2026';
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const state = { org: '', lcs: [], items: [], moves: [], stockReady: true, sort: { key: 'invoice_date', dir: -1 }, charts: {}, lcPage: 0, lcTotal: 0, mvPage: 0, movesTotal: 0, serverTotals: null, totalsEstimated: false, users: [], demo: false, pending: false, pagePerms: {}, pagePermsLoaded: false, notifs: [], chatWith: null, chatUsers: [], chatMsgs: [], soundOn: false, slideIdx: 0, fxHist: {}, news: [], orgInfo: null, orgName: '', myAvatar: null, fs: {}, fsPrev: null, fsType: '', fsRows: [], fsRatios: {}, fsOpinion: '', fsRecs: [], fsAccount: null, lcDrill: 2, stockDrill: 2, logDrill: 1, analysisRecs: [], _avatarTarget: null, stockByWh: {} };
+const state = { org: '', lcs: [], items: [], moves: [], stockReady: true, sort: { key: 'invoice_date', dir: -1 }, charts: {}, lcPage: 0, lcTotal: 0, mvPage: 0, movesTotal: 0, serverTotals: null, totalsEstimated: false, users: [], demo: false, pending: false, pagePerms: {}, pagePermsLoaded: false, notifs: [], chatWith: null, chatUsers: [], chatMsgs: [], soundOn: false, slideIdx: 0, fxHist: {}, news: [], orgInfo: null, orgName: '', myAvatar: null, fs: {}, fsPrev: null, fsType: '', fsRows: [], fsRatios: {}, fsOpinion: '', fsRecs: [], fsAccount: null, lcDrill: 2, stockDrill: 2, logDrill: 1, analysisRecs: [], _avatarTarget: null, stockByWh: {},
+  /* v5.13 لوحة الأدمن */
+  myId: null, adminSection: 'users', slides: null, dbNotifsReady: false, memberNames: {}, sentNotifs: [], _demoThresholds: null, _demoChat: {} };
 
 /* v5.4: رسائل الخطأ للمستخدم عربية ومفهومة فقط — التفاصيل التقنية (الإنجليزية) تُسجَّل في الكونسول ولا تظهر للمستخدم */
 function safeErr(e) { const m = (e && e.message) || (typeof e === 'string' ? e : ''); return /[A-Za-z]/.test(m) ? '' : m; }
@@ -1260,6 +1382,73 @@ function lcSector(r) {
   if (r.supplier_id) { const byId = sups.find(x => String(x.id) === String(r.supplier_id)); if (byId) return supplierSector(byId); }
   if (r.supplier) { const byName = sups.find(x => (x.name || '').trim() === String(r.supplier).trim()); if (byName) return supplierSector(byName); }
   return null;
+}
+function supplierByName(name) { const n = String(name || '').trim(); if (!n) return null; return (state.suppliers || []).find(x => String(x.name || '').trim() === n) || null; }
+function lcSupplierNames(r) {
+  if (!r) return [];
+  if (r.rows && r.rows.length) return [...new Set(r.rows.map(x => String(x.supplier || '').trim()).filter(Boolean))];
+  const n = String(r.supplier || '').trim(); return n ? [n] : [];
+}
+function supplierSectorLabel(name) { const sec = supplierSector(supplierByName(name)); return sec ? SECTOR_LBL[sec] : 'غير مصنّف'; }
+function supplierBadgeHtml(r) {
+  const names = lcSupplierNames(r);
+  if (!names.length) return '—';
+  return names.map(n => { const sec = supplierSector(supplierByName(n)); return `<span>${esc(n)}</span><span class="sector-badge ${sec ? 'sector-' + sec : 'sector-none'}">${sec ? SECTOR_LBL[sec] : 'غير مصنّف'}</span>`; }).join('<br>');
+}
+function fillSupplierDatalist() {
+  const dl = $('supplierList'); if (!dl) return;
+  dl.innerHTML = (state.suppliers || []).map(x => { const sec = supplierSector(x); const lbl = sec === 'eng' ? 'القطاع الهندسي' : sec === 'ind' ? 'القطاع الصناعي' : 'غير مصنّف'; return `<option value="${esc(x.name || '')}" label="${lbl}"></option>`; }).join('');
+}
+function canClassifyLcs() { return state.demo || canWrite(); }
+function lcClassifyOptions() {
+  return '<option value="">— اختر المورّد —</option>' + (state.suppliers || []).map(x => { const sec = supplierSector(x); return `<option value="${esc(x.name || '')}">${esc(x.name || '')} — ${sec ? SECTOR_LBL[sec] : 'غير مصنّف'}</option>`; }).join('');
+}
+function renderLcClassify() {
+  const card = $('lcClassifyCard'), body = $('lcClassifyBody'); if (!card || !body) return;
+  if (!canClassifyLcs()) { card.classList.add('hide'); body.innerHTML = ''; return; }
+  card.classList.remove('hide');
+  const rows = state.lcs || [];
+  const empty = rows.filter(r => !String(r.supplier || '').trim());
+  const unknown = rows.filter(r => { const n = String(r.supplier || '').trim(); return n && !supplierByName(n); });
+  const opts = lcClassifyOptions();
+  const rowHtml = (r, note) => `<div class="classify-row" data-lc-id="${esc(r.id)}"><div class="grow"><b>${esc(r.lc_number || '—')}</b> <span class="muted">${esc(r.invoice_date || '')} — ${fmt(r.amount_egp)} ج.م${note ? ' — المورّد الحالي: ' + esc(r.supplier) : ''}</span></div><select class="lc-classify-select" aria-label="اختر المورّد للاعتماد ${esc(r.lc_number || '')}">${opts}</select><button class="sm ok" onclick="saveLcSupplier(this)">حفظ</button></div>`;
+  let h = `<div class="muted">اعتمادات بلا مورّد: <b>${fmt(empty.length, 0)}</b> من ${fmt(rows.length, 0)} اعتماد محمّل. اختر المورّد من القائمة المسجلة حتى يرث الاعتماد قطاعه.</div>`;
+  if (!empty.length && !unknown.length) h += '<div style="margin-top:10px"><b>كل الاعتمادات مصنّفة بمورّد ✅</b></div>';
+  if (empty.length) h += empty.map(r => rowHtml(r, false)).join('');
+  if (unknown.length) h += `<h3 style="margin:16px 0 4px">أسماء مورّدين غير موجودة في قائمة الموردين (${fmt(unknown.length, 0)})</h3><div class="muted">هذه الأسماء لا ترث قطاعاً حتى تُصحَّح إلى اسم مورّد مسجل.</div>` + unknown.map(r => rowHtml(r, true)).join('');
+  if (empty.length || unknown.length) h += '<div class="row" style="margin-top:12px"><button class="ok" onclick="saveAllLcSuppliers()">حفظ الكل</button></div>';
+  body.innerHTML = h;
+}
+async function saveLcSupplier(btn) {
+  const wrap = btn && btn.closest ? btn.closest('.classify-row') : null;
+  const sel = wrap ? wrap.querySelector('.lc-classify-select') : null;
+  const id = wrap ? wrap.dataset.lcId : '';
+  const supplier = sel ? sel.value.trim() : '';
+  if (!id || !supplier) { toast('اختر المورّد أولاً.'); return; }
+  if (state.demo) {
+    const r = (state.lcs || []).find(x => String(x.id) === String(id)); if (r) r.supplier = supplier;
+    toast('تم حفظ المورّد (تجريبي — لا يُحفظ)'); renderAll(); return;
+  }
+  if (!guardWrite()) return;
+  const { error } = await db.from('foreign_purchases_2026').update({ supplier }).eq('id', id).eq('org_id', state.org);
+  if (error) { logErr('saveLcSupplier', error); setMsg('تعذّر حفظ المورّد — حاول مجدداً.'); return; }
+  toast('تم حفظ المورّد ✅'); await loadLCs(); renderAll();
+}
+async function saveAllLcSuppliers() {
+  const picks = [...document.querySelectorAll('#lcClassifyBody .classify-row')].map(wrap => ({ id: wrap.dataset.lcId, supplier: (wrap.querySelector('.lc-classify-select') || {}).value || '' })).filter(x => x.id && x.supplier.trim());
+  if (!picks.length) { toast('اختر مورّداً لاعتماد واحد على الأقل أولاً.'); return; }
+  if (state.demo) {
+    picks.forEach(pick => { const r = (state.lcs || []).find(x => String(x.id) === String(pick.id)); if (r) r.supplier = pick.supplier.trim(); });
+    toast('تم حفظ ' + picks.length + ' اعتماد (تجريبي — لا يُحفظ)'); renderAll(); return;
+  }
+  if (!guardWrite()) return;
+  let ok = 0, bad = 0;
+  for (const pick of picks) {
+    const { error } = await db.from('foreign_purchases_2026').update({ supplier: pick.supplier.trim() }).eq('id', pick.id).eq('org_id', state.org);
+    if (error) { logErr('saveAllLcSuppliers', error); bad++; } else ok++;
+  }
+  toast(bad ? `تم حفظ ${ok} اعتماد، وتعذّر حفظ ${bad} — حاول مجدداً.` : `تم حفظ ${ok} اعتماد ✅`);
+  await loadLCs(); renderAll();
 }
 function lcVisibleForRole(r, role) {
   const sec = roleSector(role || state.role);
@@ -1324,17 +1513,31 @@ function forgotPassword() {
 /* ============ المستخدمون (المدير فقط — الإنشاء عبر Edge Function) ============ */
 async function loadUsers() {
   const tb = $('usBody'); if (!tb) return;
-  if (state.demo) { tb.innerHTML = '<tr><td colspan="5" class="muted">الوضع التجريبي — قائمة المستخدمين غير متاحة.</td></tr>'; return; }
+  if (state.demo) { renderUsersTable(); renderPendingUsers(); return; }
   const { data, error } = await db.from('org_members').select('id,user_id,role,created_at,is_active,display_name,avatar_url').eq('org_id', state.org).order('created_at');
   if (error) { logErr('loadUsers', error); tb.innerHTML = '<tr><td colspan="5" class="muted">تعذّر تحميل المستخدمين — تأكد من الاتصال بالإنترنت وحاول مجدداً.</td></tr>'; return; }
   state.users = data || [];
-  state.users.forEach(u => { if (u.display_name) u._name = u.display_name; });
-  tb.innerHTML = state.users.map(u => `<tr><td><span style="display:inline-flex;align-items:center;gap:6px">${u.avatar_url ? `<img src="${esc(u.avatar_url)}" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover" />` : `<span class="avatar-init" style="width:28px;height:28px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold">${esc((u.display_name || u.user_id || '?').trim().charAt(0))}</span>`}<span>${esc(u.display_name || String(u.user_id || '').slice(0, 8) + '…')}</span></span></td><td>${state.role === 'manager' ? `<select onchange="changeUserRole('${u.id}',this.value)">${ALL_ROLES.map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${ROLE_LBL[r]}</option>`).join('')}</select>` : esc(ROLE_LBL[u.role] || u.role || '')}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>${u.is_active === false ? '⏳ بانتظار الموافقة / معطّل' : 'نشط'}</td><td>${state.role === 'manager' ? `<button class="sm ${u.is_active === false ? 'ok' : 'bad'}" onclick="toggleUser('${u.id}', ${u.is_active === false})">${u.is_active === false ? 'تفعيل' : 'تعطيل'}</button> <button class="sm ghost" onclick="pickAvatarForUser('${u.id}')" title="تغيير صورة المستخدم">📷 صورة</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">لا يوجد مستخدمون.</td></tr>';
+  state.users.forEach(u => { if (u.display_name) u._name = u.display_name; state.memberNames[u.user_id] = u.display_name || state.memberNames[u.user_id]; });
+  renderUsersTable(); renderPendingUsers();
+}
+function renderPendingUsers() {
+  const pb = $('pendingBody'); if (!pb) return;
+  const pend = (state.users || []).filter(u => u.is_active === false);
+  pb.innerHTML = pend.length ? pend.map(u => `<tr><td>${esc(u.display_name || String(u.user_id || '').slice(0, 8))}</td><td>${esc(ROLE_LBL[u.role] || u.role || '')}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>⏳ بانتظار الموافقة</td></tr>`).join('') : '<tr><td colspan="4" class="muted">لا يوجد أعضاء بانتظار الموافقة.</td></tr>';
+}
+function renderUsersTable() {
+  const tb = $('usBody'); if (!tb) return;
+  tb.innerHTML = state.users.map(u => `<tr><td><span style="display:inline-flex;align-items:center;gap:6px">${u.avatar_url ? `<img src="${esc(u.avatar_url)}" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover" />` : `<span class="avatar-init" style="width:28px;height:28px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold">${esc((u.display_name || u.user_id || '?').trim().charAt(0))}</span>`}<span>${esc(u.display_name || String(u.user_id || '').slice(0, 8) + '…')}</span></span></td><td>${state.role === 'manager' ? `<select onchange="changeUserRole('${u.id}',this.value)">${ALL_ROLES.map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${ROLE_LBL[r]}</option>`).join('')}</select>` : esc(ROLE_LBL[u.role] || u.role || '')}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>${u.is_active === false ? '⏳ بانتظار الموافقة / معطّل' : 'نشط'}</td><td>${state.role === 'manager' ? `<button class="sm ${u.is_active === false ? 'ok' : 'bad'}" onclick="toggleUser('${u.id}', ${u.is_active === false})">${u.is_active === false ? 'تفعيل' : 'تعطيل'}</button> <button class="sm ghost" onclick="pickAvatarForUser('${u.user_id}')" title="تغيير صورة المستخدم">📷 صورة</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">لا يوجد مستخدمون.</td></tr>';
 }
 async function addUser() {
   if (state.role !== 'manager') { toast('إضافة المستخدمين للمدير فقط.'); return; }
   const email = $('usEmail').value.trim(), password = $('usPass').value, role = $('usRole').value;
   if (!email || !password || password.length < 6) { setMsg('أدخل بريداً صحيحاً وكلمة مرور أولية 6 أحرف على الأقل.'); return; }
+  if (state.demo) {
+    state.users.push({ id: 'd-mem-' + Date.now(), user_id: 'd-user-' + Date.now(), display_name: email.split('@')[0] + ' (تجريبي)', role, is_active: true, created_at: new Date().toISOString().slice(0, 10), avatar_url: null });
+    $('usEmail').value = ''; $('usPass').value = '';
+    toast('تمت إضافة المستخدم (تجريبي — لن يُحفظ)'); renderUsersTable(); return;
+  }
   setMsg('جاري إنشاء المستخدم...');
   const { data, error } = await db.functions.invoke('create-user', { body: { email, password, role, org_id: state.org } });
   if (error) { logErr('create-user', error); setMsg('تعذّر إنشاء المستخدم — تأكد من الاتصال بالإنترنت وحاول مجدداً، وإن تكررت المشكلة تواصل مع المدير.'); return; }
@@ -1344,6 +1547,7 @@ async function addUser() {
 async function toggleUser(id, activate) {
   if (state.role !== 'manager') return;
   if (!confirm(activate ? 'تفعيل هذا المستخدم؟' : 'تعطيل هذا المستخدم؟ لن يستطيع الدخول بعد التعطيل.')) return;
+  if (state.demo) { const u = state.users.find(x => x.id === id); if (u) u.is_active = activate; toast(activate ? 'تم التفعيل (تجريبي)' : 'تم التعطيل (تجريبي)'); renderUsersTable(); renderPendingUsers(); return; }
   const { error } = await db.from('org_members').update({ is_active: activate }).eq('id', id);
   if (error) { logErr('toggleUser', error); setMsg('تعذّر تغيير حالة المستخدم — حاول مجدداً.'); return; }
   await loadUsers();
@@ -1386,6 +1590,7 @@ async function loadAudit() {
 
 /* ============ التبويبات ============ */
 function switchTab(name) {
+  if (name === 'users') { switchTab('control'); switchAdminSection('users'); return; } /* v5.13: المستخدمون داخل لوحة الأدمن */
   if (state.roleReady && !state.demo && !canView(name)) { toast('هذه الشاشة غير متاحة لدورك — راجع المدير.'); return; }
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
   document.querySelectorAll('.ubar-item').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
@@ -1393,12 +1598,12 @@ function switchTab(name) {
   const p = $('p-' + name); if (p) p.classList.add('active');
   if (name === 'dash') renderDash();
   if (name === 'audit') loadAudit();
-  if (name === 'users') loadUsers();
   if (name === 'control') renderControl();
   if (name === 'lctrack') { renderLC(); renderLogistics(); renderLcCosts(); renderLcStatus(); renderLcAlerts(); }
   if (name === 'analysis') renderAnalysis();
   if (name === 'finstmt') renderFsPanel();
   if (name === 'bankrec') renderBrPanel();
+  if (name === 'archive') loadArchive();
   centerUbarItem(name);
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
@@ -1647,6 +1852,7 @@ async function logout() {
   $('app').classList.add('hide'); $('loginCard').classList.remove('hide'); $('logoutBtn').classList.add('hide'); document.body.classList.remove('auth-ok');
   $('userBadge').textContent = 'غير مسجّل';
   state.myAvatar = null; renderUserChip();
+  state.myId = null; state.notifs = []; state.dbNotifsReady = false; renderNotifs();
   state.role = null; state.roleReady = false; renderRoleUI();
   setMsg('تم تسجيل الخروج.');
 }
@@ -1659,6 +1865,7 @@ async function ensureOrg() {
 async function afterLogin() {
   try {
     const { data: { user } } = await db.auth.getUser();
+    state.myId = user ? user.id : null;
     $('userBadge').textContent = user?.email || '';
     state._userEmail = user?.email || '';
     state._userName = (user?.email || '').split('@')[0];
@@ -1668,7 +1875,7 @@ async function afterLogin() {
     await loadRole(); renderRoleUI();
     if (state.pending) {
       $('pendingMsg').classList.remove('hide');
-      setMsg('حسابك بانتظار موافقة المدير — لن تظهر البيانات قبل التفعيل من شاشة المستخدمين.');
+      setMsg('حسابك بانتظار موافقة المدير — لن تظهر البيانات قبل التفعيل من لوحة الأدمن.');
       return;
     }
     $('loginCard').classList.add('hide'); $('app').classList.remove('hide'); $('logoutBtn').classList.remove('hide'); document.body.classList.add('auth-ok');
@@ -1679,7 +1886,7 @@ async function afterLogin() {
     await loadOrgInfo();
     setMsg('تم تحميل البيانات.');
     hideSplash();
-    initNotifs(); initChat(); loadChatUsers();
+    initNotifs(); initChat(); loadChatUsers(); loadSlides();
     saveFxSnapshot();
   } catch (e) { logErr('afterLogin', e); setMsg('تعذّر تجهيز المنشأة — تأكد من الاتصال بالإنترنت وحاول مجدداً.'); }
 }
@@ -1695,7 +1902,7 @@ async function loadLCs(page) {
   if (f) q = q.gte('invoice_date', f);
   if (t) q = q.lte('invoice_date', t);
   if (c) q = q.eq('currency', c);
-  if (s) q = q.or(`lc_number.ilike.%${s}%,release_cert_no.ilike.%${s}%,notes.ilike.%${s}%`);
+  if (s) q = q.or(`lc_number.ilike.%${s}%,release_cert_no.ilike.%${s}%,supplier.ilike.%${s}%,notes.ilike.%${s}%`);
   const { data, error, count } = await q.range(page * PAGE, page * PAGE + PAGE - 1);
   if (error) { logErr('loadLCs', error); setMsg('تعذّر جلب الاعتمادات — تأكد من الاتصال بالإنترنت وحاول مجدداً.'); return; }
   state.lcs = data || []; state.lcTotal = (count === null || count === undefined) ? state.lcs.length : count;
@@ -1937,7 +2144,7 @@ function renderLcAlerts() {
 
 /* ============ الاعتمادات ============ */
 const LC_COLS = [
-  ['lc_number', 'الاعتماد'], ['release_cert_no', 'شهادة الإفراج'], ['invoice_date', 'التاريخ'], ['currency', 'العملة'],
+  ['lc_number', 'الاعتماد'], ['supplier', 'المورّد'], ['release_cert_no', 'شهادة الإفراج'], ['invoice_date', 'التاريخ'], ['currency', 'العملة'],
   ['foreign_amount', 'قيمة أجنبية', 1], ['fx_rate', 'سعر التحويل', 1], ['amount_egp', 'القيمة بالجنيه', 1],
   ['other_costs_total', 'مصاريف أخرى', 1], ['total_cost', 'إجمالي التكلفة', 1], ['overhead', 'نسبة التحميل %', 1]
 ];
@@ -1945,17 +2152,21 @@ function groupByLC(rows) {
   const m = new Map();
   rows.forEach(r => {
     const k = r.lc_number || '—';
-    if (!m.has(k)) m.set(k, { lc_number: k, release_cert_no: new Set(), invoice_date: r.invoice_date, currency: r.currency, foreign_amount: 0, fx_rate: 0, amount_egp: 0, other_costs_total: 0, total_cost: 0, count: 0, rows: [] });
+    if (!m.has(k)) m.set(k, { lc_number: k, supplier: '', release_cert_no: new Set(), invoice_date: r.invoice_date, currency: r.currency, foreign_amount: 0, fx_rate: 0, amount_egp: 0, other_costs_total: 0, total_cost: 0, count: 0, rows: [] });
     const g = m.get(k);
     g.release_cert_no.add(r.release_cert_no);
     if ((r.invoice_date || '') > (g.invoice_date || '')) g.invoice_date = r.invoice_date;
     g.foreign_amount += num(r.foreign_amount); g.amount_egp += num(r.amount_egp);
     g.other_costs_total += num(r.other_costs_total); g.total_cost += num(r.total_cost); g.count++; g.rows.push(r);
   });
-  return [...m.values()].map(g => ({ ...g, release_cert_no: [...g.release_cert_no].filter(Boolean).join(' ، '), fx_rate: g.foreign_amount ? g.amount_egp / g.foreign_amount : 0 }));
+  return [...m.values()].map(g => ({ ...g, supplier: [...new Set(g.rows.map(x => String(x.supplier || '').trim()).filter(Boolean))].join('، '), release_cert_no: [...g.release_cert_no].filter(Boolean).join(' ، '), fx_rate: g.foreign_amount ? g.amount_egp / g.foreign_amount : 0 }));
 }
 function filteredLCs() {
-  return visibleLcs(); // v5.11: الفلترة القطاعية تتم على الصفحة المحمّلة؛ والفلاتر (تاريخ/عملة/بحث) تُطبَّق على السيرفر في loadLCs
+  const rows = visibleLcs(); // v5.11: الفلترة القطاعية تتم على الصفحة المحمّلة؛ والفلاتر (تاريخ/عملة/بحث) تُطبَّق على السيرفر في loadLCs
+  if (!state.demo) return rows;
+  const q = ($('lcSearch') ? $('lcSearch').value : '').trim().toLowerCase();
+  if (!q) return rows;
+  return rows.filter(r => [r.lc_number, r.release_cert_no, r.supplier, r.notes].some(v => String(v || '').toLowerCase().includes(q)));
 }
 function renderLC() {
   fillSelect($('lcCur'), uniq(state.lcs.map(r => r.currency)), 'كل العملات');
@@ -1971,13 +2182,13 @@ function renderLC() {
   state.lcView = rows;
   $('lcHead').innerHTML = '<tr>' + LC_COLS.map(c => `<th onclick="sortLC('${c[0]}')">${c[1]}${state.sort.key === c[0] ? (state.sort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('') + '<th></th></tr>';
   $('lcBody').innerHTML = rows.map((r, i) => `<tr class="clickable" onclick="showDetail(${i})">
-    <td>${esc(r.lc_number)}</td><td>${esc(r.release_cert_no)}</td><td>${esc(r.invoice_date)}</td><td>${esc(r.currency)}</td>
+    <td>${esc(r.lc_number)}</td><td>${supplierBadgeHtml(r)}</td><td>${esc(r.release_cert_no)}</td><td>${esc(r.invoice_date)}</td><td>${esc(r.currency)}</td>
     <td>${fmt(r.foreign_amount)}</td><td>${fmt(r.fx_rate, 4)}</td><td>${fmt(r.amount_egp)}</td>
     <td>${fmt(r.other_costs_total)}</td><td>${fmt(r.total_cost)}</td>
     <td class="${r.overhead > getThresholds().overhead ? 'low' : ''}">${fmt(r.overhead, 1)}%</td>
-    <td><button class="sm ghost" onclick="event.stopPropagation();showDetail(${i})">تفاصيل</button>${!grouped && r.id && canWrite() ? ` <button class="sm ghost" onclick="event.stopPropagation();editLCRow('${r.id}')">تعديل</button>` : ''}${!grouped && r.id && canDelete() ? ` <button class="sm bad" onclick="event.stopPropagation();deleteLCRow('${r.id}')">حذف</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="11" class="muted">لا توجد بيانات.</td></tr>';
+    <td><button class="sm ghost" onclick="event.stopPropagation();showDetail(${i})">تفاصيل</button>${!grouped && r.id && canWrite() ? ` <button class="sm ghost" onclick="event.stopPropagation();editLCRow('${r.id}')">تعديل</button>` : ''}${!grouped && r.id && canDelete() ? ` <button class="sm bad" onclick="event.stopPropagation();deleteLCRow('${r.id}')">حذف</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="12" class="muted">لا توجد بيانات.</td></tr>';
   const s = (k) => rows.reduce((a, r) => a + num(r[k]), 0);
-  $('lcFoot').innerHTML = `<tr><td colspan="6">إجمالي الصفحة (${rows.length} صف)</td><td>${fmt(s('amount_egp'))}</td><td>${fmt(s('other_costs_total'))}</td><td>${fmt(s('total_cost'))}</td><td>${fmt(s('amount_egp') ? ((s('total_cost') - s('amount_egp')) / s('amount_egp')) * 100 : 0, 1)}%</td><td></td></tr>`;
+  $('lcFoot').innerHTML = `<tr><td colspan="7">إجمالي الصفحة (${rows.length} صف)</td><td>${fmt(s('amount_egp'))}</td><td>${fmt(s('other_costs_total'))}</td><td>${fmt(s('total_cost'))}</td><td>${fmt(s('amount_egp') ? ((s('total_cost') - s('amount_egp')) / s('amount_egp')) * 100 : 0, 1)}%</td><td></td></tr>`;
   const pi = $('lcPageInfo');
   if (pi) {
     const secScoped = !!roleSector(state.role); // v5.11: الفلترة القطاعية على الصفحة المحمّلة، فالعدد هو عدد الصفوف الظاهرة
@@ -1991,6 +2202,7 @@ function renderLC() {
     const srvLc = (state.serverTotals && state.serverTotals.lcOk && !roleSector(state.role)) ? state.serverTotals.lc : null;
     ltn.textContent = srvLc ? `الإجمالي الكلي من السيرفر — القيمة بالجنيه: ${fmt(srvLc.tot_egp)} — إجمالي التكلفة: ${fmt(srvLc.tot_cost)}` : (state.totalsEstimated ? 'الإجماليات تقديرية — تعذّر حسابها من السيرفر' : '');
   }
+  renderLcClassify();
 }
 function sortLC(k) { state.sort = { key: k, dir: state.sort.key === k ? -state.sort.dir : 1 }; renderLC(); }
 function showDetail(i) {
@@ -1998,6 +2210,7 @@ function showDetail(i) {
   $('mdTitle').textContent = 'اعتماد رقم ' + r.lc_number;
   const src = r.rows ? r.rows.reduce((a, x) => { Object.keys(costParts(x)).forEach(k => a[k] = (a[k] || 0) + costParts(x)[k]); a.vat = (a.vat || 0) + num(x.vat_amount); a.input = (a.input || 0) + num(x.input_vat); a.wht = (a.wht || 0) + num(x.wht_amount); return a; }, {}) : { ...costParts(r), vat: num(r.vat_amount), input: num(r.input_vat), wht: num(r.wht_amount) };
   const lines = [
+    ['المورّد', lcSupplierNames(r).join('، ') || '—'], ['قطاع المورّد', lcSupplierNames(r).length ? [...new Set(lcSupplierNames(r).map(supplierSectorLabel))].join('، ') : '—'],
     ['شهادة الإفراج', r.release_cert_no], ['التاريخ', r.invoice_date], ['العملة', r.currency],
     ['القيمة الأجنبية', fmt(r.foreign_amount)], ['سعر التحويل', fmt(r.fx_rate, 4)], ['القيمة بالجنيه', fmt(r.amount_egp)],
     ...Object.keys(costParts({})).map(k => [k, fmt(src[k])]),
@@ -2033,6 +2246,7 @@ function editLCRow(id) {
   $('leBank').value = r.admin_bank_fees ?? ''; $('leClear').value = r.clearance_cost ?? ''; $('leMisc').value = r.misc_cost ?? '';
   $('leOther').value = r.other_costs_total ?? ''; $('leTotal').value = r.total_cost ?? '';
   $('leInputVat').value = r.input_vat ?? ''; $('leVat').value = r.vat_amount ?? ''; $('leWht').value = r.wht_amount ?? '';
+  fillSupplierDatalist(); $('leSupplier').value = r.supplier || '';
   $('leNotes').value = r.notes || '';
   $('leShipCo').value = r.shipping_company || ''; $('leInsCo').value = r.insurance_company || ''; $('leMethod').value = r.shipping_method || '';
   if (state.role === 'logistics') {
@@ -2066,6 +2280,7 @@ async function saveLCRow() {
     insurance_cost: num($('leIns').value), admin_bank_fees: num($('leBank').value), clearance_cost: num($('leClear').value),
     misc_cost: num($('leMisc').value), other_costs_total: num($('leOther').value), total_cost: num($('leTotal').value),
     input_vat: num($('leInputVat').value), vat_amount: num($('leVat').value), wht_amount: num($('leWht').value),
+    supplier: $('leSupplier').value.trim() || null,
     notes: $('leNotes').value.trim() || null,
     shipping_company: $('leShipCo').value.trim() || null,
     insurance_company: $('leInsCo').value.trim() || null,
@@ -2088,7 +2303,7 @@ async function deleteLCRow(id) {
 }
 function exportLC() {
   if (!canExport('lctrack')) { toast('التصدير غير مسموح لدورك.'); return; }
-  const rows = (state.lcView || []).map(r => Object.fromEntries(LC_COLS.map(c => [c[1], r[c[0]] ?? ''])));
+  const rows = (state.lcView || []).map(r => { const o = Object.fromEntries(LC_COLS.map(c => [c[1], r[c[0]] ?? ''])); o['قطاع المورّد'] = lcSupplierNames(r).length ? [...new Set(lcSupplierNames(r).map(supplierSectorLabel))].join('، ') : ''; return o; });
   downloadXlsx(rows, 'الاعتمادات', 'letters_of_credit.xlsx');
 }
 
@@ -2103,6 +2318,16 @@ function parseExcelDate(val) {
   const d = new Date(val);
   return isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
 }
+const LC_SUPPLIER_HEADERS = ['المورّد', 'المورد', 'اسم المورّد', 'اسم المورد', 'supplier', 'supplier name', 'vendor', 'beneficiary'];
+function normImportHeader(v) { return String(v ?? '').trim().toLowerCase().replace(/[ً-ٰٟ]/g, '').replace(/ـ/g, '').replace(/\s+/g, ' '); }
+function findSupplierColumn(rows) {
+  const wanted = new Set(LC_SUPPLIER_HEADERS.map(normImportHeader));
+  for (let ri = 0; ri < Math.min(4, (rows || []).length); ri++) {
+    const row = rows[ri] || [];
+    for (let ci = 0; ci < row.length; ci++) if (wanted.has(normImportHeader(row[ci]))) return ci;
+  }
+  return -1;
+}
 async function handleExcelUpload(e) {
   if (!guardWrite()) { if (e && e.target) e.target.value = ''; return; }
   const inputEl = e.target, file = inputEl?.files?.[0];
@@ -2113,8 +2338,15 @@ async function handleExcelUpload(e) {
     setMsg('جاري قراءة الملف...');
     const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', sheetRows: 5000, cellStyles: false, cellHTML: false, cellFormula: false });
     const sheetName = wb.SheetNames.includes('2026') ? '2026' : wb.SheetNames[0];
-    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, range: 'A4:T5000', blankrows: true });
-    let ok = 0; const failed = [], skipped = [], totals = [], toSend = [];
+    const allRows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, range: 'A1:Z5000', blankrows: true });
+    const supplierCol = findSupplierColumn(allRows);
+    const rows = allRows.slice(3); // البيانات تبدأ من الصف 4 كما كان؛ العناوين فوقها تُستخدم فقط لكشف عمود المورّد
+    // v5.14: النسخة الحالية كاملة قبل الاستيراد — للباكب والفروق، ومنها لقطة المورّدين
+    // (إعادة الاستيراد بلا عمود مورّد أو بخلية فارغة لا تمسح المحفوظ — سلوك v5.12 كما هو)
+    const currentLcs = await bkFetchAll('foreign_purchases_2026');
+    const existingSupplier = new Map();
+    currentLcs.forEach(x => { const n = String(x.supplier || '').trim(); if (n) existingSupplier.set(String(x.lc_number || '').trim() + '|' + String(x.release_cert_no || '').trim(), n); });
+    let ok = 0; const failed = [], skipped = [], totals = [], toSend = [], failedRows = new Set();
     for (let idx = 0; idx < rows.length; idx++) {
       const r = rows[idx] || [], rowNo = 4 + idx;
       const cert = String(r[1] ?? '').trim(), date = parseExcelDate(r[2]), lc = String(r[18] ?? '').trim();
@@ -2134,20 +2366,78 @@ async function handleExcelUpload(e) {
         p_freight_cost: num(r[7]), p_insurance_cost: num(r[8]), p_admin_bank_fees: num(r[9]), p_clearance_cost: num(r[10]),
         p_misc_cost: num(r[11]), p_other_costs_total: num(r[12]), p_total_cost: num(r[13]), p_input_vat: num(r[14]),
         p_vat_amount: num(r[15]), p_wht_amount: num(r[16]), p_currency: String(r[17] || 'US Dollars').trim(),
-        p_lc_number: lc, p_notes: r[19] != null ? String(r[19]).trim() : null, _rowNo: rowNo, _lc: lc
+        p_lc_number: lc, p_notes: r[19] != null ? String(r[19]).trim() : null, _rowNo: rowNo, _lc: lc, _cert: cert, _supplier: supplierCol >= 0 ? String(r[supplierCol] ?? '').trim() : ''
       });
     }
+    // v5.14: باكب النسخة السابقة في الأرشيف + فروق قبل التطبيق
+    const bkNewRows = toSend.map(x => ({
+      lc_number: x._lc, release_cert_no: x._cert, seq_no: x.p_seq_no, invoice_date: x.p_invoice_date, currency: x.p_currency,
+      foreign_amount: x.p_foreign_amount, fx_rate: x.p_fx_rate, amount_egp: x.p_amount_egp, import_duty: x.p_import_duty,
+      freight_cost: x.p_freight_cost, insurance_cost: x.p_insurance_cost, admin_bank_fees: x.p_admin_bank_fees,
+      clearance_cost: x.p_clearance_cost, misc_cost: x.p_misc_cost, other_costs_total: x.p_other_costs_total,
+      total_cost: x.p_total_cost, input_vat: x.p_input_vat, vat_amount: x.p_vat_amount, wht_amount: x.p_wht_amount,
+      supplier: x._supplier || existingSupplier.get(x._lc + '|' + x._cert) || '', notes: x.p_notes || ''
+    }));
+    const bkLcNum = (k, label) => ({ k, label, num: 1 });
+    const bkApplied = await bkGate({
+      title: 'الاعتمادات — شيت ' + sheetName, fileName: file.name,
+      note: skipped.length ? '⚠️ ' + skipped.length + ' صف فيها مبالغ ولن تُرفع (ناقصة بيانات: شهادة إفراج/تاريخ/رقم اعتماد) — تفاصيلها تظهر بعد التطبيق.' : '',
+      groups: [{
+        section: 'lctrack', title: 'الاعتمادات', oldRows: currentLcs, newRows: bkNewRows, mode: 'upsert',
+        keyFn: r => String(r.lc_number || '').trim() + '|' + String(r.release_cert_no || '').trim(),
+        labelFn: r => (r.lc_number || '—') + ' / شهادة ' + (r.release_cert_no || '—'),
+        fields: [
+          bkLcNum('seq_no', 'رقم مسلسل'), { k: 'invoice_date', label: 'التاريخ' }, { k: 'currency', label: 'العملة' },
+          bkLcNum('foreign_amount', 'قيمة أجنبية'), bkLcNum('fx_rate', 'سعر التحويل'), bkLcNum('amount_egp', 'القيمة بالجنيه'),
+          bkLcNum('import_duty', 'رسوم الاستيراد'), bkLcNum('freight_cost', 'الشحن'), bkLcNum('insurance_cost', 'التأمين'),
+          bkLcNum('admin_bank_fees', 'مصاريف بنكية وإدارية'), bkLcNum('clearance_cost', 'التخليص'), bkLcNum('misc_cost', 'متنوعة'),
+          bkLcNum('other_costs_total', 'مصاريف أخرى'), bkLcNum('total_cost', 'إجمالي التكلفة'),
+          bkLcNum('input_vat', 'ضريبة المدخلات'), bkLcNum('vat_amount', 'ضريبة القيمة المضافة'), bkLcNum('wht_amount', 'خصم وإضافة'),
+          { k: 'supplier', label: 'المورّد' }, { k: 'notes', label: 'ملاحظات' }
+        ],
+        backupCols: [
+          { k: 'lc_number', label: 'الاعتماد', w: 150 }, { k: 'release_cert_no', label: 'شهادة الإفراج', w: 150 },
+          { k: 'supplier', label: 'المورّد', w: 180 }, { k: 'invoice_date', label: 'التاريخ', w: 110 }, { k: 'currency', label: 'العملة', w: 110 },
+          { k: 'foreign_amount', label: 'قيمة أجنبية', w: 140, num: 1 }, { k: 'fx_rate', label: 'سعر التحويل', w: 110, num: 1 },
+          { k: 'amount_egp', label: 'القيمة بالجنيه', w: 150, num: 1 }, { k: 'import_duty', label: 'رسوم الاستيراد', w: 130, num: 1 },
+          { k: 'freight_cost', label: 'الشحن', w: 120, num: 1 }, { k: 'insurance_cost', label: 'التأمين', w: 120, num: 1 },
+          { k: 'admin_bank_fees', label: 'مصاريف بنكية وإدارية', w: 150, num: 1 }, { k: 'clearance_cost', label: 'التخليص', w: 120, num: 1 },
+          { k: 'misc_cost', label: 'متنوعة', w: 110, num: 1 }, { k: 'other_costs_total', label: 'مصاريف أخرى', w: 130, num: 1 },
+          { k: 'total_cost', label: 'إجمالي التكلفة', w: 150, num: 1 }, { k: 'input_vat', label: 'ضريبة المدخلات', w: 130, num: 1 },
+          { k: 'vat_amount', label: 'ضريبة القيمة المضافة', w: 150, num: 1 }, { k: 'wht_amount', label: 'خصم وإضافة', w: 120, num: 1 },
+          { k: 'shipping_company', label: 'شركة الشحن', w: 170 }, { k: 'insurance_company', label: 'شركة التأمين', w: 170 },
+          { k: 'shipping_method', label: 'وسيلة الشحن', w: 110 }, { k: 'notes', label: 'ملاحظات', w: 200 }
+        ],
+        backupTotals: { label: 'الإجمالي', values: {
+          amount_egp: currentLcs.reduce((a, r) => a + num(r.amount_egp), 0),
+          other_costs_total: currentLcs.reduce((a, r) => a + num(r.other_costs_total), 0),
+          total_cost: currentLcs.reduce((a, r) => a + num(r.total_cost), 0)
+        } }
+      }],
+      apply: async () => {
     // رفع دفعات (200 صف في الطلب) عبر RPC واحد لكل دفعة — لا طلب لكل صف
     for (let i = 0; i < toSend.length; i += 200) {
       const batch = toSend.slice(i, i + 200);
       setMsg(`جاري الرفع... ${Math.min(i + 200, toSend.length)} من ${toSend.length} صف`);
       const { data, error } = await db.rpc('upsert_foreign_purchases', { p_org_id: orgId, p_rows: batch });
-      if (error) { logErr('upload-batch', error); failed.push(`تعذّر رفع الدفعة ${Math.floor(i / 200) + 1}`); continue; }
+      if (error) { logErr('upload-batch', error); failed.push(`تعذّر رفع الدفعة ${Math.floor(i / 200) + 1}`); batch.forEach(x => failedRows.add(x._rowNo)); continue; }
       const res = data || {};
       ok += num(res.ok) || 0;
-      (res.failed || []).forEach(f => { logErr('upload-row', f.error); failed.push(`اعتماد ${f.lc || ''} (صف ${f.row || ''})`); });
+      (res.failed || []).forEach(f => { logErr('upload-row', f.error); failed.push(`اعتماد ${f.lc || ''} (صف ${f.row || ''})`); if (f.row) failedRows.add(Number(f.row)); });
+    }
+    // تطبيق المورّد بعد الاستيراد (دالة الرفع لا تعرف عمود المورّد): قيمة الشيت إن وُجدت، وإلا المحفوظة سابقاً
+    let supplierSaved = 0, supplierBad = 0;
+    for (const x of toSend) {
+      if (failedRows.has(x._rowNo)) continue;
+      const desired = x._supplier || existingSupplier.get(x._lc + '|' + x._cert) || '';
+      if (!desired) continue;
+      const { error: supErr } = await db.from('foreign_purchases_2026').update({ supplier: desired }).eq('org_id', orgId).eq('lc_number', x._lc).eq('release_cert_no', x._cert);
+      if (supErr) { logErr('upload-supplier', supErr); supplierBad++; } else supplierSaved++;
     }
     let s = `تم تحديث ${ok} صف من شيت ${sheetName}.`;
+    if (supplierCol >= 0) s += `\nتم حفظ اسم المورّد لعدد ${supplierSaved} صف من عمود المورّد.`;
+    else if (supplierSaved) s += `\nالملف بلا عمود مورّد — تم الحفاظ على أسماء المورّدين المحفوظة لعدد ${supplierSaved} صف.`;
+    if (supplierBad) s += `\nتعذّر حفظ اسم المورّد لعدد ${supplierBad} صف — راجعها من بطاقة تصنيف مورّدي الاعتمادات.`;
     if (skipped.length) {
       const tot = skipped.reduce((a, x) => a + x.money, 0);
       s += `
@@ -2168,6 +2458,9 @@ async function handleExcelUpload(e) {
     if (rows.length >= 5000) s += '\\n⚠️ الملف أكبر من 5000 صف، ارفع الباقي في ملف منفصل.';
     setMsg(s);
     await loadLCs(); renderAll();
+      }
+    });
+    if (!bkApplied) setMsg('تم إلغاء الاستيراد — لم يتغير شيء في الاعتمادات.');
   } catch (err) { logErr('upload', err); setMsg('خطأ أثناء الرفع' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملف والاتصال بالإنترنت وحاول مجدداً.')); }
   finally { inputEl.value = ''; }
 }
@@ -2490,6 +2783,7 @@ async function loadPartners() {
   state.warehouses = w.data || []; state.suppliers = s.data || [];
 }
 function renderPartners() {
+  fillSupplierDatalist();
   const q = $('ptSearch').value.trim().toLowerCase();
   const f = (a) => a.filter(x => !q || JSON.stringify(x).toLowerCase().includes(q));
   $('whBody').innerHTML = f(state.warehouses).map(w => `<tr class="clickable" onclick="openWarehouseDetail('${w.id}')"><td>${esc(w.code)}</td><td>${esc(w.name)}</td><td>${esc(w.location)}</td><td>${canDelete() ? `<button class="sm bad" onclick="event.stopPropagation();delPartner('warehouses','${w.id}')">حذف</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">لا توجد مخازن.</td></tr>';
@@ -2544,6 +2838,11 @@ const IMPORT_CFG = {
     fields: { code: ['كود المورد', 'الكود', 'كود', 'code'], name: ['اسم المورد', 'الاسم', 'اسم', 'name'], country: ['الدولة', 'country'], phone: ['الهاتف', 'التليفون', 'phone'], email: ['البريد', 'البريد الإلكتروني', 'email'], address: ['العنوان', 'address'], tax_no: ['الرقم الضريبي', 'tax_no'] } }
 };
 const normH = (s) => String(s ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
+const BK_IMPORT_LABELS = {
+  warehouses: { code: 'كود المخزن', name: 'اسم المخزن', location: 'الموقع', notes: 'ملاحظات' },
+  items: { code: 'كود الصنف', name: 'اسم الصنف', unit: 'الوحدة', category: 'التصنيف', min_qty: 'حد الطلب' },
+  suppliers: { code: 'كود المورد', name: 'اسم المورد', country: 'الدولة', phone: 'الهاتف', email: 'البريد', address: 'العنوان', tax_no: 'الرقم الضريبي' }
+};
 function downloadTemplate() {
   const wb = XLSX.utils.book_new();
   const add = (n, head, sample) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([head, sample]), n);
@@ -2561,7 +2860,7 @@ async function importWorkbook(e) {
     if (!state.partnersReady || !state.stockReady) throw new Error('البيانات غير متاحة حالياً، تواصل مع المدير.');
     setMsg('جاري قراءة الملف...');
     const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
-    const forced = $('impType').value, out = [];
+    const forced = $('impType').value, out = [], jobs = [];
     for (const [key, cfg] of Object.entries(IMPORT_CFG)) {
       let sn;
       if (forced !== 'auto') sn = forced === key ? wb.SheetNames[0] : null;
@@ -2585,16 +2884,44 @@ async function importWorkbook(e) {
         });
         map.set(code, rec);
       });
-      const list = [...map.values()]; let ok = 0; const errs = [];
-      for (let i = 0; i < list.length; i += 200) {
-        const sl = list.slice(i, i + 200);
-        const { error } = await db.from(cfg.table).upsert(sl, { onConflict: 'org_id,code' });
-        if (error) { errs.push(error.message); logErr('import-batch', error); } else ok += sl.length;
-      }
-      out.push(`${cfg.label} (شيت "${sn}"): تم رفع ${ok} من ${rows.length}` + (skipped ? ` — تخطي ${skipped} صف ناقص` : '') + (errs.length ? ` — تعذّر حفظ بعض الصفوف` : ''));
+      jobs.push({ key, cfg, sn, list: [...map.values()], rowsCount: rows.length, skipped, presentFields: Object.keys(cfg.fields).filter(f => keyOf[f]) });
     }
-    setMsg(out.join('\n') || 'لم أجد شيتات بأسماء المخازن أو الأصناف أو الموردين. غيّر أسماء الشيتات أو اختر نوع الملف يدوياً.');
-    await Promise.all([loadItems(), loadPartners()]); renderAll();
+    if (!jobs.length) {
+      setMsg(out.join('\n') || 'لم أجد شيتات بأسماء المخازن أو الأصناف أو الموردين. غيّر أسماء الشيتات أو اختر نوع الملف يدوياً.');
+      await Promise.all([loadItems(), loadPartners()]); renderAll(); return;
+    }
+    const groups = [];
+    for (const job of jobs) {
+      const current = await bkFetchAll(job.cfg.table);
+      const labels = BK_IMPORT_LABELS[job.key] || {};
+      groups.push({
+        section: job.key, title: job.cfg.label + ' (شيت "' + job.sn + '")',
+        oldRows: current, newRows: job.list, mode: 'upsert',
+        keyFn: r => String(r.code || '').trim(),
+        labelFn: r => (r.code || '—') + ' — ' + (r.name || ''),
+        fields: job.presentFields.filter(f => f !== 'code').map(f => ({ k: f, label: labels[f] || f, num: (job.cfg.num || []).includes(f) })),
+        backupCols: Object.keys(job.cfg.fields).map(f => ({ k: f, label: labels[f] || f, w: 160, num: (job.cfg.num || []).includes(f) }))
+          .concat(job.key === 'suppliers' ? [{ k: 'sector', label: 'القطاع', w: 110 }] : []),
+        note: job.skipped ? 'سيتم تخطي ' + job.skipped + ' صف ناقص (بلا كود أو اسم).' : ''
+      });
+    }
+    const bkApplied = await bkGate({
+      title: 'استيراد المخازن والأصناف والموردين', fileName: file.name, groups,
+      apply: async () => {
+        for (const job of jobs) {
+          let ok = 0; const errs = [];
+          for (let i = 0; i < job.list.length; i += 200) {
+            const sl = job.list.slice(i, i + 200);
+            const { error } = await db.from(job.cfg.table).upsert(sl, { onConflict: 'org_id,code' });
+            if (error) { errs.push(error.message); logErr('import-batch', error); } else ok += sl.length;
+          }
+          out.push(`${job.cfg.label} (شيت "${job.sn}"): تم رفع ${ok} من ${job.rowsCount}` + (job.skipped ? ` — تخطي ${job.skipped} صف ناقص` : '') + (errs.length ? ` — تعذّر حفظ بعض الصفوف` : ''));
+        }
+        setMsg(out.join('\n'));
+        await Promise.all([loadItems(), loadPartners()]); renderAll();
+      }
+    });
+    if (!bkApplied) setMsg('تم إلغاء الاستيراد — لم يتغير شيء.');
   } catch (err) { logErr('import', err); setMsg('خطأ أثناء الاستيراد' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملف والاتصال بالإنترنت وحاول مجدداً.')); }
   finally { inp.value = ''; }
 }
@@ -2691,6 +3018,51 @@ async function importStockSheet(e) {
     });
     const list = [...items.values()];
     if (!list.length) throw new Error('لا توجد صفوف أصناف في الكشف.');
+    // v5.14: النسخة الحالية من كشف نفس المخزن والفترة (حركات XL السابقة) — للباكب والفروق
+    const bkItemsAll = await bkFetchAll('warehouse_items');
+    const bkItemById = Object.fromEntries(bkItemsAll.map(i => [i.id, i]));
+    const bkOldMap = new Map();
+    {
+      const tags = ['open', 'in', 'out'].map(t => `XL|${wh}|${from}|${to}|${t}`);
+      let from2 = 0;
+      while (true) {
+        const { data, error } = await db.from('stock_movements').select('*').eq('org_id', state.org).in('ref_no', tags).range(from2, from2 + 999);
+        if (error) { logErr('bkStockOld', error); throw new Error('تعذّر قراءة النسخة الحالية قبل الاستيراد — لم يُرفع شيء، حاول مجدداً.'); }
+        (data || []).forEach(m => {
+          const it = bkItemById[m.item_id]; if (!it) return;
+          if (!bkOldMap.has(it.code)) bkOldMap.set(it.code, { code: it.code, name: it.name, unit: it.unit || '', cunit: it.commercial_unit || '', oQ: 0, oV: 0, iQ: 0, iV: 0, xQ: 0, xV: 0 });
+          const o = bkOldMap.get(it.code), q = num(m.qty), v = q * num(m.unit_cost);
+          if (m.movement_type === 'open') { o.oQ += q; o.oV += v; }
+          else if (m.movement_type === 'in') { o.iQ += q; o.iV += v; }
+          else if (m.movement_type === 'out') { o.xQ += q; o.xV += v; }
+        });
+        if (!data || data.length < 1000) break;
+        from2 += 1000;
+      }
+    }
+    const bkOldRows = [...bkOldMap.values()];
+    const bkIncOpen = $('stOpen').checked;
+    const bkStockCols = [
+      { k: 'code', label: 'كود', w: 140 }, { k: 'name', label: 'الاسم', w: 260 },
+      { k: 'unit', label: 'وحدة القياس', w: 120 }, { k: 'cunit', label: 'الوحدة التجارية', w: 130 },
+      { k: 'oQ', label: 'افتتاحي — كمية', w: 130, num: 1 }, { k: 'oV', label: 'افتتاحي — قيمة', w: 140, num: 1 },
+      { k: 'iQ', label: 'وارد — كمية', w: 120, num: 1 }, { k: 'iV', label: 'وارد — قيمة', w: 140, num: 1 },
+      { k: 'xQ', label: 'صادر — كمية', w: 120, num: 1 }, { k: 'xV', label: 'صادر — قيمة', w: 140, num: 1 }
+    ];
+    const bkApplied = await bkGate({
+      title: 'كشف أرصدة ' + wh + ' (' + from + ' ← ' + to + ')', fileName: file.name,
+      note: 'حركات نفس المخزن والفترة من رفع سابق ستُستبدل بالكامل عند التطبيق.' + (mism.length ? ' ⚠️ ' + mism.length + ' صنف رصيده الختامي في الملف لا يساوي (افتتاحي + وارد − صادر).' : ''),
+      groups: [{
+        section: 'stock', title: 'أرصدة ' + wh, oldRows: bkOldRows, newRows: list, mode: 'upsert',
+        keyFn: r => String(r.code || '').trim(), labelFn: r => (r.code || '—') + ' — ' + (r.name || ''),
+        missingLabel: 'غير موجود في الكشف الجديد — ستُحذف حركاته لهذه الفترة',
+        fields: [{ k: 'name', label: 'الاسم' }, { k: 'unit', label: 'وحدة القياس' }, { k: 'cunit', label: 'الوحدة التجارية' }]
+          .concat(bkIncOpen ? [{ k: 'oQ', label: 'افتتاحي — كمية', num: 1 }, { k: 'oV', label: 'افتتاحي — قيمة', num: 1 }] : [])
+          .concat([{ k: 'iQ', label: 'وارد — كمية', num: 1 }, { k: 'iV', label: 'وارد — قيمة', num: 1 }, { k: 'xQ', label: 'صادر — كمية', num: 1 }, { k: 'xV', label: 'صادر — قيمة', num: 1 }]),
+        backupCols: bkStockCols,
+        backupTotals: { label: 'الإجمالي', values: { oV: bkOldRows.reduce((a, r) => a + num(r.oV), 0), iV: bkOldRows.reduce((a, r) => a + num(r.iV), 0), xV: bkOldRows.reduce((a, r) => a + num(r.xV), 0) } }
+      }],
+      apply: async () => {
     // 1) الأصناف
     const idByCode = {}; const errs = [];
     for (let i = 0; i < list.length; i += 200) {
@@ -2718,6 +3090,9 @@ async function importStockSheet(e) {
     if (r.errs.length) s += '\nتعذّر حفظ بعض الصفوف.';
     setMsg(s);
     await Promise.all([loadItems(), loadMoves()]); await fetchServerTotals(); renderAll();
+      }
+    });
+    if (!bkApplied) setMsg('تم إلغاء رفع الكشف — لم يتغير شيء.');
   } catch (err) { logErr('importStock', err); setMsg('خطأ أثناء رفع الكشف' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملف والاتصال بالإنترنت وحاول مجدداً.')); }
   finally { inp.value = ''; }
 }
@@ -2739,14 +3114,48 @@ async function importMovesXlsx(e) {
       if (!code || !type || !qty) { skipped++; return; }
       if (!idBy[code]) { unknown.add(code); return; }
       const g = (k) => keyOf[k] ? (String(r[keyOf[k]] ?? '').trim() || null) : null;
-      list.push({ org_id: state.org, item_id: idBy[code], movement_type: type, movement_date: (keyOf.date && parseExcelDate(r[keyOf.date])) || today(), qty, unit_cost: keyOf.cost ? num(r[keyOf.cost]) : 0, warehouse: g('wh'), lc_number: g('lc'), ref_no: g('ref'), notes: g('notes') });
+      list.push({ org_id: state.org, item_id: idBy[code], _code: code, movement_type: type, movement_date: (keyOf.date && parseExcelDate(r[keyOf.date])) || today(), qty, unit_cost: keyOf.cost ? num(r[keyOf.cost]) : 0, warehouse: g('wh'), lc_number: g('lc'), ref_no: g('ref'), notes: g('notes') });
     });
-    const res = await insertBatches('stock_movements', list);
-    let s = `الحركات: تم رفع ${res.ok} من ${rows.length}` + (skipped ? ` — تخطي ${skipped} صف ناقص أو نوع غير معروف` : '');
-    if (unknown.size) s += `\nأكواد غير موجودة في دليل الأصناف (ارفعها أولاً): ${[...unknown].slice(0, 8).join('، ')}`;
-    if (res.errs.length) s += '\nتعذّر حفظ بعض الصفوف.';
-    setMsg(s);
-    await loadMoves(); await fetchServerTotals(); renderAll();
+    const bkTypeLbl = { in: 'وارد', out: 'منصرف', adjust: 'تسوية', open: 'افتتاحي' };
+    const bkNameById = Object.fromEntries(state.items.map(i => [i.id, i.name]));
+    const bkCodeById = Object.fromEntries(state.items.map(i => [i.id, i.code]));
+    const bkOldRows = (await bkFetchAll('stock_movements')).map(m => ({
+      code: bkCodeById[m.item_id] || '', item_name: bkNameById[m.item_id] || '',
+      movement_type: m.movement_type, typeLbl: bkTypeLbl[m.movement_type] || m.movement_type,
+      movement_date: m.movement_date, qty: num(m.qty), unit_cost: num(m.unit_cost),
+      _value: num(m.qty) * num(m.unit_cost), warehouse: m.warehouse || '', lc_number: m.lc_number || '', ref_no: m.ref_no || '', notes: m.notes || ''
+    }));
+    const bkNewRows = list.map(r => ({
+      code: r._code, movement_type: r.movement_type, movement_date: r.movement_date, qty: r.qty,
+      unit_cost: r.unit_cost, warehouse: r.warehouse || '', lc_number: r.lc_number || '', ref_no: r.ref_no || '', notes: r.notes || ''
+    }));
+    const bkApplied = await bkGate({
+      title: 'حركات مخزنية تفصيلية', fileName: file.name,
+      note: (unknown.size ? 'أكواد غير موجودة في دليل الأصناف ولن تُرفع: ' + [...unknown].slice(0, 8).join('، ') + '. ' : '') + (skipped ? 'سيتم تخطي ' + skipped + ' صف ناقص أو نوع غير معروف.' : ''),
+      groups: [{
+        section: 'moves', title: 'حركات المخازن', oldRows: bkOldRows, newRows: bkNewRows, mode: 'append', fields: [],
+        keyFn: r => [r.code, r.movement_type, r.movement_date, num(r.qty), num(r.unit_cost), r.warehouse || '', r.lc_number || '', r.ref_no || ''].join('|'),
+        labelFn: r => (r.code || '—') + ' — ' + (bkTypeLbl[r.movement_type] || r.movement_type) + ' — ' + (r.movement_date || '') + ' — كمية ' + fmt(r.qty),
+        note: 'الاستيراد يُضيف الحركات ولا يحذف الموجود — الحركة المطابقة لموجودة ستُضاف مرة أخرى كمكررة.',
+        backupCols: [
+          { k: 'code', label: 'كود الصنف', w: 130 }, { k: 'item_name', label: 'الصنف', w: 240 },
+          { k: 'typeLbl', label: 'النوع', w: 100 }, { k: 'movement_date', label: 'التاريخ', w: 120 },
+          { k: 'qty', label: 'الكمية', w: 110, num: 1 }, { k: 'unit_cost', label: 'تكلفة الوحدة', w: 130, num: 1 },
+          { k: '_value', label: 'القيمة', w: 140, num: 1 }, { k: 'warehouse', label: 'المخزن', w: 160 },
+          { k: 'lc_number', label: 'رقم الاعتماد', w: 150 }, { k: 'ref_no', label: 'المرجع', w: 140 }, { k: 'notes', label: 'ملاحظات', w: 200 }
+        ],
+        backupTotals: { label: 'الإجمالي', values: { qty: bkOldRows.reduce((a, r) => a + num(r.qty), 0), _value: bkOldRows.reduce((a, r) => a + num(r._value), 0) } }
+      }],
+      apply: async () => {
+        const res = await insertBatches('stock_movements', list.map(({ _code, ...rest }) => rest));
+        let s = `الحركات: تم رفع ${res.ok} من ${rows.length}` + (skipped ? ` — تخطي ${skipped} صف ناقص أو نوع غير معروف` : '');
+        if (unknown.size) s += `\nأكواد غير موجودة في دليل الأصناف (ارفعها أولاً): ${[...unknown].slice(0, 8).join('، ')}`;
+        if (res.errs.length) s += '\nتعذّر حفظ بعض الصفوف.';
+        setMsg(s);
+        await loadMoves(); await fetchServerTotals(); renderAll();
+      }
+    });
+    if (!bkApplied) setMsg('تم إلغاء رفع الحركات — لم يتغير شيء.');
   } catch (err) { logErr('importMoves', err); setMsg('خطأ أثناء رفع الحركات' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملف والاتصال بالإنترنت وحاول مجدداً.')); }
   finally { inp.value = ''; }
 }
@@ -2762,10 +3171,23 @@ async function importCustomsXlsx(e) {
     rows.forEach(r => { const d = parseExcelDate(r[keyOf.date]), v = num(r[keyOf.rate]); if (d && v) map.set(d, { org_id: state.org, rate_date: d, usd_rate: v }); });
     const list = [...map.values()];
     if (!list.length) throw new Error('لا توجد صفوف صالحة.');
-    const { error } = await db.from('customs_rates').upsert(list, { onConflict: 'org_id,rate_date' });
-    if (error) { logErr('importCustoms', error); throw new Error('تعذّر حفظ الأسعار الجمركية.'); }
-    setMsg(`تم رفع ${list.length} سعر جمركي.`);
-    await loadCustoms();
+    const current = (await bkFetchAll('customs_rates')).sort((a, b) => String(b.rate_date).localeCompare(String(a.rate_date)));
+    const bkApplied = await bkGate({
+      title: 'الدولار الجمركي', fileName: file.name,
+      groups: [{
+        section: 'customs', title: 'أسعار الدولار الجمركي', oldRows: current, newRows: list, mode: 'upsert',
+        keyFn: r => String(r.rate_date || ''), labelFn: r => r.rate_date || '—',
+        fields: [{ k: 'usd_rate', label: 'سعر الدولار الجمركي', num: 1 }],
+        backupCols: [{ k: 'rate_date', label: 'التاريخ', w: 150 }, { k: 'usd_rate', label: 'سعر الدولار الجمركي', w: 200, num: 1 }]
+      }],
+      apply: async () => {
+        const { error } = await db.from('customs_rates').upsert(list, { onConflict: 'org_id,rate_date' });
+        if (error) { logErr('importCustoms', error); throw new Error('تعذّر حفظ الأسعار الجمركية.'); }
+        setMsg(`تم رفع ${list.length} سعر جمركي.`);
+        await loadCustoms();
+      }
+    });
+    if (!bkApplied) setMsg('تم إلغاء الاستيراد — لم تتغير الأسعار الجمركية.');
   } catch (err) { logErr('importCustoms', err); setMsg('خطأ أثناء رفع السعر الجمركي' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملف والاتصال بالإنترنت وحاول مجدداً.')); }
   finally { inp.value = ''; }
 }
@@ -2798,8 +3220,8 @@ function toggleTheme() {
 const DEMO_DATA = {
   lcs: [
     { id: 'd-lc-1', lc_number: 'LC-2026-001', release_cert_no: 'CERT-101', invoice_date: '2026-01-15', currency: 'US Dollars', foreign_amount: 50000, fx_rate: 48.5, amount_egp: 2425000, import_duty: 120000, freight_cost: 95000, insurance_cost: 30000, admin_bank_fees: 15000, clearance_cost: 20000, misc_cost: 5000, other_costs_total: 285000, total_cost: 2710000, input_vat: 0, vat_amount: 0, wht_amount: 0, notes: 'شحنة تجريبية', supplier: 'مورد تجريبي', shipping_company: 'شركة النيل للشحن', insurance_company: 'مصر للتأمين', shipping_method: 'بحري' },
-    { id: 'd-lc-2', lc_number: 'LC-2026-002', release_cert_no: 'CERT-102', invoice_date: '2026-03-02', currency: 'US Dollars', foreign_amount: 20000, fx_rate: 49.0, amount_egp: 980000, import_duty: 50000, freight_cost: 300000, insurance_cost: 0, admin_bank_fees: 8000, clearance_cost: 12000, misc_cost: 2000, other_costs_total: 376000, total_cost: 1356000, input_vat: 0, vat_amount: 0, wht_amount: 0, notes: 'شحنة تجريبية', supplier: 'مورد تجريبي', shipping_company: 'شركة النيل للشحن', insurance_company: 'مصر للتأمين', shipping_method: 'بحري' },
-    { id: 'd-lc-3', lc_number: 'LC-2026-003', release_cert_no: 'CERT-103', invoice_date: '2026-05-20', currency: 'US Dollars', foreign_amount: 12000, fx_rate: 50.0, amount_egp: 600000, import_duty: 30000, freight_cost: 45000, insurance_cost: 18000, admin_bank_fees: 6000, clearance_cost: 9000, misc_cost: 1000, other_costs_total: 99000, total_cost: 699000, input_vat: 0, vat_amount: 0, wht_amount: 0, notes: 'شحنة تجريبية', supplier: 'مورد تجريبي', shipping_company: 'الخليج للطيران', insurance_company: 'الشرق للتأمين', shipping_method: 'جوي' }
+    { id: 'd-lc-2', lc_number: 'LC-2026-002', release_cert_no: 'CERT-102', invoice_date: '2026-03-02', currency: 'US Dollars', foreign_amount: 20000, fx_rate: 49.0, amount_egp: 980000, import_duty: 50000, freight_cost: 300000, insurance_cost: 0, admin_bank_fees: 8000, clearance_cost: 12000, misc_cost: 2000, other_costs_total: 376000, total_cost: 1356000, input_vat: 0, vat_amount: 0, wht_amount: 0, notes: 'شحنة تجريبية', supplier: 'مورد صناعي تجريبي', shipping_company: 'شركة النيل للشحن', insurance_company: 'مصر للتأمين', shipping_method: 'بحري' },
+    { id: 'd-lc-3', lc_number: 'LC-2026-003', release_cert_no: 'CERT-103', invoice_date: '2026-05-20', currency: 'US Dollars', foreign_amount: 12000, fx_rate: 50.0, amount_egp: 600000, import_duty: 30000, freight_cost: 45000, insurance_cost: 18000, admin_bank_fees: 6000, clearance_cost: 9000, misc_cost: 1000, other_costs_total: 99000, total_cost: 699000, input_vat: 0, vat_amount: 0, wht_amount: 0, notes: 'شحنة تجريبية', supplier: '', shipping_company: 'الخليج للطيران', insurance_company: 'الشرق للتأمين', shipping_method: 'جوي' }
   ],
   items: [
     { id: 'd-it-1', code: 'RM-001', name: 'خامة تجريبية أ', unit: 'طن', category: 'خامات', min_qty: 5 },
@@ -2810,7 +3232,15 @@ const DEMO_DATA = {
     { id: 'd-wh-1', code: 'WH-01', name: 'المخزن الرئيسي', location: 'المصنع' },
     { id: 'd-wh-2', code: 'WH-02', name: 'منتج نهائى', location: 'المصنع' }
   ],
-  suppliers: [ { id: 'd-sp-1', code: 'SUP-001', name: 'مورد تجريبي', country: 'الصين', phone: '', sector: 'eng' } ],
+  suppliers: [ { id: 'd-sp-1', code: 'SUP-001', name: 'مورد تجريبي', country: 'الصين', phone: '', sector: 'eng' }, { id: 'd-sp-2', code: 'SUP-002', name: 'مورد صناعي تجريبي', country: 'ألمانيا', phone: '', sector: 'ind' } ],
+  /* v5.13: مستخدمون تجريبيون للوحة الأدمن والمحادثات والإشعارات في الوضع التجريبي */
+  users: [
+    { id: 'd-mem-1', user_id: 'd-user-me', display_name: 'أنت (مشرف تجريبي)', role: 'manager', is_active: true, created_at: '2026-01-01', avatar_url: null },
+    { id: 'd-mem-2', user_id: 'd-user-acc', display_name: 'أحمد المحاسب', role: 'accountant', is_active: true, created_at: '2026-01-05', avatar_url: null },
+    { id: 'd-mem-3', user_id: 'd-user-cfo', display_name: 'سارة المدير المالي', role: 'cfo', is_active: true, created_at: '2026-01-10', avatar_url: null },
+    { id: 'd-mem-4', user_id: 'd-user-log', display_name: 'منى اللوجستيكس', role: 'logistics', is_active: true, created_at: '2026-02-01', avatar_url: null },
+    { id: 'd-mem-5', user_id: 'd-user-new', display_name: 'كريم جديد', role: 'viewer', is_active: false, created_at: '2026-12-10', avatar_url: null }
+  ],
   moves: [
     { id: 'd-mv-1', item_id: 'd-it-1', movement_type: 'open', movement_date: '2026-01-01', qty: 10, unit_cost: 100, warehouse: 'المخزن الرئيسي', lc_number: '', ref_no: 'open', notes: 'رصيد افتتاحي' },
     { id: 'd-mv-2', item_id: 'd-it-1', movement_type: 'in', movement_date: '2026-01-15', qty: 20, unit_cost: 110, warehouse: 'المخزن الرئيسي', lc_number: 'LC-2026-001', ref_no: '', notes: '' },
@@ -2821,19 +3251,35 @@ const DEMO_DATA = {
   ]
 };
 function enterDemo() {
-  state.demo = true; state.org = 'demo'; state.role = 'viewer'; state.roleReady = true; state.pending = false;
+  /* v5.13: الوضع التجريبي بدور مشرف حتى تُستكشف لوحة الأدمن كاملة — كل الإجراءات محلية فقط */
+  state.demo = true; state.org = 'demo'; state.role = 'manager'; state.roleReady = true; state.pending = false;
+  state.myId = 'd-user-me';
   state.lcs = DEMO_DATA.lcs.map(x => ({ ...x })); state.items = DEMO_DATA.items.map(x => ({ ...x }));
   state.moves = DEMO_DATA.moves.map(x => ({ ...x })); state.warehouses = DEMO_DATA.warehouses.map(x => ({ ...x }));
   state.suppliers = DEMO_DATA.suppliers.map(x => ({ ...x }));
   state.lcTotal = state.lcs.length; state.movesTotal = state.moves.length;
-  state.serverTotals = null; state.totalsEstimated = true; state.users = [];
+  state.serverTotals = null; state.totalsEstimated = true;
+  state.users = DEMO_DATA.users.map(x => ({ ...x }));
+  state.memberNames = {}; state.users.forEach(u => { state.memberNames[u.user_id] = u.display_name; });
+  state._demoChat = {}; state.chatWith = null; state.chatMsgs = [];
+  state.notifs = [
+    { key: 'db-demo-1', dbId: 'demo-1', kind: 'admin', senderName: 'أحمد المحاسب', title: '📣 إشعار تجريبي من الإدارة', body: 'هذا مثال على إشعار داخلي يصل إلى الجرس داخل التطبيق.', ts: new Date(Date.now() - 3600e3).toISOString(), read: false },
+    { key: 'db-demo-2', dbId: 'demo-2', kind: 'chat', senderName: 'منى اللوجستيكس', title: '💬 رسالة جديدة من منى اللوجستيكس', body: 'وصلت بوليصة الشحن الخاصة بالاعتماد الأخير.', ts: new Date(Date.now() - 7200e3).toISOString(), read: false }
+  ];
+  state.sentNotifs = [];
+  /* v5.14: نسخ احتياطية تجريبية في الأرشيف */
+  state.demoBackups = [
+    { id: 'd-bk-1', section: 'lctrack', file_name: 'backup-lctrack-demo.xls', file_size: 18432, rows_count: 3, diff_summary: { added: 1, changed: 1, missing: 0, unchanged: 1 }, created_by: 'd-user-acc', created_by_role: 'accountant', created_by_name: 'أحمد المحاسب (تجريبي)', created_at: new Date(Date.now() - 86400e3).toISOString(), _demoRows: DEMO_DATA.lcs },
+    { id: 'd-bk-2', section: 'bankrec', file_name: 'backup-bankrec-demo.xls', file_size: 9216, rows_count: 24, diff_summary: { added: 2, changed: 0, missing: 0, unchanged: 22 }, created_by: 'd-user-me', created_by_role: 'manager', created_by_name: 'أنت (تجريبي)', created_at: new Date(Date.now() - 172800e3).toISOString(), _demoRows: [] },
+    { id: 'd-bk-3', section: 'customs', file_name: 'backup-customs-demo.xls', file_size: 4096, rows_count: 5, diff_summary: { added: 1, changed: 0, missing: 0, unchanged: 4 }, created_by: 'd-user-acc', created_by_role: 'accountant', created_by_name: 'أحمد المحاسب (تجريبي)', created_at: new Date(Date.now() - 259200e3).toISOString(), _demoRows: [] }
+  ].map(b => ({ ...b, _blob: bkExcelBlob({ company: 'اعتمادات 2026 (تجريبي)', title: 'نسخة احتياطية — ' + (BK_SECTIONS[b.section] || {}).label, subtitle: 'نسخة تجريبية للعرض', meta: 'عدد الصفوف: ' + b.rows_count, sheetName: 'باكب', cols: [{ k: 'lc_number', label: 'الاعتماد', w: 160 }, { k: 'amount_egp', label: 'القيمة بالجنيه', w: 160, num: 1 }], rows: b._demoRows || [] }) }));
   $('loginCard').classList.add('hide'); $('app').classList.remove('hide'); $('logoutBtn').classList.remove('hide'); document.body.classList.add('auth-ok');
   $('demoBanner').classList.remove('hide'); $('userBadge').textContent = 'وضع تجريبي';
   state._userName = 'ضيف'; updateGreeting();
   renderRoleUI(); renderAll(); initSlideshow();
   state.orgInfo = { name: 'اعتمادات 2026 (تجريبي)', currency: 'ج.م', main_address: 'القاهرة — المنطقة الصناعية', tax_registration_no: '123-456-789' };
   state.news = [{ id: 'd-news-1', title: 'خبر تجريبي: تأخير متوقع في ميناء الإسكندرية بسبب ازدحام الحاويات — راجع مواعيد الشحنات القادمة.', created_at: '2026-12-06', is_active: true }];
-  renderOrgInfo(); renderTicker(); renderUserChip(); hideSplash();
+  renderOrgInfo(); renderTicker(); renderUserChip(); hideSplash(); renderNotifs();
   setMsg('أنت في الوضع التجريبي — بيانات للعرض فقط، ولا يُحفظ أي تعديل.');
 }
 function exitDemo() { location.reload(); }
@@ -2860,6 +3306,7 @@ async function registerMember() {
 }
 async function changeUserRole(id, role) {
   if (state.role !== 'manager') return;
+  if (state.demo) { const u = state.users.find(x => x.id === id); if (u) u.role = role; toast('تم تغيير الدور (تجريبي — لن يُحفظ)'); renderUsersTable(); return; }
   const { error } = await db.from('org_members').update({ role }).eq('id', id);
   if (error) { logErr('changeRole', error); setMsg('تعذّر تغيير الدور — حاول مجدداً.'); await loadUsers(); return; }
   toast('تم تغيير الدور'); await loadUsers();
@@ -2869,8 +3316,8 @@ async function changeUserRole(id, role) {
 const SCREENS = [
   ['dash', 'لوحة المراقبة'], ['lctrack', 'متابعة الاعتمادات'], ['stock', 'أرصدة المخازن'],
   ['moves', 'حركة الأصناف'], ['items', 'دليل الأصناف'], ['partners', 'الموردين والمخازن'],
-  ['import', 'استيراد من Excel'], ['audit', 'سجل التعديلات'], ['users', 'المستخدمين'],
-  ['control', 'لوحة التحكم'],
+  ['import', 'استيراد من Excel'], ['audit', 'سجل التعديلات'], ['archive', '🗄️ أرشيف النسخ الاحتياطية'],
+  ['control', '🛡️ لوحة الأدمن'],
   ['analysis', 'تحليل وتوصيات'], ['finstmt', 'تحليل القوائم المالية'], ['bankrec', 'التسوية البنكية']
 ];
 const PERM_DEFAULTS = {
@@ -2884,12 +3331,13 @@ const PERM_DEFAULTS = {
 function permFor(role, screen) {
   const p = (state.pagePerms || {})[role + '|' + screen];
   if (p) return { view: !!p.can_view, write: !!p.can_write, del: !!p.can_delete, exp: !!p.can_export };
-  if (role === 'accountant' && (screen === 'users' || screen === 'control')) return { view: false, write: false, del: false, exp: false };
-  if (role === 'cfo') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'audit', 'analysis', 'finstmt', 'bankrec'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
-  if (role === 'finance_manager') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'analysis', 'finstmt', 'bankrec'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
+  if (role === 'accountant' && screen === 'control') return { view: false, write: false, del: false, exp: false };
+  if (role === 'accountant' && screen === 'archive') return { view: true, write: false, del: false, exp: true }; /* v5.14: الأرشيف عرض وتنزيل — الحذف للمشرف فقط */
+  if (role === 'cfo') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'audit', 'analysis', 'finstmt', 'bankrec', 'archive'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
+  if (role === 'finance_manager') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'analysis', 'finstmt', 'bankrec', 'archive'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
   if (role === 'logistics') { const ok = ['dash', 'lctrack', 'moves', 'stock', 'partners', 'analysis'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
-  if (role === 'cust_accountant') { const ok = ['dash', 'lctrack', 'finstmt', 'bankrec'].includes(screen); return { view: ok, write: false, del: false, exp: ['finstmt', 'bankrec'].includes(screen) }; }
-  if (role === 'accounts_manager') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'partners', 'analysis', 'finstmt', 'bankrec', 'audit'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
+  if (role === 'cust_accountant') { const ok = ['dash', 'lctrack', 'finstmt', 'bankrec', 'archive'].includes(screen); return { view: ok, write: false, del: false, exp: ['finstmt', 'bankrec', 'archive'].includes(screen) }; }
+  if (role === 'accounts_manager') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'partners', 'analysis', 'finstmt', 'bankrec', 'audit', 'archive'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
   if (role === 'ext_sup_eng' || role === 'ext_sup_ind') { const ok = ['lctrack', 'partners'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
   if (role === 'viewer') return { view: ['dash', 'lctrack', 'stock', 'moves', 'items'].includes(screen), write: false, del: false, exp: false };
   return PERM_DEFAULTS[role] || PERM_DEFAULTS.viewer;
@@ -2925,6 +3373,7 @@ async function savePerm(role, screen, field, value) {
   if (state.role !== 'manager') return;
   const rec = { org_id: state.org, role, screen, can_view: permFor(role, screen).view, can_write: permFor(role, screen).write, can_delete: permFor(role, screen).del, can_export: permFor(role, screen).exp };
   rec[field] = value;
+  if (state.demo) { state.pagePerms[role + '|' + screen] = rec; toast('تم حفظ الصلاحية (تجريبي — لن تُحفظ)'); return; }
   const { error } = await db.from('page_permissions').upsert(rec, { onConflict: 'org_id,role,screen' });
   if (error) { logErr('savePerm', error); setMsg('تعذّر حفظ الصلاحية — حاول مجدداً.'); renderControl(); return; }
   state.pagePerms[role + '|' + screen] = rec;
@@ -2938,12 +3387,256 @@ function renderControl() {
     const p = permFor(r, key);
     return `<td>${fields.map(([f, fl]) => `<label style="display:inline-block;margin:2px 6px 2px 0;white-space:nowrap"><input type="checkbox" ${p[{ can_view: 'view', can_write: 'write', can_delete: 'del', can_export: 'exp' }[f]] ? 'checked' : ''} onchange="savePerm('${r}','${key}','${f}',this.checked)" /> ${fl}</label>`).join('')}</td>`;
   }).join('') + `</tr>`).join('');
-  const pb = $('pendingBody'); if (pb) {
-    const pend = (state.users || []).filter(u => u.is_active === false);
-    pb.innerHTML = pend.length ? pend.map(u => `<tr><td>${esc(u.display_name || String(u.user_id || '').slice(0, 8))}</td><td>${esc(ROLE_LBL[u.role] || u.role || '')}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>⏳ بانتظار الموافقة</td></tr>`).join('') : '<tr><td colspan="4" class="muted">لا يوجد أعضاء بانتظار الموافقة.</td></tr>';
-  }
   loadUsers().catch(() => {});
   renderNewsAdmin(); fillOrgSettings(); fillThresholdInputs();
+  switchAdminSection(state.adminSection || lsGet('sigma_admin_section') || 'users', true);
+}
+
+/* ================= v5.13: لوحة الأدمن — أقسام + صور إعلانات + إشعارات داخلية ================= */
+const ADMIN_SECTIONS = ['users', 'perms', 'slides', 'notify', 'settings'];
+function switchAdminSection(sec, silent) {
+  if (!ADMIN_SECTIONS.includes(sec)) sec = 'users';
+  state.adminSection = sec;
+  lsSet('sigma_admin_section', sec);
+  ADMIN_SECTIONS.forEach(k => { const el = $('adminSec-' + k); if (el) el.classList.toggle('hide', k !== sec); });
+  document.querySelectorAll('#adminNav .admin-chip').forEach(c => c.classList.toggle('on', c.dataset.adminSec === sec));
+  if (sec === 'users') loadUsers().catch(() => {});
+  if (sec === 'slides') renderAdminSlides();
+  if (sec === 'notify') renderNotifyAdmin();
+}
+
+/* ---------- صور الإعلانات: حاوية slides مع رجوع للصور الثابتة ---------- */
+function currentSlides() { return (state.slides && state.slides.length) ? state.slides : SLIDES; }
+async function loadSlides() {
+  if (state.demo) { state.slides = null; return; }
+  try {
+    const { data, error } = await db.storage.from('slides').list('', { limit: 100, sortBy: { column: 'name', order: 'asc' } });
+    if (error) throw error;
+    const imgs = (data || []).filter(f => f && f.name && /\.(png|jpe?g|webp|gif|avif)$/i.test(f.name));
+    state.slides = imgs.length ? imgs.map(f => {
+      const { data: u } = db.storage.from('slides').getPublicUrl(f.name);
+      const v = f.updated_at ? ('?v=' + encodeURIComponent(f.updated_at)) : '';
+      return { src: u.publicUrl + v, cap: '📸 من إعلانات الشركة', name: f.name };
+    }) : null;
+  } catch (e) { state.slides = null; /* الحاوية غير موجودة بعد أو تعذّر التحميل — الصور الافتراضية */ }
+  showSlide(state.slideIdx || 0);
+}
+function renderAdminSlides() {
+  const grid = $('slidesGrid'); if (!grid) return;
+  const msg = $('slidesMsg');
+  if (state.demo) {
+    if (msg) msg.textContent = 'الوضع التجريبي — الرفع والحذف غير متاحين، وهذه الصور الافتراضية.';
+    grid.innerHTML = SLIDES.map(s => `<div class="slide-thumb"><img src="${esc(s.src)}" alt="" onerror="this.style.display='none'" /><div class="st-bar"><span class="st-name">${esc(s.src.split('/').pop())}</span><button class="sm bad" disabled>حذف</button></div></div>`).join('');
+    return;
+  }
+  const list = state.slides || [];
+  if (msg) msg.textContent = list.length ? (list.length + ' صورة إعلان مرفوعة — تظهر في لوحة المراقبة بترتيب الرفع.') : 'لا توجد صور مرفوعة بعد — تظهر الصور الافتراضية الأربع في لوحة المراقبة.';
+  grid.innerHTML = list.length ? list.map(s => `<div class="slide-thumb"><img src="${esc(s.src)}" alt="" /><div class="st-bar"><span class="st-name" title="${esc(s.name)}">${esc(s.name)}</span><button class="sm bad" onclick="deleteSlide('${esc(s.name)}')">حذف</button></div></div>`).join('')
+    : SLIDES.map(s => `<div class="slide-thumb"><img src="${esc(s.src)}" alt="" onerror="this.style.display='none'" /><div class="st-bar"><span class="st-name">${esc(s.src.split('/').pop())} (افتراضية)</span></div></div>`).join('');
+}
+async function uploadSlides(ev) {
+  const input = ev.target; const files = [...(input.files || [])]; input.value = '';
+  if (state.demo) { toast('الوضع التجريبي — رفع الصور غير متاح.'); return; }
+  if (state.role !== 'manager') { toast('رفع صور الإعلانات للمشرف فقط.'); return; }
+  if (!files.length) return;
+  const msg = $('slidesMsg'); let ok = 0; const errs = [];
+  for (const file of files) {
+    if (!/^image\//.test(file.type || '')) { errs.push(file.name + ': ليست صورة'); continue; }
+    if (file.size > 5 * 1024 * 1024) { errs.push(file.name + ': أكبر من 5 ميجا'); continue; }
+    const safe = file.name.replace(/[^\w.\-]/g, '_');
+    const path = Date.now() + '-' + ok + '-' + safe; /* بادئة الوقت = ترتيب العرض بترتيب الرفع */
+    try {
+      const { error } = await db.storage.from('slides').upload(path, file, { contentType: file.type || undefined });
+      if (error) throw error;
+      ok++;
+    } catch (e) { logErr('slide-upload', e); errs.push(file.name + ': تعذّر الرفع'); }
+  }
+  if (ok) toast('تم رفع ' + ok + ' صورة إعلان ✅');
+  if (errs.length) toast('لم تُرفع: ' + errs.join(' — '));
+  await loadSlides(); renderAdminSlides();
+  if (msg && errs.length) msg.textContent = errs.join(' — ');
+}
+async function deleteSlide(name) {
+  if (state.demo) { toast('الوضع التجريبي — حذف الصور غير متاح.'); return; }
+  if (state.role !== 'manager') { toast('حذف صور الإعلانات للمشرف فقط.'); return; }
+  if (!confirm('حذف صورة الإعلان هذه؟ ستختفي من شريحة لوحة المراقبة.')) return;
+  try {
+    const { error } = await db.storage.from('slides').remove([name]);
+    if (error) throw error;
+    toast('تم حذف الصورة');
+  } catch (e) { logErr('slide-delete', e); toast('تعذّر حذف الصورة — تأكد من الاتصال بالإنترنت وحاول مجدداً.'); return; }
+  await loadSlides(); renderAdminSlides();
+}
+
+/* ---------- الإشعارات الداخلية (جدول notifications) ---------- */
+function memberName(uid) { return state.memberNames[uid] || 'زميل'; }
+async function ensureMemberNames() {
+  if (state.demo || !state.org) return;
+  try {
+    const { data } = await db.from('org_members').select('user_id,display_name').eq('org_id', state.org);
+    (data || []).forEach(u => { if (u.display_name) state.memberNames[u.user_id] = u.display_name; });
+  } catch (e) {}
+}
+function dbNotifToBell(n, read) {
+  const icon = n.kind === 'admin' ? '📣' : n.kind === 'chat' ? '💬' : '🔔';
+  return { key: 'db-' + n.id, dbId: n.id, kind: n.kind || 'user', senderName: memberName(n.sender_id),
+    title: (n.title || '').startsWith(icon) ? n.title : icon + ' ' + (n.title || 'إشعار'),
+    body: n.body || '', ts: n.created_at || new Date().toISOString(), read: !!read };
+}
+async function loadDbNotifs() {
+  if (state.demo || !state.org || !state.myId) return;
+  try {
+    await ensureMemberNames();
+    const { data, error } = await db.from('notifications').select('*').eq('org_id', state.org).order('created_at', { ascending: false }).limit(50);
+    if (error) throw error;
+    state.dbNotifsReady = true;
+    const rows = (data || []).filter(n => n.sender_id !== state.myId);
+    let readIds = new Set();
+    if (rows.length) {
+      const { data: reads } = await db.from('notification_reads').select('notification_id').eq('user_id', state.myId).in('notification_id', rows.map(r => r.id));
+      readIds = new Set((reads || []).map(r => r.notification_id));
+    }
+    const derived = state.notifs.filter(n => !n.dbId);
+    state.notifs = rows.map(n => dbNotifToBell(n, readIds.has(n.id))).concat(derived)
+      .sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 60);
+    renderNotifs();
+  } catch (e) { state.dbNotifsReady = false; /* الجدول غير موجود بعد — الإشعارات المشتقة فقط */ }
+}
+async function markDbNotifsRead(ids) {
+  const unread = state.notifs.filter(n => n.dbId && !n.read && (!ids || ids.includes(n.dbId)));
+  if (!unread.length) return;
+  unread.forEach(n => { n.read = true; });
+  renderNotifBadge();
+  if (state.demo || !state.myId) return;
+  try {
+    await db.from('notification_reads').upsert(unread.map(n => ({ notification_id: n.dbId, user_id: state.myId })), { onConflict: 'notification_id,user_id', ignoreDuplicates: true });
+  } catch (e) { logErr('notif-read', e); }
+}
+async function insertNotifications(rows) {
+  /* rows: [{receiver_id|null, title, body, kind}] — يرجع true عند النجاح */
+  if (state.demo) {
+    rows.forEach(r => {
+      state.sentNotifs.unshift({ id: 'demo-sent-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        title: r.title, body: r.body, kind: r.kind, receiver_id: r.receiver_id,
+        created_at: new Date().toISOString(), _reads: 0 });
+    });
+    return true;
+  }
+  const payload = rows.map(r => ({ org_id: state.org, sender_id: state.myId, receiver_id: r.receiver_id || null, title: r.title, body: r.body || null, kind: r.kind || 'user' }));
+  const { error } = await db.from('notifications').insert(payload);
+  if (error) { logErr('notif-insert', error); return false; }
+  return true;
+}
+function ntTargetChange() {
+  const t = $('ntTarget') ? $('ntTarget').value : 'all';
+  if ($('ntRoleWrap')) $('ntRoleWrap').classList.toggle('hide', t !== 'role');
+  if ($('ntUserWrap')) $('ntUserWrap').classList.toggle('hide', t !== 'user');
+}
+async function renderNotifyAdmin() {
+  const roleSel = $('ntRole'), userSel = $('ntUser');
+  if (roleSel && !roleSel.options.length) roleSel.innerHTML = ALL_ROLES.map(r => `<option value="${r}">${ROLE_LBL[r]}</option>`).join('');
+  if (!state.demo && (!state.users || !state.users.length)) { try { await loadUsers(); } catch (e) {} }
+  if (userSel) userSel.innerHTML = (state.users || []).filter(u => u.user_id !== state.myId)
+    .map(u => `<option value="${u.user_id}">${esc(u.display_name || String(u.user_id).slice(0, 8))} — ${esc(ROLE_LBL[u.role] || u.role || '')}</option>`).join('') || '<option value="">لا يوجد مستخدمون آخرون</option>';
+  ntTargetChange();
+  renderSentNotifs();
+}
+async function renderSentNotifs() {
+  const el = $('ntSentList'); if (!el) return;
+  let rows = [];
+  if (state.demo) rows = state.sentNotifs || [];
+  else {
+    try {
+      const { data, error } = await db.from('notifications').select('*').eq('org_id', state.org).eq('sender_id', state.myId).order('created_at', { ascending: false }).limit(20);
+      if (error) throw error;
+      rows = data || [];
+      if (rows.length) {
+        const { data: reads } = await db.from('notification_reads').select('notification_id').in('notification_id', rows.map(r => r.id));
+        const cnt = {}; (reads || []).forEach(r => { cnt[r.notification_id] = (cnt[r.notification_id] || 0) + 1; });
+        rows.forEach(r => { r._reads = cnt[r.id] || 0; });
+      }
+    } catch (e) { el.innerHTML = '<div class="muted">قائمة الإشعارات المرسلة غير متاحة بعد — شغّل ملف تحديث قاعدة البيانات أولاً.</div>'; return; }
+  }
+  const targetLbl = (n) => n.receiver_id ? ('إلى ' + memberName(n.receiver_id)) : '📣 كل المستخدمين';
+  el.innerHTML = rows.length ? rows.map(n => `<div class="row" style="margin-bottom:4px;align-items:flex-start"><span style="flex:1"><b>${esc(n.title || '')}</b>${n.body ? `<div class="muted">${esc(n.body)}</div>` : ''}<div class="muted">${esc(targetLbl(n))} — ${esc(new Date(n.created_at).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }))} — قرأه ${n._reads || 0}</div></span></div>`).join('')
+    : '<div class="muted">لم ترسل إشعارات بعد.</div>';
+}
+async function sendAdminNotif() {
+  if (state.role !== 'manager') { toast('إرسال الإشعارات من لوحة الأدمن للمشرف فقط.'); return; }
+  const title = $('ntTitle').value.trim(), body = $('ntBody').value.trim(), target = $('ntTarget').value;
+  const msg = $('ntMsg');
+  if (!title) { if (msg) msg.textContent = 'اكتب عنوان الإشعار أولاً.'; return; }
+  let rows = [];
+  if (target === 'all') rows = [{ receiver_id: null, title, body, kind: 'admin' }];
+  else if (target === 'role') {
+    const role = $('ntRole').value;
+    const members = (state.users || []).filter(u => u.role === role && u.is_active !== false && u.user_id !== state.myId);
+    if (!members.length) { if (msg) msg.textContent = 'لا يوجد مستخدمون نشطون بهذا الدور.'; return; }
+    rows = members.map(u => ({ receiver_id: u.user_id, title, body, kind: 'admin' }));
+  } else {
+    const uid = $('ntUser').value;
+    if (!uid) { if (msg) msg.textContent = 'اختر مستخدماً أولاً.'; return; }
+    rows = [{ receiver_id: uid, title, body, kind: 'admin' }];
+  }
+  const ok = await insertNotifications(rows);
+  if (!ok) { if (msg) msg.textContent = 'تعذّر إرسال الإشعار — تأكد من الاتصال، وإن استمرت المشكلة شغّل ملف تحديث قاعدة البيانات.'; return; }
+  $('ntTitle').value = ''; $('ntBody').value = '';
+  if (msg) msg.textContent = 'تم إرسال الإشعار ✅' + (state.demo ? ' (تجريبي — لن يُحفظ)' : '');
+  toast('تم إرسال الإشعار ✅');
+  renderSentNotifs();
+}
+/* إرسال إشعار لزميل من الجرس — لأي عضو، والمشرف يقدر يبث للكل */
+function toggleBellSend() {
+  const f = $('bellSendForm'); if (!f) return;
+  f.classList.toggle('hide');
+  if (!f.classList.contains('hide')) fillBellSendUsers();
+}
+async function fillBellSendUsers() {
+  const allOpt = $('bellSendAllOpt');
+  if (allOpt) allOpt.classList.toggle('hide', state.role !== 'manager');
+  const sel = $('bellSendUser'); if (!sel) return;
+  let users = state.demo ? (state.users || []) : (state.chatUsers && state.chatUsers.length ? state.chatUsers : state.users || []);
+  if (!state.demo && !users.length) { await loadChatUsers().catch(() => {}); users = state.chatUsers || []; }
+  sel.innerHTML = users.filter(u => u.user_id !== state.myId && u.is_active !== false)
+    .map(u => `<option value="${u.user_id}">${esc(u.display_name || String(u.user_id).slice(0, 8))} — ${esc(ROLE_LBL[u.role] || u.role || '')}</option>`).join('') || '<option value="">لا يوجد زملاء بعد</option>';
+  bellSendTargetChange();
+}
+function bellSendTargetChange() {
+  const t = $('bellSendTarget') ? $('bellSendTarget').value : 'user';
+  const sel = $('bellSendUser'); if (sel) sel.classList.toggle('hide', t === 'all');
+}
+async function sendBellNotif() {
+  const title = $('bellSendTitle').value.trim(), body = $('bellSendBody').value.trim();
+  const target = $('bellSendTarget').value;
+  if (!title) { toast('اكتب عنوان الإشعار أولاً.'); return; }
+  let rows;
+  if (target === 'all') {
+    if (state.role !== 'manager') { toast('الإرسال لكل المستخدمين للمشرف فقط.'); return; }
+    rows = [{ receiver_id: null, title, body, kind: 'admin' }];
+  } else {
+    const uid = $('bellSendUser').value;
+    if (!uid) { toast('اختر زميلاً أولاً.'); return; }
+    rows = [{ receiver_id: uid, title, body, kind: 'user' }];
+  }
+  const ok = await insertNotifications(rows);
+  if (!ok) { toast('تعذّر إرسال الإشعار — تأكد من الاتصال وحاول مجدداً.'); return; }
+  $('bellSendTitle').value = ''; $('bellSendBody').value = '';
+  $('bellSendForm').classList.add('hide');
+  toast('تم إرسال الإشعار ✅' + (state.demo ? ' (تجريبي — لن يُحفظ)' : ''));
+}
+/* إشعار عند رسالة محادثة جديدة — مع منع الإغراق: إشعار واحد كل 10 دقائق من نفس المرسل لنفس المستقبل */
+async function notifyChatReceiver(kind, body) {
+  if (state.demo || !state.myId || !state.chatWith) return;
+  try {
+    const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+    const { data } = await db.from('notifications').select('id').eq('org_id', state.org)
+      .eq('sender_id', state.myId).eq('receiver_id', state.chatWith).eq('kind', 'chat')
+      .gte('created_at', since).limit(1);
+    if (data && data.length) return; /* يوجد إشعار محادثة حديث — لا نكرر */
+    const preview = kind === 'text' ? (body || '').slice(0, 120)
+      : kind === 'image' ? 'أرسل صورة' : kind === 'voice' ? 'أرسل رسالة صوتية 🎤' : 'أرسل ملفاً';
+    await insertNotifications([{ receiver_id: state.chatWith, title: 'رسالة جديدة من ' + (state._userName || 'زميل'), body: preview, kind: 'chat' }]);
+  } catch (e) { /* جدول الإشعارات غير موجود بعد — المحادثة نفسها وصلت */ }
 }
 
 /* (هـ) سلايدشو الحسابات والجمارك */
@@ -2955,12 +3648,13 @@ const SLIDES = [
 ];
 let slideTimer = null;
 function showSlide(i) {
-  state.slideIdx = (i + SLIDES.length) % SLIDES.length;
+  const slides = currentSlides();
+  state.slideIdx = (i + slides.length) % slides.length;
   const img = $('slideImg'), cap = $('slideCap'), dots = $('slideDots');
   if (!img) return;
-  img.src = SLIDES[state.slideIdx].src; img.style.display = '';
-  if (cap) cap.textContent = SLIDES[state.slideIdx].cap;
-  if (dots) dots.innerHTML = SLIDES.map((s, j) => `<span class="${j === state.slideIdx ? 'on' : ''}" onclick="showSlide(${j})"></span>`).join('');
+  img.src = slides[state.slideIdx].src; img.style.display = '';
+  if (cap) cap.textContent = slides[state.slideIdx].cap || '';
+  if (dots) dots.innerHTML = slides.map((s, j) => `<span class="${j === state.slideIdx ? 'on' : ''}" onclick="showSlide(${j})"></span>`).join('');
 }
 function initSlideshow() {
   showSlide(state.slideIdx || 0);
@@ -2986,24 +3680,39 @@ function pushNotif(key, title, body) {
   renderNotifs(); beep();
   try { if (window.Notification && Notification.permission === 'granted') new Notification(title, { body }); } catch (e) {}
 }
-function renderNotifs() {
-  const badge = $('notifBadge'), list = $('notifList');
+function renderNotifBadge() {
+  const badge = $('notifBadge'); if (!badge) return;
   const unread = state.notifs.filter(n => !n.read).length;
-  if (badge) { badge.textContent = unread; badge.classList.toggle('hide', unread === 0); }
-  if (list) list.innerHTML = state.notifs.length ? state.notifs.slice(0, 20).map(n => `<div class="ni ${n.read ? '' : 'unread'}" onclick="markNotifRead('${esc(n.key)}')"><b>${esc(n.title)}</b><div class="muted">${esc(n.body)}</div><div class="muted">${esc(new Date(n.ts).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }))}</div></div>`).join('') : '<div class="muted">لا توجد إشعارات بعد.</div>';
+  badge.textContent = unread; badge.classList.toggle('hide', unread === 0);
+}
+function renderNotifs() {
+  renderNotifBadge();
+  const list = $('notifList');
+  if (list) list.innerHTML = state.notifs.length ? state.notifs.slice(0, 20).map(n => `<div class="ni ${n.read ? '' : 'unread'}" onclick="markNotifRead('${esc(n.key)}')"><b>${esc(n.title)}</b>${n.dbId && n.senderName ? `<div class="ni-kind">من: ${esc(n.senderName)}${n.kind === 'admin' ? ' — إشعار إداري' : n.kind === 'chat' ? ' — محادثة' : ''}</div>` : ''}<div class="muted">${esc(n.body)}</div><div class="muted">${esc(new Date(n.ts).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }))}</div></div>`).join('') : '<div class="muted">لا توجد إشعارات بعد.</div>';
 }
 function markNotifRead(key) {
+  const n = state.notifs.find(x => x.key === key);
+  if (n && n.dbId) { markDbNotifsRead([n.dbId]); renderNotifs(); return; }
   const ids = readNotifIds(); if (!ids.includes(key)) ids.push(key);
   lsSet(NOTIF_READ_KEY, JSON.stringify(ids));
-  state.notifs.forEach(n => { if (n.key === key) n.read = true; });
+  state.notifs.forEach(x => { if (x.key === key) x.read = true; });
   renderNotifs();
 }
-function markAllRead() { lsSet(NOTIF_READ_KEY, JSON.stringify(state.notifs.map(n => n.key))); state.notifs.forEach(n => n.read = true); renderNotifs(); }
+function markAllRead() {
+  lsSet(NOTIF_READ_KEY, JSON.stringify(state.notifs.filter(n => !n.dbId).map(n => n.key)));
+  markDbNotifsRead();
+  state.notifs.forEach(n => n.read = true);
+  renderNotifs();
+}
 function toggleNotifPanel(e) {
   if (e) e.stopPropagation();
   const p = $('notifPanel'); if (!p) return;
   p.classList.toggle('show');
-  if (p.classList.contains('show') && window.Notification && Notification.permission === 'default') { try { Notification.requestPermission(); } catch (err) {} }
+  if (p.classList.contains('show')) {
+    if (window.Notification && Notification.permission === 'default') { try { Notification.requestPermission(); } catch (err) {} }
+    /* فتح الجرس: حدّث الإشعارات الداخلية ثم علّمها مقروءة (تبقى مميزة بصرياً في هذه الفتحة) */
+    loadDbNotifs().then(() => { renderNotifs(); markDbNotifsRead(); });
+  }
 }
 function maybeNotifyLowStock(lowCnt) {
   if (!lowCnt) return;
@@ -3015,7 +3724,7 @@ async function checkPendingUsers() {
   if (state.demo || !state.org || state.role !== 'manager') return;
   try {
     const { data } = await db.from('org_members').select('id,display_name,role').eq('org_id', state.org).eq('is_active', false);
-    (data || []).forEach(u => pushNotif('pending-' + u.id, '👤 عضو جديد بانتظار الموافقة', (u.display_name || 'عضو جديد') + ' (' + (ROLE_LBL[u.role] || u.role) + ') — فعّله من شاشة المستخدمين.'));
+    (data || []).forEach(u => pushNotif('pending-' + u.id, '👤 عضو جديد بانتظار الموافقة', (u.display_name || 'عضو جديد') + ' (' + (ROLE_LBL[u.role] || u.role) + ') — فعّله من لوحة الأدمن ← المستخدمون.'));
   } catch (e) {}
 }
 function initNotifs() {
@@ -3028,15 +3737,27 @@ function initNotifs() {
         const a = payload.new || {};
         pushNotif('audit-' + (a.id || a.changed_at), '📝 تعديل جديد', (AUDIT_ACT[a.action] || a.action || '') + ' — ' + (AUDIT_TBL[a.table_name] || a.table_name || ''));
       })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: 'org_id=eq.' + state.org }, (payload) => {
+        const n = payload.new || {};
+        if (n.sender_id === state.myId) return;
+        if (n.receiver_id && n.receiver_id !== state.myId) return;
+        ensureMemberNames().then(() => {
+          if (state.notifs.some(x => x.dbId === n.id)) return;
+          state.notifs.unshift(dbNotifToBell(n, false));
+          state.notifs = state.notifs.slice(0, 60);
+          renderNotifs(); beep();
+        });
+      })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'org_members', filter: 'org_id=eq.' + state.org }, (payload) => {
         const m = payload.new || {};
-        if (m.is_active === false) pushNotif('pending-' + m.id, '👤 عضو جديد بانتظار الموافقة', 'عضو جديد سجّل وينتظر التفعيل من شاشة المستخدمين.');
+        if (m.is_active === false) pushNotif('pending-' + m.id, '👤 عضو جديد بانتظار الموافقة', 'عضو جديد سجّل وينتظر التفعيل من لوحة الأدمن ← المستخدمون.');
         else pushNotif('member-' + (m.id || '') + '-' + Date.now(), '👤 تحديث عضو', 'تم تحديث بيانات عضو في المنشأة.');
       })
       .subscribe();
   } catch (e) { /* Realtime غير متاح — الاستطلاع يكفي */ }
   checkPendingUsers();
-  if (!notifTimer) notifTimer = setInterval(() => { checkPendingUsers(); if (state.role === 'manager') loadUsers(); }, 30000);
+  loadDbNotifs();
+  if (!notifTimer) notifTimer = setInterval(() => { checkPendingUsers(); loadDbNotifs(); if (state.role === 'manager') loadUsers(); }, 30000);
 }
 
 /* (ز) أيقونة الدعم العائمة + المحادثات */
@@ -3048,7 +3769,11 @@ function toggleChatPanel() {
 }
 async function loadChatUsers() {
   const el = $('chatUsers'); if (!el) return;
-  if (state.demo) { el.innerHTML = '<div class="muted" style="padding:10px">الوضع التجريبي — الرسائل غير متاحة.</div>'; return; }
+  if (state.demo) {
+    state.chatUsers = (state.users || []).filter(u => u.user_id !== state.myId);
+    el.innerHTML = state.chatUsers.map(u => `<div class="cu ${state.chatWith === u.user_id ? 'on' : ''}" onclick="selectChatUser('${u.user_id}')"><span class="avatar-init" style="width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:11px;vertical-align:middle">${esc((u.display_name || '?').trim().charAt(0))}</span> ${esc(u.display_name)}<div class="muted">${esc(ROLE_LBL[u.role] || u.role || '')}${u.is_active === false ? ' — معطّل' : ''}</div></div>`).join('') || '<div class="muted" style="padding:10px">لا يوجد مستخدمون آخرون بعد.</div>';
+    return;
+  }
   if (!state.org) { el.innerHTML = '<div class="muted" style="padding:10px">سجّل الدخول أولاً.</div>'; return; }
   let data = null;
   try {
@@ -3067,6 +3792,14 @@ async function selectChatUser(userId) {
 async function loadChatMessages() {
   const box = $('chatMsgs'); if (!box) return;
   if (!state.chatWith) { box.innerHTML = '<div class="muted">اختر مستخدماً من القائمة لبدء المحادثة.</div>'; return; }
+  if (state.demo) {
+    if (!state._demoChat[state.chatWith]) {
+      state._demoChat[state.chatWith] = [{ id: 'd-msg-' + state.chatWith, sender_id: state.chatWith, receiver_id: state.myId, kind: 'text', body: 'أهلاً! هذه محادثة تجريبية — جرّب إرسال رسالة أو تسجيل صوتي 🎤', created_at: new Date().toISOString() }];
+    }
+    state.chatMsgs = state._demoChat[state.chatWith];
+    renderChatMsgs(state.myId);
+    return;
+  }
   const { data: { user } } = await db.auth.getUser();
   if (!user) return;
   const { data, error } = await db.from('messages').select('*').eq('org_id', state.org)
@@ -3090,12 +3823,19 @@ function renderChatMsgs(myId) {
   box.scrollTop = box.scrollHeight;
 }
 async function sendChatMessage(kind, body, fileUrl, fileName) {
-  if (state.demo) { toast('هذه نسخة تجريبية — سجّل الدخول للتعديل.'); return; }
   if (!state.chatWith) { toast('اختر مستخدماً أولاً.'); return; }
+  if (state.demo) {
+    const m = { id: 'd-msg-' + Date.now(), sender_id: state.myId, receiver_id: state.chatWith, kind, body: body || null, file_url: fileUrl || null, file_name: fileName || null, created_at: new Date().toISOString() };
+    (state._demoChat[state.chatWith] = state._demoChat[state.chatWith] || []).push(m);
+    state.chatMsgs = state._demoChat[state.chatWith];
+    renderChatMsgs(state.myId);
+    return;
+  }
   const { data: { user } } = await db.auth.getUser();
   if (!user) return;
   const { error } = await db.from('messages').insert({ org_id: state.org, sender_id: user.id, receiver_id: state.chatWith, kind, body: body || null, file_url: fileUrl || null, file_name: fileName || null });
   if (error) { logErr('sendChat', error); toast('تعذّر إرسال الرسالة — تأكد من الاتصال بالإنترنت وحاول مجدداً.'); return; }
+  notifyChatReceiver(kind, body);
   await loadChatMessages();
 }
 async function sendChatText() {
@@ -3113,6 +3853,7 @@ async function uploadChatFile(file) {
 async function sendChatFile(input, kind) {
   const file = input.files && input.files[0]; input.value = '';
   if (!file) return;
+  if (state.demo) { await sendChatMessage(kind, null, URL.createObjectURL(file), file.name); return; }
   try {
     const url = await uploadChatFile(file);
     await sendChatMessage(kind, null, url, file.name);
@@ -3120,30 +3861,80 @@ async function sendChatFile(input, kind) {
     logErr('chat-upload', e); toast('تعذّر رفع الملف — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
   }
 }
+/* v5.13: تسجيل صوتي كامل — مؤقّت + معاينة قبل الإرسال + حد أقصى 3 دقائق */
+const VOICE_MAX_SEC = 180;
+let voiceStream = null, voiceTimerInt = null, voiceStartTs = 0, voiceBlob = null, voiceBlobUrl = null;
+function voiceSupported() {
+  return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+}
+function fmtVoiceTime(sec) { const m = Math.floor(sec / 60), ss = sec % 60; return m + ':' + String(ss).padStart(2, '0'); }
+function setVoiceUI(mode) {
+  const rec = $('voiceRecBar'), prev = $('voicePrevBar'), btn = $('voiceBtn');
+  if (rec) rec.classList.toggle('hide', mode !== 'recording');
+  if (prev) prev.classList.toggle('hide', mode !== 'preview');
+  if (btn) btn.disabled = (mode === 'recording' || mode === 'preview');
+}
 async function toggleVoice() {
-  const btn = $('voiceBtn');
-  if (voiceRecorder && voiceRecorder.state === 'recording') {
-    voiceRecorder.stop(); return;
+  if (voiceRecorder && voiceRecorder.state === 'recording') { stopVoice(); return; }
+  if (!state.chatWith) { toast('اختر مستخدماً أولاً لبدء المحادثة.'); return; }
+  if (!voiceSupported()) { toast('التسجيل الصوتي غير مدعوم في هذا المتصفح — يمكنك إرسال ملف صوتي بزر «📎 ملف».'); return; }
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (e) {
+    logErr('mic', e);
+    toast('تعذّر الوصول إلى الميكروفون — اسمح للتطبيق باستخدام الميكروفون من إعدادات المتصفح وحاول مجدداً.');
+    return;
+  }
+  voiceStream = stream; voiceChunks = []; voiceBlob = null;
+  try { voiceRecorder = new MediaRecorder(stream); }
+  catch (e) { stream.getTracks().forEach(t => t.stop()); toast('التسجيل الصوتي غير مدعوم في هذا المتصفح — يمكنك إرسال ملف صوتي بزر «📎 ملف».'); return; }
+  voiceRecorder.ondataavailable = (e) => { if (e.data && e.data.size) voiceChunks.push(e.data); };
+  voiceRecorder.onstop = () => {
+    if (voiceStream) voiceStream.getTracks().forEach(t => t.stop());
+    voiceStream = null;
+    clearInterval(voiceTimerInt); voiceTimerInt = null;
+    const type = (voiceRecorder && voiceRecorder.mimeType) || 'audio/webm';
+    voiceBlob = new Blob(voiceChunks, { type });
+    if (!voiceBlob.size) { setVoiceUI('idle'); toast('لم يُسجَّل أي صوت — حاول مجدداً.'); return; }
+    if (voiceBlobUrl) URL.revokeObjectURL(voiceBlobUrl);
+    voiceBlobUrl = URL.createObjectURL(voiceBlob);
+    const audio = $('voicePrevAudio'); if (audio) audio.src = voiceBlobUrl;
+    setVoiceUI('preview');
+  };
+  voiceRecorder.start();
+  voiceStartTs = Date.now();
+  setVoiceUI('recording');
+  const tick = () => {
+    const sec = Math.floor((Date.now() - voiceStartTs) / 1000);
+    const t = $('voiceTimer'); if (t) t.textContent = fmtVoiceTime(Math.min(sec, VOICE_MAX_SEC));
+    if (sec >= VOICE_MAX_SEC) stopVoice();
+  };
+  tick();
+  voiceTimerInt = setInterval(tick, 500);
+}
+function stopVoice() {
+  if (voiceRecorder && voiceRecorder.state === 'recording') voiceRecorder.stop();
+}
+function cancelVoice() {
+  voiceBlob = null;
+  if (voiceBlobUrl) { URL.revokeObjectURL(voiceBlobUrl); voiceBlobUrl = null; }
+  const audio = $('voicePrevAudio'); if (audio) audio.removeAttribute('src');
+  setVoiceUI('idle');
+}
+async function sendVoice() {
+  if (!voiceBlob) { setVoiceUI('idle'); return; }
+  const blob = voiceBlob;
+  const ext = /mp4|m4a/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm';
+  cancelVoice();
+  if (state.demo) {
+    await sendChatMessage('voice', null, URL.createObjectURL(blob), 'رسالة صوتية');
+    return;
   }
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    voiceChunks = [];
-    voiceRecorder = new MediaRecorder(stream);
-    voiceRecorder.ondataavailable = (e) => { if (e.data.size) voiceChunks.push(e.data); };
-    voiceRecorder.onstop = async () => {
-      stream.getTracks().forEach(t => t.stop());
-      if (btn) btn.textContent = '🎙️ تسجيل صوتي';
-      const blob = new Blob(voiceChunks, { type: voiceRecorder.mimeType || 'audio/webm' });
-      if (!blob.size) return;
-      try {
-        const url = await uploadChatFile(new File([blob], 'voice-' + Date.now() + '.webm', { type: blob.type }));
-        await sendChatMessage('voice', null, url, 'رسالة صوتية');
-      } catch (e) { logErr('chat-upload', e); toast('تعذّر رفع الملف — تأكد من الاتصال بالإنترنت وحاول مجدداً.'); }
-    };
-    voiceRecorder.start();
-    if (btn) btn.textContent = '⏹️ إيقاف التسجيل';
-    toast('جارٍ التسجيل... اضغط إيقاف للإرسال');
-  } catch (e) { logErr('mic', e); toast('تعذّر الوصول إلى الميكروفون — اسمح للتطبيق باستخدام الميكروفون من إعدادات المتصفح وحاول مجدداً.'); }
+    const url = await uploadChatFile(new File([blob], 'voice-' + Date.now() + '.' + ext, { type: blob.type || 'audio/webm' }));
+    await sendChatMessage('voice', null, url, 'رسالة صوتية');
+  } catch (e) { logErr('chat-upload', e); toast('تعذّر رفع الرسالة الصوتية — تأكد من الاتصال بالإنترنت وحاول مجدداً.'); }
 }
 function initChat() {
   if (state.demo || !state.org) return;
@@ -3155,7 +3946,7 @@ function initChat() {
         const { data: { user } } = await db.auth.getUser().catch(() => ({ data: {} }));
         if (user && (m.receiver_id === user.id || m.sender_id === user.id)) {
           if (m.sender_id === state.chatWith || m.receiver_id === state.chatWith) loadChatMessages();
-          if (m.receiver_id === user.id && m.sender_id !== user.id) pushNotif('msg-' + m.id, '💬 رسالة جديدة', m.kind === 'text' ? (m.body || '') : (m.kind === 'image' ? 'أرسل صورة' : m.kind === 'voice' ? 'أرسل رسالة صوتية' : 'أرسل ملفاً'));
+          if (m.receiver_id === user.id && m.sender_id !== user.id && !state.dbNotifsReady) pushNotif('msg-' + m.id, '💬 رسالة جديدة', m.kind === 'text' ? (m.body || '') : (m.kind === 'image' ? 'أرسل صورة' : m.kind === 'voice' ? 'أرسل رسالة صوتية' : 'أرسل ملفاً'));
         }
       })
       .subscribe();
@@ -3405,7 +4196,7 @@ function lcSuggestions(q) {
   q = (q || '').trim().toLowerCase(); if (!q) return [];
   const out = [], seen = new Set();
   visibleLcs().forEach(r => {
-    [['lc', r.lc_number], ['cert', r.release_cert_no]].forEach(([kind, v]) => {
+    [['lc', r.lc_number], ['cert', r.release_cert_no], ['supplier', r.supplier]].forEach(([kind, v]) => {
       if (v && String(v).toLowerCase().includes(q) && !seen.has(kind + ':' + v)) { seen.add(kind + ':' + v); out.push({ kind, value: String(v) }); }
     });
   });
@@ -3421,7 +4212,7 @@ function attachAutocomplete(inputId, onPick) {
   const render = () => {
     items = lcSuggestions(inp.value);
     if (!items.length) { close(); return; }
-    let h = items.map((s, i) => `<div class="ac-item${i === sel ? ' sel' : ''}" data-i="${i}">${s.kind === 'cert' ? '📄 شهادة: ' : '📑 اعتماد: '}${esc(s.value)}</div>`).join('');
+    let h = items.map((s, i) => `<div class="ac-item${i === sel ? ' sel' : ''}" data-i="${i}">${s.kind === 'cert' ? '📄 شهادة: ' : s.kind === 'supplier' ? '🤝 مورّد: ' : '📑 اعتماد: '}${esc(s.value)}</div>`).join('');
     if ((state.lcTotal || 0) > (state.lcs || []).length) h += `<div class="ac-hint">الاقتراحات من الاعتمادات المحمّلة (${(state.lcs || []).length} من ${state.lcTotal})</div>`;
     list.innerHTML = h; list.classList.remove('hide');
     list.querySelectorAll('.ac-item').forEach(el => el.addEventListener('mousedown', e => { e.preventDefault(); pick(+el.dataset.i); }));
@@ -3484,12 +4275,13 @@ function renderNewsAdmin() {
 async function addNews() {
   if (state.role !== 'manager') { toast('إضافة الأخبار للمدير فقط.'); return; }
   const t = $('newsTitleInput').value.trim(); if (!t) { toast('اكتب نص الخبر أولاً.'); return; }
+  if (state.demo) { state.news.unshift({ id: 'd-news-' + Date.now(), title: t, created_at: new Date().toISOString().slice(0, 10), is_active: true }); $('newsTitleInput').value = ''; toast('تمت إضافة الخبر (تجريبي — لن يُحفظ)'); renderNewsAdmin(); renderTicker(); return; }
   const { error } = await db.from('ticker_news').insert({ org_id: state.org, title: t, is_active: true });
   if (error) { logErr('addNews', error); toast('تعذّر حفظ الخبر — حاول مجدداً.'); return; }
   $('newsTitleInput').value = ''; toast('تمت إضافة الخبر ✅'); await loadNews(); renderNewsAdmin();
 }
-async function delNews(id) { if (!confirm('حذف هذا الخبر؟')) return; const { error } = await db.from('ticker_news').delete().eq('id', id); if (error) { logErr('delNews', error); toast('تعذّر حذف الخبر — حاول مجدداً.'); return; } await loadNews(); renderNewsAdmin(); }
-async function toggleNews(id, active) { const { error } = await db.from('ticker_news').update({ is_active: active }).eq('id', id); if (error) { logErr('toggleNews', error); toast('تعذّر تحديث الخبر — حاول مجدداً.'); return; } await loadNews(); renderNewsAdmin(); }
+async function delNews(id) { if (!confirm('حذف هذا الخبر؟')) return; if (state.demo) { state.news = state.news.filter(n => String(n.id) !== String(id)); renderNewsAdmin(); renderTicker(); return; } const { error } = await db.from('ticker_news').delete().eq('id', id); if (error) { logErr('delNews', error); toast('تعذّر حذف الخبر — حاول مجدداً.'); return; } await loadNews(); renderNewsAdmin(); }
+async function toggleNews(id, active) { if (state.demo) { const n = state.news.find(x => String(x.id) === String(id)); if (n) n.is_active = active; renderNewsAdmin(); renderTicker(); return; } const { error } = await db.from('ticker_news').update({ is_active: active }).eq('id', id); if (error) { logErr('toggleNews', error); toast('تعذّر تحديث الخبر — حاول مجدداً.'); return; } await loadNews(); renderNewsAdmin(); }
 function openNewsModal(id) {
   const n = (state.news || []).find(x => String(x.id) === String(id)); if (!n) return;
   $('newsBody').innerHTML = `<p style="font-size:15px">${esc(n.title)}</p><div class="muted">${esc((n.created_at || '').slice(0, 10))}</div>`;
@@ -3503,6 +4295,7 @@ function openNewsModal(id) {
 const ALERT_THRESHOLDS_KEY = 'sigma_alert_thresholds';
 const ALERT_THRESHOLDS_DEFAULT = { freight: 25, shipper: 20, supplier: 60, admin: 50, overhead: 25 };
 function getThresholds() {
+  if (state.demo && state._demoThresholds) return { ...state._demoThresholds };
   let t = {};
   try { t = JSON.parse(lsGet(ALERT_THRESHOLDS_KEY) || '{}') || {}; } catch (e) { t = {}; }
   const out = {};
@@ -3518,7 +4311,7 @@ function saveThresholds() {
   const d = ALERT_THRESHOLDS_DEFAULT;
   const read = (id, def) => { const v = num($(id) ? $(id).value : ''); return (v > 0 && v <= 1000) ? v : def; };
   const th = { freight: read('thFreight', d.freight), shipper: read('thShipper', d.shipper), supplier: read('thSupplier', d.supplier), admin: read('thAdmin', d.admin), overhead: read('thOverhead', d.overhead) };
-  lsSet(ALERT_THRESHOLDS_KEY, JSON.stringify(th));
+  if (state.demo) state._demoThresholds = th; else lsSet(ALERT_THRESHOLDS_KEY, JSON.stringify(th));
   fillThresholdInputs();
   const m = $('thSaveMsg'); if (m) m.textContent = 'تم الحفظ ✅ — أُعيد حساب التنبيهات والتوصيات فوراً.';
   refreshAlerts();
@@ -3526,7 +4319,7 @@ function saveThresholds() {
 }
 function resetThresholds() {
   if (state.role !== 'manager') { toast('تعديل العتبات للمشرف فقط.'); return; }
-  lsSet(ALERT_THRESHOLDS_KEY, JSON.stringify(ALERT_THRESHOLDS_DEFAULT));
+  if (state.demo) state._demoThresholds = { ...ALERT_THRESHOLDS_DEFAULT }; else lsSet(ALERT_THRESHOLDS_KEY, JSON.stringify(ALERT_THRESHOLDS_DEFAULT));
   fillThresholdInputs();
   const m = $('thSaveMsg'); if (m) m.textContent = 'تمت استعادة القيم الافتراضية ✅';
   refreshAlerts();
@@ -3595,6 +4388,7 @@ async function saveOrgSettings() {
   const name = $('orgNameInput').value.trim();
   if (!name) { if (m) m.textContent = 'اسم الشركة مطلوب.'; return; }
   const patch = { name, tax_registration_no: $('orgTaxInput').value.trim() || null, commercial_register_no: $('orgCrInput').value.trim() || null, import_card_no: $('orgImpInput').value.trim() || null, main_address: $('orgAddrInput').value.trim() || null };
+  if (state.demo) { state.orgInfo = Object.assign({}, state.orgInfo, patch); renderOrgInfo(); if (m) m.textContent = 'تم الحفظ (تجريبي — لن يُحفظ) ✅'; toast('تم حفظ بيانات الشركة (تجريبي)'); return; }
   const { error } = await db.from('organizations').update(patch).eq('id', state.org);
   if (error) { if (m) logErr('saveOrg', error); if (m) m.textContent = 'تعذّر الحفظ — تحقق من الصلاحيات، التعديل للمدير فقط.'; return; }
   state.orgInfo = Object.assign({}, state.orgInfo, patch); renderOrgInfo();
@@ -3624,7 +4418,7 @@ function openCompanyModal() {
 }
 
 /* ================= v5 (g): الطباعة ================= */
-const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' };
+const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' , archive: 'أرشيف النسخ الاحتياطية' };
 function printReport(tab) {
   const t = $('printTitle'); if (t) t.textContent = PRINT_TITLES[tab] || 'تقرير';
   const f = [];
@@ -3796,7 +4590,7 @@ function openSupplierDetail(id) {
   const s = (state.suppliers || []).find(x => x.id === id); if (!s) return;
   const lcs = (state.lcs || []).filter(r => (r.supplier || '') === s.name || (r.supplier_id || '') === s.id);
   const mvs = (state.moves || []).filter(m => lcs.some(l => l.lc_number === m.lc_number));
-  showDetailModal('مورد: ' + s.name, `<dt>الكود</dt><dd>${esc(s.code || '')}</dd><dt>الدولة</dt><dd>${esc(s.country || '—')}</dd><dt>الهاتف</dt><dd>${esc(s.phone || '—')}</dd><dt>اعتمادات مرتبطة</dt><dd>${lcs.length ? lcs.map(l => esc(l.lc_number)).join('، ') : 'لا توجد اعتمادات مرتبطة بهذا المورد في البيانات المحمّلة (الاعتمادات لا تحمل حقل مورد في النسخة الحالية).'}</dd><dt>حركات مرتبطة</dt><dd>${mvs.length} حركة (في الحركات المحمّلة)</dd>`);
+  showDetailModal('مورد: ' + s.name, `<dt>الكود</dt><dd>${esc(s.code || '')}</dd><dt>القطاع</dt><dd>${esc(SECTOR_LBL[supplierSector(s)] || 'غير مصنّف')}</dd><dt>الدولة</dt><dd>${esc(s.country || '—')}</dd><dt>الهاتف</dt><dd>${esc(s.phone || '—')}</dd><dt>اعتمادات مرتبطة</dt><dd>${lcs.length ? lcs.map(l => esc(l.lc_number)).join('، ') : 'لا توجد اعتمادات مرتبطة بهذا المورد في البيانات المحمّلة.'}</dd><dt>حركات مرتبطة</dt><dd>${mvs.length} حركة (في الحركات المحمّلة)</dd>`);
 }
 function openMoveDetail(id) {
   const m = (state.moves || []).find(x => x.id === id); if (!m) return;
@@ -3923,8 +4717,24 @@ async function parseFsFile(e, which) {
       rows = await parseFsPdf(file);
     } else { throw new Error('نوع ملف غير مدعوم — ارفع Excel أو PDF.'); }
     const parsed = matchFsRows(rows);
-    if (which === 'prev') state.fsPrev = parsed; else state.fs = parsed;
-    renderFsPanel();
+    const bkOldRows = bkFsRows(which === 'prev' ? state.fsPrev : state.fs);
+    const bkApplied = await bkGate({
+      title: which === 'prev' ? 'القائمة المالية — الفترة السابقة' : 'القائمة المالية — الفترة الحالية', fileName: file.name,
+      groups: [{
+        section: 'finstmt', title: which === 'prev' ? 'بنود الفترة السابقة' : 'بنود الفترة الحالية',
+        oldRows: bkOldRows, newRows: bkFsRows(parsed), mode: 'upsert',
+        keyFn: r => r.key || ('lbl:' + String(r.label || '').trim().toLowerCase()),
+        labelFn: r => r.label || '—',
+        missingLabel: 'غير موجود في القائمة الجديدة — سيختفي من التحليل',
+        fields: [{ k: 'value', label: 'القيمة', num: 1 }, { k: 'status', label: 'حالة المطابقة' }],
+        backupCols: [{ k: 'label', label: 'البند', w: 320 }, { k: 'value', label: 'القيمة', w: 180, num: 1 }, { k: 'status', label: 'حالة المطابقة', w: 140 }]
+      }],
+      apply: async () => {
+        if (which === 'prev') state.fsPrev = parsed; else state.fs = parsed;
+        renderFsPanel();
+      }
+    });
+    if (!bkApplied && st) st.textContent = 'تم إلغاء رفع القائمة — بقيت النسخة السابقة كما هي.';
   } catch (err) { if (st) st.textContent = 'خطأ: ' + (err.message || err); }
 }
 async function parseFsPdf(file) {
@@ -4108,7 +4918,7 @@ async function onAvatarPick(e) {
     }
   } catch (err) { toast('تعذّر رفع الصورة: ' + (err.message || err)); }
 }
-function pickAvatarForUser(userId) { state._avatarTarget = userId; const inp = $('avatarFile'); if (inp) inp.click(); }
+function pickAvatarForUser(userId) { if (state.demo) { toast('الوضع التجريبي — تغيير الصور غير متاح.'); return; } state._avatarTarget = userId; const inp = $('avatarFile'); if (inp) inp.click(); }
 async function removeMyAvatar() {
   try {
     const { error } = await db.rpc('update_my_avatar', { p_avatar_url: null });
@@ -4137,6 +4947,444 @@ const _renderLogistics_v5 = renderLogistics;
 renderLogistics = function () { if (state.logDrill === 3) state.logDrill = 2; _renderLogistics_v5(); if (state.logDrill === 1) { const box = $('logBody'); if (box) box.innerHTML = logSummaryHtml(); } renderLogCrumbs(); };
 const _showDetail_v5 = showDetail;
 showDetail = function (i) { state.lcDrill = 3; renderLcCrumbs(); _showDetail_v5(i); };
+
+
+/* ================= v5.14: باكب تلقائي + فروق عند رفع أي شيت + أرشيف النسخ الاحتياطية =================
+   طلب محمود (2026-12-11): عند رفع شيت جديد لأي قسم — تُحفظ النسخة السابقة تلقائياً
+   كشيت Excel منظم جاهز على الطباعة في «شاشة أرشيف» مقسمة أقساماً، وتظهر الفروق
+   بين النسختين في رسالة قبل التطبيق. كل رول ترى باكب أقسامها، والمشرف يرى الكل.
+   قاعدة صلبة: دورا مورّدي الخارجيين (ext_sup_eng/ind) لا يريان باكب الاعتمادات أبداً
+   رغم أنهما يريان شاشة متابعة الاعتمادات — ملف الباكب فيه القطاعان معاً (تسريب بيانات).
+   وكذلك محاسب العملاء لا يرى باكب الاعتمادات/الدولار الجمركي (ملف كامل بكل التكاليف).
+   نفس القواعد مفروضة في RLS داخل schema-fix-v514.sql. */
+const BK_SECTIONS = {
+  lctrack:    { label: 'الاعتمادات',        icon: '📑', screen: 'lctrack',  roles: ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager'] },
+  bankrec:    { label: 'التسوية البنكية',   icon: '🏦', screen: 'bankrec' },
+  finstmt:    { label: 'القوائم المالية',   icon: '📈', screen: 'finstmt' },
+  customs:    { label: 'الدولار الجمركي',   icon: '💵', screen: 'lctrack',  roles: ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager'] },
+  warehouses: { label: 'المخازن',           icon: '🏭', screen: 'partners', roles: ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'logistics'] },
+  items:      { label: 'الأصناف',           icon: '🏷️', screen: 'items' },
+  suppliers:  { label: 'الموردين',          icon: '🤝', screen: 'partners', roles: ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'logistics'] },
+  stock:      { label: 'أرصدة المخازن',     icon: '📦', screen: 'stock' },
+  moves:      { label: 'حركات المخازن',     icon: '🔁', screen: 'moves' }
+};
+state.backups = []; state.demoBackups = []; state.archiveSection = 'all'; state.archiveReady = true;
+
+function bkCanSeeSection(section, role) {
+  const cfg = BK_SECTIONS[section]; if (!cfg) return false;
+  role = role || state.role;
+  if (role === 'manager') return true;
+  if (cfg.roles && !cfg.roles.includes(role)) return false;
+  return permFor(role, cfg.screen).view;
+}
+function bkCanSeeBackup(row) {
+  if (!row) return false;
+  if (state.demo) return true;
+  if (state.role === 'manager') return true;
+  if (row.created_by && state.myId && String(row.created_by) === String(state.myId)) return true;
+  return bkCanSeeSection(row.section, state.role);
+}
+function bkMyName() { return (state.memberNames && state.myId && state.memberNames[state.myId]) || state._userName || state._userEmail || 'مستخدم'; }
+function bkStamp(d) {
+  d = d || new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+}
+function bkFileName(section) { return 'backup-' + section + '-' + bkStamp() + '.xls'; }
+function bkFmtVal(v, isNum) {
+  if (v === null || v === undefined || v === '') return '—';
+  return isNum ? fmt(v) : String(v);
+}
+function bkFmtSize(n) {
+  n = num(n);
+  if (!n) return '—';
+  if (n < 1024) return fmt(n, 0) + ' بايت';
+  if (n < 1024 * 1024) return fmt(n / 1024, 1) + ' كيلوبايت';
+  return fmt(n / 1024 / 1024, 2) + ' ميجا';
+}
+function bkWhen(iso) {
+  if (!iso) return '—';
+  try { return new Date(iso).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return String(iso).slice(0, 16).replace('T', ' '); }
+}
+
+/* ---- محرك الفروق: هوية الصف بمفتاح، والمكررات تُقارن بالترتيب داخل نفس المفتاح ---- */
+function bkValEq(a, b, isNum) {
+  if (isNum) return Math.abs(num(a) - num(b)) < 0.005;
+  return String(a ?? '').trim() === String(b ?? '').trim();
+}
+function bkDiff(oldRows, newRows, keyFn, fields, mode) {
+  const group = (rows) => { const m = new Map(); (rows || []).forEach(r => { const k = keyFn(r); if (!m.has(k)) m.set(k, []); m.get(k).push(r); }); return m; };
+  const om = group(oldRows), nm = group(newRows);
+  const added = [], changed = [], missing = []; let unchanged = 0;
+  nm.forEach((nlist, k) => {
+    const olist = om.get(k) || [];
+    nlist.forEach((nr, i) => {
+      const or = olist[i];
+      if (!or) { added.push(nr); return; }
+      if (mode === 'append') { unchanged++; return; } /* الإضافة فقط: الموجود مسبقاً سيُضاف كمكرر ولا يُعدَّل */
+      const ch = (fields || []).filter(f => !bkValEq(or[f.k], nr[f.k], f.num))
+        .map(f => ({ label: f.label, from: or[f.k], to: nr[f.k], num: !!f.num }));
+      if (ch.length) changed.push({ key: k, old: or, new: nr, changes: ch }); else unchanged++;
+    });
+  });
+  if (mode !== 'append') om.forEach((olist, k) => {
+    const nlist = nm.get(k) || [];
+    olist.forEach((or, i) => { if (i >= nlist.length) missing.push(or); });
+  });
+  return { added, changed, missing, unchanged };
+}
+function bkDiffSummary(diff) {
+  return { added: diff.added.length, changed: diff.changed.length, missing: diff.missing.length, unchanged: diff.unchanged };
+}
+
+/* ---- ملف Excel منظم جاهز على الطباعة ----
+   المكتبة المحمّلة SheetJS Community (xlsx 0.18.5) لا تكتب تنسيقات خلايا (ألوان/خطوط)
+   في النسخة المجانية، لذلك الباكب جدول HTML منسّق بالكامل يُحفظ بامتداد .xls —
+   يفتحه Excel وLibreOffice بتنسيقه: عنوان، هيدر كحلي، صفوف مظللة، إجماليات،
+   تجميد الهيدر، طباعة أفقية ملائمة للعرض مع تكرار صفوف العنوان والهيدر وتذييل
+   برقم الصفحة. بلا أي مكتبة جديدة. */
+function bkExcelHtml(o) {
+  const cols = o.cols || [], rows = o.rows || [];
+  const titleRows = 4, headRow = titleRows + 1;
+  const escX = (s) => esc(s);
+  const cell = (v, c, style) => {
+    const isNum = c && c.num && v !== null && v !== undefined && v !== '';
+    const fmtCss = isNum ? "mso-number-format:'" + (c.dec === 0 ? '#,##0' : '#,##0.00') + "';" : '';
+    const align = isNum ? 'left' : 'right';
+    return '<td style="border:1px solid #cbd5e1;padding:5px 8px;text-align:' + align + ';direction:' + (isNum ? 'ltr' : 'rtl') + ';' + fmtCss + (style || '') + '">' + (isNum ? num(v) : escX(v ?? '')) + '</td>';
+  };
+  let h = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" dir="rtl" lang="ar"><head><meta charset="UTF-8">'
+    + '<style>@page{size:landscape;margin:12mm 10mm}body{font-family:Tahoma,Arial,sans-serif}table{border-collapse:collapse;width:100%}thead{display:table-header-group}tfoot{display:table-footer-group}</style>'
+    + '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>' + escX(o.sheetName || 'باكب') + '</x:Name>'
+    + '<x:WorksheetOptions><x:PageSetup><x:Layout x:Orientation="Landscape" x:FitToPage="1"/><x:PageMargins x:Bottom="0.5" x:Left="0.4" x:Right="0.4" x:Top="0.5" x:Header="0.3" x:Footer="0.3"/></x:PageSetup>'
+    + '<x:Print><x:ValidPrinterInfo/><x:PaperSizeIndex>9</x:PaperSizeIndex><x:FitWidth>1</x:FitWidth><x:FitHeight>0</x:FitHeight></x:Print>'
+    + '<x:Header x:Margin="0.3" x:Data="&amp;C&amp;12&amp;B' + escX(o.title || '') + '"/><x:Footer x:Margin="0.3" x:Data="&amp;Cصفحة &amp;P من &amp;N&amp;R&amp;D &amp;T"/>'
+    + '<x:FreezePanes/><x:FrozenNoSplit/><x:SplitHorizontal>' + headRow + '</x:SplitHorizontal><x:TopRowBottomPane>' + headRow + '</x:TopRowBottomPane><x:ActivePane>2</x:ActivePane>'
+    + '<x:Panes><x:Pane><x:Number>3</x:Number></x:Pane><x:Pane><x:Number>2</x:Number><x:ActiveRow>' + headRow + '</x:ActiveRow></x:Pane></x:Panes>'
+    + '</x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets>'
+    + '<x:DefinedNames><x:DefinedName Name="Print_Titles">\'' + escX(o.sheetName || 'باكب') + '\'!$1:$' + headRow + '</x:DefinedName></x:DefinedNames>'
+    + '</x:ExcelWorkbook></xml><![endif]--></head><body dir="rtl">'
+    + '<table dir="rtl"><colgroup>' + cols.map(c => '<col style="width:' + (c.w || 130) + 'px">').join('') + '</colgroup><thead>'
+    + '<tr><td colspan="' + cols.length + '" style="background:#0F3560;color:#ffffff;font-size:18px;font-weight:bold;padding:10px 12px;text-align:right">SigmaFlow — ' + escX(o.company || '') + '</td></tr>'
+    + '<tr><td colspan="' + cols.length + '" style="background:#17569F;color:#ffffff;font-size:15px;font-weight:bold;padding:8px 12px;text-align:right">' + escX(o.title || '') + '</td></tr>'
+    + '<tr><td colspan="' + cols.length + '" style="background:#dbeafe;color:#0F3560;font-size:12px;padding:6px 12px;text-align:right">' + escX(o.subtitle || '') + '</td></tr>'
+    + '<tr><td colspan="' + cols.length + '" style="background:#eff6ff;color:#334155;font-size:12px;padding:6px 12px;text-align:right">' + escX(o.meta || '') + '</td></tr>'
+    + '<tr>' + cols.map(c => '<th style="background:#0F3560;color:#ffffff;font-weight:bold;border:1px solid #0F3560;padding:7px 8px;text-align:right">' + escX(c.label) + '</th>').join('') + '</tr>'
+    + '</thead><tbody>';
+  rows.forEach((r, i) => {
+    const bg = i % 2 ? 'background:#f1f5f9;' : 'background:#ffffff;';
+    h += '<tr>' + cols.map(c => cell(r[c.k], c, bg)).join('') + '</tr>';
+  });
+  h += '</tbody>';
+  if (o.totals) {
+    h += '<tfoot><tr>' + cols.map((c, i) => {
+      if (i === 0) return '<td style="background:#dbeafe;font-weight:bold;border-top:2px solid #17569F;border:1px solid #cbd5e1;padding:7px 8px;text-align:right">' + escX(o.totals.label || 'الإجمالي') + '</td>';
+      const v = o.totals.values ? o.totals.values[c.k] : undefined;
+      return cell(v === undefined ? '' : v, c, 'background:#dbeafe;font-weight:bold;border-top:2px solid #17569F;');
+    }).join('') + '</tr></tfoot>';
+  }
+  h += '</table></body></html>';
+  return h;
+}
+function bkExcelBlob(o) { return new Blob(['\ufeff' + bkExcelHtml(o)], { type: 'application/vnd.ms-excel;charset=utf-8' }); }
+function bkDownloadBlob(blob, name) {
+  state._bkLastFile = { name, blob };
+  try {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+  } catch (e) { logErr('bkDownload', e); }
+}
+function bkCompanyName() { return (state.orgInfo && state.orgInfo.name) || state.orgName || 'سيجما للهندسة المتطورة'; }
+function bkBackupBlob(g, opts) {
+  const cfg = BK_SECTIONS[g.section] || {};
+  return bkExcelBlob({
+    company: bkCompanyName(),
+    title: 'نسخة احتياطية — ' + (cfg.label || g.section) + (g.title ? ' — ' + g.title : ''),
+    subtitle: 'النسخة السابقة قبل استيراد شيت جديد' + (opts && opts.fileName ? ' (الملف الجديد: ' + opts.fileName + ')' : ''),
+    meta: 'التاريخ والوقت: ' + bkWhen(new Date().toISOString()) + ' — بواسطة: ' + bkMyName() + ' (' + (ROLE_LBL[state.role] || state.role || '') + ') — عدد الصفوف: ' + fmt(g.oldRows.length, 0),
+    sheetName: (cfg.label || 'باكب').slice(0, 30),
+    cols: g.backupCols, rows: g.oldRows, totals: g.backupTotals || null
+  });
+}
+
+/* ---- حفظ الباكب في الأرشيف (حاوية خاصة + صف بيانات وصفية) ---- */
+async function bkArchiveSave(g, blob, fileName) {
+  const summary = bkDiffSummary(g.diff);
+  if (state.demo) {
+    state.demoBackups.unshift({
+      id: 'd-bk-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), section: g.section,
+      file_name: fileName, file_size: blob.size, rows_count: g.oldRows.length, diff_summary: summary,
+      created_by: state.myId, created_by_role: state.role, created_by_name: bkMyName() + ' (تجريبي)',
+      created_at: new Date().toISOString(), _blob: blob
+    });
+    return { demo: true };
+  }
+  const path = state.org + '/' + g.section + '/' + fileName;
+  const up = await db.storage.from('backups').upload(path, blob, { contentType: 'application/vnd.ms-excel', upsert: false });
+  if (up.error) throw up.error;
+  const rec = {
+    org_id: state.org, section: g.section, file_path: path, file_name: fileName,
+    file_size: blob.size, rows_count: g.oldRows.length, diff_summary: summary,
+    created_by: state.myId, created_by_role: state.role, created_by_name: bkMyName()
+  };
+  const ins = await db.from('backups').insert(rec);
+  if (ins.error) {
+    try { await db.storage.from('backups').remove([path]); } catch (e) {}
+    throw ins.error;
+  }
+  return { path };
+}
+
+/* ---- بوابة الباكب والفروق: تُستدعى بعد قراءة الشيت الجديد وقبل تطبيقه ---- */
+let bkPending = null;
+async function bkGate(opts) {
+  const groups = (opts.groups || []).map(g => ({ ...g, diff: bkDiff(g.oldRows, g.newRows, g.keyFn, g.fields, g.mode) }));
+  let archived = 0, fellBack = 0, noPrev = 0;
+  for (const g of groups) {
+    if (!g.oldRows || !g.oldRows.length) { noPrev++; continue; }
+    g._fileName = bkFileName(g.section);
+    g._blob = bkBackupBlob(g, opts);
+    try { await bkArchiveSave(g, g._blob, g._fileName); g._archived = true; archived++; }
+    catch (e) {
+      logErr('bkArchiveSave', e);
+      g._archived = false; fellBack++;
+      bkDownloadBlob(g._blob, g._fileName); /* لا يضيع الباكب أبداً: ينزل على الجهاز */
+    }
+  }
+  if (fellBack) toast('⚠️ تعذّر حفظ الباكب في الأرشيف (قد لا يكون مفعّلاً بعد) — نزل ملف الباكب على جهازك بدلاً من ذلك.', 7000);
+  else if (archived) toast(state.demo ? '💾 اتحفظ باكب النسخة السابقة في الأرشيف (تجريبي)' : '💾 اتحفظ باكب النسخة السابقة في الأرشيف');
+  bkPending = { opts, groups, resolve: null };
+  bkRenderDiffModal(opts, groups, { archived, fellBack, noPrev });
+  $('bkDiffModal').classList.add('show');
+  return new Promise(res => { bkPending.resolve = res; });
+}
+function bkRenderDiffModal(opts, groups, info) {
+  $('bkDiffTitle').textContent = '🔍 فروق الشيت الجديد — ' + (opts.title || '');
+  let h = '';
+  if (opts.note) h += '<div class="muted" style="margin-bottom:8px">' + esc(opts.note) + '</div>';
+  if (info.noPrev && !info.archived && !info.fellBack) h += '<div class="msg" style="background:#eff6ff">لا توجد نسخة سابقة — كل الصفوف جديدة، فلا باكب هذه المرة.</div>';
+  if (info.archived) h += '<div class="msg" style="background:#f0fdf4">💾 باكب النسخة السابقة محفوظ في «🗄️ أرشيف النسخ الاحتياطية» — حتى لو ألغيت الاستيراد.</div>';
+  if (info.fellBack) h += '<div class="msg" style="background:#fffbeb">⚠️ تعذّر حفظ الباكب في الأرشيف — نزل ملف الباكب على جهازك بدلاً من ذلك، احتفظ به.</div>';
+  groups.forEach(g => {
+    const d = g.diff, cfg = BK_SECTIONS[g.section] || {};
+    const missingLbl = g.missingLabel || 'غير موجود في الشيت الجديد — لن يُحذف';
+    h += '<h3 style="margin:14px 0 6px;font-size:15px">' + (cfg.icon || '') + ' ' + esc(g.title || cfg.label || g.section) + '</h3>';
+    if (g.note) h += '<div class="muted">' + esc(g.note) + '</div>';
+    h += '<div class="row" style="margin:8px 0">'
+      + '<span class="badge" style="background:#16a34a">جديد: ' + fmt(d.added.length, 0) + '</span>'
+      + '<span class="badge" style="background:#d97706">معدّل: ' + fmt(d.changed.length, 0) + '</span>'
+      + '<span class="badge" style="background:#dc2626">' + esc(missingLbl.split('—')[0].trim()) + ': ' + fmt(d.missing.length, 0) + '</span>'
+      + '<span class="badge" style="background:#64748b">بدون تغيير: ' + fmt(d.unchanged, 0) + '</span></div>';
+    let budget = 100;
+    const take = (arr) => { const s = arr.slice(0, Math.max(0, budget)); budget -= s.length; return s; };
+    const labelOf = (r) => g.labelFn ? g.labelFn(r) : '';
+    if (d.changed.length) {
+      const rows = [];
+      d.changed.forEach(c => c.changes.forEach(ch => rows.push({ c, ch })));
+      const shown = take(rows);
+      h += '<div class="tblwrap" style="max-height:300px"><table><thead><tr><th>الصف</th><th>الخانة</th><th>القديم</th><th>الجديد</th></tr></thead><tbody>'
+        + shown.map(({ c, ch }) => '<tr><td>' + esc(labelOf(c.new) || c.key) + '</td><td>' + esc(ch.label) + '</td><td>' + esc(bkFmtVal(ch.from, ch.num)) + '</td><td><b>' + esc(bkFmtVal(ch.to, ch.num)) + '</b></td></tr>').join('')
+        + '</tbody></table></div>';
+      if (rows.length > shown.length) h += '<div class="muted">…و ' + fmt(rows.length - shown.length, 0) + ' تغيير آخر (في تقرير الفروق الكامل)</div>';
+    }
+    if (d.added.length) {
+      const shown = take(d.added);
+      h += '<div style="margin-top:8px"><b>➕ صفوف جديدة (' + fmt(d.added.length, 0) + '):</b><div class="muted">' + shown.map(r => esc(labelOf(r))).join('، ') + (d.added.length > shown.length ? ' …و ' + fmt(d.added.length - shown.length, 0) + ' صف آخر' : '') + '</div></div>';
+    }
+    if (d.missing.length) {
+      const shown = take(d.missing);
+      h += '<div style="margin-top:8px"><b>➖ ' + esc(missingLbl) + ' (' + fmt(d.missing.length, 0) + '):</b><div class="muted">' + shown.map(r => esc(labelOf(r))).join('، ') + (d.missing.length > shown.length ? ' …و ' + fmt(d.missing.length - shown.length, 0) + ' صف آخر' : '') + '</div></div>';
+    }
+    if (!d.added.length && !d.changed.length && !d.missing.length) h += '<div class="muted">لا فروق — الشيت الجديد مطابق للنسخة الحالية ✅</div>';
+  });
+  $('bkDiffBody').innerHTML = h;
+  const hasBackup = groups.some(g => g._blob);
+  $('bkDiffBackupBtn').style.display = hasBackup ? '' : 'none';
+}
+function bkCloseDiff(result) {
+  $('bkDiffModal').classList.remove('show');
+  const p = bkPending; bkPending = null;
+  if (p && p.resolve) p.resolve(result);
+}
+async function bkConfirm() {
+  const p = bkPending; if (!p) return;
+  $('bkDiffModal').classList.remove('show');
+  bkPending = null;
+  try { if (p.opts.apply) await p.opts.apply(); }
+  catch (e) { logErr('bkApply', e); setMsg('تعذّر تطبيق الاستيراد' + (safeErr(e) ? ' — ' + safeErr(e) : ' — حاول مجدداً.')); }
+  if (p.resolve) p.resolve(true);
+}
+function bkCancel() { bkCloseDiff(false); }
+function bkDownloadBackup() {
+  if (!bkPending) return;
+  bkPending.groups.forEach(g => { if (g._blob) bkDownloadBlob(g._blob, g._fileName); });
+}
+function bkDownloadDiff() {
+  if (!bkPending) return;
+  const rows = [];
+  bkPending.groups.forEach(g => {
+    const cfg = BK_SECTIONS[g.section] || {}, d = g.diff;
+    const labelOf = (r) => g.labelFn ? g.labelFn(r) : '';
+    d.added.forEach(r => rows.push({ sec: cfg.label || g.section, st: 'جديد', key: labelOf(r), field: '', from: '', to: '' }));
+    d.changed.forEach(c => c.changes.forEach(ch => rows.push({ sec: cfg.label || g.section, st: 'معدّل', key: labelOf(c.new) || c.key, field: ch.label, from: bkFmtVal(ch.from, ch.num), to: bkFmtVal(ch.to, ch.num) })));
+    d.missing.forEach(r => rows.push({ sec: cfg.label || g.section, st: g.missingLabel || 'غير موجود في الشيت الجديد — لن يُحذف', key: labelOf(r), field: '', from: '', to: '' }));
+  });
+  const blob = bkExcelBlob({
+    company: bkCompanyName(), title: 'تقرير الفروق — ' + (bkPending.opts.title || ''),
+    subtitle: 'الفروق بين النسخة السابقة والشيت الجديد قبل التطبيق',
+    meta: 'التاريخ والوقت: ' + bkWhen(new Date().toISOString()) + ' — بواسطة: ' + bkMyName() + ' — عدد سطور الفروق: ' + fmt(rows.length, 0),
+    sheetName: 'الفروق',
+    cols: [{ k: 'sec', label: 'القسم', w: 150 }, { k: 'st', label: 'الحالة', w: 220 }, { k: 'key', label: 'الصف', w: 260 }, { k: 'field', label: 'الخانة', w: 160 }, { k: 'from', label: 'القديم', w: 160 }, { k: 'to', label: 'الجديد', w: 160 }],
+    rows
+  });
+  bkDownloadBlob(blob, 'diff-' + bkStamp() + '.xls');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && bkPending) bkCloseDiff(false); /* Escape = إلغاء، لا يُطبَّق شيء */
+});
+
+/* مجموعات جاهزة للتسوية البنكية والقوائم المالية */
+function bkBrGroup(src, newRows, title) {
+  const old = (brState[src] || []).map(r => ({ ...r, dirLbl: r.dir === 'in' ? 'وارد' : 'صادر' }));
+  const net = old.reduce((a, r) => a + (r.dir === 'in' ? num(r.amount) : -num(r.amount)), 0);
+  return {
+    section: 'bankrec', title, oldRows: old, newRows, mode: 'append', fields: [],
+    keyFn: r => [r.date || '', brCents(r.amount), r.dir || '', String(r.ref || '').trim()].join('|'),
+    labelFn: r => (r.date || '—') + ' — ' + (r.ref || r.desc || '—') + ' — ' + fmt(r.amount) + ' ' + (r.dir === 'in' ? 'وارد' : 'صادر'),
+    backupCols: [{ k: 'date', label: 'التاريخ', w: 120 }, { k: 'ref', label: 'المرجع', w: 160 }, { k: 'desc', label: 'البيان', w: 360 }, { k: 'amount', label: 'المبلغ', w: 150, num: 1 }, { k: 'dirLbl', label: 'الاتجاه', w: 100 }],
+    backupTotals: { label: 'الصافي (وارد − صادر)', values: { amount: Math.round(net * 100) / 100 } },
+    note: 'الاستيراد يُضيف الحركات ولا يحذف الموجود — الحركة المطابقة لموجودة (نفس التاريخ والمبلغ والاتجاه والمرجع) ستُضاف كمكررة وتُعلَّم في المطابقة.'
+  };
+}
+function bkFsRows(fs) {
+  if (!fs || !fs.items) return [];
+  return [
+    ...Object.entries(fs.items).map(([k, it]) => ({ key: k, label: FS_LABELS[k] || it.label, value: num(it.value), status: 'مطابق' })),
+    ...(fs.unmatched || []).map(u => ({ key: '', label: u.label, value: num(u.value), status: 'غير مطابق' }))
+  ];
+}
+
+/* جلب كل صفوف جدول للمنشأة (للباكب والمقارنة) — صفحات 1000 */
+async function bkFetchAll(table) {
+  const out = []; let from = 0;
+  while (true) {
+    const { data, error } = await db.from(table).select('*').eq('org_id', state.org).range(from, from + 999);
+    if (error) { logErr('bkFetchAll:' + table, error); throw new Error('تعذّر قراءة النسخة الحالية قبل الاستيراد — لم يُرفع شيء، حاول مجدداً.'); }
+    out.push(...(data || []));
+    if (!data || data.length < 1000) break;
+    from += 1000;
+  }
+  return out;
+}
+
+/* ================= شاشة أرشيف النسخ الاحتياطية ================= */
+async function loadArchive() {
+  if (state.demo) { state.backups = (state.demoBackups || []).slice(); state.archiveReady = true; renderArchive(); return; }
+  const body = $('bkArchiveBody'); if (body) body.innerHTML = '<div class="muted">جاري تحميل الأرشيف...</div>';
+  try {
+    const { data, error } = await db.from('backups').select('*').eq('org_id', state.org).order('created_at', { ascending: false }).limit(500);
+    if (error) throw error;
+    state.backups = data || []; state.archiveReady = true;
+  } catch (e) {
+    logErr('loadArchive', e);
+    state.backups = []; state.archiveReady = false;
+  }
+  renderArchive();
+}
+function bkVisibleBackups() { return (state.backups || []).filter(bkCanSeeBackup); }
+function renderArchive() {
+  const chips = $('bkChips'), body = $('bkArchiveBody');
+  if (!chips || !body) return;
+  const vis = bkVisibleBackups();
+  const secs = Object.keys(BK_SECTIONS).filter(s => bkCanSeeSection(s) || vis.some(b => b.section === s));
+  const cur = state.archiveSection || 'all';
+  chips.innerHTML = '<button class="admin-chip' + (cur === 'all' ? ' on' : '') + '" onclick="bkSetSection(\'all\')">🗄️ الكل (' + fmt(vis.length, 0) + ')</button>'
+    + secs.map(s => '<button class="admin-chip' + (cur === s ? ' on' : '') + '" onclick="bkSetSection(\'' + s + '\')">' + BK_SECTIONS[s].icon + ' ' + BK_SECTIONS[s].label + ' (' + fmt(vis.filter(b => b.section === s).length, 0) + ')</button>').join('');
+  renderArchiveList();
+}
+function bkSetSection(s) { state.archiveSection = s; renderArchive(); }
+function renderArchiveList() {
+  const body = $('bkArchiveBody'); if (!body) return;
+  if (!state.archiveReady && !state.demo) {
+    body.innerHTML = '<div class="msg" style="background:#fffbeb">الأرشيف غير مفعّل بعد على قاعدة البيانات — حتى تفعيله، باكب أي شيت جديد ينزل ملفاً على جهازك تلقائياً بدلاً من حفظه هنا.</div>';
+    return;
+  }
+  const q = ($('bkSearch') ? $('bkSearch').value : '').trim().toLowerCase();
+  const cur = state.archiveSection || 'all';
+  let rows = bkVisibleBackups().filter(b => cur === 'all' || b.section === cur);
+  if (q) rows = rows.filter(b => [b.file_name, b.created_by_name, (b.created_at || '').slice(0, 10), (BK_SECTIONS[b.section] || {}).label].some(v => String(v || '').toLowerCase().includes(q)));
+  if (!rows.length) {
+    body.innerHTML = '<div class="muted" style="padding:12px 0">لا توجد نسخ احتياطية هنا بعد — أول باكب يظهر تلقائياً عند رفع شيت جديد لهذا القسم.</div>';
+    return;
+  }
+  body.innerHTML = '<div class="tblwrap" style="max-height:560px"><table><thead><tr><th>القسم</th><th>التاريخ والوقت</th><th>بواسطة</th><th>الصفوف</th><th>ملخص الفروق</th><th>الحجم</th><th></th></tr></thead><tbody>'
+    + rows.map(b => {
+      const cfg = BK_SECTIONS[b.section] || {}, d = b.diff_summary || {};
+      const diffTxt = 'جديد ' + fmt(d.added || 0, 0) + ' / معدّل ' + fmt(d.changed || 0, 0) + ' / غير موجود ' + fmt(d.missing || 0, 0);
+      return '<tr><td>' + (cfg.icon || '') + ' ' + esc(cfg.label || b.section) + '</td>'
+        + '<td style="white-space:nowrap">' + esc(bkWhen(b.created_at)) + '</td>'
+        + '<td>' + esc(b.created_by_name || '—') + (b.created_by_role ? ' <span class="muted">(' + esc(ROLE_LBL[b.created_by_role] || b.created_by_role) + ')</span>' : '') + '</td>'
+        + '<td>' + fmt(b.rows_count || 0, 0) + '</td><td class="muted">' + esc(diffTxt) + '</td><td>' + bkFmtSize(b.file_size) + '</td>'
+        + '<td style="white-space:nowrap"><button class="sm ok" onclick="downloadBackup(\'' + b.id + '\')">⬇️ تنزيل</button> '
+        + '<button class="sm ghost" onclick="printBackup(\'' + b.id + '\')">🖨️ طباعة</button>'
+        + (state.role === 'manager' ? ' <button class="sm bad" onclick="deleteBackup(\'' + b.id + '\')">🗑️ حذف</button>' : '')
+        + '</td></tr>';
+    }).join('')
+    + '</tbody></table></div>';
+}
+async function bkBackupBlobOf(b) {
+  if (b._blob) return b._blob;
+  const { data, error } = await db.storage.from('backups').createSignedUrl(b.file_path, 3600);
+  if (error || !data || !data.signedUrl) throw error || new Error('no url');
+  const res = await fetch(data.signedUrl);
+  if (!res.ok) throw new Error('fetch failed');
+  return await res.blob();
+}
+async function downloadBackup(id) {
+  const b = (state.backups || []).find(x => String(x.id) === String(id)); if (!b) return;
+  try {
+    if (b._blob) { bkDownloadBlob(b._blob, b.file_name); return; }
+    const { data, error } = await db.storage.from('backups').createSignedUrl(b.file_path, 3600);
+    if (error || !data || !data.signedUrl) throw error || new Error('no url');
+    const a = document.createElement('a');
+    a.href = data.signedUrl; a.download = b.file_name || 'backup.xls';
+    document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) { logErr('downloadBackup', e); toast('تعذّر تنزيل الباكب — حاول مجدداً.'); }
+}
+async function printBackup(id) {
+  const b = (state.backups || []).find(x => String(x.id) === String(id)); if (!b) return;
+  try {
+    const blob = await bkBackupBlobOf(b);
+    const html = await blob.text();
+    const w = window.open('', '_blank');
+    if (!w) throw new Error('popup blocked');
+    w.document.open(); w.document.write(html); w.document.close();
+    setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 350);
+  } catch (e) {
+    logErr('printBackup', e);
+    toast('تعذّرت الطباعة المباشرة — نزّل الملف وافتحه في Excel ثم اطبع، التصميم جاهز على الطباعة.', 6000);
+    downloadBackup(id);
+  }
+}
+async function deleteBackup(id) {
+  if (state.role !== 'manager') { toast('حذف النسخ الاحتياطية للمشرف فقط.'); return; }
+  const b = (state.backups || []).find(x => String(x.id) === String(id)); if (!b) return;
+  if (!confirm('حذف هذه النسخة الاحتياطية نهائياً؟')) return;
+  if (state.demo) {
+    state.demoBackups = (state.demoBackups || []).filter(x => String(x.id) !== String(id));
+    toast('تم حذف الباكب (تجريبي)'); loadArchive(); return;
+  }
+  try {
+    if (b.file_path) { const rm = await db.storage.from('backups').remove([b.file_path]); if (rm.error) logErr('deleteBackup-storage', rm.error); }
+    const { error } = await db.from('backups').delete().eq('id', id).eq('org_id', state.org);
+    if (error) throw error;
+    toast('تم حذف النسخة الاحتياطية');
+  } catch (e) { logErr('deleteBackup', e); toast('تعذّر حذف الباكب — حاول مجدداً.'); }
+  loadArchive();
+}
 
 /* ================= v5.7: التسوية البنكية والمطابقة التلقائية ================= */
 /* بيانات الجلسة فقط (مثل «تحليل القوائم المالية») — لا تُرسل إلى قاعدة البيانات.
@@ -4244,11 +5492,18 @@ async function brUploadFile(e, src) {
     const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
     const parsed = brRowsFromSheet(rows, src);
     if (parsed.error) throw new Error(parsed.error);
-    if (src === 'bank') brState.bank = brState.bank.concat(parsed.rows); else brState.ledger = brState.ledger.concat(parsed.rows);
-    brState.res = null;
-    renderBrPanel();
-    if (brState.bank.length && brState.ledger.length) brRun();
-    toast('تم تحميل ' + parsed.rows.length + ' حركة ✅');
+    const bkApplied = await bkGate({
+      title: src === 'bank' ? 'كشف حساب البنك' : 'دفتر الأستاذ — حساب البنك', fileName: file.name,
+      groups: [bkBrGroup(src, parsed.rows, src === 'bank' ? 'حركات كشف البنك' : 'حركات دفتر الأستاذ')],
+      apply: async () => {
+        if (src === 'bank') brState.bank = brState.bank.concat(parsed.rows); else brState.ledger = brState.ledger.concat(parsed.rows);
+        brState.res = null;
+        renderBrPanel();
+        if (brState.bank.length && brState.ledger.length) brRun();
+        toast('تم تحميل ' + parsed.rows.length + ' حركة ✅');
+      }
+    });
+    if (!bkApplied) toast('تم إلغاء الإضافة — لم تتغير الحركات.');
   } catch (err) { logErr('brUpload', err); if (st) st.textContent = 'خطأ: ' + (err.message || 'تعذّر قراءة الملف — جرّب نسخة Excel أو CSV.'); }
 }
 
@@ -4392,14 +5647,25 @@ function brShowPdfSummary(s) {
   $('brPdfFoot').innerHTML = (egpCurrent.length ? '<button class="ok" onclick="brPdfConfirmSummary()">✅ استخدام رصيد الحساب الجاري بالجنيه كرصيد البنك حسب الكشف</button>' : '') + '<button class="ghost" onclick="brPdfClose()">إلغاء</button>';
   $('brPdfModal').classList.add('show');
 }
-function brPdfConfirmSummary() {
+async function brPdfConfirmSummary() {
   const p = brState.pdfPending; if (!p || p.type !== 'summary') return;
   const sel = $('brPdfAcct'); const a = p.egp[sel ? Number(sel.value) : 0]; if (!a) return;
-  $('brStmtEnd').value = brMoney(a.bal);
-  if (p.data.date) $('brTo').value = p.data.date;
-  if (!$('brBank').value.trim()) $('brBank').value = 'بنك كريدي أجريكول — حساب جاري';
+  const newBal = brMoney(a.bal), oldBal = $('brStmtEnd').value;
   brPdfClose();
-  toast('تم ملء رصيد البنك حسب الكشف من ملخص الأرصدة ✅ — أدخل حركات الكشف والدفتر ثم شغّل المطابقة.');
+  const g = bkBrGroup('bank', [], 'حركات كشف البنك الحالية');
+  g.newRows = g.oldRows; g.mode = 'upsert';
+  g.fields = [{ k: 'amount', label: 'المبلغ', num: 1 }, { k: 'desc', label: 'البيان' }];
+  g.note = 'ملخص الأرصدة لا يضيف حركات — يملأ رصيد نهاية الكشف فقط: ' + (oldBal === '' ? 'فارغ' : fmt(oldBal)) + ' ← ' + fmt(newBal) + ' ج.م.';
+  const bkApplied = await bkGate({
+    title: 'ملخص أرصدة البنك (PDF)', groups: [g],
+    apply: async () => {
+      $('brStmtEnd').value = newBal;
+      if (p.data.date) $('brTo').value = p.data.date;
+      if (!$('brBank').value.trim()) $('brBank').value = 'بنك كريدي أجريكول — حساب جاري';
+      toast('تم ملء رصيد البنك حسب الكشف من ملخص الأرصدة ✅ — أدخل حركات الكشف والدفتر ثم شغّل المطابقة.');
+    }
+  });
+  if (!bkApplied) toast('تم إلغاء ملء رصيد الكشف — لم يتغير شيء.');
 }
 function brShowPdfStatement(parsed, src) {
   brState.pdfPending = { type: 'statement', data: parsed, src };
@@ -4416,27 +5682,34 @@ function brShowPdfStatement(parsed, src) {
   $('brPdfFoot').innerHTML = '<button class="ok" onclick="brPdfConfirmStatement()">✅ تأكيد — إضافة الحركات إلى ' + (src === 'bank' ? 'كشف البنك' : 'دفتر الأستاذ') + '</button><button class="ghost" onclick="brPdfClose()">إلغاء</button>';
   $('brPdfModal').classList.add('show');
 }
-function brPdfConfirmStatement() {
+async function brPdfConfirmStatement() {
   const p = brState.pdfPending; if (!p || p.type !== 'statement') return;
   const rows = p.data.rows.map((r, i) => {
     let dir = r.dir;
     if (!dir) { const sel = document.querySelector('.brPdfDirSel[data-idx="' + i + '"]'); dir = sel ? sel.value : 'in'; }
     return brNewRow(p.src, { date: r.date, ref: r.ref || '', desc: r.desc, amount: r.amount, dir });
   });
-  if (p.src === 'bank') brState.bank = brState.bank.concat(rows); else brState.ledger = brState.ledger.concat(rows);
-  const n = rows.length;
+  const src = p.src, n = rows.length;
   brPdfClose();
-  brState.res = null;
-  renderBrPanel();
-  if (brState.bank.length && brState.ledger.length) brRun();
-  toast('تمت إضافة ' + n + ' حركة من ملف PDF ✅');
+  const bkApplied = await bkGate({
+    title: (src === 'bank' ? 'كشف حساب البنك' : 'دفتر الأستاذ — حساب البنك') + ' (PDF)',
+    groups: [bkBrGroup(src, rows, src === 'bank' ? 'حركات كشف البنك' : 'حركات دفتر الأستاذ')],
+    apply: async () => {
+      if (src === 'bank') brState.bank = brState.bank.concat(rows); else brState.ledger = brState.ledger.concat(rows);
+      brState.res = null;
+      renderBrPanel();
+      if (brState.bank.length && brState.ledger.length) brRun();
+      toast('تمت إضافة ' + n + ' حركة من ملف PDF ✅');
+    }
+  });
+  if (!bkApplied) toast('تم إلغاء الإضافة — لم تتغير الحركات.');
 }
 
 function brTogglePaste(src) { const el = $(src === 'bank' ? 'brPasteBank' : 'brPasteLedger'); if (el) el.classList.toggle('hide'); }
-function brDoPaste(src) {
+async function brDoPaste(src) {
   const txt = $(src === 'bank' ? 'brPasteBankTxt' : 'brPasteLedgerTxt');
   const lines = (txt.value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-  let added = 0;
+  const pasted = []; let added = 0;
   lines.forEach(line => {
     const parts = line.split(/\s*\|\s*/).length > 1 ? line.split(/\s*\|\s*/) : (line.split(/\t/).length > 1 ? line.split(/\t/) : line.split(/\s*;\s*/).length > 1 ? line.split(/\s*;\s*/) : line.split(/\s*,\s*/));
     if (parts.length < 3) return;
@@ -4448,16 +5721,24 @@ function brDoPaste(src) {
     if (!dir) dir = amount < 0 ? 'out' : 'in';
     amount = Math.abs(amount);
     if (!amount) return;
-    const row = brNewRow(src, { date, ref, desc, amount, dir });
-    if (src === 'bank') brState.bank.push(row); else brState.ledger.push(row);
+    pasted.push(brNewRow(src, { date, ref, desc, amount, dir }));
     added++;
   });
-  txt.value = '';
-  brTogglePaste(src);
-  brState.res = null;
-  renderBrPanel();
-  if (added && brState.bank.length && brState.ledger.length) brRun();
-  toast(added ? ('تمت إضافة ' + added + ' حركة ✅') : 'لم أجد سطوراً صالحة — الصيغة: التاريخ | المرجع | البيان | المبلغ | وارد/صادر');
+  if (!added) { toast('لم أجد سطوراً صالحة — الصيغة: التاريخ | المرجع | البيان | المبلغ | وارد/صادر'); return; }
+  const bkApplied = await bkGate({
+    title: (src === 'bank' ? 'كشف حساب البنك' : 'دفتر الأستاذ — حساب البنك') + ' (لصق)',
+    groups: [bkBrGroup(src, pasted, src === 'bank' ? 'حركات كشف البنك' : 'حركات دفتر الأستاذ')],
+    apply: async () => {
+      pasted.forEach(row => { if (src === 'bank') brState.bank.push(row); else brState.ledger.push(row); });
+      txt.value = '';
+      brTogglePaste(src);
+      brState.res = null;
+      renderBrPanel();
+      if (brState.bank.length && brState.ledger.length) brRun();
+      toast('تمت إضافة ' + added + ' حركة ✅');
+    }
+  });
+  if (!bkApplied) toast('تم إلغاء الإضافة — لم تتغير الحركات.');
 }
 function brAddManual(src) {
   const p = src === 'bank' ? 'brBank' : 'brLedger';
@@ -4808,7 +6089,7 @@ function brLoadDemo() {
 /* ============ بدء التشغيل ============ */
 /* v5.1: سحب زر الدعم نُقل إلى initSupportDock() أعلاه — مع حفظ الموضع في localStorage وزر تصغير وتمييز الضغطة عن السحب. */
 (async function init() {
-  applyTheme(); initLogo(); loadRemembered(); initFx(); initSlideshow(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, 2500);
+  applyTheme(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, 2500);
   document.addEventListener('pointerdown', () => { state.soundOn = true; }, { once: true });
   document.addEventListener('click', (e) => { const p = $('notifPanel'); if (p && p.classList.contains('show') && !p.contains(e.target) && e.target.id !== 'notifBtn') p.classList.remove('show'); const pm = $('profileMenu'); if (pm && !pm.classList.contains('hide') && !pm.contains(e.target) && !(e.target.closest && e.target.closest('#userChip'))) pm.classList.add('hide'); });
   // v5.6: Escape يغلق أي نافذة/لوحة مفتوحة (النوافذ أولاً ثم الشات والإشعارات والملف الشخصي)
