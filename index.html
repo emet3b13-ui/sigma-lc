@@ -231,6 +231,17 @@
   #notifSendBox{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
   #notifSendBox input,#notifSendBox textarea,#notifSendBox select{width:100%;margin-bottom:6px;box-sizing:border-box}
   .ni-kind{font-size:11px;color:var(--mut)}
+  /* ===== v5.24: إحصائيات الاستخدام في لوحة الأدمن ===== */
+  .usage-bars{display:flex;align-items:flex-end;gap:4px;height:130px;padding-top:8px}
+  .usage-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+  .usage-bar .ub{width:100%;max-width:34px;background:linear-gradient(180deg,#1E9BD7,#17569F);border-radius:4px 4px 0 0;min-height:2px}
+  .usage-bar .uv{font-size:11px;font-weight:bold}
+  .usage-bar .ud{font-size:10px;color:var(--mut);white-space:nowrap}
+  .usage-rank{display:grid;gap:6px}
+  .usage-rank .ur{display:flex;align-items:center;gap:8px;font-size:13px}
+  .usage-rank .ur .bar{flex:1;height:10px;background:var(--card2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+  .usage-rank .ur .bar i{display:block;height:100%;background:#17569F;border-radius:99px}
+  .st-on{color:var(--ok);font-weight:bold}.st-week{color:#b45309;font-weight:bold}.st-idle{color:var(--mut)}
   /* ===== v5.16: أقسام المراقبة حسب الإدارة + العملاء ===== */
   .dash-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:16px}
   .dash-chip{display:inline-flex;gap:6px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;white-space:nowrap}
@@ -1223,6 +1234,7 @@
         <div class="muted">تحكم كامل من مكان واحد: المستخدمون وصلاحياتهم، إظهار/إخفاء الشاشات لكل دور، صور الإعلانات، إرسال إشعارات داخلية، وإعدادات الشركة. للمشرف فقط.</div>
         <div class="admin-nav" id="adminNav">
           <button class="admin-chip" data-admin-sec="users" onclick="switchAdminSection('users')">👥 المستخدمون</button>
+          <button class="admin-chip" data-admin-sec="usage" onclick="switchAdminSection('usage')">📊 إحصائيات الاستخدام</button>
           <button class="admin-chip" data-admin-sec="perms" onclick="switchAdminSection('perms')">🔐 صلاحيات الشاشات</button>
           <button class="admin-chip" data-admin-sec="slides" onclick="switchAdminSection('slides')">🖼️ صور الإعلانات</button>
           <button class="admin-chip" data-admin-sec="notify" onclick="switchAdminSection('notify')">🔔 إرسال إشعار</button>
@@ -1250,6 +1262,43 @@
         <h2>👥 تفعيل الأعضاء المعلّقين</h2>
         <div class="muted">الأعضاء الجدد المسجلين ذاتياً يظهرون هنا بانتظار الموافقة — فعّلهم من قسم «المستخدمون» في نفس لوحة الأدمن (زر «تفعيل») ويمكنك تغيير دورهم من نفس القسم.</div>
         <div class="tblwrap" style="margin-top:12px"><table><thead><tr><th>العضو</th><th>الدور المطلوب</th><th>تاريخ التسجيل</th><th>الحالة</th></tr></thead><tbody id="pendingBody"><tr><td colspan="4" class="muted">—</td></tr></tbody></table></div>
+      </div>
+      </div>
+      <div class="admin-sec hide" id="adminSec-usage">
+      <div class="card">
+        <h2>📊 إحصائيات الاستخدام والاعتماد على التطبيق</h2>
+        <div class="muted">مين فتح التطبيق، مين ثبّته على جهازه، دخل إمتى بالظبط، وبيقضي قد إيه وبيستخدم أنهي شاشات — ونسبة الاعتماد على التطبيق بين الأعضاء. للمشرف فقط.</div>
+        <div class="row no-print" style="margin-top:10px">
+          <label>الفترة: <select id="usagePeriod" onchange="usageSetPeriod(this.value)">
+            <option value="7">آخر 7 أيام</option>
+            <option value="30" selected>آخر 30 يوماً</option>
+            <option value="90">آخر 90 يوماً</option>
+          </select></label>
+          <button class="sec" onclick="loadUsageStats(true)">🔄 تحديث</button>
+          <button class="sec" onclick="exportUsageXlsx()">⬇️ تصدير Excel</button>
+          <button class="ghost" onclick="window.print()">🖨️ طباعة</button>
+          <span class="muted" id="usageMsg"></span>
+        </div>
+        <div class="kpis" id="usageCards" style="margin-top:12px"></div>
+        <div class="grid2">
+          <div class="card" style="margin:0">
+            <h3 style="margin:0 0 6px;font-size:14px">📅 مرات فتح التطبيق — آخر 14 يوماً</h3>
+            <div id="usageChart"><div class="muted">—</div></div>
+            <div class="muted" id="usagePeak" style="margin-top:8px"></div>
+          </div>
+          <div class="card" style="margin:0">
+            <h3 style="margin:0 0 6px;font-size:14px">🏆 أكثر الشاشات استخداماً في الفترة</h3>
+            <div class="usage-rank" id="usageScreens"><div class="muted">—</div></div>
+          </div>
+        </div>
+        <h3 style="margin:16px 0 6px;font-size:14px">👥 كل شخص بالتفصيل</h3>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>الشخص</th><th>الدور</th><th>مثبّت؟</th><th>أول ظهور</th><th>آخر ظهور بالظبط</th><th>فتحات</th><th>دخولات</th><th>أيام نشطة</th><th>وقت في التطبيق</th><th>أكثر شاشات</th><th>الحالة</th></tr></thead>
+            <tbody id="usageBody"><tr><td colspan="11" class="muted">—</td></tr></tbody>
+          </table>
+        </div>
+        <div class="muted" style="margin-top:10px">ℹ️ التتبع يبدأ من هذا الإصدار (v5.24) — ما قبل ذلك غير مسجل. «مثبّت» تعني أن الجهاز أبلغ بالتثبيت أو فُتح التطبيق من الشاشة الرئيسية؛ على آيفون قد لا يظهر التثبيت إلا بعد أول فتح من أيقونة الشاشة الرئيسية. الوقت في التطبيق تقديري من نبضات كل دقيقة أثناء ظهور التطبيق.</div>
       </div>
       </div>
       <div class="admin-sec hide" id="adminSec-perms">
@@ -1760,7 +1809,7 @@
       <div class="help-sec" id="help-transfers"><h3>💸 التحويلات الخارجية</h3><ol><li>شاشة واحدة لمتابعة التحويل الخارجي للمورد: تحويل جديد ← بانتظار الشحن ← الشحنة في الطريق ← تجهيز نموذج ٤ ← عند البنك ← نموذج ٤ صدر ← عند المستخلص ← مدفوعة الدفع الإلكتروني ← تم الإفراج. بدّل بين «خط المراحل» و«قائمة»، وفلتر بالمرحلة والبنك والمورد أو المتعثرة فقط.</li><li>اضغط أي تحويل لفتح تفاصيله: تقدّم/رجوع مرحلة بتأكيد (يُسجَّل في سجل المتابعة بالتاريخ واسمك)، قائمة مستندات (طلب التحويل، الفاتورة، الباكنج ليست، البوليصة، نموذج ٤، إيصال الدفع الإلكتروني) تعليماً أو إرفاقاً، وسجل متابعة لاتصالاتك وردود البنك. الانتقال إلى «عند البنك» بلا باكنج ليست وفاتورة وبوليصة ينبّهك ويمكن التجاوز بتأكيد.</li><li>المتعثر يُعلَّم تلقائياً: عند البنك أكثر من 5 أيام، بانتظار الشحن أكثر من 14 يوماً، فات موعد الوصول المتوقع، أو مدفوعة دفع إلكتروني لم تظهر في كشف الحساب — وعلّم ظهورها من تفاصيل التحويل بعد مراجعة الكشف.</li><li><b>نماذج البنك:</b> من تفاصيل التحويل «تعبئة» نموذج ٤ أو طلب تحويل — بيانات الشركة من الإعدادات وبيانات التحويل تُملأ تلقائياً والمبلغ بالحروف يُكتب وحده، وأنت تدخل الأرقام المتغيرة فقط. «مراجعة قبل الإرسال» تفحص الخانات الإلزامية وعلامات الصح والمبلغ أرقاماً وحروفاً والمستندات وخانات مراجعة البنك؛ الطباعة/PDF والإرسال بعد إصلاح الملاحظات أو تأكيد التجاوز. النماذج الحالية عامة حتى تُبنى قوالب مطابقة لنماذج بنكك.</li><li><b>أرشيف ملاحظات البنوك:</b> أي رد من البنك احفظه من سجل المتابعة بزر «حفظ كملاحظة بنك» — تظهر الملاحظة كخانة مراجعة إلزامية في كل نموذج تالٍ لنفس البنك حتى لا يتكرر الرفض.</li><li><b>قوالب من ملفاتك:</b> «إضافة قالب من ملف Excel أو PDF» — اختر ملفاً أو أكثر؛ Excel تُكتشف خاناته من العناوين والخلايا الفارغة المجاورة وتراجعها قبل الحفظ، وPDF تُقرأ خاناته الجاهزة إن وُجدت، أو تُكتشف خاناته المتغيرة من مثال مملوء وتُبيَّض قيم المثال، أو تضع الخانات بنفسك بالنقر على صورة الصفحة وسحبها إن كان ممسوحاً بلا نص. شكل الصفحة والبيانات الثابتة المطبوعة تبقى كما هي وبيانات شركتك الثابتة تُربط وتظهر كل مرة. كل ملف مسودة مستقلة في قائمة مراجعة (عدا صفحتي Word المتسلسلتين)، وملف Word القديم ‎.doc يُرفض — احفظه ‎.docx أو PDF. التعبئة بعدها كالمعتاد مع المراجعة وملاحظات البنك، وقالب Excel يُنزَّل معبأً في خلاياه، وقالب PDF يُطبع بقيم فوق صورة النموذج (جرّب طباعة تجريبية لضبط المواضع). ملف PDF الممسوح ضوئياً بلا نص لا يُقرأ. وملف Word ‏(.docx) لنموذج ممسوح معبأ كمثال (ملفان = صفحتا قالب واحد): تُؤخذ صورة النموذج ومواضع مربعات النص وتُحذف قيم المثال نهائياً ولا يُرفع ملف Word الأصلي — راجع عنوان كل خانة وربطها فوق الصورة واسحبها للضبط، ثم جرّب طباعة تجريبية وقارنها بالأصل قبل الإرسال للبنك.</li><li><b>رفع جماعي لحركات البنوك:</b> اختر شيتات Excel/CSV/PDF لعدة بنوك مرة واحدة أو ZIP فيه الشيتات (RAR غير مدعوم) — يُقترح البنك لكل ملف، تراجع الصفوف وتصحح ربط الأعمدة إن لزم، والدمج مع الموجود: الجديد يُضاف والمعدّل يُحدَّث في مكانه والمكررة بلا تغيير مستبعدة، وما ليس في الجديد يبقى كما هو بلا حذف. كل ملف يمر بالباكب والفروق قبل التطبيق ثم يظهر تقرير.</li><li><b>صوت الترحيب:</b> بصمة SigmaFlow الصوتية تُسمع مرة واحدة مع أول لمسة بعد فتح التطبيق (المتصفح يمنع الصوت قبل التفاعل) — تشغيلها وكتمها وسماعها من الملف الشخصي أو إعدادات الأدمن.</li><li>الكتابة للمشرف والمحاسب ومسؤولة اللوجستيكس، والحذف للمشرف فقط، والشاشة مخفية عن المشاهد ومحاسب العملاء ومحاسبي المورّدين الخارجيين. الاستيراد من Excel يمر بالباكب والفروق والأرشيف كالمعتاد.</li></ol></div>
       <div class="help-sec" id="help-import"><h3>⬆️ استيراد Excel</h3><ol><li>حمّل القالب المناسب ثم املأه وارفعه — الصف الذي كوده موجود يُحدَّث والجديد يُضاف.</li><li>كشف الأرصدة: اكتب اسم المخزن وفترة الكشف، وعلّم «تضمين الرصيد الافتتاحي» عند أول رفع فقط.</li><li>الحركات التفصيلية لها قالب وملف خاص.</li></ol></div>
       <div class="help-sec" id="help-audit"><h3>🕘 سجل التعديلات</h3><ol><li>يعرض آخر 200 حركة: من عدّل، ومتى، وماذا تغيّر — من كل الجداول.</li><li>اضغط «تحديث» لإعادة تحميل السجل.</li></ol></div>
-      <div class="help-sec" id="help-control"><h3>🛡️ لوحة الأدمن (المشرف فقط)</h3><ol><li>لوحة واحدة بخمسة أقسام: 👥 المستخدمون، 🔐 صلاحيات الشاشات، 🖼️ صور الإعلانات، 🔔 إرسال إشعار، ⚙️ الإعدادات — تنقّل بينها من الأزرار أعلى اللوحة.</li><li><b>المستخدمون:</b> أضف مستخدماً بالبريد وكلمة مرور أولية ودور — يُنشأ الحساب مباشرة. غيّر دور أي مستخدم من القائمة المنسدلة، وفعّل/عطّل حسابه بزر «تفعيل/تعطيل» (التعطيل يمنع الدخول فوراً)، وغيّر صورته بزر «📷 صورة». الأعضاء المسجلون ذاتياً يظهرون بانتظار الموافقة حتى تفعّلهم من هنا.</li><li><b>صلاحيات الشاشات:</b> مصفوفة «شاشات كل دور» — علّم/ألغِ العرض والكتابة والحذف والتصدير لكل دور في كل شاشة، وتُطبَّق فوراً. الأدوار العشرة: مشرف (كل شيء)، محاسب (كتابة بلا حذف وبلا لوحة أدمن)، مدير حسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب عملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط — هندسي/صناعي؛ المورد غير المصنّف يظهر للجميع حتى تُصنَّف البيانات)، مشاهد (عرض فقط).</li><li><b>صور الإعلانات:</b> ارفع صوراً تظهر في شريحة لوحة المراقبة بدل الصور الافتراضية (بترتيب الرفع، حتى 5 ميجا للصورة)، واحذف أي صورة بزر «حذف». إن لم توجد صور مرفوعة تظهر الافتراضية.</li><li><b>إرسال إشعار:</b> أرسل إشعاراً داخلياً لكل المستخدمين أو لدور معين أو لمستخدم معين — يصل إلى جرس الإشعارات داخل التطبيق، وتظهر قائمة بآخر ما أرسلته وعدد من قرأه.</li><li><b>الإعدادات:</b> اسم الشركة وبياناتها (التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) والشعار؛ عتبات التنبيهات المئوية (الشحن المرتفع، الشركة الأغلى، تركّز المورد، الرسوم المرتفعة، نسبة التحميل الحمراء) تُحفظ على المتصفح وتُطبَّق فوراً؛ وأخبار الشحن التي تظهر في الشريط المتحرك.</li></ol></div>
+      <div class="help-sec" id="help-control"><h3>🛡️ لوحة الأدمن (المشرف فقط)</h3><ol><li>لوحة واحدة بستة أقسام: 👥 المستخدمون، 📊 إحصائيات الاستخدام، 🔐 صلاحيات الشاشات، 🖼️ صور الإعلانات، 🔔 إرسال إشعار، ⚙️ الإعدادات — تنقّل بينها من الأزرار أعلى اللوحة.</li><li><b>إحصائيات الاستخدام:</b> مين فتح التطبيق وثبّته ودخل إمتى بالظبط وآخر ظهور لكل شخص، ونسبة الاعتماد على التطبيق (النشطون آخر 7 أيام من كل الأعضاء)، وأكثر الشاشات استخداماً وساعات الذروة — بفترة 7/30/90 يوماً وتصدير Excel وطباعة. التتبع يبدأ من v5.24.</li><li><b>المستخدمون:</b> أضف مستخدماً بالبريد وكلمة مرور أولية ودور — يُنشأ الحساب مباشرة. غيّر دور أي مستخدم من القائمة المنسدلة، وفعّل/عطّل حسابه بزر «تفعيل/تعطيل» (التعطيل يمنع الدخول فوراً)، وغيّر صورته بزر «📷 صورة». الأعضاء المسجلون ذاتياً يظهرون بانتظار الموافقة حتى تفعّلهم من هنا.</li><li><b>صلاحيات الشاشات:</b> مصفوفة «شاشات كل دور» — علّم/ألغِ العرض والكتابة والحذف والتصدير لكل دور في كل شاشة، وتُطبَّق فوراً. الأدوار العشرة: مشرف (كل شيء)، محاسب (كتابة بلا حذف وبلا لوحة أدمن)، مدير حسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب عملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط — هندسي/صناعي؛ المورد غير المصنّف يظهر للجميع حتى تُصنَّف البيانات)، مشاهد (عرض فقط).</li><li><b>صور الإعلانات:</b> ارفع صوراً تظهر في شريحة لوحة المراقبة بدل الصور الافتراضية (بترتيب الرفع، حتى 5 ميجا للصورة)، واحذف أي صورة بزر «حذف». إن لم توجد صور مرفوعة تظهر الافتراضية.</li><li><b>إرسال إشعار:</b> أرسل إشعاراً داخلياً لكل المستخدمين أو لدور معين أو لمستخدم معين — يصل إلى جرس الإشعارات داخل التطبيق، وتظهر قائمة بآخر ما أرسلته وعدد من قرأه.</li><li><b>الإعدادات:</b> اسم الشركة وبياناتها (التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) والشعار؛ عتبات التنبيهات المئوية (الشحن المرتفع، الشركة الأغلى، تركّز المورد، الرسوم المرتفعة، نسبة التحميل الحمراء) تُحفظ على المتصفح وتُطبَّق فوراً؛ وأخبار الشحن التي تظهر في الشريط المتحرك.</li></ol></div>
       <div class="help-sec" id="help-analysis"><h3>💡 تحليل وتوصيات</h3><ol><li>قواعد من بياناتك: أصناف راكدة وتحت حد الطلب ومخزون زائد.</li><li>كل توصية فيها الأولوية والرقم الذي يثبتها والتوفير التقديري وزر يفتح الشاشة ذات الصلة.</li><li>فلتر بالنوع والأولوية، واضغط «تحديث التحليل» بعد أي تعديل في البيانات.</li></ol></div>
       <div class="help-sec" id="help-finstmt"><h3>📈 تحليل القوائم المالية</h3><ol><li>ارفع قائمة الدخل أو الميزانية Excel أو PDF — يُكتشف نوعها تلقائياً وتُطابق بنودها مع بنود معيارية.</li><li>راجع الصفوف غير المطابقة وصحّح ربطها يدوياً من القائمة المنسدلة لكل صف.</li><li>النسب والرأي والتوصيات تُحسب فقط من البنود المتوفرة، وإلا تظهر «لا توجد بيانات كافية».</li><li>من «فحص حساب معين» اختر أي بند لعرض تحليله المركّز. البيانات تُحفظ في الجلسة فقط.</li></ol></div>
       <div class="help-sec" id="help-bankrec"><h3>🏦 التسوية البنكية</h3><ol><li>ارفع كشف البنك وحركات دفتر الأستاذ (Excel أو CSV)، أو الصق سطوراً بصيغة: التاريخ | المرجع | البيان | المبلغ | وارد/صادر — أو أدخل سطراً يدوياً. كما يقبل كشف البنك ملف PDF: ملخص أرصدة (CAE Banki Business) يملأ رصيد الكشف بعد المعاينة، أو كشف حركات تفصيلي يُضاف للحركات بعد المعاينة — المعالجة داخل المتصفح فقط ولا يغادر الملف جهازك. إن كان الملف يستخدم عمودي «مدين/دائن» يُقرأان تلقائياً (في كشف البنك: مدين = صادر، دائن = وارد؛ وفي الدفتر: مدين = وارد، دائن = صادر).</li><li>اضغط «تشغيل المطابقة»: تامة = نفس المبلغ والاتجاه والمرجع والتاريخ ضمن فترة السماح؛ قوية = نفس المبلغ والاتجاه والتاريخ ضمن فترة السماح بلا مرجع مطابق؛ محتملة = نفس المبلغ بتاريخ خارج فترة السماح، أو نفس المرجع بمبلغ مختلف — وتُعتمد أو تُرفض بقرارك.</li><li>الحركات غير المطابقة تُصنَّف تلقائياً: إيداع بالطريق (في الدفتر فقط — وارد)، شيك قائم (في الدفتر فقط — صادر)، عمولة/فائدة غير مسجلة (في البنك فقط)، حركة مكررة، وفرق مبلغ أو تاريخ.</li><li>كشف التسوية: رصيد البنك + إيداعات بالطريق − شيكات قائمة = الرصيد المعدل؛ ويقابله رصيد الدفاتر بعد إضافة الفوائد وخصم العمولات وتصحيح فروق المبالغ — والفرق النهائي يجب أن يكون صفراً. البيانات تُحفظ في الجلسة فقط.</li><li><b>🏦 البنوك والحسابات (أعلى الشاشة):</b> «علّم البرنامج صيغة كشف بنك» وارفع مثال كشف — يكتشف البنك والحساب والأعمدة وصيغة التاريخ واتفاقية الإشارة، تراجع وتصحح وتحفظ فيقول «تمام، اتعلمت صيغة كشف حساب بنكك»، ويمكن رفع شعار البنك (بلا شعار تظهر حروفه الأولى). البنوك وحساباتها في شجرة: اضغط حساباً لعرض آخر كشف، أو استيراد كشف جديد بصيغته المتعلمة بلا أسئلة، أو فتحه في التسوية. «ابدأ استيراد ملفات» يستورد كشوف عدة بنوك مرة واحدة ويتعرف على صيغها المتعلمة، والملف المجهول يعرض تعليم صيغته بدل أن يفشل. <b>كشوف اليوم:</b> زر «رفع كشوف اليوم (ZIP)» يفك ملف اليوم المضغوط (Excel وPDF داخله — RAR غير مدعوم) ويعاين كل ملف بنتيجته قبل التطبيق. الكشوف تُدمج مع القديم دائماً: الحركة الجديدة تُضاف، والمعدّلة تُحدَّث في مكانها، والمكررة تُتخطى، والقديمة غير الموجودة في الجديد تبقى كما هي بلا حذف — وكل ملف يمر بالباكب والفروق والأرشيف.</li><li>صدّر كشف التسوية إلى Excel أو اطبعه — الطباعة تشمل التبويب المفتوح فقط.</li></ol></div>
@@ -1939,7 +1988,9 @@ const state = { org: '', lcs: [], items: [], moves: [], stockReady: true, sort: 
   /* v5.13 لوحة الأدمن */
   myId: null, adminSection: 'users', slides: null, dbNotifsReady: false, memberNames: {}, sentNotifs: [], _demoThresholds: null, _demoChat: {},
   /* v5.16 العملاء */
-  customers: [], customerInvoices: [], customerPayments: [], customersReady: true, custDetailId: null, custShowSpecial: false, periodSnapshots: [], periodRows: [], periodsReady: true, custReportExport: null };
+  customers: [], customerInvoices: [], customerPayments: [], customersReady: true, custDetailId: null, custShowSpecial: false, periodSnapshots: [], periodRows: [], periodsReady: true, custReportExport: null,
+  /* v5.24 إحصائيات الاستخدام */
+  usagePeriod: 30, usageEvents: null, usageAgg: null };
 
 /* v5.4: رسائل الخطأ للمستخدم عربية ومفهومة فقط — التفاصيل التقنية (الإنجليزية) تُسجَّل في الكونسول ولا تظهر للمستخدم */
 function safeErr(e) { const m = (e && e.message) || (typeof e === 'string' ? e : ''); return /[A-Za-z]/.test(m) ? '' : m; }
@@ -2205,6 +2256,7 @@ function switchTab(name) {
   if (name === 'dash') renderDash();
   if (name === 'audit') loadAudit();
   if (name === 'control') renderControl();
+  trackUsage('screen_view', name); /* v5.24 */
   if (name === 'lctrack') { renderLC(); renderLogistics(); renderLcCosts(); renderLcStatus(); renderLcAlerts(); }
   if (name === 'analysis') renderAnalysis();
   if (name === 'finstmt') renderFsPanel();
@@ -2448,9 +2500,10 @@ async function login() {
     if ($('rememberMe') && $('rememberMe').checked) localStorage.setItem(REMEMBER_KEY, JSON.stringify({email, password}));
     else localStorage.removeItem(REMEMBER_KEY);
   }catch(e){}
-  await afterLogin();
+  await afterLogin(true);
 }
 async function logout() {
+  usageOnLogout(); /* v5.24: إنهاء الجلسة وإرسال ما تبقى قبل الخروج */
   if (state._notifChan) { try { state._notifChan.unsubscribe(); } catch (e) {} }
   if (state._chatChan) { try { state._chatChan.unsubscribe(); } catch (e) {} }
   state.demo = false; state.pending = false;
@@ -2470,7 +2523,7 @@ async function ensureOrg() {
   state.org = data; localStorage.setItem('lc_active_org_id', data);
   return data;
 }
-async function afterLogin() {
+async function afterLogin(explicitLogin) {
   try {
     const { data: { user } } = await db.auth.getUser();
     state.myId = user ? user.id : null;
@@ -2493,6 +2546,7 @@ async function afterLogin() {
     await loadAll();
     await loadOrgInfo();
     setMsg('تم تحميل البيانات.');
+    usageOnLogin(!!explicitLogin); /* v5.24: فتح/دخول + بدء النبضات */
     hideSplash();
     initNotifs(); initChat(); loadChatUsers(); loadSlides();
     saveFxSnapshot();
@@ -5450,7 +5504,7 @@ function renderControl() {
 }
 
 /* ================= v5.13: لوحة الأدمن — أقسام + صور إعلانات + إشعارات داخلية ================= */
-const ADMIN_SECTIONS = ['users', 'perms', 'slides', 'notify', 'settings'];
+const ADMIN_SECTIONS = ['users', 'usage', 'perms', 'slides', 'notify', 'settings']; /* v5.24: + إحصائيات الاستخدام */
 function switchAdminSection(sec, silent) {
   if (!ADMIN_SECTIONS.includes(sec)) sec = 'users';
   state.adminSection = sec;
@@ -5458,6 +5512,7 @@ function switchAdminSection(sec, silent) {
   ADMIN_SECTIONS.forEach(k => { const el = $('adminSec-' + k); if (el) el.classList.toggle('hide', k !== sec); });
   document.querySelectorAll('#adminNav .admin-chip').forEach(c => c.classList.toggle('on', c.dataset.adminSec === sec));
   if (sec === 'users') loadUsers().catch(() => {});
+  if (sec === 'usage') loadUsageStats(); /* v5.24 */
   if (sec === 'slides') renderAdminSlides();
   if (sec === 'notify') renderNotifyAdmin();
 }
@@ -8375,6 +8430,7 @@ async function installApp(from) {
       const choice = await p.userChoice;
       if (choice && choice.outcome === 'accepted') {
         installDone = true;
+        usageMarkInstalled(); /* v5.24 */
         toast('🎉 اتثبت التطبيق — هتلاقيه على الشاشة الرئيسية', 5000);
       } else {
         snoozeInstall(); /* رفض المطالبة = تأجيل أسبوع لزر الدخول؛ مدخل الملف الشخصي يفضل موجود */
@@ -8403,6 +8459,7 @@ function initInstallPrompt() {
   window.addEventListener('appinstalled', () => {
     deferredInstallPrompt = null;
     installDone = true;
+    usageMarkInstalled(); /* v5.24 */
     try { localStorage.removeItem(INSTALL_SNOOZE_KEY); } catch (e) {}
     refreshInstallButtons();
     toast('🎉 اتثبت التطبيق — هتلاقيه على الشاشة الرئيسية', 5000);
@@ -12429,10 +12486,297 @@ function initLoginMarketing() {
   }, { passive: true });
 }
 
+
+/* ================= v5.24: 📊 إحصائيات الاستخدام والاعتماد على التطبيق =================
+   طلب محمود: في شاشة الأدمن إحصائيات وتحليل للناس اللي فتحت التطبيق وثبّته
+   ودخلت إمتى بالظبط ومين اللي دخل ونسبة استخدام التطبيق والاعتماد عليه.
+   أحداث خفيفة مجمّعة (app_open / login / pwa_installed / screen_view / heartbeat /
+   session_end) في جدول app_usage_events — إدخال لعضو المنشأة نفسه، وقراءة للمشرف
+   فقط (RLS في schema-fix-v524.sql). الإرسال صامت الفشل: قبل تشغيل SQL أو عند
+   انقطاع الشبكة لا يتعطل شيء. الوضع التجريبي: إحصائيات اصطناعية محلية، لا يُرسل شيء.
+   الفتح قبل تسجيل الدخول يُحفظ وقته ويُرسل بعد الدخول منسوباً لصاحبه. */
+const USAGE_FLUSH_MS = 15000, USAGE_BATCH_MAX = 20, USAGE_HEARTBEAT_MS = 60000, USAGE_SCREEN_THROTTLE_MS = 30000;
+let usageQueue = [], usageFlushTimer = null, usageDisabled = false;
+let usageSessionId = null, usageLastBeatAt = 0, usageBeatTimer = null;
+let usagePendingOpenAt = null, usageLastScreen = { key: '', at: 0 };
+function usageDevice() {
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+  if (/iphone|ipad|ipod/i.test(ua)) return 'ios';
+  if (/android/i.test(ua)) return 'android';
+  return 'desktop';
+}
+function usageIsInstalled() { return (typeof installIsStandalone === 'function' && installIsStandalone()) || installDone === true; }
+function usageNewSessionId() { return 's-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9); }
+function usageEvent(type, screen, opts) {
+  opts = opts || {};
+  return {
+    org_id: state.org, user_id: state.myId, user_email: state._userEmail || null,
+    event_type: type, screen: screen || null, is_installed: usageIsInstalled(),
+    device: usageDevice(), session_id: usageSessionId, role: state.role || null,
+    duration_sec: opts.duration_sec != null ? Math.round(opts.duration_sec) : null,
+    created_at: opts.at ? new Date(opts.at).toISOString() : new Date().toISOString()
+  };
+}
+function trackUsage(type, screen, opts) {
+  try {
+    if (state.demo || usageDisabled || !state.org || state.org === 'demo' || !state.myId) return;
+    if (type === 'screen_view') {
+      const now = Date.now();
+      if (usageLastScreen.key === screen && now - usageLastScreen.at < USAGE_SCREEN_THROTTLE_MS) return;
+      usageLastScreen = { key: screen, at: now };
+    }
+    usageQueue.push(usageEvent(type, screen, opts));
+    if (usageQueue.length >= USAGE_BATCH_MAX) usageFlush();
+    else if (!usageFlushTimer) usageFlushTimer = setTimeout(usageFlush, USAGE_FLUSH_MS);
+  } catch (e) { /* التتبع لا يعطّل التطبيق أبداً */ }
+}
+async function usageFlush() {
+  if (usageFlushTimer) { clearTimeout(usageFlushTimer); usageFlushTimer = null; }
+  if (!usageQueue.length || state.demo || usageDisabled) { usageQueue = []; return; }
+  const batch = usageQueue; usageQueue = [];
+  try {
+    const { error } = await db.from('app_usage_events').insert(batch);
+    if (error) {
+      if (MISSING_TABLE(error)) usageDisabled = true; /* SQL لم يُشغَّل بعد — صمت تام */
+      else logErr('usageFlush', error);
+    }
+  } catch (e) { /* صامت */ }
+}
+function usageMarkInstalled() {
+  try { localStorage.setItem('sigma_pwa_installed', '1'); } catch (e) {}
+  if (state.myId && state.org && !state.demo) { trackUsage('pwa_installed'); usageFlush(); }
+  /* قبل الدخول: العلم محفوظ ويُرسل الحدث بعد الدخول في usageOnLogin */
+}
+function usageHeartbeat() {
+  if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+  const now = Date.now();
+  const sec = usageLastBeatAt ? Math.min(120, Math.max(1, (now - usageLastBeatAt) / 1000)) : 60;
+  usageLastBeatAt = now;
+  trackUsage('heartbeat', null, { duration_sec: sec });
+}
+function usageEndSession() {
+  if (!usageSessionId) return;
+  const rem = usageLastBeatAt ? Math.min(120, Math.max(0, (Date.now() - usageLastBeatAt) / 1000)) : 0;
+  if (rem >= 5) trackUsage('session_end', null, { duration_sec: rem });
+  usageFlush();
+}
+function usageOnLogin(explicitLogin) {
+  try {
+    if (state.demo || !state.myId) return;
+    usageSessionId = usageNewSessionId();
+    usageLastBeatAt = Date.now();
+    trackUsage('app_open', null, usagePendingOpenAt ? { at: usagePendingOpenAt } : null);
+    usagePendingOpenAt = null;
+    if (explicitLogin) trackUsage('login');
+    /* تثبيت حدث قبل الدخول أو فتح من الشاشة الرئيسية (آيفون) ولم يُسجَّل لهذا المستخدم بعد */
+    let pendingInstall = false, recorded = false;
+    try {
+      pendingInstall = localStorage.getItem('sigma_pwa_installed') === '1';
+      recorded = localStorage.getItem('sigma_install_recorded_' + state.myId) === '1';
+    } catch (e) {}
+    if ((pendingInstall || usageIsInstalled()) && !recorded) {
+      trackUsage('pwa_installed');
+      try { localStorage.setItem('sigma_install_recorded_' + state.myId, '1'); } catch (e) {}
+    }
+    if (usageBeatTimer) clearInterval(usageBeatTimer);
+    usageBeatTimer = setInterval(usageHeartbeat, USAGE_HEARTBEAT_MS);
+    usageFlush();
+  } catch (e) {}
+}
+function usageOnLogout() {
+  try {
+    usageEndSession();
+    if (usageBeatTimer) { clearInterval(usageBeatTimer); usageBeatTimer = null; }
+    usageSessionId = null; usageLastBeatAt = 0;
+  } catch (e) {}
+}
+function initUsageTracking() {
+  usagePendingOpenAt = Date.now(); /* وقت الفتح الحقيقي — يُرسل بعد الدخول */
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') usageFlush(); });
+  window.addEventListener('pagehide', () => usageEndSession());
+}
+/* ---------- التجميع (دالة نقية قابلة للاختبار) ---------- */
+function usageDayKey(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function usageAggregate(events, members, periodDays, nowMs) {
+  const now = nowMs || Date.now();
+  const DAY = 86400000;
+  const periodStart = now - periodDays * DAY;
+  const ev = (events || []).map(e => ({ ...e, _t: new Date(e.created_at).getTime() })).filter(e => isFinite(e._t));
+  const inPeriod = ev.filter(e => e._t >= periodStart);
+  const activeSince = (days) => new Set(ev.filter(e => e._t >= now - days * DAY && e.event_type !== 'heartbeat').map(e => e.user_id)).size;
+  const memberIds = new Set((members || []).map(m => m.user_id));
+  const totalMembers = (members || []).filter(m => m.is_active !== false).length || (members || []).length;
+  const installedUsers = new Set(ev.filter(e => e.event_type === 'pwa_installed' || e.is_installed).map(e => e.user_id));
+  const opensIn = (days) => ev.filter(e => e.event_type === 'app_open' && e._t >= now - days * DAY).length;
+  const totalSec = inPeriod.reduce((a, e) => a + (Number(e.duration_sec) || 0), 0);
+  const sessions = new Set(inPeriod.filter(e => e.session_id).map(e => e.session_id)).size;
+  const active7 = activeSince(7), activeToday = activeSince(1);
+  /* لكل شخص */
+  const byUser = {};
+  ev.forEach(e => {
+    const u = byUser[e.user_id] || (byUser[e.user_id] = { user_id: e.user_id, email: e.user_email || '', role: e.role || '', installed: false, first: e._t, last: e._t, opens: 0, logins: 0, days: new Set(), sec: 0, screens: {} });
+    if (e.user_email) u.email = e.user_email;
+    if (e.role) u.role = e.role;
+    if (e.event_type === 'pwa_installed' || e.is_installed) u.installed = true;
+    u.first = Math.min(u.first, e._t); u.last = Math.max(u.last, e._t);
+    if (e._t >= periodStart) {
+      if (e.event_type === 'app_open') u.opens++;
+      if (e.event_type === 'login') u.logins++;
+      u.days.add(usageDayKey(e._t));
+      u.sec += Number(e.duration_sec) || 0;
+      if (e.event_type === 'screen_view' && e.screen) u.screens[e.screen] = (u.screens[e.screen] || 0) + 1;
+    }
+  });
+  const people = (members || []).map(m => {
+    const u = byUser[m.user_id] || { user_id: m.user_id, email: '', role: m.role, installed: false, first: null, last: null, opens: 0, logins: 0, days: new Set(), sec: 0, screens: {} };
+    const topScreens = Object.entries(u.screens).sort((a, b) => b[1] - a[1]).slice(0, 3);
+    const status = u.last && u.last >= now - DAY ? 'today' : (u.last && u.last >= now - 7 * DAY ? 'week' : 'idle');
+    return {
+      user_id: m.user_id, name: m.display_name || '', email: u.email || '', role: m.role || u.role || '',
+      is_active: m.is_active !== false, installed: !!u.installed, first: u.first, last: u.last,
+      opens: u.opens, logins: u.logins, activeDays: u.days.size, minutes: Math.round(u.sec / 60),
+      topScreens, status
+    };
+  }).sort((a, b) => (b.last || 0) - (a.last || 0));
+  /* فتحات آخر 14 يوماً + ساعات الذروة + ترتيب الشاشات */
+  const last14 = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(now - i * DAY), key = usageDayKey(d.getTime());
+    last14.push({ key, label: d.getDate() + '/' + (d.getMonth() + 1), opens: ev.filter(e => e.event_type === 'app_open' && usageDayKey(e._t) === key).length });
+  }
+  const hours = Array(24).fill(0);
+  inPeriod.filter(e => e.event_type === 'app_open' || e.event_type === 'login').forEach(e => { hours[new Date(e._t).getHours()]++; });
+  const peakHour = hours.indexOf(Math.max(...hours));
+  const screenCounts = {};
+  inPeriod.filter(e => e.event_type === 'screen_view' && e.screen).forEach(e => { screenCounts[e.screen] = (screenCounts[e.screen] || 0) + 1; });
+  const screenRank = Object.entries(screenCounts).sort((a, b) => b[1] - a[1]);
+  const pct = (a, b) => b > 0 ? Math.round(a / b * 100) : 0;
+  return {
+    totalMembers, activeToday, active7, active30: activeSince(30),
+    installedCount: [...installedUsers].filter(id => memberIds.has(id)).length,
+    installedPct: pct([...installedUsers].filter(id => memberIds.has(id)).length, totalMembers),
+    opensToday: opensIn(1), opens7: opensIn(7),
+    avgSessionMin: sessions ? Math.round(totalSec / sessions / 60 * 10) / 10 : 0,
+    adoptionPct: pct(active7, totalMembers), dailyRatioPct: pct(activeToday, totalMembers),
+    people, last14, peakHour, peakHourCount: hours[peakHour] || 0, screenRank, periodDays
+  };
+}
+function usageDemoEvents() {
+  /* إحصائيات اصطناعية للوضع التجريبي فقط — لا تُرسل ولا تُحفظ */
+  const now = Date.now(), H = 3600000, D = 86400000, out = [];
+  const plan = [
+    ['d-user-me', 'manager@demo.example', 'manager', true, [0, 1, 2, 3, 5, 8, 12], ['dash', 'lctrack', 'control', 'bankrec']],
+    ['d-user-acc', 'acc@demo.example', 'accountant', true, [0, 1, 4, 6, 9], ['lctrack', 'customers', 'transfers']],
+    ['d-user-cfo', 'cfo@demo.example', 'cfo', false, [2, 7, 13], ['dash', 'finstmt', 'analysis']],
+    ['d-user-log', 'log@demo.example', 'logistics', true, [1, 3, 10], ['lctrack', 'stock', 'moves']]
+  ];
+  plan.forEach(([uid, email, role, inst, daysAgo, screens], ui) => {
+    if (inst) out.push({ user_id: uid, user_email: email, role, event_type: 'pwa_installed', is_installed: true, device: 'android', session_id: 'demo-' + uid + '-i', created_at: new Date(now - 20 * D).toISOString() });
+    daysAgo.forEach((d, di) => {
+      const t = now - d * D - (ui * 2 + di) * H, sid = 'demo-' + uid + '-' + d;
+      out.push({ user_id: uid, user_email: email, role, event_type: 'app_open', is_installed: inst, device: inst ? 'android' : 'desktop', session_id: sid, created_at: new Date(t).toISOString() });
+      out.push({ user_id: uid, user_email: email, role, event_type: 'login', is_installed: inst, device: inst ? 'android' : 'desktop', session_id: sid, created_at: new Date(t + 60000).toISOString() });
+      screens.forEach((sc, si) => out.push({ user_id: uid, user_email: email, role, event_type: 'screen_view', screen: sc, is_installed: inst, device: inst ? 'android' : 'desktop', session_id: sid, created_at: new Date(t + (si + 2) * 60000).toISOString() }));
+      out.push({ user_id: uid, user_email: email, role, event_type: 'heartbeat', is_installed: inst, device: inst ? 'android' : 'desktop', session_id: sid, duration_sec: 600 + di * 120, created_at: new Date(t + 900000).toISOString() });
+    });
+  });
+  return out;
+}
+async function loadUsageStats(force) {
+  const msg = $('usageMsg'); if (!msg) return;
+  if (!state.demo && state.role !== 'manager') { msg.textContent = 'إحصائيات الاستخدام للمشرف فقط.'; return; }
+  const period = state.usagePeriod || 30;
+  const sel = $('usagePeriod'); if (sel) sel.value = String(period);
+  if (state.demo) {
+    state.usageAgg = usageAggregate(usageDemoEvents(), DEMO_DATA.users, period);
+    msg.textContent = 'بيانات تجريبية للعرض فقط — لا تُرسل ولا تُحفظ.';
+    renderUsageStats(); return;
+  }
+  msg.textContent = 'جاري التحميل...';
+  try {
+    if (!state.users || !state.users.length) await loadUsers();
+    const since = new Date(Date.now() - Math.max(period, 90) * 86400000).toISOString();
+    let all = [], from = 0;
+    for (;;) { /* صفحات 1000 حتى لا يقتطع السيرفر النتائج بصمت */
+      const { data, error } = await db.from('app_usage_events').select('*').eq('org_id', state.org).gte('created_at', since).order('created_at', { ascending: false }).range(from, from + 999);
+      if (error) throw error;
+      all = all.concat(data || []);
+      if (!data || data.length < 1000 || all.length >= 20000) break;
+      from += 1000;
+    }
+    state.usageEvents = all;
+    state.usageAgg = usageAggregate(all, state.users || [], period);
+    msg.textContent = all.length ? ('آخر تحديث: ' + new Date().toLocaleTimeString('ar-EG')) : 'لا توجد أحداث مسجلة بعد — يبدأ التسجيل من فتح الأعضاء للتطبيق بعد هذا الإصدار.';
+    renderUsageStats();
+  } catch (e) {
+    if (MISSING_TABLE(e)) msg.textContent = 'جدول إحصائيات الاستخدام غير موجود بعد — شغّل schema-fix-v524.sql في Supabase ثم حدّث.';
+    else { logErr('loadUsageStats', e); msg.textContent = 'تعذّر تحميل الإحصائيات — تأكد من الاتصال وحاول مجدداً.'; }
+  }
+}
+function usageSetPeriod(v) { state.usagePeriod = [7, 30, 90].includes(Number(v)) ? Number(v) : 30; loadUsageStats(); }
+function usageFmtWhen(t) {
+  if (!t) return '—';
+  try { return new Date(t).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return new Date(t).toISOString().slice(0, 16).replace('T', ' '); }
+}
+function usageScreenLbl(key) { const f = SCREENS.find(s => s[0] === key); return f ? f[1] : key; }
+function renderUsageStats() {
+  const a = state.usageAgg; if (!a) return;
+  const cards = [
+    ['👥 كل الأعضاء', a.totalMembers, ''],
+    ['🟢 نشطون اليوم', a.activeToday + ' (' + a.dailyRatioPct + '٪)', a.activeToday ? 'ok' : ''],
+    ['📅 نشطون آخر 7 أيام', a.active7, ''],
+    ['📆 نشطون آخر 30 يوماً', a.active30, ''],
+    ['📲 ثبّتوا التطبيق', a.installedCount + ' (' + a.installedPct + '٪)', ''],
+    ['🚪 فتحات اليوم / 7 أيام', a.opensToday + ' / ' + a.opens7, ''],
+    ['⏱️ متوسط الجلسة', a.avgSessionMin + ' دقيقة', ''],
+    ['💪 نسبة الاعتماد على التطبيق', a.adoptionPct + '٪', a.adoptionPct >= 70 ? 'ok' : (a.adoptionPct >= 40 ? 'warn' : 'bad')]
+  ];
+  $('usageCards').innerHTML = cards.map(([l, v, cls]) => `<div class="kpi ${cls}"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div></div>`).join('')
+    + `<div class="kpi"><div class="l">📌 قراءة سريعة</div><div style="font-size:13px;margin-top:4px">${a.adoptionPct >= 70 ? 'الاعتماد قوي — أغلب الفريق يستخدم التطبيق أسبوعياً.' : a.adoptionPct >= 40 ? 'الاعتماد متوسط — شجّع الخاملين على التثبيت والفتح اليومي.' : 'الاعتماد ضعيف بعد — راجع قائمة الخاملين تحت وتابعهم.'}</div></div>`;
+  const max = Math.max(1, ...a.last14.map(d => d.opens));
+  $('usageChart').innerHTML = '<div class="usage-bars">' + a.last14.map(d =>
+    `<div class="usage-bar" title="${esc(d.key)}: ${d.opens} فتحات"><div class="uv">${d.opens || ''}</div><div class="ub" style="height:${Math.max(2, Math.round(d.opens / max * 78))}%"></div><div class="ud">${esc(d.label)}</div></div>`).join('') + '</div>';
+  $('usagePeak').textContent = a.peakHourCount ? ('⏰ ساعة الذروة في الفترة: ' + a.peakHour + ':00 (' + a.peakHourCount + ' فتح/دخول)') : '';
+  const smax = Math.max(1, ...(a.screenRank.map(r => r[1])));
+  $('usageScreens').innerHTML = a.screenRank.length ? a.screenRank.slice(0, 8).map(([k, n]) =>
+    `<div class="ur"><span style="min-width:130px">${esc(usageScreenLbl(k))}</span><span class="bar"><i style="width:${Math.round(n / smax * 100)}%"></i></span><b>${n}</b></div>`).join('')
+    : '<div class="muted">لا توجد مشاهدات شاشات مسجلة في الفترة بعد.</div>';
+  const stLbl = { today: '<span class="st-on">🟢 نشط اليوم</span>', week: '<span class="st-week">🟡 هذا الأسبوع</span>', idle: '<span class="st-idle">⚪ خامل</span>' };
+  $('usageBody').innerHTML = a.people.map(p => `<tr>
+    <td><b>${esc(p.name || p.email || String(p.user_id).slice(0, 8))}</b>${p.email && p.name ? '<br><span class="muted" dir="ltr">' + esc(p.email) + '</span>' : ''}${p.is_active ? '' : '<br><span class="muted">⏳ غير مفعّل</span>'}</td>
+    <td>${esc(ROLE_LBL[p.role] || p.role || '—')}</td>
+    <td>${p.installed ? '📲 مثبّت' : '—'}</td>
+    <td style="white-space:nowrap">${esc(usageFmtWhen(p.first))}</td>
+    <td style="white-space:nowrap"><b>${esc(usageFmtWhen(p.last))}</b></td>
+    <td>${p.opens}</td><td>${p.logins}</td><td>${p.activeDays}</td>
+    <td>${p.minutes} دقيقة</td>
+    <td>${p.topScreens.length ? p.topScreens.map(([k, n]) => esc(usageScreenLbl(k)) + ' (' + n + ')').join('<br>') : '—'}</td>
+    <td>${stLbl[p.status]}</td></tr>`).join('') || '<tr><td colspan="11" class="muted">لا يوجد أعضاء.</td></tr>';
+}
+function exportUsageXlsx() {
+  const a = state.usageAgg;
+  if (!a) { toast('افتح إحصائيات الاستخدام أولاً.'); return; }
+  const rows = a.people.map(p => ({
+    'الشخص': p.name || '', 'البريد': p.email || '', 'الدور': ROLE_LBL[p.role] || p.role || '',
+    'مثبّت التطبيق': p.installed ? 'نعم' : 'لا',
+    'أول ظهور': p.first ? new Date(p.first).toISOString().slice(0, 16).replace('T', ' ') : '',
+    'آخر ظهور': p.last ? new Date(p.last).toISOString().slice(0, 16).replace('T', ' ') : '',
+    'فتحات الفترة': p.opens, 'دخولات الفترة': p.logins, 'أيام نشطة': p.activeDays,
+    'دقائق في التطبيق': p.minutes,
+    'أكثر الشاشات': p.topScreens.map(([k, n]) => usageScreenLbl(k) + ' (' + n + ')').join('، '),
+    'الحالة': p.status === 'today' ? 'نشط اليوم' : p.status === 'week' ? 'هذا الأسبوع' : 'خامل'
+  }));
+  rows.push({});
+  rows.push({ 'الشخص': 'نسبة الاعتماد على التطبيق (نشطون 7 أيام ÷ الأعضاء)', 'البريد': a.adoptionPct + '٪' });
+  rows.push({ 'الشخص': 'ثبّتوا التطبيق', 'البريد': a.installedCount + ' (' + a.installedPct + '٪)' });
+  rows.push({ 'الشخص': 'متوسط الجلسة (دقيقة)', 'البريد': a.avgSessionMin });
+  downloadXlsx(rows, 'إحصائيات الاستخدام', 'usage-stats-' + a.periodDays + 'd.xlsx');
+}
+
 /* ============ بدء التشغيل ============ */
 /* v5.1: سحب زر الدعم نُقل إلى initSupportDock() أعلاه — مع حفظ الموضع في localStorage وزر تصغير وتمييز الضغطة عن السحب. */
 (async function init() {
-  applyTheme(); initIntro(); initInstallPrompt(); initWelcomeSound(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, 2600);
+  applyTheme(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, 2600);
   document.addEventListener('pointerdown', () => { state.soundOn = true; }, { once: true });
   document.addEventListener('click', (e) => { const p = $('notifPanel'); if (p && p.classList.contains('show') && !p.contains(e.target) && e.target.id !== 'notifBtn') p.classList.remove('show'); const pm = $('profileMenu'); if (pm && !pm.classList.contains('hide') && !pm.contains(e.target) && !(e.target.closest && e.target.closest('#userChip'))) pm.classList.add('hide'); });
   // v5.6: Escape يغلق أي نافذة/لوحة مفتوحة (النوافذ أولاً ثم الشات والإشعارات والملف الشخصي)
