@@ -435,6 +435,64 @@
   .fs-ratio{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:4px;min-width:150px}
   .fs-ratio b{font-size:16px}
   @media(max-width:600px){.org-line{display:none}}
+  /* ===== v5.17: التحويلات الخارجية + تسويق شاشة الدخول ===== */
+  .tr-pipe{display:grid;grid-template-columns:repeat(9,minmax(150px,1fr));gap:8px;overflow-x:auto;padding-bottom:6px}
+  .tr-col{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px;min-width:150px}
+  .tr-col-head{font-weight:bold;font-size:13px;margin-bottom:8px;color:#0f3560}
+  body.dark .tr-col-head{color:#7dd3fc}
+  .tr-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;cursor:pointer}
+  .tr-card:hover{border-color:#1e9bd7}
+  .tr-card.stuck{border-color:#dc2626;background:#fef2f2}
+  body.dark .tr-card.stuck{background:#2a1414}
+  .tr-steps{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .tr-step{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card2);text-align:center}
+  .tr-step span{font-size:16px}
+  .tr-step.on{background:#17569f;color:#fff;border-color:#17569f;font-weight:bold}
+  .tr-step.done{background:#dcfce7;border-color:#16a34a}
+  body.dark .tr-step.done{background:#12291a}
+  .tr-step-sep{color:var(--mut)}
+  .tr-docs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:700px){.tr-docs{grid-template-columns:1fr}}
+  .tr-doc{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card2)}
+  .tr-doc.ok{border-color:#16a34a}
+  .tr-dl{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:0}
+  .tr-dl dt{color:var(--mut);font-size:12px}
+  .tr-dl dd{margin:0;font-weight:bold}
+  @media(max-width:700px){.tr-dl{grid-template-columns:1fr}}
+  /* تسويق الدخول: الدخول أولاً، التسويق تحته على الموبايل وبجانبه على الشاشات الكبيرة */
+  .login-layout{display:grid;grid-template-columns:1fr;gap:16px;align-items:start;max-width:100%}
+  @media(min-width:1024px){.login-layout{grid-template-columns:minmax(360px,470px) 1fr}}
+  body.auth-ok #loginMarketing{display:none!important}
+  #loginMarketing{min-width:0;max-width:100%}
+  .lm-hero{background:linear-gradient(150deg,#0f3560 0%,#17569f 55%,#1e9bd7 130%);color:#fff;border-radius:16px;padding:20px 18px 14px;overflow:hidden;box-shadow:0 10px 28px rgba(15,53,96,.28)}
+  .lm-ship{max-width:420px;margin:0 auto}
+  .lm-title{text-align:center;margin:2px 0 4px;font-size:24px;color:#fff}
+  .lm-title span{color:#7dd3fc}
+  .lm-sub{text-align:center;color:#dbeafe;margin:0 auto 14px;max-width:560px;line-height:1.7}
+  .lm-carousel{position:relative;overflow:hidden;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+  .lm-track{display:flex;transition:transform .55s ease}
+  .lm-slide{flex:0 0 100%;box-sizing:border-box;text-align:center;padding:22px 44px 30px;min-height:150px}
+  .lm-slide-ic{font-size:40px;line-height:1.1}
+  .lm-slide h3{margin:8px 0 4px;color:#fff;font-size:19px}
+  .lm-slide p{margin:0;color:#dbeafe;line-height:1.7}
+  .lm-slide-img{padding:0;min-height:150px}
+  .lm-slide-img img{width:100%;height:190px;object-fit:cover;display:block}
+  .lm-arrow{position:absolute;top:42%;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(15,53,96,.55);color:#fff;font-size:20px;cursor:pointer;z-index:2;padding:0}
+  .lm-prev{right:8px}.lm-next{left:8px}
+  .lm-dots{position:absolute;bottom:9px;right:0;left:0;display:flex;gap:6px;justify-content:center}
+  .lm-dot{width:9px;height:9px;border-radius:50%;border:none;background:rgba(255,255,255,.4);cursor:pointer;padding:0}
+  .lm-dot.on{background:#fff;width:22px;border-radius:99px}
+  .lm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+  @media(min-width:1024px){.lm-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:430px){.lm-grid{grid-template-columns:1fr 1fr}.lm-slide{padding:18px 34px 30px}.lm-title{font-size:20px}}
+  .lm-card{background:var(--card);border:1px solid var(--line);border-top:3px solid #1e9bd7;border-radius:12px;padding:12px;min-width:0}
+  .lm-card-ic{font-size:24px}
+  .lm-card h3{margin:6px 0 4px;font-size:14px;color:#0f3560}
+  body.dark .lm-card h3{color:#7dd3fc}
+  .lm-card p{margin:0;color:var(--mut);font-size:12.5px;line-height:1.65}
+  .lm-foot{text-align:center;color:var(--mut);margin-top:12px;font-size:13px}
+  @media(prefers-reduced-motion:reduce){.lm-track{transition:none}}
+  @media print{#loginMarketing{display:none!important}}
 </style>
 </head>
 <body>
@@ -536,6 +594,7 @@
     <button class="ubar-item" data-tab="items" onclick="switchTab('items')"><span class="ic">🏷️</span>الأصناف</button>
     <button class="ubar-item" data-tab="partners" onclick="switchTab('partners')"><span class="ic">🤝</span>الموردون</button>
     <button class="ubar-item" data-tab="customers" onclick="switchTab('customers')"><span class="ic">👥</span>العملاء</button>
+    <button class="ubar-item" data-tab="transfers" onclick="switchTab('transfers')"><span class="ic">💸</span>التحويلات الخارجية</button>
     <button class="ubar-item" data-tab="import" onclick="switchTab('import')"><span class="ic">⬆️</span>الاستيراد</button>
     <button class="ubar-item" data-tab="audit" onclick="switchTab('audit')"><span class="ic">🕘</span>السجل</button>
     <button class="ubar-item" data-tab="archive" onclick="switchTab('archive')"><span class="ic">🗄️</span>الأرشيف</button>
@@ -552,6 +611,7 @@
 <main class="wrap">
 
   <!-- تسجيل الدخول -->
+  <div class="login-layout">
   <div class="card" id="loginCard">
     <div style="text-align:center"><img src="images/sigmaflow-lockup.png" class="login-logo" alt="SigmaFlow" onerror="this.style.display='none'" /></div>
     <div class="muted" style="text-align:center;margin-bottom:12px">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن</div>
@@ -590,6 +650,35 @@
     <div id="pendingMsg" class="msg hide" style="margin-top:12px;background:#fef3c7">⏳ حسابك بانتظار موافقة المدير — لن تظهر البيانات قبل التفعيل من شاشة المستخدمين.</div>
   </div>
 
+  <!-- v5.17: مساحات إعلانية تسويقية في شاشة الدخول — هوية SigmaFlow -->
+  <section id="loginMarketing" aria-label="مميزات SigmaFlow">
+    <div class="lm-hero">
+      <div class="lm-ship" aria-hidden="true">
+        <svg viewBox="0 0 320 92" width="100%" height="86" role="img" aria-label="">
+          <g>
+            <rect x="118" y="18" width="34" height="20" rx="3" fill="#1E9BD7"/><rect x="156" y="18" width="34" height="20" rx="3" fill="#17569F"/>
+            <rect x="137" y="0" width="34" height="20" rx="3" fill="#7dd3fc"/>
+            <path d="M70 52 L250 52 L232 78 L92 78 Z" fill="#0F3560"/>
+            <rect x="228" y="30" width="26" height="22" rx="3" fill="#fff"/><rect x="234" y="35" width="14" height="6" rx="2" fill="#1E9BD7"/>
+            <text x="146" y="72" font-size="20" font-weight="bold" fill="#fff" font-family="Tahoma,Arial">Σ</text>
+          </g>
+          <path d="M0 86 Q 20 78 40 86 T 80 86 T 120 86 T 160 86 T 200 86 T 240 86 T 280 86 T 320 86" fill="none" stroke="#1E9BD7" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 class="lm-title">Sigma<span>Flow</span> — من الاعتماد… لحد المخزن</h2>
+      <p class="lm-sub">نظام واحد يتابع الاعتمادات المستندية والتحويلات الخارجية والعملاء والمخازن والتكاليف، ويلخّص الشغل اللي بياخد وقت في شاشات واضحة.</p>
+      <div class="lm-carousel" id="lmCarousel">
+        <div class="lm-track" id="lmTrack"></div>
+        <button type="button" class="lm-arrow lm-prev" aria-label="السابق" onclick="lmGo(lmIdx-1)">›</button>
+        <button type="button" class="lm-arrow lm-next" aria-label="التالي" onclick="lmGo(lmIdx+1)">‹</button>
+        <div class="lm-dots" id="lmDots"></div>
+      </div>
+    </div>
+    <div class="lm-grid" id="lmGrid"></div>
+    <div class="lm-foot">جرّب الوضع التجريبي من غير حساب، أو ثبّت التطبيق على شاشة موبايلك الرئيسية 📲</div>
+  </section>
+  </div>
+
   <div id="statusMsg" class="msg">جاهز. سجّل الدخول للبدء.</div>
 
   <div id="app" class="hide">
@@ -602,6 +691,7 @@
       <div class="tab" data-tab="items">دليل الأصناف</div>
       <div class="tab" data-tab="partners">الموردين والمخازن</div>
       <div class="tab" data-tab="customers">👥 العملاء</div>
+      <div class="tab" data-tab="transfers">💸 التحويلات الخارجية</div>
       <div class="tab" data-tab="import">استيراد من Excel</div>
       <div class="tab" data-tab="audit">سجل التعديلات</div>
       <div class="tab" data-tab="archive">🗄️ أرشيف النسخ الاحتياطية</div>
@@ -651,6 +741,11 @@
       <div class="card dept-sec dept-cust" id="dashSecCust">
         <div class="dept-head"><h2>👥 قسم العملاء</h2><button class="sm no-print" onclick="switchTab('customers')">عرض الكل ←</button><div class="dept-sub">المستحقات والمتأخرات وفواتير وتحصيلات الشهر</div></div>
         <div class="dept-body"><div class="kpis" id="dashCustKpis"></div><div id="dashCustBody"></div></div>
+      </div>
+      <!-- v5.17: قسم التحويلات الخارجية -->
+      <div class="card dept-sec dept-tr" id="dashSecTransfers">
+        <div class="dept-head"><h2>💸 قسم التحويلات الخارجية</h2><button class="sm no-print" onclick="switchTab('transfers')">عرض الكل ←</button><div class="dept-sub">من التحويل للمورد ونموذج ٤ حتى الإفراج</div></div>
+        <div class="dept-body"><div class="kpis" id="dashTrKpis"></div><div id="dashTrBody"></div></div>
       </div>
       <div class="card slide-card">
         <h2>📸 من عالم الاعتمادات والجمارك</h2>
@@ -1329,6 +1424,49 @@
       </div>
     </div>
 
+    <!-- ========== v5.17: التحويلات الخارجية — من التحويل للمورد حتى الإفراج ========== -->
+    <div id="p-transfers" class="panel">
+      <div class="card">
+        <h2>💸 التحويلات الخارجية <button class="sm ghost helpq" onclick="openHelp('transfers')" title="تعليمات هذا التبويب">؟</button></h2>
+        <div class="muted">متابعة التحويل الخارجي للمورد من أوله لآخره في شاشة واحدة: تحويل جديد ← بانتظار الشحن ← الشحنة في الطريق ← تجهيز نموذج ٤ (مع الباكنج ليست والفاتورة والبوليصة) ← عند البنك ← نموذج ٤ صدر ← عند المستخلص ← مدفوعة الدفع الإلكتروني ومتابعتها من كشف الحساب ← تم الإفراج. نماذج البنك تُملأ ببيانات الشركة تلقائياً وتُراجَع قبل الإرسال، وملاحظات كل بنك محفوظة في أرشيفها وتتحول لخانات مراجعة في المرات التالية.</div>
+        <div id="trMsg"></div>
+        <div class="kpis" id="trKpis" style="margin-top:10px"></div>
+        <div class="row no-print" style="margin-top:10px">
+          <button class="ok" id="trAddBtn" onclick="openTransferForm()">➕ تحويل خارجي جديد</button>
+          <button class="sec sm" onclick="trSetView('pipeline')">🧭 خط المراحل</button>
+          <button class="sec sm" onclick="trSetView('list')">📋 قائمة</button>
+          <button class="ghost sm" onclick="exportTransfers()">⬇️ تصدير Excel</button>
+          <button class="ghost sm" onclick="printReport('transfers')">🖨️ طباعة / PDF</button>
+          <label class="sm ghost" style="cursor:pointer;padding:6px 10px;border-radius:6px">⬆️ استيراد Excel<input id="trImportFile" type="file" accept=".xlsx,.xls,.csv" class="hide" onchange="importTransfersXlsx(event)" /></label>
+        </div>
+        <div class="row no-print" style="margin-top:8px">
+          <input id="trSearch" placeholder="بحث بالمورد أو البنك أو رقم الاعتماد أو البوليصة" oninput="renderTransfers()" style="min-width:240px" />
+          <select id="trStageFilter" onchange="renderTransfers()"><option value="">كل المراحل</option></select>
+          <select id="trBankFilter" onchange="renderTransfers()"><option value="">كل البنوك</option></select>
+          <select id="trSupplierFilter" onchange="renderTransfers()"><option value="">كل الموردين</option></select>
+          <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="trStuckOnly" onchange="renderTransfers()" /> المتعثرة فقط ⚠️</label>
+        </div>
+        <div id="trTotals" style="margin-top:8px"></div>
+        <div id="trBody" style="margin-top:10px"></div>
+      </div>
+      <div class="card hide" id="trDetailCard"></div>
+      <div class="card">
+        <h2>🏦 نماذج البنك</h2>
+        <div class="muted">اختر تحويلاً من القائمة ثم «تعبئة نموذج» من تفاصيله — بيانات الشركة الأساسية (الاسم، التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) تُملأ من الإعدادات، وبيانات التحويل تُملأ تلقائياً، وأنت تدخل الأرقام المتغيرة فقط. المبلغ بالحروف (التفقيط) يُكتب تلقائياً. قبل الطباعة أو الإرسال يراجع النظام النموذج: الخانات الإلزامية، علامات الصح، المبلغ أرقاماً وحروفاً، اكتمال المستندات، وخانات مراجعة خاصة بالبنك من ملاحظاته السابقة. النماذج الحالية عامة — عند رفع نماذج بنكك الفعلية تُبنى قوالب مطابقة لها بالضبط لكل بنك.</div>
+        <div id="trTemplates" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h2>🗂️ أرشيف ملاحظات البنوك</h2>
+        <div class="muted">كل ملاحظة يرد بها البنك (خانة ناقصة، علامة صح مفقودة، مستند ناقص) تُحفظ هنا مرتبطة بالبنك والمورد. الملاحظة المعلّمة «خانة مراجعة» تظهر كفحص إلزامي في مراجعة كل نموذج تالٍ لنفس البنك حتى لا يتكرر الرفض.</div>
+        <div class="row no-print" style="margin-top:8px">
+          <select id="bnBankFilter" onchange="renderBankNotes()"><option value="">كل البنوك</option></select>
+          <select id="bnSupplierFilter" onchange="renderBankNotes()"><option value="">كل الموردين</option></select>
+          <button class="sec sm" id="bnAddBtn" onclick="openBankNoteForm()">➕ ملاحظة بنك</button>
+        </div>
+        <div id="bnBody" style="margin-top:10px"></div>
+      </div>
+    </div>
+
     <!-- ========== سجل التعديلات ========== -->
     <div id="p-audit" class="panel">
       <div class="card">
@@ -1350,6 +1488,82 @@
 </div>
 <footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة</footer>
 </div>
+</div>
+
+<!-- v5.17: نموذج تحويل خارجي -->
+<div class="modal" id="transferModal" onclick="if(event.target===this)closeV5Modal('transferModal')">
+  <div class="box" style="max-width:760px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('transferModal')">✕</button>
+    <h2 style="margin-top:0" id="trFormTitle">💸 تحويل خارجي</h2>
+    <input type="hidden" id="trfId" />
+    <div class="grid2">
+      <div><label>المورد *</label><input id="trfSupplier" list="trSupplierList" placeholder="اختر من الموردين أو اكتب اسماً" style="width:100%" /><datalist id="trSupplierList"></datalist></div>
+      <div><label>البنك *</label><input id="trfBank" list="trBankList" placeholder="اسم البنك" style="width:100%" /><datalist id="trBankList"></datalist></div>
+      <div><label>المبلغ *</label><input id="trfAmount" type="number" step="0.01" min="0" style="width:100%" /></div>
+      <div><label>العملة</label><select id="trfCurrency" style="width:100%"><option>USD</option><option>EUR</option><option>GBP</option><option>EGP</option><option>SAR</option><option>AED</option><option>CNY</option></select></div>
+      <div><label>تاريخ التحويل</label><input id="trfDate" type="date" style="width:100%" /></div>
+      <div><label>المرحلة</label><select id="trfStage" style="width:100%"></select></div>
+      <div><label>الغرض / البضاعة</label><input id="trfPurpose" style="width:100%" /></div>
+      <div><label>رقم الاعتماد (اختياري)</label><input id="trfLc" list="trLcList" style="width:100%" /><datalist id="trLcList"></datalist></div>
+      <div><label>تاريخ الشحن</label><input id="trfShipDate" type="date" style="width:100%" /></div>
+      <div><label>الوصول المتوقع ETA</label><input id="trfEta" type="date" style="width:100%" /></div>
+      <div><label>رقم البوليصة B/L</label><input id="trfBl" style="width:100%" /></div>
+      <div><label>رقم الفاتورة</label><input id="trfInvoice" style="width:100%" /></div>
+      <div><label>مرجع الباكنج ليست</label><input id="trfPacking" style="width:100%" /></div>
+      <div><label>تاريخ تقديم نموذج ٤ للبنك</label><input id="trfForm4Sent" type="date" style="width:100%" /></div>
+      <div><label>رقم نموذج ٤</label><input id="trfForm4No" style="width:100%" /></div>
+      <div><label>تاريخ صدور نموذج ٤</label><input id="trfForm4Issued" type="date" style="width:100%" /></div>
+      <div><label>اسم المستخلص</label><input id="trfBroker" style="width:100%" /></div>
+      <div><label>تاريخ الإرسال للمستخلص</label><input id="trfBrokerDate" type="date" style="width:100%" /></div>
+      <div><label>مدفوعة الدفع الإلكتروني (ج.م)</label><input id="trfEpayAmount" type="number" step="0.01" min="0" style="width:100%" /></div>
+      <div><label>تاريخ الدفع الإلكتروني</label><input id="trfEpayDate" type="date" style="width:100%" /></div>
+      <div><label>مرجع الدفع الإلكتروني</label><input id="trfEpayRef" style="width:100%" /></div>
+      <div><label>ظهرت في كشف الحساب؟</label><select id="trfEpayMatched" style="width:100%"><option value="">لا — لم تظهر بعد</option><option value="1">نعم — ظهرت</option></select></div>
+      <div><label>تاريخ ظهورها في الكشف</label><input id="trfEpayStmtDate" type="date" style="width:100%" /></div>
+      <div><label>تاريخ الإفراج</label><input id="trfReleaseDate" type="date" style="width:100%" /></div>
+    </div>
+    <div style="margin-top:8px"><label>ملاحظات</label><textarea id="trfNotes" rows="2" style="width:100%"></textarea></div>
+    <div class="row" style="margin-top:14px">
+      <button class="ok" onclick="saveTransfer()">💾 حفظ التحويل</button>
+      <button class="ghost" onclick="closeV5Modal('transferModal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+<!-- v5.17: تعبئة نموذج بنك + مراجعة قبل الإرسال -->
+<div class="modal" id="bankFormModal" onclick="if(event.target===this)closeV5Modal('bankFormModal')">
+  <div class="box" style="max-width:760px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('bankFormModal')">✕</button>
+    <h2 style="margin-top:0" id="bfTitle">🏦 نموذج بنك</h2>
+    <div class="muted" id="bfSub"></div>
+    <div id="bfFields" style="margin-top:10px"></div>
+    <div id="bfValidation" style="margin-top:12px"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="sec" onclick="runBankFormValidation()">🔍 مراجعة قبل الإرسال</button>
+      <button class="ghost" onclick="printBankForm()">🖨️ طباعة / PDF</button>
+      <button class="ok" onclick="sendBankForm()">📤 إرسال للبنك (تسجيل الإرسال)</button>
+      <button class="ghost" onclick="closeV5Modal('bankFormModal')">إغلاق</button>
+    </div>
+    <div class="muted" style="margin-top:8px">«إرسال للبنك» يولّد النموذج للطباعة/الحفظ PDF ويسجل الإرسال في سجل متابعة التحويل — لا يوجد إرسال بريد إلكتروني تلقائي للبنك.</div>
+  </div>
+</div>
+<!-- v5.17: ملاحظة بنك -->
+<div class="modal" id="bankNoteModal" onclick="if(event.target===this)closeV5Modal('bankNoteModal')">
+  <div class="box" style="max-width:560px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('bankNoteModal')">✕</button>
+    <h2 style="margin-top:0">🗂️ ملاحظة بنك</h2>
+    <input type="hidden" id="bnfId" /><input type="hidden" id="bnfTransferId" />
+    <div class="grid2">
+      <div><label>البنك *</label><input id="bnfBank" list="trBankList" style="width:100%" /></div>
+      <div><label>المورد (اختياري)</label><input id="bnfSupplier" list="trSupplierList" style="width:100%" /></div>
+      <div><label>النوع</label><select id="bnfCategory" style="width:100%"><option value="missing_field">خانة ناقصة</option><option value="checkmark">علامة صح</option><option value="missing_doc">مستند ناقص</option><option value="other">أخرى</option></select></div>
+      <div><label>خانة مراجعة إلزامية؟</label><select id="bnfChecklist" style="width:100%"><option value="1">نعم — تظهر في مراجعة نماذج هذا البنك</option><option value="0">لا — أرشيف فقط</option></select></div>
+    </div>
+    <div style="margin-top:8px"><label>الملاحظة كما قالها البنك *</label><textarea id="bnfNote" rows="3" style="width:100%"></textarea></div>
+    <div class="row" style="margin-top:14px">
+      <button class="ok" onclick="saveBankNote()">💾 حفظ الملاحظة</button>
+      <button class="ghost" onclick="closeV5Modal('bankNoteModal')">إلغاء</button>
+    </div>
+  </div>
 </div>
 
 <!-- v5: جولة تعريفية في التقرير -->
@@ -1379,6 +1593,7 @@
       <div class="help-sec" id="help-items"><h3>🏷️ دليل الأصناف</h3><ol><li>أضف صنفاً بالكود والاسم والوحدة والتصنيف وحد الطلب، أو عدّل صنفاً موجوداً بزر «تعديل».</li><li>رتّب القائمة من القائمة المنسدلة: الاسم (أ-ي/ي-أ) أو الأحدث/الأقدم أولاً.</li><li>لا يمكن حذف صنف له حركات.</li></ol></div>
       <div class="help-sec" id="help-partners"><h3>🤝 الموردين والمخازن</h3><ol><li>أضف مخزناً أو مورداً بالكود والاسم (والموقع/الدولة/الهاتف)، والحذف للمدير فقط.</li><li>ابحث في القائمتين من خانة البحث أعلى الشاشة. الضغط على صف يعرض تفاصيل المخزن أو المورد.</li></ol></div>
       <div class="help-sec" id="help-customers"><h3>👥 العملاء</h3><ol><li>رصيد كل عميل = الرصيد الافتتاحي + الفواتير − التحصيلات. «مدين» مستحق لنا عنده و«دائن» له رصيد عندنا، والمتأخر هو الجزء غير المسدد من فواتير فات استحقاقها بعد توزيع التحصيلات على الأقدم أولاً.</li><li>اضغط على أي عميل لفتح كشف حسابه (فواتير وتحصيلات بالترتيب مع الرصيد الجاري) وطباعته أو تصديره.</li><li>«➕ عميل جديد» للإضافة، ومن كشف الحساب: «➕ فاتورة» و«💵 تحصيل». التعديل للمشرف والمحاسب ومحاسب العملاء، وحذف العميل للمشرف فقط ولا يتم إن له فواتير أو تحصيلات.</li><li>الاستيراد من Excel أسفل الشاشة: شيت العملاء (بالأرصدة الافتتاحية) ثم شيت الفواتير — قبل التطبيق يُحفظ باكب في الأرشيف وتظهر الفروق.</li><li><b>الحسابات الخاصة:</b> دفعات مقدمة وتأمينات نقدية وحساب وهمي داخل رصيد العملاء — تُنشأ من «إنشاء الحسابات الخاصة» (المشرف) أو من نموذج العميل، وكل حساب يُرفع في شيت لوحده باختيار «وجهة الشيت» قبل الرفع. تظهر في مجموعة منفصلة معلّمة بشارة، ولا تدخل إجماليات العملاء إلا بتفعيل «إظهار الحسابات الخاصة»، والحساب الوهمي معلّم ⚠️ دائماً في كل تقرير وكشف وتصدير.</li><li><b>شيتات الفترات:</b> ارفع شيت فترة (أول الفترة/مدين/دائن/آخر الفترة) ثم «مقارنة فترات» بين فترتين (التغير قيمة ونسبة، أكبر زيادات ونقص، عملاء جدد واتصفّوا) أو «تحليل تفصيلي» (أعمار الديون، التركّز، نسبة التحصيل، الراكد) — للفترة أو للأرصدة الحية.</li></ol></div>
+      <div class="help-sec" id="help-transfers"><h3>💸 التحويلات الخارجية</h3><ol><li>شاشة واحدة لمتابعة التحويل الخارجي للمورد: تحويل جديد ← بانتظار الشحن ← الشحنة في الطريق ← تجهيز نموذج ٤ ← عند البنك ← نموذج ٤ صدر ← عند المستخلص ← مدفوعة الدفع الإلكتروني ← تم الإفراج. بدّل بين «خط المراحل» و«قائمة»، وفلتر بالمرحلة والبنك والمورد أو المتعثرة فقط.</li><li>اضغط أي تحويل لفتح تفاصيله: تقدّم/رجوع مرحلة بتأكيد (يُسجَّل في سجل المتابعة بالتاريخ واسمك)، قائمة مستندات (طلب التحويل، الفاتورة، الباكنج ليست، البوليصة، نموذج ٤، إيصال الدفع الإلكتروني) تعليماً أو إرفاقاً، وسجل متابعة لاتصالاتك وردود البنك. الانتقال إلى «عند البنك» بلا باكنج ليست وفاتورة وبوليصة ينبّهك ويمكن التجاوز بتأكيد.</li><li>المتعثر يُعلَّم تلقائياً: عند البنك أكثر من 5 أيام، بانتظار الشحن أكثر من 14 يوماً، فات موعد الوصول المتوقع، أو مدفوعة دفع إلكتروني لم تظهر في كشف الحساب — وعلّم ظهورها من تفاصيل التحويل بعد مراجعة الكشف.</li><li><b>نماذج البنك:</b> من تفاصيل التحويل «تعبئة» نموذج ٤ أو طلب تحويل — بيانات الشركة من الإعدادات وبيانات التحويل تُملأ تلقائياً والمبلغ بالحروف يُكتب وحده، وأنت تدخل الأرقام المتغيرة فقط. «مراجعة قبل الإرسال» تفحص الخانات الإلزامية وعلامات الصح والمبلغ أرقاماً وحروفاً والمستندات وخانات مراجعة البنك؛ الطباعة/PDF والإرسال بعد إصلاح الملاحظات أو تأكيد التجاوز. النماذج الحالية عامة حتى تُبنى قوالب مطابقة لنماذج بنكك.</li><li><b>أرشيف ملاحظات البنوك:</b> أي رد من البنك احفظه من سجل المتابعة بزر «حفظ كملاحظة بنك» — تظهر الملاحظة كخانة مراجعة إلزامية في كل نموذج تالٍ لنفس البنك حتى لا يتكرر الرفض.</li><li>الكتابة للمشرف والمحاسب ومسؤولة اللوجستيكس، والحذف للمشرف فقط، والشاشة مخفية عن المشاهد ومحاسب العملاء ومحاسبي المورّدين الخارجيين. الاستيراد من Excel يمر بالباكب والفروق والأرشيف كالمعتاد.</li></ol></div>
       <div class="help-sec" id="help-import"><h3>⬆️ استيراد Excel</h3><ol><li>حمّل القالب المناسب ثم املأه وارفعه — الصف الذي كوده موجود يُحدَّث والجديد يُضاف.</li><li>كشف الأرصدة: اكتب اسم المخزن وفترة الكشف، وعلّم «تضمين الرصيد الافتتاحي» عند أول رفع فقط.</li><li>الحركات التفصيلية لها قالب وملف خاص.</li></ol></div>
       <div class="help-sec" id="help-audit"><h3>🕘 سجل التعديلات</h3><ol><li>يعرض آخر 200 حركة: من عدّل، ومتى، وماذا تغيّر — من كل الجداول.</li><li>اضغط «تحديث» لإعادة تحميل السجل.</li></ol></div>
       <div class="help-sec" id="help-control"><h3>🛡️ لوحة الأدمن (المشرف فقط)</h3><ol><li>لوحة واحدة بخمسة أقسام: 👥 المستخدمون، 🔐 صلاحيات الشاشات، 🖼️ صور الإعلانات، 🔔 إرسال إشعار، ⚙️ الإعدادات — تنقّل بينها من الأزرار أعلى اللوحة.</li><li><b>المستخدمون:</b> أضف مستخدماً بالبريد وكلمة مرور أولية ودور — يُنشأ الحساب مباشرة. غيّر دور أي مستخدم من القائمة المنسدلة، وفعّل/عطّل حسابه بزر «تفعيل/تعطيل» (التعطيل يمنع الدخول فوراً)، وغيّر صورته بزر «📷 صورة». الأعضاء المسجلون ذاتياً يظهرون بانتظار الموافقة حتى تفعّلهم من هنا.</li><li><b>صلاحيات الشاشات:</b> مصفوفة «شاشات كل دور» — علّم/ألغِ العرض والكتابة والحذف والتصدير لكل دور في كل شاشة، وتُطبَّق فوراً. الأدوار العشرة: مشرف (كل شيء)، محاسب (كتابة بلا حذف وبلا لوحة أدمن)، مدير حسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب عملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط — هندسي/صناعي؛ المورد غير المصنّف يظهر للجميع حتى تُصنَّف البيانات)، مشاهد (عرض فقط).</li><li><b>صور الإعلانات:</b> ارفع صوراً تظهر في شريحة لوحة المراقبة بدل الصور الافتراضية (بترتيب الرفع، حتى 5 ميجا للصورة)، واحذف أي صورة بزر «حذف». إن لم توجد صور مرفوعة تظهر الافتراضية.</li><li><b>إرسال إشعار:</b> أرسل إشعاراً داخلياً لكل المستخدمين أو لدور معين أو لمستخدم معين — يصل إلى جرس الإشعارات داخل التطبيق، وتظهر قائمة بآخر ما أرسلته وعدد من قرأه.</li><li><b>الإعدادات:</b> اسم الشركة وبياناتها (التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) والشعار؛ عتبات التنبيهات المئوية (الشحن المرتفع، الشركة الأغلى، تركّز المورد، الرسوم المرتفعة، نسبة التحميل الحمراء) تُحفظ على المتصفح وتُطبَّق فوراً؛ وأخبار الشحن التي تظهر في الشريط المتحرك.</li></ol></div>
@@ -1832,6 +2047,7 @@ function switchTab(name) {
   if (name === 'bankrec') renderBrPanel();
   if (name === 'archive') loadArchive();
   if (name === 'customers') { renderCustomers(); if (!state.demo && canView('customers')) loadCustomers().then(renderCustomers); }
+  if (name === 'transfers') { renderTransfers(); if (!state.demo && canView('transfers')) loadTransfers().then(renderTransfers); }
   centerUbarItem(name);
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
@@ -2196,14 +2412,14 @@ async function fetchServerTotals() {
 }
 async function loadAll() {
   state.stockReady = true;
-  await Promise.all([loadLCs(), loadItems(), loadMoves(), loadPartners(), loadCustoms(), loadCustomers()]);
+  await Promise.all([loadLCs(), loadItems(), loadMoves(), loadPartners(), loadCustoms(), loadCustomers(), loadTransfers()]);
   loadNews(); loadOrgInfo();
   await fetchServerTotals();
   loadFxHistory();
   if (!state.stockReady) setMsg('البيانات غير متاحة حالياً، تواصل مع المدير');
   renderAll();
 }
-function renderAll() { renderDash(); renderLC(); renderLcStatus(); renderLcAlerts(); renderStock(); renderMoves(); renderItems(); renderPartners(); renderCustomers(); refreshLists(); renderTicker(); if ($('p-lctrack') && $('p-lctrack').classList.contains('active')) renderLcCosts(); }
+function renderAll() { renderDash(); renderLC(); renderLcStatus(); renderLcAlerts(); renderStock(); renderMoves(); renderItems(); renderPartners(); renderCustomers(); renderTransfers(); refreshLists(); renderTicker(); if ($('p-lctrack') && $('p-lctrack').classList.contains('active')) renderLcCosts(); }
 
 /* ============ حسابات المخزون ============ */
 function computeBalances(wh) {
@@ -2427,6 +2643,7 @@ function renderDash() {
     }
   }
 
+  renderDashTransfers();
   renderCalendar(); renderActivity(); renderHistTab(state._histTab || 'hist');
 }
 
@@ -4901,6 +5118,7 @@ function enterDemo() {
     perRow('d-per-2', 'DUM-001', 'حساب وهمي', 'dummy', 5000, 7345, 0)
   ];
   state.periodsReady = true;
+  seedDemoTransfers(dOff); /* v5.17: تحويلات تجريبية عبر المراحل */
   state.lcTotal = state.lcs.length; state.movesTotal = state.moves.length;
   state.serverTotals = null; state.totalsEstimated = true;
   state.users = DEMO_DATA.users.map(x => ({ ...x }));
@@ -4960,7 +5178,7 @@ async function changeUserRole(id, role) {
 const SCREENS = [
   ['dash', 'لوحة المراقبة'], ['lctrack', 'متابعة الاعتمادات'], ['stock', 'أرصدة المخازن'],
   ['moves', 'حركة الأصناف'], ['items', 'دليل الأصناف'], ['partners', 'الموردين والمخازن'], ['customers', '👥 العملاء'],
-  ['import', 'استيراد من Excel'], ['audit', 'سجل التعديلات'], ['archive', '🗄️ أرشيف النسخ الاحتياطية'],
+  ['transfers', '💸 التحويلات الخارجية'], ['import', 'استيراد من Excel'], ['audit', 'سجل التعديلات'], ['archive', '🗄️ أرشيف النسخ الاحتياطية'],
   ['control', '🛡️ لوحة الأدمن'],
   ['analysis', 'تحليل وتوصيات'], ['finstmt', 'تحليل القوائم المالية'], ['bankrec', 'التسوية البنكية']
 ];
@@ -4978,6 +5196,10 @@ function permFor(role, screen) {
   if (screen === 'customers') { /* v5.16: العملاء — عرض وتصدير للمالية ومحاسب العملاء، كتابة للمشرف/المحاسب/محاسب العملاء، حذف للمشرف فقط */
     const view = ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'cust_accountant'].includes(role);
     return { view, write: ['manager', 'accountant', 'cust_accountant'].includes(role), del: role === 'manager', exp: view };
+  }
+  if (screen === 'transfers') { /* v5.17: التحويلات الخارجية — عرض للمالية واللوجستيكس، كتابة للمشرف/المحاسب/اللوجستيكس، حذف للمشرف فقط */
+    const view = ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'logistics'].includes(role);
+    return { view, write: ['manager', 'accountant', 'logistics'].includes(role), del: role === 'manager', exp: view };
   }
   if (role === 'accountant' && screen === 'control') return { view: false, write: false, del: false, exp: false };
   if (role === 'accountant' && screen === 'archive') return { view: true, write: false, del: false, exp: true }; /* v5.14: الأرشيف عرض وتنزيل — الحذف للمشرف فقط */
@@ -5067,7 +5289,7 @@ async function loadSlides() {
       return { src: u.publicUrl + v, cap: '📸 من إعلانات الشركة', name: f.name };
     }) : null;
   } catch (e) { state.slides = null; /* الحاوية غير موجودة بعد أو تعذّر التحميل — الصور الافتراضية */ }
-  showSlide(state.slideIdx || 0);
+  showSlide(state.slideIdx || 0);  if (typeof renderLoginMarketing === 'function') renderLoginMarketing();
 }
 function renderAdminSlides() {
   const grid = $('slidesGrid'); if (!grid) return;
@@ -6066,7 +6288,7 @@ function openCompanyModal() {
 }
 
 /* ================= v5 (g): الطباعة ================= */
-const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' , archive: 'أرشيف النسخ الاحتياطية', customers: 'العملاء — الأرصدة والفواتير' };
+const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' , archive: 'أرشيف النسخ الاحتياطية', customers: 'العملاء — الأرصدة والفواتير', transfers: 'التحويلات الخارجية' };
 function printReport(tab) {
   const t = $('printTitle'); if (t) t.textContent = PRINT_TITLES[tab] || 'تقرير';
   const f = [];
@@ -6615,7 +6837,8 @@ const BK_SECTIONS = {
   suppliers:  { label: 'الموردين',          icon: '🤝', screen: 'partners', roles: ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'logistics'] },
   stock:      { label: 'أرصدة المخازن',     icon: '📦', screen: 'stock' },
   moves:      { label: 'حركات المخازن',     icon: '🔁', screen: 'moves' },
-  customers:  { label: 'العملاء',           icon: '👥', screen: 'customers', roles: ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'cust_accountant'] }
+  customers:  { label: 'العملاء',           icon: '👥', screen: 'customers', roles: ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'cust_accountant'] },
+  transfers:  { label: 'التحويلات الخارجية', icon: '💸', screen: 'transfers', roles: ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'logistics'] }
 };
 state.backups = []; state.demoBackups = []; state.archiveSection = 'all'; state.archiveReady = true;
 
@@ -7816,10 +8039,1010 @@ function initInstallPrompt() {
   refreshInstallButtons();
 }
 
+
+/* ================= v5.17: 💸 التحويلات الخارجية + نماذج البنك + أرشيف ملاحظات البنوك =================
+   طلب محمود (2026-12-11): شاشة واحدة لمتابعة التحويل الخارجي للمورد من أوله لآخره:
+   تحويل جديد ← بانتظار الشحن ← الشحنة في الطريق ← تجهيز نموذج ٤ وإرساله للبنك مع
+   الباكنج ليست والفاتورة والبوليصة ← متابعة البنك حتى صدور نموذج ٤ ← إرساله للمستخلص
+   ← مدفوعة الدفع الإلكتروني ومتابعتها من كشف الحساب ← الإفراج.
+   نماذج البنك: محرك قوالب — القالب تعريف JSON: {fields:[{k,label,type,bind,required}]}
+   حيث type: text/number/date/textarea/checkbox/words، وbind يربط الخانة ببيانات الشركة
+   (company.name/tax/cr/import/address) أو التحويل (transfer.amount/supplier/bank/...)
+   أو قيمة ثابتة (value). القوالب المدمجة عامة (نموذج ٤ + طلب تحويل خارجي) حتى يرفع
+   محمود نماذج بنوكه الفعلية فتُبنى قوالب مطابقة لكل بنك في جدول bank_form_templates
+   بنفس التعريف دون تغيير الكود. ملاحظات البنك تُحفظ في bank_notes، والمعلّمة
+   becomes_checklist تظهر كفحص إلزامي في مراجعة كل نموذج تالٍ لنفس البنك. */
+const TR_STAGES = [
+  ['new', 'تحويل جديد', '🆕'], ['wait_ship', 'بانتظار الشحن', '⏳'], ['in_transit', 'الشحنة في الطريق', '🚢'],
+  ['form4_prep', 'تجهيز نموذج ٤', '📝'], ['at_bank', 'عند البنك', '🏦'], ['form4_issued', 'نموذج ٤ صدر', '✅'],
+  ['at_broker', 'عند المستخلص', '🧾'], ['epay', 'مدفوعة الدفع الإلكتروني', '💳'], ['closed', 'تم الإفراج / مغلق', '🎉']
+];
+const TR_STAGE_LBL = Object.fromEntries(TR_STAGES.map(s => [s[0], s[1]]));
+const TR_STAGE_ICON = Object.fromEntries(TR_STAGES.map(s => [s[0], s[2]]));
+const TR_DOCS = [
+  ['transfer_request', 'طلب التحويل'], ['invoice', 'الفاتورة'], ['packing', 'الباكنج ليست'],
+  ['bol', 'البوليصة'], ['form4', 'نموذج ٤ الصادر'], ['epay_receipt', 'إيصال الدفع الإلكتروني']
+];
+const TR_DOC_LBL = Object.fromEntries(TR_DOCS);
+const BN_CAT_LBL = { missing_field: 'خانة ناقصة', checkmark: 'علامة صح', missing_doc: 'مستند ناقص', other: 'أخرى' };
+/* حدود التعثر الافتراضية (أيام في المرحلة) */
+const TR_STUCK_DAYS = { wait_ship: 14, at_bank: 5, form4_prep: 7, at_broker: 7, epay: 7 };
+state.transfers = []; state.transferEvents = []; state.transferDocs = [];
+state.bankNotes = []; state.bankTemplates = []; state.transfersReady = true;
+state.trView = 'pipeline'; state.trDetailId = null; state._bfCtx = null;
+
+function canTrWrite() { return state.demo || (state.roleReady && permFor(state.role, 'transfers').write); }
+function canTrDelete() { return state.demo || (state.roleReady && permFor(state.role, 'transfers').del); }
+function guardTrWrite() { if (!canTrWrite()) { toast('التعديل غير مسموح لدورك — راجع المدير.'); return false; } return true; }
+function trById(id) { return (state.transfers || []).find(t => String(t.id) === String(id)) || null; }
+function trStageIdx(stage) { const i = TR_STAGES.findIndex(s => s[0] === stage); return i < 0 ? 0 : i; }
+function trDaysInStage(t) {
+  const since = t.stage_since || t.transfer_date || (t.created_at || '').slice(0, 10);
+  if (!since) return 0;
+  const d = Math.floor((new Date(today()) - new Date(since)) / 86400000);
+  return Number.isFinite(d) && d > 0 ? d : 0;
+}
+function trStuckReason(t) {
+  if (!t || t.stage === 'closed') return '';
+  const days = trDaysInStage(t);
+  if (t.stage === 'in_transit' && t.eta && t.eta < today()) return 'فات موعد الوصول المتوقع (' + t.eta + ') ولم تصل الشحنة بعد';
+  const lim = TR_STUCK_DAYS[t.stage];
+  if (lim && days > lim) return 'في مرحلة «' + TR_STAGE_LBL[t.stage] + '» منذ ' + days + ' يوماً (الحد ' + lim + ')';
+  if (t.stage === 'epay' && num(t.epay_amount) > 0 && !t.epay_matched) return 'مدفوعة الدفع الإلكتروني لم تظهر في كشف الحساب بعد';
+  return '';
+}
+function trDocsOf(id) { return (state.transferDocs || []).filter(d => String(d.transfer_id) === String(id)); }
+function trDocPresent(id, type) { return trDocsOf(id).some(d => d.doc_type === type && (d.present || d.file_path || d.file_url)); }
+function trMissingDocsForStage(t, stage) {
+  const need = { at_bank: ['packing', 'invoice', 'bol'], form4_issued: ['form4'], at_broker: ['form4'], epay: ['form4'], closed: ['epay_receipt'] }[stage] || [];
+  return need.filter(d => !trDocPresent(t.id, d));
+}
+function trEventsOf(id) { return (state.transferEvents || []).filter(e => String(e.transfer_id) === String(id)).sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || ''))); }
+
+/* ---------- التفقيط: المبلغ بالحروف العربية ---------- */
+const TAF_ONES = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة', 'عشرة', 'أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
+const TAF_TENS = ['', '', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+const TAF_HUNDREDS = ['', 'مائة', 'مائتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+function tafUnder1000(n) {
+  const parts = [];
+  const h = Math.floor(n / 100), r = n % 100;
+  if (h) parts.push(TAF_HUNDREDS[h]);
+  if (r) {
+    if (r < 20) parts.push(TAF_ONES[r]);
+    else { const o = r % 10, t = Math.floor(r / 10); parts.push(o ? TAF_ONES[o] + ' و' + TAF_TENS[t] : TAF_TENS[t]); }
+  }
+  return parts.join(' و');
+}
+function tafScale(n, one, two, few, many) {
+  /* n = قيمة المجموعة (1..999) لمقياس (ألف/مليون/مليار) */
+  if (n === 1) return one;
+  if (n === 2) return two;
+  if (n >= 3 && n <= 10) return tafUnder1000(n) + ' ' + few;
+  return tafUnder1000(n) + ' ' + many;
+}
+function tafqeetInt(n) {
+  n = Math.trunc(Math.abs(num(n)));
+  if (n === 0) return 'صفر';
+  const parts = [];
+  const billions = Math.floor(n / 1e9), millions = Math.floor(n % 1e9 / 1e6), thousands = Math.floor(n % 1e6 / 1e3), rest = n % 1000;
+  if (billions) parts.push(tafScale(billions, 'مليار', 'ملياران', 'مليارات', 'ملياراً'));
+  if (millions) parts.push(tafScale(millions, 'مليون', 'مليونان', 'ملايين', 'مليوناً'));
+  if (thousands) parts.push(tafScale(thousands, 'ألف', 'ألفان', 'آلاف', 'ألفاً'));
+  if (rest) parts.push(tafUnder1000(rest));
+  return parts.join(' و');
+}
+const TAF_CCY = {
+  EGP: { unit: 'جنيه مصري', sub: 'قرش' }, USD: { unit: 'دولار أمريكي', sub: 'سنت' },
+  EUR: { unit: 'يورو', sub: 'سنت' }, GBP: { unit: 'جنيه إسترليني', sub: 'بنس' },
+  SAR: { unit: 'ريال سعودي', sub: 'هللة' }, AED: { unit: 'درهم إماراتي', sub: 'فلس' }, CNY: { unit: 'يوان صيني', sub: 'فن' }
+};
+function tafqeet(amount, currency) {
+  const c = TAF_CCY[String(currency || 'EGP').toUpperCase()] || { unit: String(currency || ''), sub: '' };
+  const v = Math.round(Math.abs(num(amount)) * 100) / 100;
+  const whole = Math.trunc(v), frac = Math.round((v - whole) * 100);
+  let s = tafqeetInt(whole) + ' ' + c.unit;
+  if (frac && c.sub) s += ' و' + tafqeetInt(frac) + ' ' + c.sub;
+  return s + ' فقط لا غير';
+}
+
+/* ---------- تحميل البيانات ---------- */
+async function loadTransfers() {
+  if (!state.org || state.demo || !canView('transfers')) return;
+  try {
+    const [tr, ev, dc, bn, tp] = await Promise.all([
+      bkFetchAll('foreign_transfers'), bkFetchAll('transfer_events'), bkFetchAll('transfer_documents'),
+      bkFetchAll('bank_notes'), bkFetchAll('bank_form_templates').catch(() => [])
+    ]);
+    state.transfers = tr; state.transferEvents = ev; state.transferDocs = dc;
+    state.bankNotes = bn; state.bankTemplates = tp; state.transfersReady = true;
+  } catch (e) {
+    logErr('loadTransfers', e);
+    state.transfers = []; state.transferEvents = []; state.transferDocs = []; state.bankNotes = [];
+    state.transfersReady = false;
+  }
+}
+async function trInsertEvent(transferId, kind, body, extra) {
+  const rec = { transfer_id: transferId, kind, body: body || '', created_by: state.myId || null, created_by_name: bkMyName(), created_at: new Date().toISOString(), ...(extra || {}) };
+  if (state.demo) { state.transferEvents.unshift({ id: 'd-ev-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), ...rec }); return; }
+  const { data, error } = await db.from('transfer_events').insert({ org_id: state.org, transfer_id: transferId, kind, body: rec.body, created_by: rec.created_by, created_by_name: rec.created_by_name }).select('*').single();
+  if (error) { logErr('trInsertEvent', error); state.transferEvents.unshift({ id: 'tmp-' + Date.now(), ...rec }); }
+  else state.transferEvents.unshift(data);
+}
+
+/* ---------- العرض: خط المراحل / قائمة ---------- */
+function trSetView(v) { state.trView = v; renderTransfers(); }
+function trFiltered() {
+  const q = ($('trSearch') ? $('trSearch').value : '').trim().toLowerCase();
+  const st = $('trStageFilter') ? $('trStageFilter').value : '';
+  const bk = $('trBankFilter') ? $('trBankFilter').value : '';
+  const sp = $('trSupplierFilter') ? $('trSupplierFilter').value : '';
+  const stuckOnly = $('trStuckOnly') ? $('trStuckOnly').checked : false;
+  return (state.transfers || []).filter(t =>
+    (!st || t.stage === st) && (!bk || t.bank_name === bk) && (!sp || t.supplier_name === sp) &&
+    (!stuckOnly || trStuckReason(t)) &&
+    (!q || [t.supplier_name, t.bank_name, t.lc_number, t.bl_no, t.invoice_no, t.form4_no, t.purpose].some(v => String(v || '').toLowerCase().includes(q)))
+  ).sort((a, b) => String(b.transfer_date || b.created_at || '').localeCompare(String(a.transfer_date || a.created_at || '')));
+}
+function trCardHtml(t) {
+  const stuck = trStuckReason(t);
+  const days = trDaysInStage(t);
+  return '<div class="tr-card' + (stuck ? ' stuck' : '') + '" onclick="openTransferDetail(\'' + esc(t.id) + '\')">'
+    + '<div style="display:flex;justify-content:space-between;gap:8px"><b>' + esc(t.supplier_name || '—') + '</b><b>' + fmt(t.amount) + ' ' + esc(t.currency || '') + '</b></div>'
+    + '<div class="muted" style="font-size:12px">🏦 ' + esc(t.bank_name || '—') + (t.lc_number ? ' • 📑 ' + esc(t.lc_number) : '') + (t.eta ? ' • وصول متوقع ' + esc(t.eta) : '') + '</div>'
+    + '<div style="font-size:12px;margin-top:4px">' + TR_STAGE_ICON[t.stage] + ' ' + esc(TR_STAGE_LBL[t.stage] || t.stage) + ' <span class="muted">منذ ' + fmt(days, 0) + ' يوم</span>'
+    + (stuck ? ' <span class="badge" style="background:#dc2626">⚠️ متعثر</span>' : '') + '</div>'
+    + (stuck ? '<div class="low" style="font-size:12px">' + esc(stuck) + '</div>' : '')
+    + '</div>';
+}
+function renderTransfers() {
+  const body = $('trBody'); if (!body) return;
+  const msg = $('trMsg');
+  if (msg) msg.innerHTML = (!state.transfersReady && !state.demo)
+    ? '<div class="msg" style="background:#fffbeb">قسم التحويلات الخارجية غير مفعّل بعد على قاعدة البيانات — يُفعَّل مع ملف ترحيل v5.17 عند النشر. العرض الحالي فارغ.</div>' : '';
+  const addBtn = $('trAddBtn'); if (addBtn) addBtn.style.display = canTrWrite() ? '' : 'none';
+  const bnAdd = $('bnAddBtn'); if (bnAdd) bnAdd.style.display = canTrWrite() ? '' : 'none';
+  /* فلاتر */
+  const fillF = (id, vals, first) => { const el = $(id); if (!el) return; const cur = el.value; el.innerHTML = '<option value="">' + first + '</option>' + vals.map(v => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join(''); el.value = cur; };
+  const stEl = $('trStageFilter');
+  if (stEl && stEl.options.length <= 1) stEl.innerHTML = '<option value="">كل المراحل</option>' + TR_STAGES.map(s => '<option value="' + s[0] + '">' + s[2] + ' ' + s[1] + '</option>').join('');
+  fillF('trBankFilter', uniq((state.transfers || []).map(t => t.bank_name)), 'كل البنوك');
+  fillF('trSupplierFilter', uniq((state.transfers || []).map(t => t.supplier_name)), 'كل الموردين');
+  const all = state.transfers || [];
+  const open = all.filter(t => t.stage !== 'closed');
+  const stuck = open.filter(t => trStuckReason(t));
+  const epayUnmatched = all.filter(t => num(t.epay_amount) > 0 && !t.epay_matched);
+  const kpis = $('trKpis');
+  if (kpis) kpis.innerHTML =
+    '<div class="kpi"><div class="l">تحويلات مفتوحة</div><div class="v">' + fmt(open.length, 0) + '</div><div class="sub">من ' + fmt(all.length, 0) + ' إجمالاً</div></div>'
+    + '<div class="kpi ' + (stuck.length ? 'bad' : 'ok') + '"><div class="l">⚠️ متعثرة</div><div class="v">' + fmt(stuck.length, 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">🏦 عند البنك (نموذج ٤)</div><div class="v">' + fmt(all.filter(t => t.stage === 'at_bank').length, 0) + '</div></div>'
+    + '<div class="kpi ' + (epayUnmatched.length ? 'bad' : 'ok') + '"><div class="l">💳 دفع إلكتروني لم يظهر بالكشف</div><div class="v">' + fmt(epayUnmatched.length, 0) + '</div><div class="sub">' + fmt(epayUnmatched.reduce((s, t) => s + num(t.epay_amount), 0), 0) + ' ج.م</div></div>';
+  /* إجماليات بالعملة لكل مرحلة */
+  const rows = trFiltered();
+  const tot = $('trTotals');
+  if (tot) {
+    const byStageCcy = {};
+    rows.forEach(t => { const k = t.stage + '|' + (t.currency || ''); byStageCcy[k] = (byStageCcy[k] || 0) + num(t.amount); });
+    const chips = TR_STAGES.filter(s => rows.some(t => t.stage === s[0])).map(s => {
+      const sums = Object.keys(byStageCcy).filter(k => k.startsWith(s[0] + '|')).map(k => fmt(byStageCcy[k], 0) + ' ' + k.split('|')[1]).join(' + ');
+      return '<span class="dash-chip">' + s[2] + ' ' + s[1] + ': <b>' + fmt(rows.filter(t => t.stage === s[0]).length, 0) + '</b> — ' + esc(sums) + '</span>';
+    });
+    tot.innerHTML = chips.length ? '<div style="display:flex;gap:6px;flex-wrap:wrap">' + chips.join('') + '</div>' : '';
+  }
+  if (!rows.length) {
+    body.innerHTML = '<div class="muted">' + (state.transfersReady || state.demo ? 'لا توجد تحويلات مطابقة — أضف تحويلاً خارجياً جديداً أو غيّر الفلاتر.' : 'لا توجد بيانات بعد.') + '</div>';
+  } else if (state.trView === 'list') {
+    body.innerHTML = '<div class="tblwrap"><table><thead><tr><th>المورد</th><th>البنك</th><th>المبلغ</th><th>تاريخ التحويل</th><th>المرحلة</th><th>أيام بالمرحلة</th><th>الوصول المتوقع</th><th>نموذج ٤</th><th>الدفع الإلكتروني</th><th></th></tr></thead><tbody>'
+      + rows.map(t => { const stuck = trStuckReason(t); return '<tr class="clickable" onclick="openTransferDetail(\'' + esc(t.id) + '\')"><td><b>' + esc(t.supplier_name || '—') + '</b>' + (t.lc_number ? '<div class="muted" style="font-size:12px">📑 ' + esc(t.lc_number) + '</div>' : '') + '</td><td>' + esc(t.bank_name || '—') + '</td><td><b>' + fmt(t.amount) + ' ' + esc(t.currency || '') + '</b></td><td>' + esc(t.transfer_date || '—') + '</td><td>' + TR_STAGE_ICON[t.stage] + ' ' + esc(TR_STAGE_LBL[t.stage] || t.stage) + (stuck ? ' <span class="badge" style="background:#dc2626">⚠️</span>' : '') + '</td><td>' + fmt(trDaysInStage(t), 0) + '</td><td>' + esc(t.eta || '—') + '</td><td>' + esc(t.form4_no || '—') + '</td><td>' + (num(t.epay_amount) ? fmt(t.epay_amount, 0) + ' ج.م ' + (t.epay_matched ? '✅ بالكشف' : '⏳ لم يظهر') : '—') + '</td><td><button class="sm ghost" onclick="event.stopPropagation();openTransferDetail(\'' + esc(t.id) + '\')">تفاصيل</button></td></tr>'; }).join('')
+      + '</tbody></table></div>';
+  } else {
+    body.innerHTML = '<div class="tr-pipe">' + TR_STAGES.map(s => {
+      const inStage = rows.filter(t => t.stage === s[0]);
+      return '<div class="tr-col"><div class="tr-col-head">' + s[2] + ' ' + s[1] + ' <span class="badge" style="background:#17569f">' + fmt(inStage.length, 0) + '</span></div>'
+        + (inStage.length ? inStage.map(trCardHtml).join('') : '<div class="muted" style="font-size:12px;padding:6px">—</div>') + '</div>';
+    }).join('') + '</div>';
+  }
+  renderTrTemplates(); renderBankNotes();
+  if (state.trDetailId && trById(state.trDetailId)) renderTransferDetail();
+}
+
+/* ---------- تفاصيل التحويل: مراحل + مستندات + سجل متابعة ---------- */
+function openTransferDetail(id) {
+  state.trDetailId = id;
+  renderTransferDetail();
+  const c = $('trDetailCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function renderTransferDetail() {
+  const c = $('trDetailCard'); if (!c) return;
+  const t = trById(state.trDetailId);
+  if (!t) { c.classList.add('hide'); c.innerHTML = ''; return; }
+  c.classList.remove('hide');
+  const w = canTrWrite();
+  const idx = trStageIdx(t.stage);
+  const stuck = trStuckReason(t);
+  const stepper = '<div class="tr-steps">' + TR_STAGES.map((s, i) =>
+    '<div class="tr-step' + (i === idx ? ' on' : i < idx ? ' done' : '') + '"><span>' + s[2] + '</span>' + s[1] + '</div>').join('<div class="tr-step-sep">←</div>') + '</div>';
+  const info = [
+    ['المورد', t.supplier_name], ['البنك', t.bank_name], ['المبلغ', fmt(t.amount) + ' ' + (t.currency || '')],
+    ['تاريخ التحويل', t.transfer_date], ['الغرض / البضاعة', t.purpose], ['الاعتماد', t.lc_number],
+    ['تاريخ الشحن', t.shipping_date], ['الوصول المتوقع', t.eta], ['البوليصة', t.bl_no], ['الفاتورة', t.invoice_no],
+    ['الباكنج ليست', t.packing_ref], ['تقديم نموذج ٤', t.form4_submitted_date], ['رقم نموذج ٤', t.form4_no],
+    ['صدور نموذج ٤', t.form4_issued_date], ['المستخلص', t.broker_name], ['الإرسال للمستخلص', t.sent_to_broker_date],
+    ['الدفع الإلكتروني', num(t.epay_amount) ? fmt(t.epay_amount) + ' ج.م' + (t.epay_date ? ' — ' + t.epay_date : '') + (t.epay_ref ? ' — مرجع ' + t.epay_ref : '') : ''],
+    ['ظهر في كشف الحساب', num(t.epay_amount) ? (t.epay_matched ? 'نعم ✅' + (t.epay_statement_date ? ' — ' + t.epay_statement_date : '') : 'لا — لم يظهر بعد ⏳') : ''],
+    ['تاريخ الإفراج', t.release_date], ['ملاحظات', t.notes]
+  ].filter(x => x[1] !== null && x[1] !== undefined && x[1] !== '');
+  const docs = TR_DOCS.map(([type, label]) => {
+    const rows = trDocsOf(t.id).filter(d => d.doc_type === type);
+    const present = trDocPresent(t.id, type);
+    const files = rows.filter(d => d.file_path || d.file_url).map(d =>
+      '<div style="font-size:12px">📎 ' + esc(d.file_name || 'ملف') + ' <button class="sm ghost" onclick="openTransferDoc(\'' + esc(d.id) + '\')">فتح</button>'
+      + (w ? ' <button class="sm ghost" onclick="deleteTransferDoc(\'' + esc(d.id) + '\')">حذف</button>' : '') + '</div>').join('');
+    return '<div class="tr-doc' + (present ? ' ok' : '') + '"><label style="display:flex;gap:6px;align-items:center;cursor:pointer">'
+      + '<input type="checkbox" ' + (present ? 'checked' : '') + ' ' + (w ? '' : 'disabled') + ' onchange="toggleTransferDoc(\'' + esc(t.id) + '\',\'' + type + '\',this.checked)" /> '
+      + (present ? '✅' : '⬜') + ' <b>' + label + '</b></label>' + files
+      + (w ? '<label class="sm ghost" style="cursor:pointer;padding:3px 8px;border-radius:6px;display:inline-block;margin-top:4px">⬆️ إرفاق<input type="file" class="hide" onchange="uploadTransferDoc(this,\'' + esc(t.id) + '\',\'' + type + '\')" /></label>' : '')
+      + '</div>';
+  }).join('');
+  const evKindLbl = { stage: '🔀 مرحلة', call: '📞 اتصال بالبنك', bank_reply: '🏦 رد البنك', note: '📝 ملاحظة', form_sent: '📤 إرسال نموذج', doc: '📎 مستند', epay: '💳 دفع إلكتروني' };
+  const events = trEventsOf(t.id).map(e =>
+    '<div class="mini-row" style="align-items:flex-start"><span>' + (evKindLbl[e.kind] || '📝') + ' ' + esc(e.body || '')
+    + '<div class="muted" style="font-size:12px">' + esc(bkWhen(e.created_at)) + (e.created_by_name ? ' — ' + esc(e.created_by_name) : '') + '</div></span>'
+    + (w && (e.kind === 'bank_reply' || e.kind === 'note') ? '<button class="sm ghost" onclick="saveEventAsBankNote(\'' + esc(e.id) + '\')">🗂️ حفظ كملاحظة بنك</button>' : '')
+    + '</div>').join('') || '<div class="muted">لا سجل متابعة بعد.</div>';
+  const tplBtns = trAllTemplates().map(tp =>
+    '<button class="sec sm" onclick="openBankForm(\'' + esc(tp.id) + '\',\'' + esc(t.id) + '\')">🏦 تعبئة: ' + esc(tp.name) + '</button>').join(' ');
+  c.innerHTML = '<h2>💸 ' + esc(t.supplier_name || 'تحويل') + ' — ' + fmt(t.amount) + ' ' + esc(t.currency || '')
+    + ' <button class="sm ghost" style="float:left" onclick="state.trDetailId=null;renderTransferDetail()">✕ إغلاق التفاصيل</button></h2>'
+    + (stuck ? '<div class="msg" style="background:#fef2f2">⚠️ متعثر: ' + esc(stuck) + '</div>' : '')
+    + stepper
+    + '<div class="row no-print" style="margin-top:10px">'
+    + (w && idx > 0 ? '<button class="ghost sm" onclick="moveTransferStage(\'' + esc(t.id) + '\',-1)">→ رجوع مرحلة</button>' : '')
+    + (w && idx < TR_STAGES.length - 1 ? '<button class="ok sm" onclick="moveTransferStage(\'' + esc(t.id) + '\',1)">تقديم إلى: ' + TR_STAGES[idx + 1][2] + ' ' + TR_STAGES[idx + 1][1] + ' ←</button>' : '')
+    + (w ? '<button class="sec sm" onclick="openTransferForm(\'' + esc(t.id) + '\')">✏️ تعديل البيانات</button>' : '')
+    + (canTrDelete() ? '<button class="bad sm" onclick="deleteTransfer(\'' + esc(t.id) + '\')">🗑️ حذف التحويل</button>' : '')
+    + '</div>'
+    + '<div class="grid2" style="margin-top:10px"><div><h3 style="margin:6px 0">بيانات التحويل</h3><dl class="tr-dl">'
+    + info.map(x => '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>').join('') + '</dl>'
+    + (w && num(t.epay_amount) > 0 ? '<div class="row" style="margin-top:8px"><button class="sec sm" onclick="toggleEpayMatched(\'' + esc(t.id) + '\')">' + (t.epay_matched ? '↩️ إلغاء تعليم الظهور في الكشف' : '✅ تعليم: ظهرت المدفوعة في كشف الحساب') + '</button></div>' : '')
+    + '<h3 style="margin:14px 0 6px">🏦 نماذج البنك لهذا التحويل</h3><div class="row">' + tplBtns + '</div></div>'
+    + '<div><h3 style="margin:6px 0">📎 قائمة المستندات</h3><div class="tr-docs">' + docs + '</div>'
+    + '<div class="muted" style="font-size:12px;margin-top:4px">علّم المستند الموجود ورقياً أو ارفع نسخته. الانتقال لمرحلة «عند البنك» يتطلب الباكنج ليست والفاتورة والبوليصة — النظام ينبّه ويمكن التجاوز بتأكيد.</div></div></div>'
+    + '<h3 style="margin:14px 0 6px">🕘 سجل المتابعة</h3>'
+    + (w ? '<div class="row no-print"><select id="trEvKind"><option value="call">📞 اتصال بالبنك</option><option value="bank_reply">🏦 رد البنك</option><option value="note">📝 ملاحظة</option></select>'
+      + '<input id="trEvBody" placeholder="اكتب ما حدث — مثال: البنك طلب علامة صح في خانة الغرض" style="flex:1;min-width:220px" />'
+      + '<button class="ok sm" onclick="addTransferEvent(\'' + esc(t.id) + '\')">➕ إضافة للسجل</button></div>' : '')
+    + '<div class="mini-list" style="margin-top:8px">' + events + '</div>';
+}
+async function moveTransferStage(id, dir) {
+  if (!guardTrWrite()) return;
+  const t = trById(id); if (!t) return;
+  const idx = trStageIdx(t.stage) + dir;
+  if (idx < 0 || idx >= TR_STAGES.length) return;
+  const target = TR_STAGES[idx][0];
+  const missing = dir > 0 ? trMissingDocsForStage(t, target) : [];
+  let msg = 'نقل التحويل من «' + TR_STAGE_LBL[t.stage] + '» إلى «' + TR_STAGE_LBL[target] + '»؟';
+  if (missing.length) msg += '\n\n⚠️ مستندات ناقصة لهذه المرحلة: ' + missing.map(d => TR_DOC_LBL[d]).join('، ') + '.\nالمتابعة رغم النقص؟';
+  if (!confirm(msg)) return;
+  const from = t.stage;
+  t.stage = target; t.stage_since = today();
+  if (target === 'at_bank' && !t.form4_submitted_date) t.form4_submitted_date = today();
+  if (target === 'form4_issued' && !t.form4_issued_date) t.form4_issued_date = today();
+  if (target === 'at_broker' && !t.sent_to_broker_date) t.sent_to_broker_date = today();
+  if (target === 'closed' && !t.release_date) t.release_date = today();
+  if (!state.demo) {
+    const { error } = await db.from('foreign_transfers').update({ stage: t.stage, stage_since: t.stage_since, form4_submitted_date: t.form4_submitted_date || null, form4_issued_date: t.form4_issued_date || null, sent_to_broker_date: t.sent_to_broker_date || null, release_date: t.release_date || null }).eq('id', id).eq('org_id', state.org);
+    if (error) { logErr('moveTransferStage', error); toast('تعذّر حفظ المرحلة — حاول مجدداً.'); await loadTransfers(); }
+  }
+  await trInsertEvent(id, 'stage', 'انتقل من «' + TR_STAGE_LBL[from] + '» إلى «' + TR_STAGE_LBL[target] + '»' + (missing.length ? ' (مع نقص: ' + missing.map(d => TR_DOC_LBL[d]).join('، ') + ')' : ''));
+  toast('أصبح التحويل في مرحلة «' + TR_STAGE_LBL[target] + '»');
+  renderTransfers();
+}
+async function toggleEpayMatched(id) {
+  if (!guardTrWrite()) return;
+  const t = trById(id); if (!t) return;
+  t.epay_matched = !t.epay_matched;
+  t.epay_statement_date = t.epay_matched ? (t.epay_statement_date || today()) : null;
+  if (!state.demo) {
+    const { error } = await db.from('foreign_transfers').update({ epay_matched: t.epay_matched, epay_statement_date: t.epay_statement_date }).eq('id', id).eq('org_id', state.org);
+    if (error) { logErr('toggleEpayMatched', error); toast('تعذّر الحفظ — حاول مجدداً.'); await loadTransfers(); }
+  }
+  await trInsertEvent(id, 'epay', t.epay_matched ? 'ظهرت مدفوعة الدفع الإلكتروني في كشف الحساب (' + t.epay_statement_date + ')' : 'أُلغي تعليم ظهور المدفوعة في كشف الحساب');
+  renderTransfers();
+}
+async function addTransferEvent(id) {
+  if (!guardTrWrite()) return;
+  const kind = $('trEvKind').value, body = $('trEvBody').value.trim();
+  if (!body) { toast('اكتب نص المتابعة أولاً.'); return; }
+  await trInsertEvent(id, kind, body);
+  toast('أُضيف إلى سجل المتابعة');
+  renderTransfers();
+}
+async function saveEventAsBankNote(eventId) {
+  if (!guardTrWrite()) return;
+  const e = (state.transferEvents || []).find(x => String(x.id) === String(eventId));
+  if (!e) return;
+  const t = trById(e.transfer_id);
+  openBankNoteForm(null, { bank_name: t ? t.bank_name : '', supplier_name: t ? t.supplier_name : '', note: e.body || '', transfer_id: e.transfer_id });
+}
+
+/* ---------- مستندات التحويل ---------- */
+async function toggleTransferDoc(id, type, checked) {
+  if (!guardTrWrite()) { renderTransfers(); return; }
+  const rows = trDocsOf(id).filter(d => d.doc_type === type);
+  if (checked && !rows.length) {
+    const rec = { transfer_id: id, doc_type: type, present: true, file_name: '', file_path: null, created_at: new Date().toISOString() };
+    if (state.demo) state.transferDocs.push({ id: 'd-doc-' + Date.now(), ...rec });
+    else {
+      const { data, error } = await db.from('transfer_documents').insert({ org_id: state.org, ...rec }).select('*').single();
+      if (error) { logErr('toggleTransferDoc', error); toast('تعذّر الحفظ — قد لا يكون قسم التحويلات مفعّلاً بعد.'); renderTransfers(); return; }
+      state.transferDocs.push(data);
+    }
+  } else if (!checked) {
+    /* إلغاء التعليم لا يحذف ملفاً مرفوعاً — يزيل علامة «موجود ورقياً» فقط */
+    for (const d of rows.filter(x => !x.file_path && !x.file_url)) {
+      state.transferDocs = state.transferDocs.filter(x => x.id !== d.id);
+      if (!state.demo) await db.from('transfer_documents').delete().eq('id', d.id).eq('org_id', state.org);
+    }
+    if (rows.some(x => x.file_path || x.file_url)) toast('المستند له ملف مرفوع — احذف الملف نفسه لإلغاء وجوده.');
+  }
+  renderTransfers();
+}
+async function uploadTransferDoc(inp, id, type) {
+  const file = inp.files && inp.files[0]; inp.value = '';
+  if (!file || !guardTrWrite()) return;
+  if (file.size > 10 * 1024 * 1024) { toast('الملف أكبر من 10 ميجا — صغّره وحاول مجدداً.'); return; }
+  if (state.demo) {
+    state.transferDocs.push({ id: 'd-doc-' + Date.now(), transfer_id: id, doc_type: type, present: true, file_name: file.name, file_url: URL.createObjectURL(file), created_at: new Date().toISOString() });
+    toast('أُرفق المستند (تجريبي — لا يُحفظ)'); renderTransfers(); return;
+  }
+  const path = state.org + '/' + id + '/' + type + '-' + bkStamp() + '-' + file.name.replace(/[^\w.\-]+/g, '_');
+  const up = await db.storage.from('transfer-docs').upload(path, file, { contentType: file.type || undefined });
+  if (up.error) { logErr('uploadTransferDoc', up.error); toast('تعذّر رفع الملف — قد لا تكون حاوية المستندات مفعّلة بعد (ملف ترحيل v5.17).'); return; }
+  const { data, error } = await db.from('transfer_documents').insert({ org_id: state.org, transfer_id: id, doc_type: type, present: true, file_name: file.name, file_path: path }).select('*').single();
+  if (error) { logErr('uploadTransferDoc-meta', error); try { await db.storage.from('transfer-docs').remove([path]); } catch (e) {} toast('تعذّر حفظ بيانات المستند — حاول مجدداً.'); return; }
+  state.transferDocs.push(data);
+  await trInsertEvent(id, 'doc', 'أُرفق مستند: ' + TR_DOC_LBL[type] + ' (' + file.name + ')');
+  toast('أُرفق المستند ✅'); renderTransfers();
+}
+async function openTransferDoc(docId) {
+  const d = (state.transferDocs || []).find(x => String(x.id) === String(docId));
+  if (!d) return;
+  if (d.file_url) { window.open(d.file_url, '_blank'); return; }
+  const { data, error } = await db.storage.from('transfer-docs').createSignedUrl(d.file_path, 3600);
+  if (error || !data) { toast('تعذّر فتح الملف — حاول مجدداً.'); return; }
+  window.open(data.signedUrl, '_blank');
+}
+async function deleteTransferDoc(docId) {
+  if (!guardTrWrite()) return;
+  const d = (state.transferDocs || []).find(x => String(x.id) === String(docId));
+  if (!d || !confirm('حذف مستند «' + (TR_DOC_LBL[d.doc_type] || d.doc_type) + '»؟')) return;
+  state.transferDocs = state.transferDocs.filter(x => x.id !== d.id);
+  if (!state.demo) {
+    if (d.file_path) { try { await db.storage.from('transfer-docs').remove([d.file_path]); } catch (e) {} }
+    await db.from('transfer_documents').delete().eq('id', d.id).eq('org_id', state.org);
+  }
+  renderTransfers();
+}
+
+/* ---------- إضافة / تعديل / حذف تحويل ---------- */
+function openTransferForm(id) {
+  if (!guardTrWrite()) return;
+  const t = id ? trById(id) : null;
+  $('trFormTitle').textContent = t ? '✏️ تعديل تحويل خارجي' : '💸 تحويل خارجي جديد';
+  $('trSupplierList').innerHTML = (state.suppliers || []).map(s => '<option value="' + esc(s.name || '') + '"></option>').join('');
+  $('trBankList').innerHTML = uniq([...(state.transfers || []).map(x => x.bank_name), ...(state.bankNotes || []).map(x => x.bank_name)]).map(b => '<option value="' + esc(b) + '"></option>').join('');
+  $('trLcList').innerHTML = uniq((state.lcs || []).map(x => x.lc_number)).map(b => '<option value="' + esc(b) + '"></option>').join('');
+  $('trfStage').innerHTML = TR_STAGES.map(s => '<option value="' + s[0] + '">' + s[2] + ' ' + s[1] + '</option>').join('');
+  const set = (el, v) => { $(el).value = v ?? ''; };
+  set('trfId', t ? t.id : ''); set('trfSupplier', t && t.supplier_name); set('trfBank', t && t.bank_name);
+  set('trfAmount', t ? t.amount : ''); set('trfCurrency', t ? (t.currency || 'USD') : 'USD');
+  set('trfDate', t ? t.transfer_date : today()); set('trfStage', t ? t.stage : 'new');
+  set('trfPurpose', t && t.purpose); set('trfLc', t && t.lc_number);
+  set('trfShipDate', t && t.shipping_date); set('trfEta', t && t.eta); set('trfBl', t && t.bl_no);
+  set('trfInvoice', t && t.invoice_no); set('trfPacking', t && t.packing_ref);
+  set('trfForm4Sent', t && t.form4_submitted_date); set('trfForm4No', t && t.form4_no); set('trfForm4Issued', t && t.form4_issued_date);
+  set('trfBroker', t && t.broker_name); set('trfBrokerDate', t && t.sent_to_broker_date);
+  set('trfEpayAmount', t && t.epay_amount ? t.epay_amount : ''); set('trfEpayDate', t && t.epay_date); set('trfEpayRef', t && t.epay_ref);
+  set('trfEpayMatched', t && t.epay_matched ? '1' : ''); set('trfEpayStmtDate', t && t.epay_statement_date);
+  set('trfReleaseDate', t && t.release_date); set('trfNotes', t && t.notes);
+  $('transferModal').classList.add('show');
+}
+async function saveTransfer() {
+  if (!guardTrWrite()) return;
+  const v = (el) => $(el).value.trim();
+  const dv = (el) => v(el) || null;
+  const rec = {
+    supplier_name: v('trfSupplier'), bank_name: v('trfBank'), amount: num($('trfAmount').value),
+    currency: $('trfCurrency').value || 'USD', transfer_date: dv('trfDate'), stage: $('trfStage').value || 'new',
+    purpose: dv('trfPurpose'), lc_number: dv('trfLc'), shipping_date: dv('trfShipDate'), eta: dv('trfEta'),
+    bl_no: dv('trfBl'), invoice_no: dv('trfInvoice'), packing_ref: dv('trfPacking'),
+    form4_submitted_date: dv('trfForm4Sent'), form4_no: dv('trfForm4No'), form4_issued_date: dv('trfForm4Issued'),
+    broker_name: dv('trfBroker'), sent_to_broker_date: dv('trfBrokerDate'),
+    epay_amount: $('trfEpayAmount').value === '' ? null : num($('trfEpayAmount').value),
+    epay_date: dv('trfEpayDate'), epay_ref: dv('trfEpayRef'),
+    epay_matched: $('trfEpayMatched').value === '1', epay_statement_date: dv('trfEpayStmtDate'),
+    release_date: dv('trfReleaseDate'), notes: dv('trfNotes')
+  };
+  if (!rec.supplier_name || !rec.bank_name || !(rec.amount > 0)) { toast('المورد والبنك والمبلغ (أكبر من صفر) إلزامية.'); return; }
+  const id = $('trfId').value;
+  const existing = id ? trById(id) : null;
+  if (!existing || existing.stage !== rec.stage) rec.stage_since = today();
+  else rec.stage_since = existing.stage_since || today();
+  if (state.demo) {
+    if (existing) Object.assign(existing, rec);
+    else { const nt = { id: 'd-tr-' + Date.now(), created_at: new Date().toISOString(), ...rec }; state.transfers.unshift(nt); state.trDetailId = nt.id; }
+    if (existing) state.trDetailId = existing.id;
+    closeV5Modal('transferModal'); toast('حُفظ التحويل (تجريبي — لا يُحفظ)'); renderTransfers(); return;
+  }
+  if (!state.transfersReady) { toast('قسم التحويلات غير مفعّل بعد على قاعدة البيانات — يُفعَّل مع ملف ترحيل v5.17.'); return; }
+  const res = existing
+    ? await db.from('foreign_transfers').update(rec).eq('id', id).eq('org_id', state.org).select('*').single()
+    : await db.from('foreign_transfers').insert({ org_id: state.org, created_by: state.myId || null, ...rec }).select('*').single();
+  if (res.error) { logErr('saveTransfer', res.error); toast('تعذّر حفظ التحويل — حاول مجدداً.'); return; }
+  if (existing) Object.assign(existing, res.data); else state.transfers.unshift(res.data);
+  state.trDetailId = res.data.id;
+  if (!existing) await trInsertEvent(res.data.id, 'stage', 'أُنشئ التحويل في مرحلة «' + TR_STAGE_LBL[rec.stage] + '»');
+  else if (existing.stage !== rec.stage) await trInsertEvent(res.data.id, 'stage', 'عُدّلت المرحلة إلى «' + TR_STAGE_LBL[rec.stage] + '» من نموذج التعديل');
+  closeV5Modal('transferModal'); toast('حُفظ التحويل ✅'); renderTransfers();
+}
+async function deleteTransfer(id) {
+  if (!canTrDelete()) { toast('حذف التحويل للمشرف فقط.'); return; }
+  const t = trById(id); if (!t) return;
+  if (!confirm('حذف تحويل «' + (t.supplier_name || '') + '» نهائياً مع سجل متابعته ومستنداته؟')) return;
+  state.transfers = state.transfers.filter(x => String(x.id) !== String(id));
+  state.transferEvents = state.transferEvents.filter(x => String(x.transfer_id) !== String(id));
+  const docs = trDocsOf(id);
+  state.transferDocs = state.transferDocs.filter(x => String(x.transfer_id) !== String(id));
+  if (state.trDetailId === id) state.trDetailId = null;
+  if (!state.demo) {
+    for (const d of docs) if (d.file_path) { try { await db.storage.from('transfer-docs').remove([d.file_path]); } catch (e) {} }
+    const { error } = await db.from('foreign_transfers').delete().eq('id', id).eq('org_id', state.org);
+    if (error) { logErr('deleteTransfer', error); toast('تعذّر الحذف — حاول مجدداً.'); await loadTransfers(); }
+  }
+  toast('حُذف التحويل'); renderTransfers();
+}
+
+/* ---------- محرك نماذج البنك ----------
+   تعريف القالب: { id, name, bank_name, form_type: 'form4'|'transfer_request'|..., definition: { fields: [
+     { k, label, type: 'text'|'number'|'date'|'textarea'|'checkbox'|'words',
+       bind: 'company.name'|'company.tax'|'company.cr'|'company.import'|'company.address'
+             |'transfer.supplier'|'transfer.bank'|'transfer.amount'|'transfer.currency'
+             |'transfer.purpose'|'transfer.lc'|'transfer.bl'|'transfer.invoice'|'transfer.packing'
+             |'transfer.eta'|'transfer.shipping_date'|'today'  (قيمة تلقائية قابلة للتعديل)
+       value: قيمة ثابتة, required: true/false } ] } }
+   عند وصول نماذج بنك فعلية من محمود: يُضاف صف في bank_form_templates بنفس التعريف
+   (خاناته وعلامات الصح الخاصة به) فيعمل فوراً بلا تعديل كود. */
+const TR_BUILTIN_TEMPLATES = [
+  { id: 'builtin-form4', name: 'نموذج ٤ (عام)', bank_name: '', form_type: 'form4', definition: { fields: [
+    { k: 'company_name', label: 'اسم الشركة المستوردة', type: 'text', bind: 'company.name', required: true },
+    { k: 'tax_no', label: 'رقم التسجيل الضريبي', type: 'text', bind: 'company.tax', required: true },
+    { k: 'cr_no', label: 'رقم السجل التجاري', type: 'text', bind: 'company.cr', required: true },
+    { k: 'import_card', label: 'رقم البطاقة الاستيرادية', type: 'text', bind: 'company.import', required: true },
+    { k: 'address', label: 'عنوان الشركة', type: 'text', bind: 'company.address', required: true },
+    { k: 'bank_name', label: 'البنك', type: 'text', bind: 'transfer.bank', required: true },
+    { k: 'supplier', label: 'المورّد الخارجي (المستفيد)', type: 'text', bind: 'transfer.supplier', required: true },
+    { k: 'amount', label: 'قيمة الشحنة / التحويل', type: 'number', bind: 'transfer.amount', required: true },
+    { k: 'currency', label: 'العملة', type: 'text', bind: 'transfer.currency', required: true },
+    { k: 'amount_words', label: 'المبلغ بالحروف', type: 'words', required: true },
+    { k: 'goods', label: 'وصف البضاعة', type: 'textarea', bind: 'transfer.purpose', required: true },
+    { k: 'invoice_no', label: 'رقم الفاتورة', type: 'text', bind: 'transfer.invoice', required: true },
+    { k: 'packing_ref', label: 'مرجع الباكنج ليست', type: 'text', bind: 'transfer.packing', required: true },
+    { k: 'bl_no', label: 'رقم البوليصة', type: 'text', bind: 'transfer.bl', required: true },
+    { k: 'lc_number', label: 'رقم الاعتماد المستندي (إن وجد)', type: 'text', bind: 'transfer.lc' },
+    { k: 'submit_date', label: 'تاريخ التقديم', type: 'date', bind: 'today', required: true },
+    { k: 'chk_docs', label: 'أقر بأن المستندات المرفقة (فاتورة + باكنج ليست + بوليصة) صحيحة ومطابقة', type: 'checkbox', required: true },
+    { k: 'chk_sign', label: 'التوقيع والختم على النموذج', type: 'checkbox', required: true }
+  ] } },
+  { id: 'builtin-transfer', name: 'طلب تحويل خارجي (عام)', bank_name: '', form_type: 'transfer_request', definition: { fields: [
+    { k: 'company_name', label: 'اسم الشركة (طالب التحويل)', type: 'text', bind: 'company.name', required: true },
+    { k: 'tax_no', label: 'رقم التسجيل الضريبي', type: 'text', bind: 'company.tax', required: true },
+    { k: 'cr_no', label: 'رقم السجل التجاري', type: 'text', bind: 'company.cr' },
+    { k: 'address', label: 'عنوان الشركة', type: 'text', bind: 'company.address' },
+    { k: 'bank_name', label: 'البنك', type: 'text', bind: 'transfer.bank', required: true },
+    { k: 'account_no', label: 'رقم حساب الشركة بالبنك / IBAN', type: 'text', required: true },
+    { k: 'supplier', label: 'المستفيد (المورّد)', type: 'text', bind: 'transfer.supplier', required: true },
+    { k: 'beneficiary_bank', label: 'بنك المستفيد وبلده', type: 'text', required: true },
+    { k: 'beneficiary_iban', label: 'IBAN / حساب المستفيد', type: 'text', required: true },
+    { k: 'amount', label: 'مبلغ التحويل', type: 'number', bind: 'transfer.amount', required: true },
+    { k: 'currency', label: 'العملة', type: 'text', bind: 'transfer.currency', required: true },
+    { k: 'amount_words', label: 'المبلغ بالحروف', type: 'words', required: true },
+    { k: 'purpose', label: 'الغرض من التحويل', type: 'textarea', bind: 'transfer.purpose', required: true },
+    { k: 'invoice_no', label: 'رقم الفاتورة', type: 'text', bind: 'transfer.invoice' },
+    { k: 'charges', label: 'المصاريف على حسابنا (OUR)', type: 'checkbox' },
+    { k: 'submit_date', label: 'تاريخ الطلب', type: 'date', bind: 'today', required: true },
+    { k: 'chk_sign', label: 'التوقيع والختم على الطلب', type: 'checkbox', required: true }
+  ] } }
+];
+function trAllTemplates() {
+  const dbTpls = (state.bankTemplates || []).map(t => ({ ...t, definition: typeof t.definition === 'string' ? JSON.parse(t.definition || '{}') : (t.definition || {}) }));
+  return [...TR_BUILTIN_TEMPLATES, ...dbTpls];
+}
+function renderTrTemplates() {
+  const el = $('trTemplates'); if (!el) return;
+  el.innerHTML = '<div class="tr-docs">' + trAllTemplates().map(tp =>
+    '<div class="tr-doc"><b>🏦 ' + esc(tp.name) + '</b>' + (tp.bank_name ? ' <span class="badge" style="background:#17569f">' + esc(tp.bank_name) + '</span>' : ' <span class="muted" style="font-size:12px">قالب عام</span>')
+    + '<div class="muted" style="font-size:12px">' + fmt(((tp.definition || {}).fields || []).length, 0) + ' خانة — تُعبَّأ من تفاصيل أي تحويل بزر «تعبئة».</div></div>').join('') + '</div>'
+    + '<div class="muted" style="font-size:12px;margin-top:6px">لإضافة قالب مطابق لنموذج بنكك بالضبط: ارفع صورة/ملف النموذج وسيُبنى قالب خاص بالبنك بخاناته وعلامات الصح الخاصة به.</div>';
+}
+function trBindValue(bind, t) {
+  const o = state.orgInfo || {};
+  const map = {
+    'company.name': o.name || state.orgName || '', 'company.tax': o.tax_registration_no || '',
+    'company.cr': o.commercial_register_no || '', 'company.import': o.import_card_no || '',
+    'company.address': o.main_address || '', 'today': today(),
+    'transfer.supplier': t ? t.supplier_name : '', 'transfer.bank': t ? t.bank_name : '',
+    'transfer.amount': t ? t.amount : '', 'transfer.currency': t ? t.currency : '',
+    'transfer.purpose': t ? t.purpose : '', 'transfer.lc': t ? t.lc_number : '',
+    'transfer.bl': t ? t.bl_no : '', 'transfer.invoice': t ? t.invoice_no : '',
+    'transfer.packing': t ? t.packing_ref : '', 'transfer.eta': t ? t.eta : '',
+    'transfer.shipping_date': t ? t.shipping_date : ''
+  };
+  return bind in map ? (map[bind] ?? '') : '';
+}
+function bankChecklistNotes(bankName) {
+  const b = String(bankName || '').trim().toLowerCase();
+  if (!b) return [];
+  return (state.bankNotes || []).filter(n => n.becomes_checklist && String(n.bank_name || '').trim().toLowerCase() === b);
+}
+function openBankForm(templateId, transferId) {
+  const tp = trAllTemplates().find(x => String(x.id) === String(templateId));
+  const t = trById(transferId);
+  if (!tp || !t) { toast('اختر تحويلاً أولاً من القائمة.'); return; }
+  const notes = bankChecklistNotes(t.bank_name);
+  state._bfCtx = { template: tp, transferId, bankNotes: notes };
+  $('bfTitle').textContent = '🏦 ' + tp.name + (tp.bank_name ? ' — ' + tp.bank_name : '');
+  $('bfSub').textContent = 'تحويل: ' + (t.supplier_name || '') + ' — ' + fmt(t.amount) + ' ' + (t.currency || '') + ' — بنك ' + (t.bank_name || '') + '. بيانات الشركة والتحويل مملوءة تلقائياً؛ عدّل الأرقام المتغيرة فقط.';
+  const fields = ((tp.definition || {}).fields || []);
+  $('bfFields').innerHTML = '<div class="grid2">' + fields.map(f => {
+    const val = f.type === 'words' ? tafqeet(t.amount, t.currency) : (f.bind ? trBindValue(f.bind, t) : (f.value ?? ''));
+    const req = f.required ? ' *' : '';
+    if (f.type === 'checkbox') return '<div><label style="display:flex;gap:6px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="bf_' + esc(f.k) + '" style="margin-top:3px" /><span>' + esc(f.label) + req + '</span></label></div>';
+    if (f.type === 'textarea') return '<div><label>' + esc(f.label) + req + '</label><textarea id="bf_' + esc(f.k) + '" rows="2" style="width:100%">' + esc(val) + '</textarea></div>';
+    const oninput = f.k === 'amount' ? ' oninput="bfSyncWords()"' : '';
+    return '<div><label>' + esc(f.label) + req + '</label><input id="bf_' + esc(f.k) + '" type="' + (f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text') + '" step="0.01" value="' + esc(val) + '" style="width:100%"' + oninput + ' /></div>';
+  }).join('') + '</div>'
+    + (notes.length ? '<h3 style="margin:14px 0 6px">🗂️ خانات مراجعة خاصة ببنك ' + esc(t.bank_name) + ' (من ملاحظاته السابقة)</h3>'
+      + notes.map((n, i) => '<div><label style="display:flex;gap:6px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="bf_note_' + i + '" style="margin-top:3px" /><span>' + esc(n.note) + ' <span class="muted" style="font-size:12px">(' + esc(BN_CAT_LBL[n.category] || n.category || '') + (n.supplier_name ? ' — ' + esc(n.supplier_name) : '') + ')</span></span></label></div>').join('') : '');
+  $('bfValidation').innerHTML = '';
+  $('bankFormModal').classList.add('show');
+}
+function bfSyncWords() {
+  const ctx = state._bfCtx; if (!ctx) return;
+  const amtEl = $('bf_amount'), wordsEl = $('bf_amount_words'), curEl = $('bf_currency');
+  if (amtEl && wordsEl) wordsEl.value = tafqeet(num(amtEl.value), curEl ? curEl.value : (trById(ctx.transferId) || {}).currency);
+}
+function bfCollectValues() {
+  const ctx = state._bfCtx; if (!ctx) return {};
+  const values = {};
+  (((ctx.template.definition || {}).fields) || []).forEach(f => {
+    const el = $('bf_' + f.k);
+    values[f.k] = !el ? '' : (f.type === 'checkbox' ? el.checked : el.value.trim());
+  });
+  values._bankChecks = (ctx.bankNotes || []).map((n, i) => { const el = $('bf_note_' + i); return el ? el.checked : false; });
+  return values;
+}
+function ibanOk(v) {
+  const s = String(v || '').replace(/\s+/g, '').toUpperCase();
+  if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(s)) return false;
+  const rearranged = s.slice(4) + s.slice(0, 4);
+  let rem = 0;
+  for (const ch of rearranged) {
+    const code = /[A-Z]/.test(ch) ? String(ch.charCodeAt(0) - 55) : ch;
+    for (const d of code) rem = (rem * 10 + Number(d)) % 97;
+  }
+  return rem === 1;
+}
+/* مراجعة قبل الإرسال — دالة نقية قابلة للاختبار */
+function trValidateForm(template, values, transfer, bankNotes) {
+  const checks = [];
+  const fields = ((template.definition || {}).fields || []);
+  fields.forEach(f => {
+    if (!f.required) return;
+    const v = values[f.k];
+    if (f.type === 'checkbox') checks.push({ ok: !!v, label: 'علامة صح: ' + f.label });
+    else checks.push({ ok: String(v ?? '').trim() !== '', label: 'خانة مملوءة: ' + f.label });
+  });
+  const amount = num(values.amount);
+  if (fields.some(f => f.k === 'amount')) checks.push({ ok: amount > 0, label: 'المبلغ أكبر من صفر' });
+  if (fields.some(f => f.type === 'words') && amount > 0) {
+    const expected = tafqeet(amount, values.currency || (transfer && transfer.currency));
+    const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+    checks.push({ ok: norm(values.amount_words) === norm(expected), label: 'المبلغ بالحروف مطابق للأرقام (' + expected + ')' });
+  }
+  if (values.submit_date) checks.push({ ok: values.submit_date <= today(), label: 'تاريخ التقديم ليس في المستقبل' });
+  if (transfer && transfer.shipping_date && transfer.eta)
+    checks.push({ ok: transfer.eta >= transfer.shipping_date, label: 'الوصول المتوقع بعد تاريخ الشحن' });
+  if (template.form_type === 'form4' && transfer) {
+    ['packing', 'invoice', 'bol'].forEach(d =>
+      checks.push({ ok: trDocPresent(transfer.id, d), label: 'مستند مرفق/موجود: ' + TR_DOC_LBL[d] }));
+  }
+  ['account_no', 'beneficiary_iban', 'iban'].forEach(k => {
+    if (values[k] && /^[A-Za-z]{2}/.test(String(values[k]).trim()))
+      checks.push({ ok: ibanOk(values[k]), label: 'صيغة IBAN صحيحة: ' + k });
+  });
+  (bankNotes || []).forEach((n, i) => {
+    checks.push({ ok: !!(values._bankChecks && values._bankChecks[i]), label: 'ملاحظة بنك سابقة: ' + n.note });
+  });
+  return checks;
+}
+function runBankFormValidation() {
+  const ctx = state._bfCtx; if (!ctx) return [];
+  const checks = trValidateForm(ctx.template, bfCollectValues(), trById(ctx.transferId), ctx.bankNotes);
+  const fails = checks.filter(c => !c.ok);
+  $('bfValidation').innerHTML = '<h3 style="margin:6px 0">🔍 مراجعة قبل الإرسال — ' + (fails.length ? '<span class="low">' + fmt(fails.length, 0) + ' ملاحظة تحتاج إصلاحاً</span>' : '<span style="color:#16a34a">النموذج سليم ✅</span>') + '</h3>'
+    + '<div class="mini-list">' + checks.map(c => '<div class="mini-row"><span>' + (c.ok ? '✅' : '❌') + ' ' + esc(c.label) + '</span></div>').join('') + '</div>';
+  return checks;
+}
+function bfGate(actionLabel) {
+  const checks = runBankFormValidation();
+  const fails = checks.filter(c => !c.ok);
+  if (!fails.length) return true;
+  return confirm('⚠️ مراجعة النموذج وجدت ' + fails.length + ' ملاحظة:\n\n' + fails.map(c => '• ' + c.label).join('\n') + '\n\n' + actionLabel + ' رغم ذلك؟ البنك قد يرفض النموذج لهذه الأسباب.');
+}
+function bankFormPrintHtml() {
+  const ctx = state._bfCtx; if (!ctx) return '';
+  const t = trById(ctx.transferId) || {};
+  const values = bfCollectValues();
+  const fields = ((ctx.template.definition || {}).fields || []);
+  const rows = fields.map(f => {
+    const v = f.type === 'checkbox' ? (values[f.k] ? '☑' : '☐') : (f.k === 'amount' ? fmt(values[f.k]) : values[f.k]);
+    return '<tr><td class="lbl">' + esc(f.label) + '</td><td class="val">' + esc(v || '—') + '</td></tr>';
+  }).join('');
+  return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>' + esc(ctx.template.name) + '</title>'
+    + '<style>@page{size:A4;margin:16mm 14mm}body{font-family:Tahoma,Arial,sans-serif;color:#111}h1{font-size:20px;text-align:center;color:#0f3560;margin:4px 0}.sub{text-align:center;color:#444;margin-bottom:14px}table{border-collapse:collapse;width:100%}td{border:1px solid #888;padding:9px 10px;font-size:14px}td.lbl{background:#eef2f7;font-weight:bold;width:38%}td.val{min-height:20px}.foot{margin-top:26px;display:flex;justify-content:space-between}.sig{border-top:1px solid #111;padding-top:6px;width:38%;text-align:center}</style></head><body>'
+    + '<h1>' + esc(ctx.template.name) + '</h1><div class="sub">' + esc(bkCompanyName()) + ' — بنك ' + esc(t.bank_name || '') + ' — ' + esc(today()) + '</div>'
+    + '<table>' + rows + '</table>'
+    + '<div class="foot"><div class="sig">توقيع الشركة والختم</div><div class="sig">استلام البنك</div></div>'
+    + '<script>window.onload=function(){window.print()}<\/script></body></html>';
+}
+function printBankForm() {
+  if (!bfGate('الطباعة')) return;
+  const w = window.open('', '_blank');
+  if (!w) { toast('المتصفح منع نافذة الطباعة — اسمح بالنوافذ المنبثقة وحاول مجدداً.'); return; }
+  w.document.write(bankFormPrintHtml()); w.document.close();
+}
+async function sendBankForm() {
+  const ctx = state._bfCtx; if (!ctx) return;
+  if (!guardTrWrite()) return;
+  if (!bfGate('الإرسال للبنك')) return;
+  const t = trById(ctx.transferId); if (!t) return;
+  const w = window.open('', '_blank');
+  if (w) { w.document.write(bankFormPrintHtml()); w.document.close(); }
+  else toast('المتصفح منع نافذة الطباعة — سُجّل الإرسال، واطبع من زر الطباعة بعد السماح بالنوافذ المنبثقة.');
+  if (ctx.template.form_type === 'form4' && !t.form4_submitted_date) {
+    t.form4_submitted_date = today();
+    if (!state.demo) await db.from('foreign_transfers').update({ form4_submitted_date: t.form4_submitted_date }).eq('id', t.id).eq('org_id', state.org);
+  }
+  await trInsertEvent(t.id, 'form_sent', 'أُرسل «' + ctx.template.name + '» إلى بنك ' + (t.bank_name || '') + ' (طباعة/PDF من النظام)');
+  toast('سُجّل إرسال النموذج في سجل المتابعة 📤');
+  closeV5Modal('bankFormModal');
+  renderTransfers();
+}
+
+/* ---------- أرشيف ملاحظات البنوك ---------- */
+function renderBankNotes() {
+  const el = $('bnBody'); if (!el) return;
+  const fillF = (id, vals, first) => { const s = $(id); if (!s) return; const cur = s.value; s.innerHTML = '<option value="">' + first + '</option>' + vals.map(v => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join(''); s.value = cur; };
+  fillF('bnBankFilter', uniq((state.bankNotes || []).map(n => n.bank_name)), 'كل البنوك');
+  fillF('bnSupplierFilter', uniq((state.bankNotes || []).map(n => n.supplier_name)), 'كل الموردين');
+  const bk = $('bnBankFilter') ? $('bnBankFilter').value : '';
+  const sp = $('bnSupplierFilter') ? $('bnSupplierFilter').value : '';
+  const notes = (state.bankNotes || []).filter(n => (!bk || n.bank_name === bk) && (!sp || n.supplier_name === sp))
+    .sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+  if (!notes.length) { el.innerHTML = '<div class="muted">لا ملاحظات بنوك محفوظة بعد — عند رد البنك بملاحظة احفظها من سجل متابعة التحويل بزر «حفظ كملاحظة بنك».</div>'; return; }
+  const byBank = {};
+  notes.forEach(n => { (byBank[n.bank_name || '—'] = byBank[n.bank_name || '—'] || []).push(n); });
+  el.innerHTML = Object.keys(byBank).sort().map(bank =>
+    '<h3 style="margin:12px 0 6px">🏦 ' + esc(bank) + ' <span class="badge" style="background:#17569f">' + fmt(byBank[bank].length, 0) + '</span></h3>'
+    + '<div class="mini-list">' + byBank[bank].map(n =>
+      '<div class="mini-row" style="align-items:flex-start"><span>' + esc(n.note)
+      + '<div class="muted" style="font-size:12px">' + esc(BN_CAT_LBL[n.category] || n.category || '') + (n.supplier_name ? ' — مورد: ' + esc(n.supplier_name) : '') + ' — ' + esc(bkWhen(n.created_at)) + (n.created_by_name ? ' — ' + esc(n.created_by_name) : '')
+      + (n.becomes_checklist ? ' — <b>خانة مراجعة إلزامية ✅</b>' : ' — أرشيف فقط') + '</div></span>'
+      + '<span style="white-space:nowrap">'
+      + (canTrWrite() ? '<button class="sm ghost" onclick="toggleBankNoteChecklist(\'' + esc(n.id) + '\')">' + (n.becomes_checklist ? 'إلغاء خانة المراجعة' : 'تفعيل خانة مراجعة') + '</button>' : '')
+      + (canTrDelete() ? ' <button class="sm ghost" onclick="deleteBankNote(\'' + esc(n.id) + '\')">حذف</button>' : '')
+      + '</span></div>').join('') + '</div>').join('');
+}
+function openBankNoteForm(id, prefill) {
+  if (!guardTrWrite()) return;
+  const n = id ? (state.bankNotes || []).find(x => String(x.id) === String(id)) : null;
+  const p = prefill || {};
+  $('bnfId').value = n ? n.id : '';
+  $('bnfTransferId').value = p.transfer_id || (n && n.transfer_id) || '';
+  $('bnfBank').value = (n && n.bank_name) || p.bank_name || '';
+  $('bnfSupplier').value = (n && n.supplier_name) || p.supplier_name || '';
+  $('bnfCategory').value = (n && n.category) || 'missing_field';
+  $('bnfChecklist').value = n ? (n.becomes_checklist ? '1' : '0') : '1';
+  $('bnfNote').value = (n && n.note) || p.note || '';
+  $('bankNoteModal').classList.add('show');
+}
+async function saveBankNote() {
+  if (!guardTrWrite()) return;
+  const rec = {
+    bank_name: $('bnfBank').value.trim(), supplier_name: $('bnfSupplier').value.trim() || null,
+    category: $('bnfCategory').value, becomes_checklist: $('bnfChecklist').value === '1',
+    note: $('bnfNote').value.trim(), transfer_id: $('bnfTransferId').value || null
+  };
+  if (!rec.bank_name || !rec.note) { toast('البنك ونص الملاحظة إلزاميان.'); return; }
+  const id = $('bnfId').value;
+  if (state.demo) {
+    if (id) { const n = state.bankNotes.find(x => String(x.id) === String(id)); if (n) Object.assign(n, rec); }
+    else state.bankNotes.unshift({ id: 'd-bn-' + Date.now(), created_at: new Date().toISOString(), created_by_name: bkMyName() + ' (تجريبي)', ...rec });
+    closeV5Modal('bankNoteModal'); toast('حُفظت ملاحظة البنك (تجريبي — لا تُحفظ)'); renderTransfers(); return;
+  }
+  if (!state.transfersReady) { toast('قسم التحويلات غير مفعّل بعد على قاعدة البيانات — يُفعَّل مع ملف ترحيل v5.17.'); return; }
+  const payload = { ...rec, transfer_id: rec.transfer_id && !String(rec.transfer_id).startsWith('d-') ? rec.transfer_id : null };
+  const res = id
+    ? await db.from('bank_notes').update(payload).eq('id', id).eq('org_id', state.org).select('*').single()
+    : await db.from('bank_notes').insert({ org_id: state.org, created_by: state.myId || null, created_by_name: bkMyName(), ...payload }).select('*').single();
+  if (res.error) { logErr('saveBankNote', res.error); toast('تعذّر حفظ الملاحظة — حاول مجدداً.'); return; }
+  if (id) { const n = state.bankNotes.find(x => String(x.id) === String(id)); if (n) Object.assign(n, res.data); }
+  else state.bankNotes.unshift(res.data);
+  closeV5Modal('bankNoteModal'); toast('حُفظت ملاحظة البنك في الأرشيف 🗂️'); renderTransfers();
+}
+async function toggleBankNoteChecklist(id) {
+  if (!guardTrWrite()) return;
+  const n = (state.bankNotes || []).find(x => String(x.id) === String(id)); if (!n) return;
+  n.becomes_checklist = !n.becomes_checklist;
+  if (!state.demo) {
+    const { error } = await db.from('bank_notes').update({ becomes_checklist: n.becomes_checklist }).eq('id', id).eq('org_id', state.org);
+    if (error) { logErr('toggleBankNoteChecklist', error); toast('تعذّر الحفظ — حاول مجدداً.'); await loadTransfers(); }
+  }
+  renderTransfers();
+}
+async function deleteBankNote(id) {
+  if (!canTrDelete()) { toast('حذف ملاحظات البنوك للمشرف فقط.'); return; }
+  if (!confirm('حذف ملاحظة البنك هذه من الأرشيف؟')) return;
+  state.bankNotes = state.bankNotes.filter(x => String(x.id) !== String(id));
+  if (!state.demo) await db.from('bank_notes').delete().eq('id', id).eq('org_id', state.org);
+  renderTransfers();
+}
+
+/* ---------- تصدير / استيراد Excel (باكب + فروق + أرشيف) ---------- */
+const TR_IMPORT_FIELDS = {
+  supplier_name: ['المورد', 'اسم المورد', 'supplier', 'supplier_name'],
+  bank_name: ['البنك', 'اسم البنك', 'bank', 'bank_name'],
+  amount: ['المبلغ', 'قيمة التحويل', 'amount'],
+  currency: ['العملة', 'currency'],
+  transfer_date: ['تاريخ التحويل', 'التاريخ', 'transfer_date', 'date'],
+  stage: ['المرحلة', 'stage'],
+  purpose: ['الغرض', 'البضاعة', 'الغرض / البضاعة', 'purpose'],
+  lc_number: ['الاعتماد', 'رقم الاعتماد', 'lc_number', 'lc'],
+  shipping_date: ['تاريخ الشحن', 'shipping_date'],
+  eta: ['الوصول المتوقع', 'eta'],
+  bl_no: ['البوليصة', 'رقم البوليصة', 'bl_no', 'b/l'],
+  invoice_no: ['الفاتورة', 'رقم الفاتورة', 'invoice_no'],
+  packing_ref: ['الباكنج ليست', 'مرجع الباكنج ليست', 'packing_ref'],
+  form4_no: ['نموذج ٤', 'رقم نموذج ٤', 'رقم نموذج 4', 'form4_no'],
+  broker_name: ['المستخلص', 'اسم المستخلص', 'broker_name'],
+  epay_amount: ['الدفع الإلكتروني', 'مدفوعة الدفع الإلكتروني', 'epay_amount'],
+  notes: ['ملاحظات', 'notes']
+};
+const TR_FIELD_LBL = { supplier_name: 'المورد', bank_name: 'البنك', amount: 'المبلغ', currency: 'العملة', transfer_date: 'تاريخ التحويل', stage: 'المرحلة', purpose: 'الغرض / البضاعة', lc_number: 'الاعتماد', shipping_date: 'تاريخ الشحن', eta: 'الوصول المتوقع', bl_no: 'البوليصة', invoice_no: 'الفاتورة', packing_ref: 'الباكنج ليست', form4_no: 'رقم نموذج ٤', broker_name: 'المستخلص', epay_amount: 'الدفع الإلكتروني (ج.م)', notes: 'ملاحظات' };
+function trKeyOf(r) { return [r.supplier_name, r.bank_name, r.transfer_date || '', num(r.amount)].map(v => String(v || '').trim().toLowerCase()).join('|'); }
+function trParseStage(v) {
+  const s = String(v || '').trim();
+  if (TR_STAGE_LBL[s]) return s;
+  const hit = TR_STAGES.find(x => x[1] === s);
+  return hit ? hit[0] : 'new';
+}
+function exportTransfers() {
+  if (!canExport('transfers')) { toast('التصدير غير مسموح لدورك.'); return; }
+  const rows = trFiltered().map(t => ({
+    'المورد': t.supplier_name || '', 'البنك': t.bank_name || '', 'المبلغ': num(t.amount), 'العملة': t.currency || '',
+    'تاريخ التحويل': t.transfer_date || '', 'المرحلة': TR_STAGE_LBL[t.stage] || t.stage,
+    'الغرض / البضاعة': t.purpose || '', 'الاعتماد': t.lc_number || '', 'تاريخ الشحن': t.shipping_date || '',
+    'الوصول المتوقع': t.eta || '', 'البوليصة': t.bl_no || '', 'الفاتورة': t.invoice_no || '',
+    'الباكنج ليست': t.packing_ref || '', 'رقم نموذج ٤': t.form4_no || '', 'المستخلص': t.broker_name || '',
+    'الدفع الإلكتروني (ج.م)': t.epay_amount ?? '', 'ظهر في الكشف': t.epay_matched ? 'نعم' : 'لا', 'ملاحظات': t.notes || ''
+  }));
+  downloadXlsx(rows, 'التحويلات الخارجية', 'foreign-transfers.xlsx');
+}
+async function importTransfersXlsx(e) {
+  const inp = e.target, file = inp.files && inp.files[0]; if (!file) return;
+  try {
+    if (!guardTrWrite()) return;
+    if (!state.demo && !state.transfersReady) { toast('قسم التحويلات غير مفعّل بعد على قاعدة البيانات — الاستيراد متاح بعد تشغيل ملف ترحيل v5.17.'); return; }
+    const { rows, head } = await custReadSheet(file, ['تحويل', 'transfers', 'transfer']);
+    const keyOf = headerMap(head, TR_IMPORT_FIELDS);
+    if (!keyOf.supplier_name || !keyOf.amount) { setMsg('لم أجد عمودي «المورد» و«المبلغ» في الشيت — راجع أعمدة التصدير.'); return; }
+    const present = Object.keys(TR_IMPORT_FIELDS).filter(f => keyOf[f]);
+    const list = []; let skipped = 0;
+    rows.forEach(r => {
+      const supplier = String(r[keyOf.supplier_name] ?? '').trim();
+      const amount = num(r[keyOf.amount]);
+      if (!supplier || !(amount > 0)) { skipped++; return; }
+      const rec = { supplier_name: supplier, amount, currency: 'USD', stage: 'new', stage_since: today() };
+      present.forEach(f => {
+        if (f === 'supplier_name' || f === 'amount') return;
+        const v = r[keyOf[f]];
+        if (f === 'epay_amount') rec[f] = String(v ?? '').trim() === '' ? null : num(v);
+        else if (f === 'stage') rec[f] = trParseStage(v);
+        else rec[f] = String(v ?? '').trim() || null;
+      });
+      if (!rec.currency) rec.currency = 'USD';
+      if (!rec.bank_name) rec.bank_name = '';
+      list.push(rec);
+    });
+    if (!list.length) { setMsg('لا توجد صفوف تحويلات صالحة في الملف.'); return; }
+    const current = state.demo ? state.transfers.map(t => ({ ...t })) : await bkFetchAll('foreign_transfers');
+    const applied = await bkGate({
+      title: 'استيراد التحويلات الخارجية', fileName: file.name,
+      groups: [{
+        section: 'transfers', title: 'التحويلات الخارجية',
+        oldRows: current, newRows: list, mode: 'upsert',
+        keyFn: trKeyOf, labelFn: r => (r.supplier_name || '') + ' — ' + fmt(r.amount) + ' ' + (r.currency || '') + ' (' + (r.bank_name || '') + ')',
+        fields: present.map(f => ({ k: f, label: TR_FIELD_LBL[f] || f, num: f === 'amount' || f === 'epay_amount' })),
+        backupCols: Object.keys(TR_FIELD_LBL).map(f => ({ k: f, label: TR_FIELD_LBL[f], w: 150, num: f === 'amount' || f === 'epay_amount' })),
+        note: skipped ? 'سيتم تخطي ' + skipped + ' صف (بلا مورد أو مبلغ).' : ''
+      }],
+      apply: async () => {
+        if (state.demo) {
+          list.forEach(rec => {
+            const ex = state.transfers.find(t => trKeyOf(t) === trKeyOf(rec));
+            if (ex) Object.assign(ex, rec); else state.transfers.unshift({ id: 'd-tr-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), created_at: new Date().toISOString(), ...rec });
+          });
+          setMsg('تم استيراد ' + list.length + ' تحويل (تجريبي — لا يُحفظ).'); renderTransfers(); return;
+        }
+        const byKey = new Map(current.map(t => [trKeyOf(t), t]));
+        const inserts = [], updates = [];
+        list.forEach(rec => { const ex = byKey.get(trKeyOf(rec)); if (ex) updates.push({ id: ex.id, org_id: state.org, ...rec }); else inserts.push({ org_id: state.org, created_by: state.myId || null, ...rec }); });
+        let ok = 0, bad = 0;
+        if (inserts.length) { const r = await insertBatches('foreign_transfers', inserts, 200); ok += r.ok; bad += inserts.length - r.ok; }
+        for (let i = 0; i < updates.length; i += 200) {
+          const { error } = await db.from('foreign_transfers').upsert(updates.slice(i, i + 200), { onConflict: 'id' });
+          if (error) { logErr('importTransfers', error); bad += Math.min(200, updates.length - i); } else ok += Math.min(200, updates.length - i);
+        }
+        setMsg('تم استيراد التحويلات: ' + ok + ' صف' + (skipped ? ' — تخطي ' + skipped : '') + (bad ? ' — تعذّر حفظ ' + bad : ''));
+        await loadTransfers(); renderTransfers();
+      }
+    });
+    if (!applied) setMsg('تم إلغاء الاستيراد — لم يتغير شيء.');
+  } catch (err) { logErr('importTransfersXlsx', err); setMsg('خطأ أثناء الاستيراد' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملف وحاول مجدداً.')); }
+  finally { inp.value = ''; }
+}
+
+/* ---------- قسم مصغر في لوحة المراقبة ---------- */
+function renderDashTransfers() {
+  const sec = $('dashSecTransfers'); if (!sec) return;
+  sec.style.display = canView('transfers') ? '' : 'none';
+  if (!canView('transfers')) return;
+  const all = state.transfers || [];
+  const open = all.filter(t => t.stage !== 'closed');
+  const stuck = open.filter(t => trStuckReason(t));
+  const epayUnmatched = all.filter(t => num(t.epay_amount) > 0 && !t.epay_matched);
+  const k = $('dashTrKpis');
+  if (k) k.innerHTML =
+    '<div class="kpi clickable" onclick="switchTab(\'transfers\')"><div class="l">💸 تحويلات مفتوحة</div><div class="v">' + fmt(open.length, 0) + '</div></div>'
+    + '<div class="kpi ' + (stuck.length ? 'bad' : 'ok') + '"><div class="l">⚠️ متعثرة</div><div class="v">' + fmt(stuck.length, 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">🏦 عند البنك (نموذج ٤)</div><div class="v">' + fmt(all.filter(t => t.stage === 'at_bank').length, 0) + '</div></div>'
+    + '<div class="kpi ' + (epayUnmatched.length ? 'bad' : 'ok') + '"><div class="l">💳 دفع إلكتروني لم يظهر بالكشف</div><div class="v">' + fmt(epayUnmatched.length, 0) + '</div><div class="sub">' + fmt(epayUnmatched.reduce((s, t) => s + num(t.epay_amount), 0), 0) + ' ج.م</div></div>';
+  const b = $('dashTrBody');
+  if (b) b.innerHTML = (!state.transfersReady && !state.demo)
+    ? '<div class="muted">قسم التحويلات الخارجية يُفعَّل مع ملف ترحيل v5.17 عند النشر.</div>'
+    : '<div style="display:flex;gap:6px;flex-wrap:wrap">' + TR_STAGES.filter(s => open.some(t => t.stage === s[0])).map(s =>
+        '<span class="dash-chip">' + s[2] + ' ' + s[1] + ': <b>' + fmt(open.filter(t => t.stage === s[0]).length, 0) + '</b></span>').join('')
+      + (open.length ? '' : '<span class="muted">لا تحويلات مفتوحة.</span>') + '</div>'
+      + (stuck.length ? '<h3 style="margin:10px 0 4px">⚠️ تحويلات متعثرة</h3><div class="mini-list">'
+        + stuck.slice(0, 5).map(t => '<div class="mini-row clickable" onclick="switchTab(\'transfers\');openTransferDetail(\'' + esc(t.id) + '\')"><span>' + esc(t.supplier_name || '') + ' — ' + esc(TR_STAGE_LBL[t.stage] || t.stage) + '</span><b class="low">' + esc(trStuckReason(t)) + '</b></div>').join('') + '</div>' : '');
+}
+
+/* ---------- بيانات تجريبية ---------- */
+function seedDemoTransfers(dOff) {
+  const T = (id, supplier, bank, amount, ccy, stage, extra) => ({ id, supplier_name: supplier, bank_name: bank, amount, currency: ccy, stage, created_at: dOff(-30), ...extra });
+  state.transfers = [
+    T('d-tr-1', 'مورد تجريبي', 'بنك مصر', 50000, 'USD', 'new', { transfer_date: dOff(-1), stage_since: dOff(-1), purpose: 'مكونات كبائن', lc_number: 'LC-2026-001' }),
+    T('d-tr-2', 'مورد صناعي تجريبي', 'البنك الأهلي', 32000, 'EUR', 'wait_ship', { transfer_date: dOff(-20), stage_since: dOff(-18), purpose: 'محركات', invoice_no: 'INV-DE-77' }),
+    T('d-tr-3', 'مورد تجريبي', 'بنك مصر', 75000, 'USD', 'in_transit', { transfer_date: dOff(-25), stage_since: dOff(-12), shipping_date: dOff(-12), eta: dOff(6), bl_no: 'BL-99120', invoice_no: 'INV-310', packing_ref: 'PL-310', purpose: 'لوحات تحكم' }),
+    T('d-tr-4', 'مورد صناعي تجريبي', 'كريدي أجريكول', 41000, 'USD', 'at_bank', { transfer_date: dOff(-40), stage_since: dOff(-9), shipping_date: dOff(-30), eta: dOff(2), bl_no: 'BL-88410', invoice_no: 'INV-512', packing_ref: 'PL-512', form4_submitted_date: dOff(-9), purpose: 'قواطع كهربائية' }),
+    T('d-tr-5', 'مورد تجريبي', 'بنك مصر', 28000, 'USD', 'epay', { transfer_date: dOff(-60), stage_since: dOff(-3), shipping_date: dOff(-45), eta: dOff(-5), bl_no: 'BL-77001', invoice_no: 'INV-198', packing_ref: 'PL-198', form4_submitted_date: dOff(-14), form4_no: 'F4-2026-118', form4_issued_date: dOff(-10), broker_name: 'مكتب النيل للتخليص', sent_to_broker_date: dOff(-9), epay_amount: 185000, epay_date: dOff(-2), epay_ref: 'EP-5561', epay_matched: false, purpose: 'كابلات' }),
+    T('d-tr-6', 'مورد صناعي تجريبي', 'البنك الأهلي', 19000, 'EUR', 'closed', { transfer_date: dOff(-90), stage_since: dOff(-20), form4_no: 'F4-2026-090', epay_amount: 96000, epay_matched: true, epay_statement_date: dOff(-24), release_date: dOff(-20), purpose: 'محولات' })
+  ];
+  state.transferDocs = [
+    { id: 'd-doc-1', transfer_id: 'd-tr-3', doc_type: 'invoice', present: true, file_name: 'invoice-310.pdf' },
+    { id: 'd-doc-2', transfer_id: 'd-tr-3', doc_type: 'packing', present: true, file_name: '' },
+    { id: 'd-doc-3', transfer_id: 'd-tr-4', doc_type: 'invoice', present: true, file_name: 'invoice-512.pdf' },
+    { id: 'd-doc-4', transfer_id: 'd-tr-4', doc_type: 'packing', present: true, file_name: 'packing-512.pdf' },
+    { id: 'd-doc-5', transfer_id: 'd-tr-4', doc_type: 'bol', present: true, file_name: 'bol-88410.pdf' },
+    { id: 'd-doc-6', transfer_id: 'd-tr-5', doc_type: 'form4', present: true, file_name: 'form4-118.pdf' },
+    { id: 'd-doc-7', transfer_id: 'd-tr-5', doc_type: 'epay_receipt', present: true, file_name: '' }
+  ];
+  state.transferEvents = [
+    { id: 'd-ev-1', transfer_id: 'd-tr-4', kind: 'stage', body: 'انتقل من «تجهيز نموذج ٤» إلى «عند البنك»', created_at: dOff(-9) + 'T10:00:00', created_by_name: 'أنت (تجريبي)' },
+    { id: 'd-ev-2', transfer_id: 'd-tr-4', kind: 'bank_reply', body: 'البنك رد: نموذج ٤ ناقصه علامة صح في خانة الإقرار بصحة المستندات، وخانة رقم البطاقة الاستيرادية غير مملوءة', created_at: dOff(-7) + 'T11:30:00', created_by_name: 'أنت (تجريبي)' },
+    { id: 'd-ev-3', transfer_id: 'd-tr-5', kind: 'epay', body: 'دُفعت مدفوعة الدفع الإلكتروني — بانتظار ظهورها في كشف الحساب', created_at: dOff(-2) + 'T09:15:00', created_by_name: 'أنت (تجريبي)' }
+  ];
+  state.bankNotes = [
+    { id: 'd-bn-1', bank_name: 'كريدي أجريكول', supplier_name: 'مورد صناعي تجريبي', category: 'checkmark', becomes_checklist: true, note: 'علامة صح في خانة الإقرار بصحة المستندات بنموذج ٤', transfer_id: 'd-tr-4', created_at: dOff(-7) + 'T12:00:00', created_by_name: 'أنت (تجريبي)' },
+    { id: 'd-bn-2', bank_name: 'كريدي أجريكول', supplier_name: null, category: 'missing_field', becomes_checklist: true, note: 'خانة رقم البطاقة الاستيرادية يجب أن تُملأ في نموذج ٤', transfer_id: 'd-tr-4', created_at: dOff(-7) + 'T12:05:00', created_by_name: 'أنت (تجريبي)' },
+    { id: 'd-bn-3', bank_name: 'بنك مصر', supplier_name: null, category: 'missing_doc', becomes_checklist: false, note: 'يطلب نسخة إضافية من البوليصة مختومة من شركة الشحن', transfer_id: null, created_at: dOff(-30) + 'T10:00:00', created_by_name: 'أحمد المحاسب (تجريبي)' }
+  ];
+  state.bankTemplates = [];
+  state.transfersReady = true;
+  state.trDetailId = null;
+}
+
+/* ================= v5.17: تسويق شاشة الدخول — كاروسيل مميزات + شبكة بطاقات =================
+   مساحات إعلانية بهوية SigmaFlow في أول شاشة. نموذج الدخول أولاً دائماً؛ على الموبايل
+   التسويق تحت بطاقة الدخول، وعلى الشاشات الكبيرة لوحة جانبية بجانبها. تختفي بعد الدخول.
+   المحتوى مميزات حقيقية داخل التطبيق فقط — بلا أرقام مستخدمين أو أسعار أو شهادات مخترعة.
+   صور الإعلانات التي يرفعها المشرف (slides) تُضاف شرائح إضافية في الكاروسيل إن وُجدت. */
+const LM_FEATURES = [
+  ['📑', 'متابعة الاعتمادات والتكاليف', 'كل اعتماد بتكلفته الكاملة ونسبة تحميله وتنبيهات الشحن والتأمين في شاشة واحدة.'],
+  ['💸', 'التحويلات الخارجية ونموذج ٤', 'من التحويل للمورد حتى الإفراج — ونماذج البنك تُملأ وتُراجَع قبل الإرسال.'],
+  ['👥', 'العملاء والحسابات الخاصة', 'أرصدة وكشوف ومقارنة فترات، والدفعات المقدمة والتأمينات والحساب الوهمي معلّمة دائماً.'],
+  ['📦', 'المخازن والأرصدة', 'افتتاحي ووارد ومنصرف وتسويات، ونواقص وراكد وتنبيهات قبل ما تخلص الخامة.'],
+  ['🏦', 'التسوية البنكية', 'مطابقة كشف البنك مع الدفاتر من Excel أو PDF — والفرق لازم يطلع صفر.'],
+  ['🗄️', 'باكب تلقائي وفروق قبل أي رفع', 'قبل تطبيق أي شيت: نسخة احتياطية في الأرشيف ونافذة فروق تقرر منها.'],
+  ['🛡️', 'صلاحيات أدوار وقطاعات', 'كل دور يشوف شاشاته وقطاعه فقط — هندسي أو صناعي — بتحكم كامل للمشرف.'],
+  ['🔔', 'إشعارات داخلية وفويس', 'تنبيهات ورسائل صوتية بين الفريق جوا التطبيق نفسه.'],
+  ['📊', 'تحليل وتوصيات وقوائم مالية', 'نسب وتركيز ومتأخرات وتوصيات بأرقامها — بقواعد واضحة لا تخمين.'],
+  ['📲', 'يتثبت كتطبيق', 'PWA على الشاشة الرئيسية للموبايل والكمبيوتر، من غير متاجر ولا تثبيت معقد.']
+];
+const LM_HERO = [
+  ['📑', 'الاعتماد من أوله لآخره', 'تكلفة، شحن، تأمين، جمارك — ورقم واحد يقولك الاعتماد واقف فين.'],
+  ['💸', 'نموذج ٤ بلا رفض من البنك', 'مراجعة قبل الإرسال تتأكد من كل خانة وعلامة صح، وملاحظات كل بنك محفوظة.'],
+  ['👥', 'أرصدة العملاء تحت عينك', 'متأخرات وتركيز ونسبة تحصيل ومقارنة فترة بفترة بضغطة واحدة.'],
+  ['🗄️', 'ارفع الشيت وانت مطمئن', 'باكب تلقائي وفروق واضحة قبل التطبيق — مفيش رقم بيضيع.'],
+  ['📊', 'قرارات بأرقام، لا بانطباعات', 'لوحة مراقبة مقسمة أقسام: اعتمادات، موردين، مخازن، عملاء، تحويلات.']
+];
+let lmIdx = 0, lmTimer = null, lmPaused = false, lmTouchX = null;
+function lmSlides() {
+  const built = LM_HERO.map(f => ({ icon: f[0], title: f[1], text: f[2] }));
+  const imgs = (state.slides && state.slides.length) ? state.slides.map(u => ({ img: u })) : [];
+  return [...built, ...imgs];
+}
+function renderLoginMarketing() {
+  const track = $('lmTrack'), dots = $('lmDots'), grid = $('lmGrid');
+  if (!track || !grid) return;
+  const slides = lmSlides();
+  if (lmIdx >= slides.length) lmIdx = 0;
+  track.innerHTML = slides.map(s => s.img
+    ? '<div class="lm-slide lm-slide-img"><img src="' + esc(s.img) + '" alt="إعلان SigmaFlow" onerror="this.parentNode.style.display=\'none\'" /></div>'
+    : '<div class="lm-slide"><div class="lm-slide-ic">' + s.icon + '</div><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></div>').join('');
+  dots.innerHTML = slides.map((s, i) => '<button type="button" class="lm-dot' + (i === lmIdx ? ' on' : '') + '" aria-label="شريحة ' + (i + 1) + '" onclick="lmGo(' + i + ')"></button>').join('');
+  track.style.transform = 'translateX(' + (lmIdx * 100) + '%)'; /* RTL: الشرائح تتحرك يميناً */
+  grid.innerHTML = LM_FEATURES.map(f =>
+    '<div class="lm-card"><div class="lm-card-ic">' + f[0] + '</div><h3>' + esc(f[1]) + '</h3><p>' + esc(f[2]) + '</p></div>').join('');
+}
+function lmGo(i) {
+  const n = lmSlides().length;
+  lmIdx = ((i % n) + n) % n;
+  renderLoginMarketing();
+  lmRestart();
+}
+function lmReducedMotion() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+function lmRestart() {
+  if (lmTimer) { clearInterval(lmTimer); lmTimer = null; }
+  if (lmReducedMotion()) return;
+  lmTimer = setInterval(() => {
+    if (lmPaused || document.hidden || document.body.classList.contains('auth-ok')) return;
+    lmIdx = (lmIdx + 1) % lmSlides().length;
+    renderLoginMarketing();
+  }, 4500);
+}
+function initLoginMarketing() {
+  const box = $('loginMarketing'), car = $('lmCarousel');
+  if (!box || !car) return;
+  renderLoginMarketing();
+  lmRestart();
+  ['mouseenter', 'focusin', 'touchstart'].forEach(ev => car.addEventListener(ev, () => { lmPaused = true; }, { passive: true }));
+  ['mouseleave', 'focusout'].forEach(ev => car.addEventListener(ev, () => { lmPaused = false; }, { passive: true }));
+  car.addEventListener('touchstart', e => { lmTouchX = e.changedTouches[0].clientX; }, { passive: true });
+  car.addEventListener('touchend', e => {
+    lmPaused = false;
+    if (lmTouchX === null) return;
+    const dx = e.changedTouches[0].clientX - lmTouchX;
+    lmTouchX = null;
+    if (Math.abs(dx) > 40) lmGo(lmIdx + (dx > 0 ? -1 : 1));
+  }, { passive: true });
+}
+
 /* ============ بدء التشغيل ============ */
 /* v5.1: سحب زر الدعم نُقل إلى initSupportDock() أعلاه — مع حفظ الموضع في localStorage وزر تصغير وتمييز الضغطة عن السحب. */
 (async function init() {
-  applyTheme(); initInstallPrompt(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, 2500);
+  applyTheme(); initInstallPrompt(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, 2500);
   document.addEventListener('pointerdown', () => { state.soundOn = true; }, { once: true });
   document.addEventListener('click', (e) => { const p = $('notifPanel'); if (p && p.classList.contains('show') && !p.contains(e.target) && e.target.id !== 'notifBtn') p.classList.remove('show'); const pm = $('profileMenu'); if (pm && !pm.classList.contains('hide') && !pm.contains(e.target) && !(e.target.closest && e.target.closest('#userChip'))) pm.classList.add('hide'); });
   // v5.6: Escape يغلق أي نافذة/لوحة مفتوحة (النوافذ أولاً ثم الشات والإشعارات والملف الشخصي)
