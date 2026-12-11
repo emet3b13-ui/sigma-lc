@@ -88,7 +88,11 @@
   body.dark .x-close{background:#26303f;color:#e2e8f0;border-color:#3b4a5f}
   dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}
   dt{color:var(--mut)} dd{margin:0;font-weight:bold}
-  #toast{position:fixed;bottom:20px;left:20px;background:var(--pri);color:#fff;padding:10px 16px;border-radius:12px;border:1px solid var(--line);display:none;z-index:99;white-space:pre-line;max-width:min(520px,85vw);line-height:1.6}
+  /* v5.26: التوست فوق الشريط السفلي دائماً (ارتفاعه ~64px) + هامش + safe-area، لا يغطيه ولا يعترض اللمس */
+  #toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--pri);color:#fff;padding:8px 14px;border-radius:12px;border:1px solid var(--line);display:none;opacity:0;transition:opacity .25s ease;z-index:49;pointer-events:none;white-space:pre-line;width:fit-content;max-width:min(520px,calc(100vw - 32px));line-height:1.5;font-size:14px;text-align:center;box-shadow:0 4px 18px rgba(15,23,42,.25)}
+  #toast.show{opacity:1}
+  body:not(.auth-ok) #toast{bottom:calc(20px + env(safe-area-inset-bottom,0px))} /* قبل الدخول لا شريط سفلي */
+  @media(prefers-reduced-motion:reduce){#toast{transition:none}}
   .hide{display:none!important}
   .app-footer{text-align:center;color:var(--mut);font-size:12px;padding:6px 16px 24px}
   .brand{display:flex;align-items:center;gap:12px}
@@ -117,7 +121,7 @@
   .up{color:var(--bad)} .dn{color:var(--ok)}
   @media(max-width:1000px){.layout{flex-direction:column;align-items:stretch}.side{width:100%;position:static}}
   @media print{
-    header,.ticker,.side,.tabs,.row,button,.msg,#chatPanel,#floatMsgBtn,#supportDock,#unifiedBar,#notifPanel,#profileMenu,.slide-card,.helpq,.ac-list,#splash,#introPreview,.crumbs,.no-print,.hdr-ship{display:none!important}
+    header,.ticker,.side,.tabs,.row,button,.msg,#chatPanel,#floatMsgBtn,#supportDock,#unifiedBar,#notifPanel,#profileMenu,.slide-card,.helpq,.ac-list,#splash,#introPreview,#toast,.crumbs,.no-print,.hdr-ship{display:none!important}
     .panel{display:none!important} .panel.active{display:block!important} /* v5.4: الطباعة للتبويب المفتوح فقط */
     body{background:#fff!important;color:#000}
     .card{border:1px solid #999;box-shadow:none;break-inside:avoid}
@@ -2009,9 +2013,26 @@ const intOrNull = (v) => { const n = num(v); return n > 0 ? Math.trunc(n) : null
 const fmt = (v, d = 2) => num(v).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: d });
 const today = () => new Date().toISOString().slice(0, 10);
 const monthOf = (d) => (d || '').slice(0, 7);
-function setMsg(t) { $('statusMsg').textContent = t; if (t && !/^جاري/.test(t)) toast(t, 12000); }
-let toastT;
-function toast(t, ms = 2600) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => el.style.display = 'none', ms); }
+/* v5.26: رسالة التحميل الناجح تظهر في شريط الحالة فقط (لا توست مكرر يغطي الشاشة)،
+   والأخطاء تبقى توستاً أطول قليلاً فوق الشريط السفلي، والباقي ~2.5 ثانية. */
+function setMsg(t) {
+  $('statusMsg').textContent = t;
+  if (!t || /^جاري/.test(t) || t === 'تم تحميل البيانات.') return;
+  toast(t, /تعذّر|خطأ|غير متاح|بانتظار|لا تظهر|لم يتغير/.test(t) ? 5000 : 2500);
+}
+let toastT, toastFadeT, toastSeq = 0;
+function toast(t, ms = 2500) {
+  const el = $('toast'); if (!el) return;
+  const seq = ++toastSeq; /* رسالة جديدة/مكررة تستبدل الحالية وتصفّر المؤقّت — لا تكديس */
+  el.textContent = t; el.style.display = 'block';
+  clearTimeout(toastT); clearTimeout(toastFadeT);
+  requestAnimationFrame(() => { if (seq === toastSeq) el.classList.add('show'); });
+  toastT = setTimeout(() => {
+    if (seq !== toastSeq) return;
+    el.classList.remove('show'); /* تلاشٍ ناعم ثم إخفاء */
+    toastFadeT = setTimeout(() => { if (seq === toastSeq) el.style.display = 'none'; }, 260);
+  }, ms);
+}
 function uniq(arr) { return [...new Set(arr.filter(Boolean))].sort(); }
 function fillSelect(el, values, first) {
   const cur = el.value;
