@@ -1263,10 +1263,11 @@
       </div>
       <div class="admin-sec hide" id="adminSec-settings">
       <div class="card" id="settingsCard">
-        <h2>⚙️ الإعدادات — بيانات الشركة والشعار <button class="sm ghost helpq" onclick="openHelp('control')" title="تعليمات هذا التبويب">؟</button></h2>
-        <div class="muted">للمشرف فقط. اسم الشركة وبياناتها تظهر في الهيدر وشاشة الدخول والتقارير المطبوعة.</div>
+        <h2>⚙️ الإعدادات — بيانات الشركة الثابتة والشعار <button class="sm ghost helpq" onclick="openHelp('control')" title="تعليمات هذا التبويب">؟</button></h2>
+        <div class="muted">للمشرف فقط. هذه هي <b>بيانات الشركة الثابتة</b>: تظهر في الهيدر وشاشة الدخول والتقارير، وتُملأ تلقائياً في كل نماذج البنوك (نموذج ٤ وطلبات التحويل وقوالب Excel/PDF/Word) كل مرة — عدّلها هنا مرة واحدة فتتحدث في كل النماذج القادمة.</div>
         <div class="row" style="margin-top:10px">
-          <label style="min-width:220px;flex:1">اسم الشركة<br /><input id="orgNameInput" style="width:100%" placeholder="اسم الشركة" /></label>
+          <label style="min-width:220px;flex:1">اسم الشركة (عربي)<br /><input id="orgNameInput" style="width:100%" placeholder="اسم الشركة" /></label>
+          <label style="min-width:220px;flex:1">اسم الشركة (إنجليزي)<br /><input id="orgNameEnInput" style="width:100%" placeholder="Company name (English)" /></label>
         </div>
         <div class="row">
           <label style="min-width:200px;flex:1">رقم التسجيل الضريبي<br /><input id="orgTaxInput" style="width:100%" placeholder="مثال: 123-456-789" /></label>
@@ -1276,7 +1277,15 @@
           <label style="min-width:200px;flex:1">رقم البطاقة الاستيرادية<br /><input id="orgImpInput" style="width:100%" placeholder="رقم البطاقة الاستيرادية" /></label>
           <label style="min-width:220px;flex:1">عنوان النشاط الرئيسي<br /><input id="orgAddrInput" style="width:100%" placeholder="مثال: القاهرة — المنطقة الصناعية" /></label>
         </div>
-        <div class="row"><button class="ok" onclick="saveOrgSettings()">💾 حفظ بيانات الشركة</button><span class="muted" id="orgSaveMsg"></span></div>
+        <div class="row">
+          <label style="min-width:200px;flex:1">هاتف الشركة<br /><input id="orgPhoneInput" style="width:100%" placeholder="رقم الهاتف" /></label>
+          <label style="min-width:200px;flex:1">البريد الإلكتروني<br /><input id="orgEmailInput" type="email" style="width:100%" placeholder="name@company.com" /></label>
+        </div>
+        <div class="row">
+          <label style="min-width:200px;flex:1">المفوض بالتوقيع<br /><input id="orgAuthInput" style="width:100%" placeholder="اسم المفوض بالتوقيع" /></label>
+          <label style="min-width:200px;flex:1">صفة المفوض<br /><input id="orgAuthTitleInput" style="width:100%" placeholder="مثال: رئيس مجلس الإدارة" /></label>
+        </div>
+        <div class="row"><button class="ok" onclick="saveOrgSettings()">💾 حفظ بيانات الشركة الثابتة</button><span class="muted" id="orgSaveMsg"></span></div>
         <h3 style="margin:14px 0 6px;font-size:14px">🖼️ شعار الشركة</h3>
         <div class="row">
           <img id="logoPreview" src="images/sigmaflow-icon.png" alt="الشعار الحالي" style="height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px" onerror="this.style.display='none'" />
@@ -1496,8 +1505,8 @@
         <h2>🏦 نماذج البنك</h2>
         <div class="muted">اختر تحويلاً من القائمة ثم «تعبئة نموذج» من تفاصيله — بيانات الشركة الأساسية (الاسم، التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) تُملأ من الإعدادات، وبيانات التحويل تُملأ تلقائياً، وأنت تدخل الأرقام المتغيرة فقط. المبلغ بالحروف (التفقيط) يُكتب تلقائياً. قبل الطباعة أو الإرسال يراجع النظام النموذج: الخانات الإلزامية، علامات الصح، المبلغ أرقاماً وحروفاً، اكتمال المستندات، وخانات مراجعة خاصة بالبنك من ملاحظاته السابقة. النماذج الحالية عامة — عند رفع نماذج بنكك الفعلية تُبنى قوالب مطابقة لها بالضبط لكل بنك.</div>
         <div class="row no-print" style="margin-top:10px">
-          <label class="sm ok" id="tplUploadLbl" style="cursor:pointer;padding:6px 12px;border-radius:6px">➕ إضافة قالب من ملف Excel أو PDF أو Word<input id="tplFiles" type="file" multiple accept=".xlsx,.xls,.pdf,.docx" class="hide" onchange="tplUploadFiles(this)" /></label>
-          <span class="muted" style="font-size:12px">يمكن اختيار أكثر من ملف مرة واحدة — كل ملف يصبح مسودة قالب تراجع خاناتها وتحفظها، وملفا Word معاً يصبحان صفحتي قالب واحد (مثل نموذج ٤ صفحتين). Excel: تُكتشف الخانات من العناوين والخلايا الفارغة المجاورة. PDF: تُقرأ خانات النموذج إن وُجدت، أو تضع الخانات بنفسك على صورة الصفحة. Word ‏(.docx) لنموذج ممسوح معبأ كمثال: تُؤخذ صورة النموذج ومواضع مربعات النص وتُحذف قيم المثال نهائياً — راجع عنوان كل خانة وربطها فوق الصورة قبل الحفظ.</span>
+          <label class="sm ok" id="tplUploadLbl" style="cursor:pointer;padding:6px 12px;border-radius:6px">➕ إضافة قالب من ملف Excel أو PDF أو Word<input id="tplFiles" type="file" multiple accept=".xlsx,.xls,.pdf,.docx,.doc" class="hide" onchange="tplUploadFiles(this)" /></label>
+          <span class="muted" style="font-size:12px">اختر ملفات كثيرة مرة واحدة (Excel/PDF/Word) — كل ملف مسودة قالب مستقلة في قائمة مراجعة، وملفا Word بصفحتين متسلسلتين (مثل ‎_1 و‎_2) قالب واحد. شكل الصفحة والبيانات الثابتة المطبوعة (عناوين البنك والشروط) تبقى كما هي، وبيانات شركتك الثابتة تُربط وتظهر كل مرة، والقيم المتغيرة فقط تُفرَّغ خانات وتُحذف قيم المثال نهائياً. PDF الممسوح بلا نص: تضع الخانات بنفسك على صورة الصفحة. ملفات Word القديمة ‎.doc غير مدعومة — احفظها ‎.docx أو PDF.</span>
         </div>
         <div id="trTemplates" style="margin-top:10px"></div>
       </div>
@@ -1589,6 +1598,7 @@
     <h2 style="margin-top:0" id="bfTitle">🏦 نموذج بنك</h2>
     <div class="muted" id="bfSub"></div>
     <div id="bfFields" style="margin-top:10px"></div>
+    <div id="bfCompanyBar" class="hide" style="margin-top:10px;border:1px solid #f59e0b;background:#fffbeb;border-radius:8px;padding:10px"></div>
     <div id="bfKindNote" class="muted" style="margin-top:8px"></div>
     <div id="bfValidation" style="margin-top:12px"></div>
     <div class="row" style="margin-top:14px">
@@ -1596,9 +1606,25 @@
       <button class="ghost" onclick="printBankForm()">🖨️ طباعة / PDF</button>
       <button class="sec hide" id="bfExcelBtn" onclick="downloadFilledExcelTemplate()">⬇️ تنزيل Excel معبأ</button>
       <button class="ok" onclick="sendBankForm()">📤 إرسال للبنك (تسجيل الإرسال)</button>
+      <button class="ghost" onclick="openCompanyProfile()">🏢 تعديل بيانات الشركة الثابتة</button>
       <button class="ghost" onclick="closeV5Modal('bankFormModal')">إغلاق</button>
     </div>
     <div class="muted" style="margin-top:8px">«إرسال للبنك» يولّد النموذج للطباعة/الحفظ PDF ويسجل الإرسال في سجل متابعة التحويل — لا يوجد إرسال بريد إلكتروني تلقائي للبنك.</div>
+  </div>
+</div>
+
+<!-- v5.20: بيانات الشركة الثابتة لنماذج البنوك -->
+<div class="modal" id="companyProfileModal" onclick="if(event.target===this)closeV5Modal('companyProfileModal')">
+  <div class="box" style="max-width:640px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('companyProfileModal')">✕</button>
+    <h2 style="margin-top:0">🏢 بيانات الشركة الثابتة</h2>
+    <div class="muted">تُحفظ مرة واحدة وتُملأ تلقائياً في كل نماذج البنوك كل مرة. التعديل للمشرف فقط.</div>
+    <div id="cpFields" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="ok" id="cpSaveBtn" onclick="saveCompanyProfileFromModal()">💾 حفظ كبيانات ثابتة</button>
+      <button class="ghost" onclick="closeV5Modal('companyProfileModal')">إغلاق</button>
+      <span class="muted" id="cpMsg"></span>
+    </div>
   </div>
 </div>
 
@@ -1701,7 +1727,7 @@
       <div class="help-sec" id="help-items"><h3>🏷️ دليل الأصناف</h3><ol><li>أضف صنفاً بالكود والاسم والوحدة والتصنيف وحد الطلب، أو عدّل صنفاً موجوداً بزر «تعديل».</li><li>رتّب القائمة من القائمة المنسدلة: الاسم (أ-ي/ي-أ) أو الأحدث/الأقدم أولاً.</li><li>لا يمكن حذف صنف له حركات.</li></ol></div>
       <div class="help-sec" id="help-partners"><h3>🤝 الموردين والمخازن</h3><ol><li>أضف مخزناً أو مورداً بالكود والاسم (والموقع/الدولة/الهاتف)، والحذف للمدير فقط.</li><li>ابحث في القائمتين من خانة البحث أعلى الشاشة. الضغط على صف يعرض تفاصيل المخزن أو المورد.</li></ol></div>
       <div class="help-sec" id="help-customers"><h3>👥 العملاء</h3><ol><li>رصيد كل عميل = الرصيد الافتتاحي + الفواتير − التحصيلات. «مدين» مستحق لنا عنده و«دائن» له رصيد عندنا، والمتأخر هو الجزء غير المسدد من فواتير فات استحقاقها بعد توزيع التحصيلات على الأقدم أولاً.</li><li>اضغط على أي عميل لفتح كشف حسابه (فواتير وتحصيلات بالترتيب مع الرصيد الجاري) وطباعته أو تصديره.</li><li>«➕ عميل جديد» للإضافة، ومن كشف الحساب: «➕ فاتورة» و«💵 تحصيل». التعديل للمشرف والمحاسب ومحاسب العملاء، وحذف العميل للمشرف فقط ولا يتم إن له فواتير أو تحصيلات.</li><li>الاستيراد من Excel أسفل الشاشة: شيت العملاء (بالأرصدة الافتتاحية) ثم شيت الفواتير — قبل التطبيق يُحفظ باكب في الأرشيف وتظهر الفروق.</li><li><b>الحسابات الخاصة:</b> دفعات مقدمة وتأمينات نقدية وحساب وهمي داخل رصيد العملاء — تُنشأ من «إنشاء الحسابات الخاصة» (المشرف) أو من نموذج العميل، وكل حساب يُرفع في شيت لوحده باختيار «وجهة الشيت» قبل الرفع. تظهر في مجموعة منفصلة معلّمة بشارة، ولا تدخل إجماليات العملاء إلا بتفعيل «إظهار الحسابات الخاصة»، والحساب الوهمي معلّم ⚠️ دائماً في كل تقرير وكشف وتصدير.</li><li><b>شيتات الفترات:</b> ارفع شيت فترة (أول الفترة/مدين/دائن/آخر الفترة) ثم «مقارنة فترات» بين فترتين (التغير قيمة ونسبة، أكبر زيادات ونقص، عملاء جدد واتصفّوا) أو «تحليل تفصيلي» (أعمار الديون، التركّز، نسبة التحصيل، الراكد) — للفترة أو للأرصدة الحية.</li></ol></div>
-      <div class="help-sec" id="help-transfers"><h3>💸 التحويلات الخارجية</h3><ol><li>شاشة واحدة لمتابعة التحويل الخارجي للمورد: تحويل جديد ← بانتظار الشحن ← الشحنة في الطريق ← تجهيز نموذج ٤ ← عند البنك ← نموذج ٤ صدر ← عند المستخلص ← مدفوعة الدفع الإلكتروني ← تم الإفراج. بدّل بين «خط المراحل» و«قائمة»، وفلتر بالمرحلة والبنك والمورد أو المتعثرة فقط.</li><li>اضغط أي تحويل لفتح تفاصيله: تقدّم/رجوع مرحلة بتأكيد (يُسجَّل في سجل المتابعة بالتاريخ واسمك)، قائمة مستندات (طلب التحويل، الفاتورة، الباكنج ليست، البوليصة، نموذج ٤، إيصال الدفع الإلكتروني) تعليماً أو إرفاقاً، وسجل متابعة لاتصالاتك وردود البنك. الانتقال إلى «عند البنك» بلا باكنج ليست وفاتورة وبوليصة ينبّهك ويمكن التجاوز بتأكيد.</li><li>المتعثر يُعلَّم تلقائياً: عند البنك أكثر من 5 أيام، بانتظار الشحن أكثر من 14 يوماً، فات موعد الوصول المتوقع، أو مدفوعة دفع إلكتروني لم تظهر في كشف الحساب — وعلّم ظهورها من تفاصيل التحويل بعد مراجعة الكشف.</li><li><b>نماذج البنك:</b> من تفاصيل التحويل «تعبئة» نموذج ٤ أو طلب تحويل — بيانات الشركة من الإعدادات وبيانات التحويل تُملأ تلقائياً والمبلغ بالحروف يُكتب وحده، وأنت تدخل الأرقام المتغيرة فقط. «مراجعة قبل الإرسال» تفحص الخانات الإلزامية وعلامات الصح والمبلغ أرقاماً وحروفاً والمستندات وخانات مراجعة البنك؛ الطباعة/PDF والإرسال بعد إصلاح الملاحظات أو تأكيد التجاوز. النماذج الحالية عامة حتى تُبنى قوالب مطابقة لنماذج بنكك.</li><li><b>أرشيف ملاحظات البنوك:</b> أي رد من البنك احفظه من سجل المتابعة بزر «حفظ كملاحظة بنك» — تظهر الملاحظة كخانة مراجعة إلزامية في كل نموذج تالٍ لنفس البنك حتى لا يتكرر الرفض.</li><li><b>قوالب من ملفاتك:</b> «إضافة قالب من ملف Excel أو PDF» — اختر ملفاً أو أكثر؛ Excel تُكتشف خاناته من العناوين والخلايا الفارغة المجاورة وتراجعها قبل الحفظ، وPDF تُقرأ خاناته الجاهزة إن وُجدت أو تضع الخانات بنفسك بالنقر على صورة الصفحة وسحبها. التعبئة بعدها كالمعتاد مع المراجعة وملاحظات البنك، وقالب Excel يُنزَّل معبأً في خلاياه، وقالب PDF يُطبع بقيم فوق صورة النموذج (جرّب طباعة تجريبية لضبط المواضع). ملف PDF الممسوح ضوئياً بلا نص لا يُقرأ. وملف Word ‏(.docx) لنموذج ممسوح معبأ كمثال (ملفان = صفحتا قالب واحد): تُؤخذ صورة النموذج ومواضع مربعات النص وتُحذف قيم المثال نهائياً ولا يُرفع ملف Word الأصلي — راجع عنوان كل خانة وربطها فوق الصورة واسحبها للضبط، ثم جرّب طباعة تجريبية وقارنها بالأصل قبل الإرسال للبنك.</li><li><b>رفع جماعي لحركات البنوك:</b> اختر شيتات Excel/CSV/PDF لعدة بنوك مرة واحدة أو ZIP فيه الشيتات (RAR غير مدعوم) — يُقترح البنك لكل ملف، تراجع الصفوف وتصحح ربط الأعمدة إن لزم، والدمج مع الموجود: الجديد يُضاف والمعدّل يُحدَّث في مكانه والمكررة بلا تغيير مستبعدة، وما ليس في الجديد يبقى كما هو بلا حذف. كل ملف يمر بالباكب والفروق قبل التطبيق ثم يظهر تقرير.</li><li><b>صوت الترحيب:</b> بصمة SigmaFlow الصوتية تُسمع مرة واحدة مع أول لمسة بعد فتح التطبيق (المتصفح يمنع الصوت قبل التفاعل) — تشغيلها وكتمها وسماعها من الملف الشخصي أو إعدادات الأدمن.</li><li>الكتابة للمشرف والمحاسب ومسؤولة اللوجستيكس، والحذف للمشرف فقط، والشاشة مخفية عن المشاهد ومحاسب العملاء ومحاسبي المورّدين الخارجيين. الاستيراد من Excel يمر بالباكب والفروق والأرشيف كالمعتاد.</li></ol></div>
+      <div class="help-sec" id="help-transfers"><h3>💸 التحويلات الخارجية</h3><ol><li>شاشة واحدة لمتابعة التحويل الخارجي للمورد: تحويل جديد ← بانتظار الشحن ← الشحنة في الطريق ← تجهيز نموذج ٤ ← عند البنك ← نموذج ٤ صدر ← عند المستخلص ← مدفوعة الدفع الإلكتروني ← تم الإفراج. بدّل بين «خط المراحل» و«قائمة»، وفلتر بالمرحلة والبنك والمورد أو المتعثرة فقط.</li><li>اضغط أي تحويل لفتح تفاصيله: تقدّم/رجوع مرحلة بتأكيد (يُسجَّل في سجل المتابعة بالتاريخ واسمك)، قائمة مستندات (طلب التحويل، الفاتورة، الباكنج ليست، البوليصة، نموذج ٤، إيصال الدفع الإلكتروني) تعليماً أو إرفاقاً، وسجل متابعة لاتصالاتك وردود البنك. الانتقال إلى «عند البنك» بلا باكنج ليست وفاتورة وبوليصة ينبّهك ويمكن التجاوز بتأكيد.</li><li>المتعثر يُعلَّم تلقائياً: عند البنك أكثر من 5 أيام، بانتظار الشحن أكثر من 14 يوماً، فات موعد الوصول المتوقع، أو مدفوعة دفع إلكتروني لم تظهر في كشف الحساب — وعلّم ظهورها من تفاصيل التحويل بعد مراجعة الكشف.</li><li><b>نماذج البنك:</b> من تفاصيل التحويل «تعبئة» نموذج ٤ أو طلب تحويل — بيانات الشركة من الإعدادات وبيانات التحويل تُملأ تلقائياً والمبلغ بالحروف يُكتب وحده، وأنت تدخل الأرقام المتغيرة فقط. «مراجعة قبل الإرسال» تفحص الخانات الإلزامية وعلامات الصح والمبلغ أرقاماً وحروفاً والمستندات وخانات مراجعة البنك؛ الطباعة/PDF والإرسال بعد إصلاح الملاحظات أو تأكيد التجاوز. النماذج الحالية عامة حتى تُبنى قوالب مطابقة لنماذج بنكك.</li><li><b>أرشيف ملاحظات البنوك:</b> أي رد من البنك احفظه من سجل المتابعة بزر «حفظ كملاحظة بنك» — تظهر الملاحظة كخانة مراجعة إلزامية في كل نموذج تالٍ لنفس البنك حتى لا يتكرر الرفض.</li><li><b>قوالب من ملفاتك:</b> «إضافة قالب من ملف Excel أو PDF» — اختر ملفاً أو أكثر؛ Excel تُكتشف خاناته من العناوين والخلايا الفارغة المجاورة وتراجعها قبل الحفظ، وPDF تُقرأ خاناته الجاهزة إن وُجدت، أو تُكتشف خاناته المتغيرة من مثال مملوء وتُبيَّض قيم المثال، أو تضع الخانات بنفسك بالنقر على صورة الصفحة وسحبها إن كان ممسوحاً بلا نص. شكل الصفحة والبيانات الثابتة المطبوعة تبقى كما هي وبيانات شركتك الثابتة تُربط وتظهر كل مرة. كل ملف مسودة مستقلة في قائمة مراجعة (عدا صفحتي Word المتسلسلتين)، وملف Word القديم ‎.doc يُرفض — احفظه ‎.docx أو PDF. التعبئة بعدها كالمعتاد مع المراجعة وملاحظات البنك، وقالب Excel يُنزَّل معبأً في خلاياه، وقالب PDF يُطبع بقيم فوق صورة النموذج (جرّب طباعة تجريبية لضبط المواضع). ملف PDF الممسوح ضوئياً بلا نص لا يُقرأ. وملف Word ‏(.docx) لنموذج ممسوح معبأ كمثال (ملفان = صفحتا قالب واحد): تُؤخذ صورة النموذج ومواضع مربعات النص وتُحذف قيم المثال نهائياً ولا يُرفع ملف Word الأصلي — راجع عنوان كل خانة وربطها فوق الصورة واسحبها للضبط، ثم جرّب طباعة تجريبية وقارنها بالأصل قبل الإرسال للبنك.</li><li><b>رفع جماعي لحركات البنوك:</b> اختر شيتات Excel/CSV/PDF لعدة بنوك مرة واحدة أو ZIP فيه الشيتات (RAR غير مدعوم) — يُقترح البنك لكل ملف، تراجع الصفوف وتصحح ربط الأعمدة إن لزم، والدمج مع الموجود: الجديد يُضاف والمعدّل يُحدَّث في مكانه والمكررة بلا تغيير مستبعدة، وما ليس في الجديد يبقى كما هو بلا حذف. كل ملف يمر بالباكب والفروق قبل التطبيق ثم يظهر تقرير.</li><li><b>صوت الترحيب:</b> بصمة SigmaFlow الصوتية تُسمع مرة واحدة مع أول لمسة بعد فتح التطبيق (المتصفح يمنع الصوت قبل التفاعل) — تشغيلها وكتمها وسماعها من الملف الشخصي أو إعدادات الأدمن.</li><li>الكتابة للمشرف والمحاسب ومسؤولة اللوجستيكس، والحذف للمشرف فقط، والشاشة مخفية عن المشاهد ومحاسب العملاء ومحاسبي المورّدين الخارجيين. الاستيراد من Excel يمر بالباكب والفروق والأرشيف كالمعتاد.</li></ol></div>
       <div class="help-sec" id="help-import"><h3>⬆️ استيراد Excel</h3><ol><li>حمّل القالب المناسب ثم املأه وارفعه — الصف الذي كوده موجود يُحدَّث والجديد يُضاف.</li><li>كشف الأرصدة: اكتب اسم المخزن وفترة الكشف، وعلّم «تضمين الرصيد الافتتاحي» عند أول رفع فقط.</li><li>الحركات التفصيلية لها قالب وملف خاص.</li></ol></div>
       <div class="help-sec" id="help-audit"><h3>🕘 سجل التعديلات</h3><ol><li>يعرض آخر 200 حركة: من عدّل، ومتى، وماذا تغيّر — من كل الجداول.</li><li>اضغط «تحديث» لإعادة تحميل السجل.</li></ol></div>
       <div class="help-sec" id="help-control"><h3>🛡️ لوحة الأدمن (المشرف فقط)</h3><ol><li>لوحة واحدة بخمسة أقسام: 👥 المستخدمون، 🔐 صلاحيات الشاشات، 🖼️ صور الإعلانات، 🔔 إرسال إشعار، ⚙️ الإعدادات — تنقّل بينها من الأزرار أعلى اللوحة.</li><li><b>المستخدمون:</b> أضف مستخدماً بالبريد وكلمة مرور أولية ودور — يُنشأ الحساب مباشرة. غيّر دور أي مستخدم من القائمة المنسدلة، وفعّل/عطّل حسابه بزر «تفعيل/تعطيل» (التعطيل يمنع الدخول فوراً)، وغيّر صورته بزر «📷 صورة». الأعضاء المسجلون ذاتياً يظهرون بانتظار الموافقة حتى تفعّلهم من هنا.</li><li><b>صلاحيات الشاشات:</b> مصفوفة «شاشات كل دور» — علّم/ألغِ العرض والكتابة والحذف والتصدير لكل دور في كل شاشة، وتُطبَّق فوراً. الأدوار العشرة: مشرف (كل شيء)، محاسب (كتابة بلا حذف وبلا لوحة أدمن)، مدير حسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب عملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط — هندسي/صناعي؛ المورد غير المصنّف يظهر للجميع حتى تُصنَّف البيانات)، مشاهد (عرض فقط).</li><li><b>صور الإعلانات:</b> ارفع صوراً تظهر في شريحة لوحة المراقبة بدل الصور الافتراضية (بترتيب الرفع، حتى 5 ميجا للصورة)، واحذف أي صورة بزر «حذف». إن لم توجد صور مرفوعة تظهر الافتراضية.</li><li><b>إرسال إشعار:</b> أرسل إشعاراً داخلياً لكل المستخدمين أو لدور معين أو لمستخدم معين — يصل إلى جرس الإشعارات داخل التطبيق، وتظهر قائمة بآخر ما أرسلته وعدد من قرأه.</li><li><b>الإعدادات:</b> اسم الشركة وبياناتها (التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) والشعار؛ عتبات التنبيهات المئوية (الشحن المرتفع، الشركة الأغلى، تركّز المورد، الرسوم المرتفعة، نسبة التحميل الحمراء) تُحفظ على المتصفح وتُطبَّق فوراً؛ وأخبار الشحن التي تظهر في الشريط المتحرك.</li></ol></div>
@@ -5248,7 +5274,7 @@ function enterDemo() {
   $('demoBanner').classList.remove('hide'); $('userBadge').textContent = 'وضع تجريبي';
   state._userName = 'ضيف'; updateGreeting();
   renderRoleUI(); renderAll(); initSlideshow();
-  state.orgInfo = { name: 'اعتمادات 2026 (تجريبي)', currency: 'ج.م', main_address: 'القاهرة — المنطقة الصناعية', tax_registration_no: '123-456-789' };
+  state.orgInfo = { name: 'اعتمادات 2026 (تجريبي)', name_en: 'Sigma Demo Co.', currency: 'ج.م', main_address: 'القاهرة — المنطقة الصناعية', tax_registration_no: '123-456-789', commercial_register_no: '98765', import_card_no: '555001', phone: '01000000000', email: 'demo@sigma.example', authorized_person: 'مدير تجريبي', authorized_title: 'رئيس مجلس الإدارة' };
   state.news = [{ id: 'd-news-1', title: 'خبر تجريبي: تأخير متوقع في ميناء الإسكندرية بسبب ازدحام الحاويات — راجع مواعيد الشحنات القادمة.', created_at: '2026-12-06', is_active: true }];
   renderOrgInfo(); renderTicker(); renderUserChip(); hideSplash(); renderNotifs();
   setMsg('أنت في الوضع التجريبي — بيانات للعرض فقط، ولا يُحفظ أي تعديل.');
@@ -6330,12 +6356,167 @@ function openLogAlert(lc) {
   else { switchTab('lctrack'); setTimeout(() => { const el = $('lcAlertsCard'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
 }
 
+
+/* ================= v5.20: بيانات الشركة الثابتة لنماذج البنوك =================
+   طلب محمود: «سيب بيانات شركتي بيانات ثابتة كل مرة مع امكانية تغييرها برضو».
+   البيانات الثابتة محفوظة على الخادم في جدول organizations نفسه (الموجود منذ
+   v5: name/tax/cr/import/address + أعمدة v5.20: name_en/phone/email/
+   authorized_person/authorized_title) — لا جدول مكرر. سياسة org_upd_admin
+   تجعل الكتابة للمشرف فقط والقراءة لأعضاء المنشأة. قبل تشغيل SQL v5.20
+   تُحفظ الخانات الجديدة في localStorage على هذا الجهاز كبديل مؤقت وتندمج
+   عند التحميل. في نموذج البنك: خانات الشركة بشارة «ثابت»، وتغييرها يعرض
+   «لهذا النموذج فقط» أو «حفظ كبيانات ثابتة» (للمشرف). */
+const COMPANY_PROFILE_FIELDS = [
+  { bind: 'company.name', col: 'name', label: 'اسم الشركة (عربي)' },
+  { bind: 'company.name_en', col: 'name_en', label: 'اسم الشركة (إنجليزي)' },
+  { bind: 'company.tax', col: 'tax_registration_no', label: 'رقم التسجيل الضريبي' },
+  { bind: 'company.cr', col: 'commercial_register_no', label: 'رقم السجل التجاري' },
+  { bind: 'company.import', col: 'import_card_no', label: 'رقم البطاقة الاستيرادية' },
+  { bind: 'company.address', col: 'main_address', label: 'عنوان الشركة' },
+  { bind: 'company.phone', col: 'phone', label: 'هاتف الشركة' },
+  { bind: 'company.email', col: 'email', label: 'البريد الإلكتروني' },
+  { bind: 'company.authorized', col: 'authorized_person', label: 'المفوض بالتوقيع' },
+  { bind: 'company.authorized_title', col: 'authorized_title', label: 'صفة المفوض' }
+];
+const COMPANY_NEW_COLS = ['name_en', 'phone', 'email', 'authorized_person', 'authorized_title'];
+function companyProfileKey() { return 'sigma_company_profile' + (state.org ? '_' + state.org : ''); }
+function companyLocalProfile() {
+  try { return JSON.parse(localStorage.getItem(companyProfileKey()) || '{}') || {}; } catch (e) { return {}; }
+}
+function companyProfile() {
+  const o = state.orgInfo || {};
+  const local = companyLocalProfile();
+  const out = {};
+  COMPANY_PROFILE_FIELDS.forEach(f => {
+    let v = o[f.col];
+    if ((v === undefined || v === null || v === '') && local[f.col]) v = local[f.col];
+    out[f.bind] = v || '';
+  });
+  if (!out['company.name']) out['company.name'] = state.orgName || '';
+  return out;
+}
+function isCompanyBind(bind) { return !!bind && String(bind).startsWith('company.'); }
+async function saveCompanyProfile(cols) {
+  /* cols: {column: value} — يعيد true عند الحفظ (خادم أو تجريبي أو بديل محلي) */
+  if (state.role !== 'manager' && !state.demo) { toast('حفظ بيانات الشركة الثابتة للمشرف فقط.'); return false; }
+  const patch = {};
+  Object.keys(cols || {}).forEach(c => { patch[c] = String(cols[c] ?? '').trim() || null; });
+  if (state.demo) {
+    state.orgInfo = Object.assign({}, state.orgInfo, patch);
+    renderOrgInfo(); toast('تم حفظ بيانات الشركة الثابتة (تجريبي) ✅'); return true;
+  }
+  const { error } = await db.from('organizations').update(patch).eq('id', state.org);
+  if (!error) {
+    state.orgInfo = Object.assign({}, state.orgInfo, patch);
+    renderOrgInfo(); toast('تم حفظ بيانات الشركة الثابتة ✅ — ستظهر في كل النماذج القادمة'); return true;
+  }
+  /* قبل SQL v5.20: أعمدة جديدة غير موجودة — احفظ القديم على الخادم والجديد محلياً */
+  const oldPatch = {}, newCols = {};
+  Object.keys(patch).forEach(c => { (COMPANY_NEW_COLS.includes(c) ? newCols : oldPatch)[c] = patch[c]; });
+  let serverOk = true;
+  if (Object.keys(oldPatch).length) {
+    const r2 = await db.from('organizations').update(oldPatch).eq('id', state.org);
+    if (r2.error) { logErr('saveCompanyProfile', r2.error); serverOk = false; }
+  }
+  if (!serverOk) { toast('تعذّر حفظ بيانات الشركة — تحقق من الصلاحيات، التعديل للمشرف فقط.'); return false; }
+  try {
+    const local = Object.assign(companyLocalProfile(), newCols);
+    localStorage.setItem(companyProfileKey(), JSON.stringify(local));
+  } catch (e) {}
+  state.orgInfo = Object.assign({}, state.orgInfo, patch);
+  renderOrgInfo();
+  toast('حُفظت بيانات الشركة ✅ (الخانات الجديدة على هذا الجهاز حتى تفعيل v5.20 على الخادم)');
+  return true;
+}
+function openCompanyProfile() {
+  const prof = companyProfile();
+  const canEdit = state.demo || state.role === 'manager';
+  $('cpFields').innerHTML = '<div class="grid2">' + COMPANY_PROFILE_FIELDS.map(f =>
+    '<div><label>' + esc(f.label) + ' <span class="badge" style="background:#17569f">ثابت</span></label>'
+    + '<input id="cp_' + esc(f.col) + '" value="' + esc(prof[f.bind]) + '" style="width:100%"' + (canEdit ? '' : ' disabled') + ' /></div>'
+  ).join('') + '</div>'
+    + (canEdit ? '' : '<div class="muted" style="margin-top:8px">العرض فقط — تعديل بيانات الشركة الثابتة للمشرف.</div>');
+  const b = $('cpSaveBtn'); if (b) b.style.display = canEdit ? '' : 'none';
+  const m = $('cpMsg'); if (m) m.textContent = '';
+  openV5Modal('companyProfileModal');
+}
+async function saveCompanyProfileFromModal() {
+  const cols = {};
+  COMPANY_PROFILE_FIELDS.forEach(f => { const el = $('cp_' + f.col); if (el) cols[f.col] = el.value; });
+  if (!String(cols.name || '').trim()) { const m = $('cpMsg'); if (m) m.textContent = 'اسم الشركة مطلوب.'; return; }
+  if (await saveCompanyProfile(cols)) {
+    closeV5Modal('companyProfileModal');
+    bfRefreshCompanyFields();
+  }
+}
+/* بعد حفظ البيانات الثابتة: حدّث خانات الشركة في النموذج المفتوح إن وُجد */
+function bfRefreshCompanyFields() {
+  const ctx = state._bfCtx; if (!ctx || !$('bankFormModal').classList.contains('show')) return;
+  const prof = companyProfile();
+  (((ctx.template.definition || {}).fields) || []).forEach(f => {
+    if (!isCompanyBind(f.bind)) return;
+    const el = $('bf_' + f.k); if (el && f.type !== 'checkbox') el.value = prof[f.bind] || '';
+  });
+  bfCompanyDirtyCheck();
+}
+/* كشف تغيير خانة ثابتة داخل النموذج: لهذا النموذج فقط / حفظ كبيانات ثابتة */
+function bfCompanyChanges() {
+  const ctx = state._bfCtx; if (!ctx) return [];
+  const prof = companyProfile();
+  const out = [];
+  (((ctx.template.definition || {}).fields) || []).forEach(f => {
+    if (!isCompanyBind(f.bind) || f.type === 'checkbox') return;
+    const el = $('bf_' + f.k); if (!el) return;
+    const cur = el.value.trim(), saved = String(prof[f.bind] || '').trim();
+    if (cur !== saved) out.push({ field: f, bind: f.bind, saved, cur });
+  });
+  return out;
+}
+function bfCompanyDirtyCheck() {
+  const bar = $('bfCompanyBar'); if (!bar) return;
+  const changes = bfCompanyChanges();
+  if (!changes.length || state._bfCompanyDismissed) { bar.classList.add('hide'); bar.innerHTML = ''; return; }
+  const firstTime = changes.every(c => !c.saved);
+  const canSave = state.demo || state.role === 'manager';
+  bar.classList.remove('hide');
+  bar.innerHTML = '<b>' + (firstTime ? '🏢 بيانات شركة غير محفوظة بعد: ' : '🏢 غيّرت بيانات ثابتة: ')
+    + changes.map(c => esc(c.field.label)).join('، ') + '</b>'
+    + '<div class="muted" style="font-size:12px;margin:4px 0">'
+    + (firstTime ? 'احفظها كبيانات ثابتة فتظهر تلقائياً في كل النماذج القادمة، أو اتركها لهذا النموذج فقط.'
+                 : 'التغيير الآن لهذا النموذج فقط ما لم تحفظه كبيانات ثابتة لكل النماذج القادمة.')
+    + (canSave ? '' : ' حفظ البيانات الثابتة للمشرف فقط — تغييرك يسري على هذا النموذج فقط.')
+    + '</div><div class="row">'
+    + '<button class="sm ghost" onclick="bfCompanyInstanceOnly()">لهذا النموذج فقط</button>'
+    + (canSave ? '<button class="sm ok" onclick="bfCompanySaveFixed()">💾 حفظ كبيانات ثابتة</button>' : '')
+    + '</div>';
+}
+function bfCompanyInstanceOnly() {
+  state._bfCompanyDismissed = true;
+  const bar = $('bfCompanyBar'); if (bar) { bar.classList.add('hide'); bar.innerHTML = ''; }
+  toast('التغيير لهذا النموذج فقط — البيانات الثابتة كما هي.');
+}
+async function bfCompanySaveFixed() {
+  const changes = bfCompanyChanges(); if (!changes.length) return;
+  const cols = {};
+  changes.forEach(c => {
+    const pf = COMPANY_PROFILE_FIELDS.find(x => x.bind === c.bind);
+    if (pf) cols[pf.col] = c.cur;
+  });
+  if (await saveCompanyProfile(cols)) {
+    state._bfCompanyDismissed = false;
+    bfCompanyDirtyCheck();
+  }
+}
+
 /* ================= v5 (o,p,q): بيانات الشركة ================= */
 async function loadOrgInfo() {
   if (state.demo || !state.org) return;
   try {
     const { data, error } = await db.from('organizations').select('*').eq('id', state.org).maybeSingle();
     if (error || !data) return;
+    /* v5.20: خانات البيانات الثابتة الجديدة قد تكون محفوظة محلياً قبل SQL */
+    const local = companyLocalProfile();
+    COMPANY_NEW_COLS.forEach(c => { if (!data[c] && local[c]) data[c] = local[c]; });
     state.orgInfo = data; renderOrgInfo();
   } catch (e) {}
 }
@@ -6359,6 +6540,9 @@ function fillOrgSettings() {
   const o = state.orgInfo || {}; if (!o.name && !o.tax_registration_no) return;
   const set = (id, v) => { const el = $(id); if (el) el.value = v || ''; };
   set('orgNameInput', o.name); set('orgTaxInput', o.tax_registration_no); set('orgCrInput', o.commercial_register_no); set('orgImpInput', o.import_card_no); set('orgAddrInput', o.main_address);
+  const prof = companyProfile();
+  set('orgNameEnInput', prof['company.name_en']); set('orgPhoneInput', prof['company.phone']); set('orgEmailInput', prof['company.email']);
+  set('orgAuthInput', prof['company.authorized']); set('orgAuthTitleInput', prof['company.authorized_title']);
   const pv = $('logoPreview'); if (pv) pv.src = lsGet('sigma_logo') || 'images/sigmaflow-icon.png';
 }
 async function saveOrgSettings() {
@@ -6366,12 +6550,11 @@ async function saveOrgSettings() {
   if (state.role !== 'manager') { if (m) m.textContent = 'حفظ بيانات الشركة للمدير فقط.'; return; }
   const name = $('orgNameInput').value.trim();
   if (!name) { if (m) m.textContent = 'اسم الشركة مطلوب.'; return; }
-  const patch = { name, tax_registration_no: $('orgTaxInput').value.trim() || null, commercial_register_no: $('orgCrInput').value.trim() || null, import_card_no: $('orgImpInput').value.trim() || null, main_address: $('orgAddrInput').value.trim() || null };
-  if (state.demo) { state.orgInfo = Object.assign({}, state.orgInfo, patch); renderOrgInfo(); if (m) m.textContent = 'تم الحفظ (تجريبي — لن يُحفظ) ✅'; toast('تم حفظ بيانات الشركة (تجريبي)'); return; }
-  const { error } = await db.from('organizations').update(patch).eq('id', state.org);
-  if (error) { if (m) logErr('saveOrg', error); if (m) m.textContent = 'تعذّر الحفظ — تحقق من الصلاحيات، التعديل للمدير فقط.'; return; }
-  state.orgInfo = Object.assign({}, state.orgInfo, patch); renderOrgInfo();
-  if (m) m.textContent = 'تم الحفظ ✅'; toast('تم حفظ بيانات الشركة ✅');
+  const patch = { name, tax_registration_no: $('orgTaxInput').value.trim(), commercial_register_no: $('orgCrInput').value.trim(), import_card_no: $('orgImpInput').value.trim(), main_address: $('orgAddrInput').value.trim(),
+    name_en: $('orgNameEnInput').value.trim(), phone: $('orgPhoneInput').value.trim(), email: $('orgEmailInput').value.trim(),
+    authorized_person: $('orgAuthInput').value.trim(), authorized_title: $('orgAuthTitleInput').value.trim() };
+  const ok = await saveCompanyProfile(patch);
+  if (m) m.textContent = ok ? (state.demo ? 'تم الحفظ (تجريبي — لن يُحفظ) ✅' : 'تم الحفظ ✅ — بيانات ثابتة لكل النماذج') : 'تعذّر الحفظ — تحقق من الصلاحيات، التعديل للمشرف فقط.';
 }
 function resetLogo() { try { localStorage.setItem('sigma_logo', 'images/logo.jpg'); } catch (e) {} initLogo(); const pv = $('logoPreview'); if (pv) pv.src = 'images/logo.jpg'; toast('تمت استعادة شعار سيجما الأصلي'); }
 function openCompanyModal() {
@@ -6390,7 +6573,7 @@ function openCompanyModal() {
   } else {
     const img = lsGet('sigma_logo') || 'images/sigmaflow-icon.png';
     b.innerHTML = `<div style="text-align:center;margin-bottom:10px"><img src="${esc(img)}" alt="شعار الشركة" style="height:72px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px" onerror="this.style.display='none'" /></div><dl>` +
-      row('اسم الشركة', o.name) + row('رقم التسجيل الضريبي', o.tax_registration_no) + row('رقم السجل التجاري', o.commercial_register_no) + row('رقم البطاقة الاستيرادية', o.import_card_no) + row('عنوان النشاط الرئيسي', o.main_address) + row('العملة', o.currency) + row('تاريخ الإنشاء', (o.created_at || '').slice(0, 10)) + '</dl>';
+      row('اسم الشركة', o.name) + row('اسم الشركة (إنجليزي)', companyProfile()['company.name_en']) + row('رقم التسجيل الضريبي', o.tax_registration_no) + row('رقم السجل التجاري', o.commercial_register_no) + row('رقم البطاقة الاستيرادية', o.import_card_no) + row('عنوان النشاط الرئيسي', o.main_address) + row('هاتف الشركة', companyProfile()['company.phone']) + row('البريد الإلكتروني', companyProfile()['company.email']) + row('المفوض بالتوقيع', companyProfile()['company.authorized']) + row('صفة المفوض', companyProfile()['company.authorized_title']) + row('العملة', o.currency) + row('تاريخ الإنشاء', (o.created_at || '').slice(0, 10)) + '</dl>';
   }
   const eb = $('companyEditBtn'); if (eb) eb.style.display = state.role === 'manager' ? '' : 'none';
   openV5Modal('companyModal');
@@ -8657,6 +8840,7 @@ const TR_BUILTIN_TEMPLATES = [
     { k: 'bl_no', label: 'رقم البوليصة', type: 'text', bind: 'transfer.bl', required: true },
     { k: 'lc_number', label: 'رقم الاعتماد المستندي (إن وجد)', type: 'text', bind: 'transfer.lc' },
     { k: 'submit_date', label: 'تاريخ التقديم', type: 'date', bind: 'today', required: true },
+    { k: 'authorized', label: 'المفوض بالتوقيع', type: 'text', bind: 'company.authorized' },
     { k: 'chk_docs', label: 'أقر بأن المستندات المرفقة (فاتورة + باكنج ليست + بوليصة) صحيحة ومطابقة', type: 'checkbox', required: true },
     { k: 'chk_sign', label: 'التوقيع والختم على النموذج', type: 'checkbox', required: true }
   ] } },
@@ -8675,6 +8859,9 @@ const TR_BUILTIN_TEMPLATES = [
     { k: 'amount_words', label: 'المبلغ بالحروف', type: 'words', required: true },
     { k: 'purpose', label: 'الغرض من التحويل', type: 'textarea', bind: 'transfer.purpose', required: true },
     { k: 'invoice_no', label: 'رقم الفاتورة', type: 'text', bind: 'transfer.invoice' },
+    { k: 'company_phone', label: 'هاتف الشركة', type: 'text', bind: 'company.phone' },
+    { k: 'company_email', label: 'بريد الشركة', type: 'text', bind: 'company.email' },
+    { k: 'authorized', label: 'المفوض بالتوقيع', type: 'text', bind: 'company.authorized' },
     { k: 'charges', label: 'المصاريف على حسابنا (OUR)', type: 'checkbox' },
     { k: 'submit_date', label: 'تاريخ الطلب', type: 'date', bind: 'today', required: true },
     { k: 'chk_sign', label: 'التوقيع والختم على الطلب', type: 'checkbox', required: true }
@@ -8701,11 +8888,14 @@ function renderTrTemplates() {
     + '<div class="muted" style="font-size:12px;margin-top:6px">أضف قالب بنكك من ملفه Excel أو PDF بالزر أعلاه (يمكن أكثر من ملف مرة واحدة) — تُكتشف الخانات أو تضعها بنفسك على صورة الصفحة، ثم تُعبَّأ ببيانات الشركة والتحويل وتُراجَع قبل الإرسال كالقوالب العامة.</div>';
 }
 function trBindValue(bind, t) {
-  const o = state.orgInfo || {};
+  const prof = companyProfile();
   const map = {
-    'company.name': o.name || state.orgName || '', 'company.tax': o.tax_registration_no || '',
-    'company.cr': o.commercial_register_no || '', 'company.import': o.import_card_no || '',
-    'company.address': o.main_address || '', 'today': today(),
+    'company.name': prof['company.name'], 'company.name_en': prof['company.name_en'],
+    'company.tax': prof['company.tax'], 'company.cr': prof['company.cr'],
+    'company.import': prof['company.import'], 'company.address': prof['company.address'],
+    'company.phone': prof['company.phone'], 'company.email': prof['company.email'],
+    'company.authorized': prof['company.authorized'], 'company.authorized_title': prof['company.authorized_title'],
+    'today': today(),
     'transfer.supplier': t ? t.supplier_name : '', 'transfer.bank': t ? t.bank_name : '',
     'transfer.amount': t ? t.amount : '', 'transfer.currency': t ? t.currency : '',
     'transfer.purpose': t ? t.purpose : '', 'transfer.lc': t ? t.lc_number : '',
@@ -8729,6 +8919,7 @@ function openBankForm(templateId, transferId) {
   if (!tp || !t) { toast('اختر تحويلاً أولاً من القائمة.'); return; }
   const notes = bankChecklistNotes(t.bank_name);
   state._bfCtx = { template: tp, transferId, bankNotes: notes };
+  state._bfCompanyDismissed = false;
   $('bfTitle').textContent = '🏦 ' + tp.name + (tp.bank_name ? ' — ' + tp.bank_name : '');
   $('bfSub').textContent = 'تحويل: ' + (t.supplier_name || '') + ' — ' + fmt(t.amount) + ' ' + (t.currency || '') + ' — بنك ' + (t.bank_name || '') + '. بيانات الشركة والتحويل مملوءة تلقائياً؛ عدّل الأرقام المتغيرة فقط.';
   const fields = ((tp.definition || {}).fields || []);
@@ -8736,13 +8927,15 @@ function openBankForm(templateId, transferId) {
     const val = f.type === 'words' ? tafqeet(t.amount, t.currency) : (f.bind ? trBindValue(f.bind, t) : (f.value ?? ''));
     const req = f.required ? ' *' : '';
     if (f.type === 'checkbox') return '<div><label style="display:flex;gap:6px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="bf_' + esc(f.k) + '" style="margin-top:3px" /><span>' + esc(f.label) + req + '</span></label></div>';
-    if (f.type === 'textarea') return '<div><label>' + esc(f.label) + req + '</label><textarea id="bf_' + esc(f.k) + '" rows="2" style="width:100%">' + esc(val) + '</textarea></div>';
-    const oninput = f.k === 'amount' ? ' oninput="bfSyncWords()"' : '';
-    return '<div><label>' + esc(f.label) + req + '</label><input id="bf_' + esc(f.k) + '" type="' + (f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text') + '" step="0.01" value="' + esc(val) + '" style="width:100%"' + oninput + ' /></div>';
+    const fixedBadge = isCompanyBind(f.bind) ? ' <span class="badge" style="background:#17569f" title="بيانات شركة ثابتة — تُملأ تلقائياً كل مرة">ثابت</span>' : '';
+    if (f.type === 'textarea') return '<div><label>' + esc(f.label) + req + fixedBadge + '</label><textarea id="bf_' + esc(f.k) + '" rows="2" style="width:100%"' + (isCompanyBind(f.bind) ? ' oninput="bfCompanyDirtyCheck()"' : '') + '>' + esc(val) + '</textarea></div>';
+    const oninput = f.k === 'amount' ? ' oninput="bfSyncWords()"' : (isCompanyBind(f.bind) ? ' oninput="bfCompanyDirtyCheck()"' : '');
+    return '<div><label>' + esc(f.label) + req + fixedBadge + '</label><input id="bf_' + esc(f.k) + '" type="' + (f.type === 'number' ? 'number' : f.type === 'date' ? 'date' : 'text') + '" step="0.01" value="' + esc(val) + '" style="width:100%"' + oninput + ' /></div>';
   }).join('') + '</div>'
     + (notes.length ? '<h3 style="margin:14px 0 6px">🗂️ خانات مراجعة خاصة ببنك ' + esc(t.bank_name) + ' (من ملاحظاته السابقة)</h3>'
       + notes.map((n, i) => '<div><label style="display:flex;gap:6px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="bf_note_' + i + '" style="margin-top:3px" /><span>' + esc(n.note) + ' <span class="muted" style="font-size:12px">(' + esc(BN_CAT_LBL[n.category] || n.category || '') + (n.supplier_name ? ' — ' + esc(n.supplier_name) : '') + ')</span></span></label></div>').join('') : '');
   $('bfValidation').innerHTML = '';
+  bfCompanyDirtyCheck();
   const _kind = tplKind(tp);
   const _kn = $('bfKindNote'), _xb = $('bfExcelBtn');
   if (_kn) _kn.textContent = _kind === 'excel'
@@ -8846,6 +9039,8 @@ function bankFormPrintHtml() {
   return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>' + esc(ctx.template.name) + '</title>'
     + '<style>@page{size:A4;margin:16mm 14mm}body{font-family:Tahoma,Arial,sans-serif;color:#111}h1{font-size:20px;text-align:center;color:#0f3560;margin:4px 0}.sub{text-align:center;color:#444;margin-bottom:14px}table{border-collapse:collapse;width:100%}td{border:1px solid #888;padding:9px 10px;font-size:14px}td.lbl{background:#eef2f7;font-weight:bold;width:38%}td.val{min-height:20px}.foot{margin-top:26px;display:flex;justify-content:space-between}.sig{border-top:1px solid #111;padding-top:6px;width:38%;text-align:center}</style></head><body>'
     + '<h1>' + esc(ctx.template.name) + '</h1><div class="sub">' + esc(bkCompanyName()) + ' — بنك ' + esc(t.bank_name || '') + ' — ' + esc(today()) + '</div>'
+    + (((ctx.template.definition || {}).fixedLines || []).length
+      ? '<div style="white-space:pre-wrap;line-height:1.9;margin-bottom:14px">' + esc(((ctx.template.definition || {}).fixedLines).join('\n')) + '</div>' : '')
     + '<table>' + rows + '</table>'
     + '<div class="foot"><div class="sig">توقيع الشركة والختم</div><div class="sig">استلام البنك</div></div>'
     + '<script>window.onload=function(){window.print()}<\/script></body></html>';
@@ -9174,6 +9369,8 @@ state.tplDrafts = []; state.bulkFiles = []; state._tplDraftIdx = 0; state._tplPa
 const TPL_BIND_OPTS = [
   ['', 'يدوي — أكتبه عند التعبئة'], ['company.name', 'اسم الشركة'], ['company.tax', 'التسجيل الضريبي'],
   ['company.cr', 'السجل التجاري'], ['company.import', 'البطاقة الاستيرادية'], ['company.address', 'عنوان الشركة'],
+  ['company.name_en', 'اسم الشركة (إنجليزي)'], ['company.phone', 'هاتف الشركة'], ['company.email', 'بريد الشركة'],
+  ['company.authorized', 'المفوض بالتوقيع'], ['company.authorized_title', 'صفة المفوض'],
   ['transfer.supplier', 'المورد / المستفيد'], ['transfer.bank', 'البنك'], ['transfer.amount', 'المبلغ'],
   ['transfer.currency', 'العملة'], ['transfer.purpose', 'الغرض / البضاعة'], ['transfer.lc', 'رقم الاعتماد'],
   ['transfer.bl', 'رقم البوليصة'], ['transfer.invoice', 'رقم الفاتورة'], ['transfer.packing', 'الباكنج ليست'],
@@ -9194,6 +9391,11 @@ function tplGuessBind(label) {
   if (has('ضريبي', 'tax registration', 'tax no', 'tax number')) return { bind: 'company.tax', type: 'text' };
   if (has('السجل التجاري', 'سجل تجاري', 'commercial register', 'commercial registration')) return { bind: 'company.cr', type: 'text' };
   if (has('اسم الشركة', 'الشركة المستوردة', 'company name', 'applicant', 'طالب التحويل', 'اسم المستورد')) return { bind: 'company.name', type: 'text' };
+  if (has('صفة المفوض', 'صفة الموقع', 'authorized title', 'signatory title')) return { bind: 'company.authorized_title', type: 'text' };
+  if (has('مفوض', 'الموقع', 'authorized signatory', 'signatory')) return { bind: 'company.authorized', type: 'text' };
+  if (has('بريد', 'email', 'e-mail')) return { bind: 'company.email', type: 'text' };
+  if (has('هاتف', 'تليفون', 'phone', 'telephone', 'tel')) return { bind: 'company.phone', type: 'text' };
+  if (has('بالإنجليزية', 'بالانجليزية', 'company name in english', 'name in english')) return { bind: 'company.name_en', type: 'text' };
   if (has('عنوان الشركة', 'company address', 'العنوان')) return { bind: 'company.address', type: 'text' };
   if (has('بوليصة', 'bill of lading', 'b/l', 'bl no')) return { bind: 'transfer.bl', type: 'text' };
   if (has('باكنج', 'packing')) return { bind: 'transfer.packing', type: 'text' };
@@ -9214,6 +9416,51 @@ function tplGuessBind(label) {
   if (has('بنك', 'bank')) return { bind: 'transfer.bank', type: 'text' };
   if (has('تاريخ', 'date')) return { bind: 'today', type: 'date' };
   return { bind: '', type: 'text' };
+}
+
+/* ---------- v5.21: قالب PDF مملوء كمثال + استيراد متعدد الملفات ----------
+   شكل الصفحة والبيانات الثابتة المطبوعة (عناوين البنك/الشروط) تبقى في صورة
+   الصفحة، وبيانات الشركة الثابتة (v5.20) تُربط وتظهر كل مرة، والقيم
+   المتغيرة فقط تُقترح خانات وتُحذف قيم المثال (تُبيَّض مواضعها في الصورة
+   ولا يُرفع ملف المثال الأصلي). كل ملف مسودة مستقلة في قائمة مراجعة. */
+const TPL_AR_NUM_WORDS = new Set(('واحد اثنان اثنين ثلاثة أربعة اربعة خمسة ستة سبعة ثمانية تسعة عشرة عشرون ثلاثون أربعون اربعون خمسون ستون سبعون ثمانون تسعون مائة مئتان ثلاثمائة أربعمائة خمسمائة ستمائة سبعمائة ثمانمائة تسعمائة ألف الف ألفان مليون ملايين مليار فقط غير جنيه جنيها دولار يورو سنت سنتا قرش قرشا').split(' '));
+/* نص PDF العربي قد يصل بترتيب بصري معكوس لكل كلمة — نعكسه للتخمين فقط */
+function tplGuessNormText(raw) {
+  const s = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (!/[؀-ۿ]/.test(s)) return s;
+  const clean = t => t.replace(/[ً-ٰٟـ]/g, '');
+  const rev = clean(s.split(' ').map(t => /[؀-ۿ]/.test(t) ? [...t].reverse().join('') : t).reverse().join(' '));
+  const hits = t => clean(t).split(/[\s،.]+/).filter(x => x && (TPL_AR_NUM_WORDS.has(x) || (x.startsWith('و') && TPL_AR_NUM_WORDS.has(x.slice(1))))).length
+    + (/شركة|مصنع|للتجارة|للصناعة/.test(clean(t)) ? 2 : 0);
+  return hits(rev) > hits(s) ? rev : clean(s);
+}
+function tplArabicWordsHits(s) {
+  return tplGuessNormText(s).split(/[\s،.]+/).filter(t => t && (TPL_AR_NUM_WORDS.has(t) || (t.startsWith('و') && TPL_AR_NUM_WORDS.has(t.slice(1))))).length;
+}
+function tplIsSpacedDigits(s) {
+  const t = String(s || '').trim();
+  return /^(\d[\s-]){8,}\d$/.test(t);
+}
+function tplIsSpacedDate(s) {
+  const g = String(s || '').trim().split(/[\s\/\-.]+/).filter(Boolean);
+  if (g.length !== 3 || !g.every(x => /^\d+$/.test(x))) return false;
+  const n = g.map(Number);
+  const ymd = g[0].length === 4 && n[1] >= 1 && n[1] <= 12 && n[2] >= 1 && n[2] <= 31;
+  const dmy = g[2].length === 4 && n[0] >= 1 && n[0] <= 31 && n[1] >= 1 && n[1] <= 12;
+  return ymd || dmy;
+}
+/* اقتراح اسم القالب والبنك من اسم الملف ونصه (النص لا يُحفظ) */
+function tplSuggestTemplateMeta(fileName, text) {
+  const hay = (String(fileName || '') + ' ' + String(text || '').slice(0, 4000)).replace(/[-_]+/g, ' ');
+  const bank = bulkSuggestBank(fileName, text);
+  const isForm4 = /form\s*4|نموذج\s*[٤4]/i.test(hay);
+  const isIbc = /\bibc\b|inward.*collection|تحصيل.*وارد/i.test(hay);
+  const clean = String(fileName || '').replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+  let name = clean || 'قالب بنك';
+  if (isForm4) name = 'نموذج ٤' + (bank ? ' — ' + bank.replace(/\s*\(.*\)$/, '') : '');
+  else if (isIbc) name = 'طلب تحصيل وارد IBC' + (bank ? ' — ' + bank.replace(/\s*\(.*\)$/, '') : '');
+  else if (/transfer|تحويل/i.test(hay)) name = 'طلب تحويل خارجي' + (bank ? ' — ' + bank.replace(/\s*\(.*\)$/, '') : '');
+  return { name, bank_name: bank, form_type: isForm4 ? 'form4' : (/transfer|تحويل/i.test(hay) ? 'transfer_request' : 'other') };
 }
 /* مفاتيح ثابتة لخانات المبلغ/الحروف/العملة حتى تعمل المراجعة والمزامنة كما في المدمج */
 function tplAssignKeys(fields) {
@@ -9287,6 +9534,115 @@ function tplPdfFieldsFromAnnotations(annots, pageW, pageH, page) {
     };
   });
 }
+
+/* اكتشاف خانات من نص PDF (مثال مملوء أو نموذج مطبوع بخانات فارغة):
+   pages: [{page,width,height,items:[{str,transform,width,height}]}]
+   تجميع عناصر النص أسطراً ثم عناقيد بفجوات أفقية؛ العناوين والشروط
+   المطبوعة بيانات ثابتة تبقى في الصورة ولا تصبح خانات، والقيم المتغيرة
+   وحدها تُقترح خانات بقيم مثال محذوفة وموضع تبييض. دالة نقية للاختبار. */
+function tplPdfTextFields(pages) {
+  const fields = [];
+  const pct = (v, total) => Math.round(v / total * 1000) / 10;
+  (pages || []).forEach(pg => {
+    const W = pg.width || 612, H = pg.height || 792;
+    const items = (pg.items || []).filter(it => String(it.str || '').trim()).map(it => {
+      const tr = it.transform || [1, 0, 0, 1, it.x || 0, it.y || 0];
+      const h = Math.abs(it.height || tr[3] || 10) || 10;
+      return { str: String(it.str).trim(), x: tr[4] || 0, yBase: tr[5] || 0,
+        w: Math.abs(it.width || 0) || String(it.str).length * h * 0.5, h };
+    });
+    if (!items.length) return;
+    const dense = items.length > 80; /* نموذج مطبوع كثيف: عناوين وشروط ثابتة */
+    /* أسطر بقرب خط الأساس */
+    const lines = [];
+    items.sort((a, b) => (b.yBase - a.yBase) || (a.x - b.x)).forEach(it => {
+      const line = lines.find(l => Math.abs(l.yBase - it.yBase) <= Math.max(3, it.h * 0.6));
+      if (line) line.items.push(it); else lines.push({ yBase: it.yBase, items: [it] });
+    });
+    lines.forEach(line => {
+      const sorted = line.items.sort((a, b) => a.x - b.x);
+      /* عناقيد: فجوة أفقية كبيرة تفصل خانة عن جارتها */
+      const clusters = [];
+      sorted.forEach(it => {
+        const last = clusters[clusters.length - 1];
+        if (last && it.x - last.x2 <= Math.max(14, W * 0.023)) { last.items.push(it); last.x2 = Math.max(last.x2, it.x + it.w); }
+        else clusters.push({ items: [it], x: it.x, x2: it.x + it.w });
+      });
+      const clusterText = c => c.items.map(i => i.str).join(' ').replace(/\s+/g, ' ').trim();
+      const lineHasSpacedTax = clusters.some(c => tplIsSpacedDigits(clusterText(c)));
+      let pendingLabel = null; /* عنوان مطبوع يسبق قيمة/فراغاً في نفس السطر */
+      clusters.forEach(c => {
+        const text = clusterText(c);
+        const h = Math.max(...c.items.map(i => i.h));
+        const xPct = pct(c.x, W), wPct = Math.max(3, pct(c.x2 - c.x, W));
+        const yPct = pct(H - line.yBase - h * 0.35, H);
+        const blankRun = text.match(/_{3,}|\.{4,}/);
+        const labelPart = blankRun ? text.slice(0, blankRun.index).replace(/[:：]\s*$/, '').trim() : '';
+        const isLabelOnly = !blankRun && /[:：]\s*$/.test(text) && text.length <= 60;
+        const guessLabel = tplGuessBind(text.replace(/[:：]\s*$/, ''));
+        if (isLabelOnly) { pendingLabel = text.replace(/[:：]\s*$/, '').trim(); return; }
+        if (blankRun) {
+          const lbl = labelPart || pendingLabel || 'خانة فارغة (راجع العنوان)';
+          const g = lbl.length <= 50 ? tplGuessBind(lbl) : { bind: '', type: 'text' };
+          fields.push({ label: lbl, bind: g.bind, type: g.type, required: !!g.bind, page: pg.page || 1,
+            x: pct(c.x + (labelPart ? (c.x2 - c.x) * (blankRun.index / Math.max(1, text.length)) : 0), W),
+            y: yPct, w: wPct, fontSize: Math.max(9, Math.round(h)), align: 'right',
+            dir: /[؀-ۿ]/.test(lbl) ? 'rtl' : 'ltr', placeholder: 'خانة فارغة في النموذج المطبوع' });
+          pendingLabel = null; return;
+        }
+        if (/^[☐□☑☒]$/.test(text)) {
+          fields.push({ label: pendingLabel || 'علامة صح / اختيار', bind: '', type: 'checkbox', required: false,
+            page: pg.page || 1, x: xPct, y: yPct, w: wPct, fontSize: Math.max(10, Math.round(h)),
+            align: 'center', dir: 'rtl', placeholder: 'علامة صح في النموذج' });
+          pendingLabel = null; return;
+        }
+        let g = tplGuessFromValue(text);
+        const valueLike = g.bind || g.type === 'words' || g.type === 'checkbox' || tplIsSpacedDigits(text) || tplIsSpacedDate(text);
+        /* سياق: عبارة بجانب رقم ضريبي متباعد في نفس السطر = اسم الشركة */
+        if (lineHasSpacedTax && !valueLike && /[؀-ۿ]/.test(text) && text.split(' ').length <= 6)
+          g = { label: 'اسم الشركة المستوردة', bind: 'company.name', type: 'text', required: true, hint: 'اسم شركة' };
+        else if (lineHasSpacedTax && !valueLike && /[A-Za-z]/.test(text) && text.split(' ').length <= 5)
+          g = { label: 'اسم الشركة (إنجليزي)', bind: 'company.name_en', type: 'text', required: true, hint: 'اسم شركة' };
+        const strongValue = ['transfer.amount', 'company.tax', 'company.import', 'transfer.beneficiary_iban', 'transfer.swift', 'today'].includes(g.bind)
+          || g.type === 'words' || g.type === 'checkbox' || tplIsSpacedDigits(text) || tplIsSpacedDate(text);
+        if (dense && !strongValue && !pendingLabel) return; /* عنوان/شرط مطبوع ثابت يبقى في الصورة */
+        if (dense && pendingLabel && !strongValue && text.length > 60) { pendingLabel = null; return; }
+        if (dense && text.length > 90 && g.type !== 'words') { pendingLabel = null; return; }
+        if (!dense && !valueLike && guessLabel.bind && text.length <= 45 && !/\d/.test(text)) {
+          pendingLabel = text; return; /* عنوان مطبوع وحده في مثال مملوء */
+        }
+        const lbl = pendingLabel || g.label;
+        const bind = pendingLabel && pendingLabel.length <= 50 ? (tplGuessBind(pendingLabel).bind || g.bind) : g.bind;
+        const type = pendingLabel && tplGuessBind(pendingLabel).type !== 'text' ? tplGuessBind(pendingLabel).type : g.type;
+        fields.push({ label: lbl, bind, type, required: !!bind || !!g.required, page: pg.page || 1,
+          x: xPct, y: yPct, w: wPct, fontSize: Math.max(9, Math.round(h)),
+          align: /[؀-ۿ]/.test(text) ? 'right' : 'left', dir: /[؀-ۿ]/.test(text) ? 'rtl' : 'ltr',
+          placeholder: 'قيمة المثال محذوفة (' + (g.hint || 'قيمة') + ')',
+          whiteout: { page: pg.page || 1, x: Math.max(0, xPct - 0.4), y: yPct, w: wPct + 0.8, h: pct(h * 1.5, H) }
+          /* لا value أبداً — قيمة المثال لا تُحفظ */ });
+        pendingLabel = null;
+      });
+      /* عنوان مطبوع بلا قيمة بعده في نموذج كثيف = خانة فارغة بعد العنوان */
+      if (dense && pendingLabel) {
+        const g = tplGuessBind(pendingLabel);
+        if (g.bind || g.type === 'words') {
+          const last = clusters[clusters.length - 1];
+          fields.push({ label: pendingLabel, bind: g.bind, type: g.type, required: !!g.bind, page: pg.page || 1,
+            x: pct(Math.min(W * 0.92, (last ? last.x2 : W * 0.4) + 8), W), y: pct(H - line.yBase - 4, H),
+            w: 18, fontSize: 11, align: 'right', dir: 'rtl', placeholder: 'خانة فارغة بعد عنوان مطبوع' });
+        }
+      }
+    });
+  });
+  const seenBlank = new Set();
+  fields.forEach(f => {
+    if (!f.whiteout && f.bind) {
+      const key = (f.page || 1) + '|' + f.label + '|' + f.bind;
+      if (seenBlank.has(key)) f.bind = ''; else seenBlank.add(key);
+    }
+  });
+  return tplAssignKeys(fields.slice(0, 120));
+}
 /* HTML طباعة قالب PDF: صورة الصفحة خلفية والقيم فوقها بمواضعها النسبية */
 function tplOverlayHtml(template, values, pageImages) {
   const def = template.definition || {};
@@ -9310,34 +9666,97 @@ function tplOverlayHtml(template, values, pageImages) {
       const dirStyle = 'direction:' + (f.dir === 'ltr' ? 'ltr' : 'rtl') + ';text-align:' + (f.align || 'right') + ';';
       return '<span class="fv" style="left:' + num(f.x) + '%;top:' + num(f.y) + '%;' + wStyle + dirStyle + 'font-size:' + (num(f.fontSize) || 11) + 'pt">' + esc(v) + '</span>';
     }).join('');
-    body += '<div class="page">' + img + spans + '</div>';
+    const whites = fields.filter(f => f.whiteout && (f.whiteout.page || f.page || 1) === p).map(f =>
+      '<div class="whiteout" style="left:' + num(f.whiteout.x) + '%;top:' + num(f.whiteout.y) + '%;width:' + num(f.whiteout.w) + '%;height:' + num(f.whiteout.h) + '%"></div>').join('');
+    body += '<div class="page">' + img + whites + spans + '</div>';
   }
   return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>' + esc(template.name) + '</title>'
-    + '<style>@page{size:' + (letter ? 'Letter' : 'A4') + ';margin:8mm}body{margin:0;font-family:Tahoma,Arial,sans-serif}.page{position:relative;width:' + Math.max(100, pageWmm - (isImage ? 16 : 16)) + 'mm;height:' + Math.max(100, pageHmm - 16) + 'mm;page-break-after:always;overflow:hidden}.page:last-child{page-break-after:auto}.page img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.fv{position:absolute;transform:translateY(-50%);color:#111;font-weight:bold;white-space:nowrap;direction:rtl}</style></head><body>'
+    + '<style>@page{size:' + (letter ? 'Letter' : 'A4') + ';margin:8mm}body{margin:0;font-family:Tahoma,Arial,sans-serif}.page{position:relative;width:' + Math.max(100, pageWmm - (isImage ? 16 : 16)) + 'mm;height:' + Math.max(100, pageHmm - 16) + 'mm;page-break-after:always;overflow:hidden}.page:last-child{page-break-after:auto}.page img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.whiteout{position:absolute;transform:translateY(-50%);background:#fff}.fv{position:absolute;transform:translateY(-50%);color:#111;font-weight:bold;white-space:nowrap;direction:rtl}</style></head><body>'
     + body + '<script>window.onload=function(){window.print()}<\/script></body></html>';
 }
 
 /* ---------- رفع ملفات القوالب (متعدد) ---------- */
+async function tplDataUrlToBlob(dataUrl) {
+  const [head, b64] = String(dataUrl).split(',');
+  const mime = (head.match(/data:([^;]+)/) || [])[1] || 'image/jpeg';
+  const bin = atob(b64 || '');
+  const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return new Blob([u8], { type: mime });
+}
 async function tplParsePdfFile(file) {
   brPdfWorker();
   if (typeof pdfjsLib === 'undefined') throw new Error('تعذّر قراءة ملف PDF — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
   const buf = await file.arrayBuffer();
   const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-  let textLen = 0; const fields = [], pageImages = [];
+  let textLen = 0, textSample = '';
+  const acroFields = [], textPages = [], pageImages = [];
+  let pageWmm = 210, pageHmm = 297, pageSize = 'a4';
   for (let p = 1; p <= pdf.numPages; p++) {
     const pg = await pdf.getPage(p);
     const vp = pg.getViewport({ scale: 1 });
-    try { const tc = await pg.getTextContent(); textLen += (tc.items || []).reduce((a, it) => a + String(it.str || '').trim().length, 0); } catch (e) {}
-    try { fields.push(...tplPdfFieldsFromAnnotations(await pg.getAnnotations(), vp.width, vp.height, p)); } catch (e) {}
+    if (p === 1) {
+      pageWmm = Math.round(vp.width * 25.4 / 72); pageHmm = Math.round(vp.height * 25.4 / 72);
+      pageSize = (Math.abs(pageWmm - 216) <= 4 && Math.abs(pageHmm - 279) <= 4) ? 'letter' : 'a4';
+    }
+    let items = [];
+    try {
+      const tc = await pg.getTextContent();
+      items = tc.items || [];
+      textLen += items.reduce((a, it) => a + String(it.str || '').trim().length, 0);
+      if (textSample.length < 4000) textSample += ' ' + items.map(it => it.str || '').join(' ');
+    } catch (e) {}
+    textPages.push({ page: p, width: vp.width, height: vp.height, items });
+    try { acroFields.push(...tplPdfFieldsFromAnnotations(await pg.getAnnotations(), vp.width, vp.height, p)); } catch (e) {}
     try {
       const scale = 2, v2 = pg.getViewport({ scale });
       const cv = document.createElement('canvas'); cv.width = v2.width; cv.height = v2.height;
       await pg.render({ canvasContext: cv.getContext('2d'), viewport: v2 }).promise;
       pageImages.push(cv.toDataURL('image/jpeg', 0.85));
-    } catch (e) { pageImages.push(''); }
+      pageImages._canvas = pageImages._canvas || [];
+      pageImages._canvas.push(cv);
+    } catch (e) { pageImages.push(''); if (pageImages._canvas) pageImages._canvas.push(null); }
   }
-  if (!textLen && !fields.length) throw new Error('ملف PDF بلا نص — يبدو ممسوحاً ضوئياً، ولا توجد قراءة ضوئية (OCR). ارفع نسخة نصية من النموذج أو ملف Excel.');
-  return { fields: tplAssignKeys(fields), pageImages, pageCount: pdf.numPages, hasAcro: fields.length > 0 };
+  const meta = tplSuggestTemplateMeta(file.name, textSample);
+  if (acroFields.length) {
+    return { fields: tplAssignKeys(acroFields), pageImages, pageCount: pdf.numPages, hasAcro: true,
+      kind: 'pdf', meta, pageSize, pageWmm, pageHmm, textItems: textPages.reduce((a, x) => a + x.items.length, 0) };
+  }
+  if (!textLen) {
+    /* ممسوح ضوئياً بلا نص: شكل الصفحة محفوظ والخانات توضع يدوياً */
+    return { fields: [], pageImages, pageCount: pdf.numPages, hasAcro: false, scanned: true,
+      kind: 'pdf', meta, pageSize, pageWmm, pageHmm, textItems: 0 };
+  }
+  const fields = tplPdfTextFields(textPages);
+  const filled = fields.filter(f => f.whiteout);
+  if (!filled.length) {
+    return { fields, pageImages, pageCount: pdf.numPages, hasAcro: false, kind: 'pdf',
+      meta, pageSize, pageWmm, pageHmm, textItems: textPages.reduce((a, x) => a + x.items.length, 0) };
+  }
+  /* مثال مملوء: نبيّض قيم المثال في صور الصفحات ولا نرفع الملف الأصلي */
+  const bgBlobs = [], blanked = [];
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const cv = pageImages._canvas && pageImages._canvas[p - 1];
+    if (cv) {
+      try {
+        const cx2 = cv.getContext('2d');
+        cx2.fillStyle = '#fff';
+        filled.filter(f => (f.whiteout.page || f.page || 1) === p).forEach(f => {
+          cx2.fillRect(f.whiteout.x / 100 * cv.width, (f.whiteout.y - f.whiteout.h / 2) / 100 * cv.height,
+            f.whiteout.w / 100 * cv.width, f.whiteout.h / 100 * cv.height);
+        });
+        const url = cv.toDataURL('image/jpeg', 0.88);
+        blanked.push(url);
+        bgBlobs.push({ blob: await tplDataUrlToBlob(url), ext: 'jpg' });
+        continue;
+      } catch (e) {}
+    }
+    blanked.push(pageImages[p - 1] || '');
+    if (pageImages[p - 1]) bgBlobs.push({ blob: await tplDataUrlToBlob(pageImages[p - 1]), ext: 'jpg' });
+  }
+  return { fields, pageImages: blanked, pageCount: pdf.numPages, hasAcro: false, kind: 'image',
+    bgBlobs, filledCount: filled.length, meta, pageSize, pageWmm, pageHmm,
+    textItems: textPages.reduce((a, x) => a + x.items.length, 0) };
 }
 /* ---------- قوالب Word ‏(.docx): صورة النموذج خلفية + مربعات نص مموضعة ----------
    نموذج بنك ممسوح داخل Word: صورة صفحة كاملة ومربعات نص فوقها بالقيم
@@ -9350,6 +9769,19 @@ const TPL_INCOTERMS = ['EXW', 'FCA', 'FAS', 'FOB', 'CFR', 'CIF', 'CPT', 'CIP', '
 function tplGuessFromValue(raw) {
   const s = String(raw || '').replace(/\s+/g, ' ').trim();
   const clean = s.replace(/[\s-]/g, '');
+  const norm = tplGuessNormText(s);
+  /* مطابقة بيانات الشركة الثابتة المحفوظة (v5.20) */
+  try {
+    const prof = companyProfile();
+    const eq = (v) => v && (normImportHeader(norm) === normImportHeader(v) || normImportHeader(s) === normImportHeader(v));
+    if (eq(prof['company.name'])) return { label: 'اسم الشركة المستوردة', bind: 'company.name', type: 'text', required: true, hint: 'اسم شركة ثابت' };
+    if (eq(prof['company.name_en'])) return { label: 'اسم الشركة (إنجليزي)', bind: 'company.name_en', type: 'text', required: true, hint: 'اسم شركة ثابت' };
+    if (eq(prof['company.tax'])) return { label: 'رقم التسجيل الضريبي', bind: 'company.tax', type: 'text', required: true, hint: 'ضريبي ثابت' };
+    if (eq(prof['company.import'])) return { label: 'رقم البطاقة الاستيرادية', bind: 'company.import', type: 'text', required: true, hint: 'بطاقة استيرادية ثابتة' };
+  } catch (e) {}
+  if (tplArabicWordsHits(s) >= 2) return { label: 'المبلغ بالحروف', bind: '', type: 'words', required: true, hint: 'مبلغ بالحروف' };
+  if (tplIsSpacedDigits(s)) return { label: 'رقم التسجيل الضريبي / البطاقة الاستيرادية (راجع العنوان)', bind: 'company.tax', type: 'text', required: true, hint: 'رقم متباعد' };
+  if (tplIsSpacedDate(s)) return { label: 'التاريخ', bind: 'today', type: 'date', required: false, hint: 'تاريخ' };
   if (!s) return { label: 'خانة فارغة في المثال', bind: '', type: 'text', required: false, hint: 'فارغة' };
   if (/^[√✓✔×✗✕\s]+$/.test(s)) return { label: 'علامة صح / اختيار', bind: '', type: 'checkbox', required: false, hint: 'علامة صح' };
   if (/كلي|جزئي/.test(s)) return { label: 'كلي / جزئي', bind: '', type: 'text', required: false, hint: 'كلي/جزئي' };
@@ -9378,11 +9810,11 @@ function tplGuessFromValue(raw) {
     return { label: 'رقم (راجع العنوان)', bind: '', type: 'number', required: false, hint: 'رقم' };
   }
   if (/\bBANK\b/i.test(s)) return { label: 'بنك المستفيد', bind: 'transfer.beneficiary_bank', type: 'text', required: false, hint: 'بنك' };
-  if (/شركة|مصنع|للصناعة|للتجارة|للمقاولات|للاستيراد|للتصدير/.test(s))
+  if (/شركة|مصنع|للصناعة|للتجارة|للمقاولات|للاستيراد|للتصدير/.test(norm))
     return { label: 'اسم الشركة المستوردة', bind: 'company.name', type: 'text', required: true, hint: 'اسم شركة' };
   if (/\b(LTD|LLC|CO\.?|INC|GMBH|INDUSTRIES|TRADING|FACTORY|COMPANY)\b/i.test(s))
     return { label: 'المورّد الخارجي (المستفيد)', bind: 'transfer.supplier', type: 'text', required: true, hint: 'اسم مستفيد' };
-  if (/[؀-ۿ]/.test(s) && s.length > 28)
+  if (/[؀-ۿ]/.test(s) && s.length > 28 && tplArabicWordsHits(s) < 2)
     return { label: 'وصف البضاعة', bind: 'transfer.purpose', type: 'textarea', required: false, hint: 'نص طويل' };
   if (/[A-Za-z]/.test(s) && s.length > 28)
     return { label: 'نص طويل (بضاعة / مستفيد؟ راجع العنوان)', bind: '', type: 'textarea', required: false, hint: 'نص طويل' };
@@ -9403,7 +9835,9 @@ function tplXmlAttr(el, name) {
 async function tplParseDocxFile(file, page) {
   const buf = await file.arrayBuffer();
   const u8 = new Uint8Array(buf);
-  if (!(u8[0] === 0x50 && u8[1] === 0x4B)) throw new Error('الملف ليس Word ‏(.docx) صالحاً — ملفات ‎.doc القديمة غير مدعومة، احفظه بصيغة ‎.docx.');
+  if (u8[0] === 0xD0 && u8[1] === 0xCF && u8[2] === 0x11 && u8[3] === 0xE0)
+    throw new Error('هذا ملف Word قديم ‎(.doc) — المتصفح لا يستطيع قراءته. افتحه في Word واحفظه بصيغة ‎.docx أو PDF ثم ارفعه مجدداً.');
+  if (!(u8[0] === 0x50 && u8[1] === 0x4B)) throw new Error('الملف ليس Word ‏(.docx) صالحاً — ملفات ‎.doc القديمة غير مدعومة، احفظه بصيغة ‎.docx أو PDF.');
   const { entries } = await zipParse(buf);
   const byName = {};
   entries.forEach(e => { byName[e.name.replace(/^\//, '')] = e; });
@@ -9491,7 +9925,50 @@ async function tplParseDocxFile(file, page) {
       /* لا value هنا أبداً — قيمة المثال لا تُحفظ */
     });
   }
-  if (!bg) throw new Error('لا صورة نموذج كاملة داخل ملف Word — هذا الاستيراد لملفات النموذج الممسوح (صورة صفحة + مربعات نص).');
+  if (!bg) {
+    /* Word نصي بلا صورة نموذج: النص الثابت يبقى سطوراً ثابتة (بعد تنقية
+       القيم المتغيرة منها) والخانات من العناوين/الفراغات/القيم المتغيرة.
+       شكل الصفحة الدقيق لا يُحفظ هنا — PDF هو طريق الشكل المطابق. */
+    const paras = tplXmlLocal(doc.documentElement, 'p').map(pp =>
+      tplXmlLocal(pp, 't').map(t => t.textContent).join('').replace(/\s+/g, ' ').trim()).filter(Boolean);
+    if (!paras.length) throw new Error('لا صورة نموذج ولا نص داخل ملف Word — ارفع نموذجاً ممسوحاً بصورة صفحة أو ملف PDF.');
+    const textFields = [], fixedLines = [];
+    paras.forEach((line, li) => {
+      let fixed = line;
+      const blank = line.match(/_{3,}|\.{4,}/);
+      const colon = line.match(/^(.{2,60}?)[:：]\s*(.*)$/);
+      if (blank) {
+        const lbl = line.slice(0, blank.index).replace(/[:：]\s*$/, '').trim() || 'خانة فارغة (راجع العنوان)';
+        const g = tplGuessBind(lbl);
+        textFields.push({ label: lbl, bind: g.bind, type: g.type, required: !!g.bind, page: page || 1,
+          x: 50, y: Math.min(95, 8 + li * 6), w: 40, fontSize: 11, align: 'right', dir: 'rtl',
+          placeholder: 'خانة فارغة في نص Word' });
+      } else if (colon && colon[2]) {
+        const g = tplGuessFromValue(colon[2]);
+        const gl = tplGuessBind(colon[1]);
+        textFields.push({ label: colon[1].trim(), bind: gl.bind || g.bind, type: gl.type !== 'text' ? gl.type : g.type,
+          required: !!(gl.bind || g.bind), page: page || 1, x: 50, y: Math.min(95, 8 + li * 6), w: 40,
+          fontSize: 11, align: 'right', dir: 'rtl', placeholder: 'قيمة المثال محذوفة (' + (g.hint || 'قيمة') + ')' });
+        fixed = colon[1].trim() + ': ____';
+      } else {
+        const g = tplGuessFromValue(line);
+        if (g.bind || g.type === 'words') {
+          textFields.push({ label: g.label, bind: g.bind, type: g.type, required: !!g.required, page: page || 1,
+            x: 50, y: Math.min(95, 8 + li * 6), w: 50, fontSize: 11, align: 'right', dir: 'rtl',
+            placeholder: 'قيمة المثال محذوفة (' + (g.hint || 'قيمة') + ')' });
+          fixed = '____';
+        }
+      }
+      /* تنقية أي قيم متغيرة متبقية من السطر الثابت */
+      fixed = fixed.replace(/\b(USD|EUR|GBP|EGP)\s*[\d][\d\s.,]*/gi, '____')
+        .replace(/[\d][\d\s.,]*\s*(USD|EUR|GBP|EGP)\b/gi, '____')
+        .replace(/\b\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}\b/g, '____')
+        .replace(/(\d[\s-]){8,}\d/g, '____');
+      fixedLines.push(fixed);
+    });
+    return { fields: textFields, textOnly: true, fixedLines, bgBlob: null, bgExt: '', bgRect: null,
+      pageWmm, pageHmm, pageSize, textSample: paras.join(' ').slice(0, 4000) };
+  }
   fields.sort((a, b) => (a.y - b.y) || (a.x - b.x));
   return { fields, bgBlob: bg.blob, bgExt: bg.ext, bgRect: bg.rect, pageWmm, pageHmm, pageSize };
 }
@@ -9506,43 +9983,67 @@ async function tplUploadFiles(inp) {
   if (!files.length || !guardTrWrite()) return;
   if (!state.demo && !state.transfersReady) { toast('قسم التحويلات غير مفعّل بعد على قاعدة البيانات — القوالب تُحفظ بعد تشغيل ملف ترحيل v5.17.'); return; }
   let added = 0;
+  const mkDraft = (fileName) => ({ id: 'draft-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), file: null,
+    fileName, name: fileName.replace(/\.[^.]+$/, ''), bank_name: '', form_type: 'other',
+    kind: 'pdf', definition: { fields: [] }, pageImages: [], _bgBlobs: [], error: '' });
+  /* Word: ملفات صفحات متسلسلة لنفس النموذج (‎_1/‎_2) قالب واحد،
+     وكل ملف آخر مسودة مستقلة — استيراد جماعي لقوالب كثيرة مرة واحدة */
   const docxFiles = files.filter(f => /\.docx$/i.test(f.name))
     .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
-  const otherFiles = files.filter(f => !/\.docx$/i.test(f.name));
-  /* ملفات Word معاً = صفحات قالب واحد بالترتيب */
-  if (docxFiles.length) {
-    const isForm4 = docxFiles.some(f => /form\s*_?\s*4|نموذج\s*٤|نموذج\s*4/i.test(f.name));
-    const draft = { id: 'draft-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), file: null,
-      fileName: docxFiles.map(f => f.name).join(' + '),
-      name: isForm4 ? 'نموذج ٤' : docxFiles[0].name.replace(/\.[^.]+$/, ''),
-      bank_name: bulkSuggestBank(docxFiles.map(f => f.name).join(' '), ''),
-      form_type: isForm4 ? 'form4' : 'transfer_request',
-      kind: 'image', definition: { kind: 'image', fields: [] }, pageImages: [], _bgBlobs: [], error: '' };
+  const groups = [];
+  docxFiles.forEach(f => {
+    const stem = f.name.replace(/\.docx$/i, '').replace(/[\s_-]*(page|p|صفحة)?[\s_-]*\d+$/i, '').toLowerCase();
+    const g = groups.find(x => x.stem === stem && stem.length >= 3);
+    if (g) g.files.push(f); else groups.push({ stem, files: [f] });
+  });
+  for (const grp of groups) {
+    const gFiles = grp.files;
+    const meta0 = tplSuggestTemplateMeta(gFiles.map(f => f.name).join(' '), '');
+    const draft = mkDraft(gFiles.map(f => f.name).join(' + '));
+    Object.assign(draft, { name: meta0.name, bank_name: meta0.bank_name, form_type: meta0.form_type, kind: 'image',
+      definition: { kind: 'image', fields: [] } });
     try {
-      const allFields = [], bgRects = [];
-      for (let i = 0; i < docxFiles.length; i++) {
-        if (docxFiles[i].size > 15 * 1024 * 1024) throw new Error('ملف Word أكبر من 15 ميجا: ' + docxFiles[i].name);
-        const pg = await tplParseDocxFile(docxFiles[i], i + 1);
-        allFields.push(...pg.fields); bgRects.push(pg.bgRect);
-        draft._bgBlobs.push({ blob: pg.bgBlob, ext: pg.bgExt });
-        draft.pageImages.push(await tplBlobToDataUrl(pg.bgBlob));
+      const allFields = [], bgRects = [], fixedLines = [];
+      let textOnly = false, textSample = '';
+      for (let i = 0; i < gFiles.length; i++) {
+        if (gFiles[i].size > 15 * 1024 * 1024) throw new Error('ملف Word أكبر من 15 ميجا: ' + gFiles[i].name);
+        const pg = await tplParseDocxFile(gFiles[i], i + 1);
+        allFields.push(...pg.fields);
         draft.definition.pageSize = pg.pageSize;
         draft.definition.pageWmm = pg.pageWmm; draft.definition.pageHmm = pg.pageHmm;
+        if (pg.textOnly) { textOnly = true; fixedLines.push(...(pg.fixedLines || [])); textSample += ' ' + (pg.textSample || ''); }
+        else {
+          bgRects.push(pg.bgRect);
+          draft._bgBlobs.push({ blob: pg.bgBlob, ext: pg.bgExt });
+          draft.pageImages.push(await tplBlobToDataUrl(pg.bgBlob));
+        }
       }
       draft.definition.fields = tplAssignKeys(allFields);
-      draft.definition.pageCount = docxFiles.length;
-      draft.definition.bgRects = bgRects;
-      draft.error = 'قيم المثال حُذفت نهائياً ولن تُحفظ — راجع عنوان كل خانة وربطها فوق صورة النموذج (اسحب للضبط، احذف الزائد، أضف الناقص)، واكتب اسم البنك واسم القالب كاملاً (مثال: نموذج ٤ — بنك التجاري وفا).';
-      if (!allFields.length) draft.error = 'لم أجد مربعات نص في ملف Word — انقر على صورة الصفحة لوضع الخانات بنفسك.';
-    } catch (e) { draft.error = e.message || 'تعذّرت قراءة ملف Word.'; logErr('tplUploadDocx', e); }
+      draft.definition.pageCount = gFiles.length;
+      if (textOnly && !draft._bgBlobs.length) {
+        draft.kind = 'builtin';
+        draft.definition = { kind: 'builtin', fields: draft.definition.fields, fixedLines };
+        const meta = tplSuggestTemplateMeta(gFiles[0].name, textSample);
+        draft.name = meta.name; draft.bank_name = meta.bank_name || draft.bank_name; draft.form_type = meta.form_type;
+        draft.error = 'ملف Word نصي بلا صورة نموذج: النص الثابت محفوظ سطوراً ثابتة بعد تنقية القيم المتغيرة، والخانات مقترحة للمراجعة. شكل الصفحة الدقيق لا يُحفظ من Word النصي — لشكل مطابق ارفع PDF من النموذج.';
+      } else {
+        draft.definition.bgRects = bgRects;
+        draft.error = 'شكل الصفحة والبيانات الثابتة المطبوعة باقية كما هي، وقيم المثال المتغيرة حُذفت نهائياً ولن تُحفظ — راجع عنوان كل خانة وربطها فوق صورة النموذج (اسحب للضبط، احذف الزائد، أضف الناقص)، واكتب اسم البنك واسم القالب كاملاً.';
+        if (!allFields.length) draft.error = 'لم أجد مربعات نص في ملف Word — انقر على صورة الصفحة لوضع الخانات بنفسك.';
+      }
+    } catch (e) { draft.error = e.message || 'تعذّرت قراءة ملف Word.'; draft._reject = /Word قديم|ليس Word/.test(draft.error); logErr('tplUploadDocx', e); }
     state.tplDrafts.push(draft); added++;
   }
-  for (const file of otherFiles) {
-    const draft = { id: 'draft-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), file, fileName: file.name,
-      name: file.name.replace(/\.[^.]+$/, ''), bank_name: bulkSuggestBank(file.name, ''), form_type: /نموذج\s*4|form\s*4/i.test(file.name) ? 'form4' : 'transfer_request',
-      kind: /\.pdf$/i.test(file.name) ? 'pdf' : 'excel', definition: { fields: [] }, pageImages: [], error: '' };
+  for (const file of files.filter(f => !/\.docx$/i.test(f.name))) {
+    const draft = mkDraft(file.name);
+    draft.file = file;
+    const meta0 = tplSuggestTemplateMeta(file.name, '');
+    draft.name = meta0.name; draft.bank_name = meta0.bank_name; draft.form_type = meta0.form_type;
+    draft.kind = /\.pdf$/i.test(file.name) ? 'pdf' : 'excel';
     try {
-      if (file.size > 10 * 1024 * 1024) throw new Error('الملف أكبر من 10 ميجا.');
+      if (/\.doc$/i.test(file.name))
+        throw new Error('هذا ملف Word قديم ‎(.doc) — المتصفح لا يستطيع قراءته. افتحه في Word واحفظه بصيغة ‎.docx أو PDF ثم ارفعه مجدداً.');
+      if (file.size > 15 * 1024 * 1024) throw new Error('الملف أكبر من 15 ميجا.');
       if (draft.kind === 'excel') {
         if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت.');
         const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
@@ -9553,17 +10054,37 @@ async function tplUploadFiles(inp) {
         if (!draft.definition.fields.length) draft.error = 'لم تُكتشف خانات تلقائياً — أضف الخانات يدوياً بعناوينها وخلاياها (مثال B3).';
       } else {
         const parsed = await tplParsePdfFile(file);
-        draft.definition = { kind: 'pdf', pageCount: parsed.pageCount, fields: parsed.fields };
+        draft.kind = parsed.kind || 'pdf';
+        draft.definition = { kind: draft.kind, pageCount: parsed.pageCount, fields: parsed.fields,
+          pageSize: parsed.pageSize, pageWmm: parsed.pageWmm, pageHmm: parsed.pageHmm };
         draft.pageImages = parsed.pageImages;
-        if (!parsed.hasAcro) draft.error = 'لا خانات جاهزة في هذا PDF — انقر على صورة الصفحة لوضع كل خانة في مكانها واسحبها للضبط.';
+        draft._bgBlobs = parsed.bgBlobs || [];
+        if (parsed.meta) {
+          draft.name = parsed.meta.name; draft.form_type = parsed.meta.form_type;
+          if (parsed.meta.bank_name) draft.bank_name = parsed.meta.bank_name;
+        }
+        if (parsed.scanned)
+          draft.error = 'PDF ممسوح ضوئياً بلا نص: شكل الصفحة والبيانات الثابتة المطبوعة محفوظة كما هي — انقر على صورة الصفحة لوضع كل خانة متغيرة في مكانها واسحبها للضبط (لا قراءة ضوئية OCR).';
+        else if (parsed.hasAcro)
+          draft.error = 'قُرئت خانات النموذج الجاهزة من PDF — راجع عناوينها وربطها فوق صورة الصفحة قبل الحفظ.';
+        else if (parsed.filledCount)
+          draft.error = 'اكتُشفت ' + parsed.filledCount + ' خانة متغيرة من مثال مملوء وبُيّضت قيم المثال في صورة الصفحة ولن تُحفظ ولا يُرفع الملف الأصلي — البيانات الثابتة المطبوعة وبيانات شركتك الثابتة تبقى، راجع كل خانة وربطها فوق الصورة.';
+        else if (parsed.fields.length)
+          draft.error = 'اكتُشفت خانات فارغة من نموذج مطبوع — البيانات الثابتة المطبوعة تبقى كما هي، راجع الخانات وربطها فوق صورة الصفحة.';
+        else
+          draft.error = 'لم تُكتشف خانات تلقائياً — انقر على صورة الصفحة لوضع كل خانة في مكانها واسحبها للضبط.';
       }
-    } catch (e) { draft.error = e.message || 'تعذّرت قراءة الملف.'; logErr('tplUpload', e); }
+    } catch (e) {
+      draft.error = e.message || 'تعذّرت قراءة الملف.';
+      draft._reject = /Word قديم/.test(draft.error);
+      logErr('tplUpload', e);
+    }
     state.tplDrafts.push(draft); added++;
   }
   state._tplDraftIdx = state.tplDrafts.length - added;
   renderTplDraft();
   $('tplDraftModal').classList.add('show');
-  toast('📥 ' + added + ' مسودة قالب — راجع الخانات واحفظ كل قالب');
+  toast('📥 ' + added + ' مسودة قالب في قائمة المراجعة — افتح كل مسودة وراجع خاناتها ثم احفظ أو تخطَّ');
 }
 function tplDraft() { return state.tplDrafts[state._tplDraftIdx] || null; }
 function tplBindOptions(sel) {
@@ -9572,7 +10093,8 @@ function tplBindOptions(sel) {
 function renderTplDraft() {
   const q = $('tplDraftQueue'), body = $('tplDraftBody'); if (!q || !body) return;
   q.innerHTML = state.tplDrafts.map((d, i) =>
-    '<button class="sm ' + (i === state._tplDraftIdx ? 'ok' : 'ghost') + '" onclick="state._tplDraftIdx=' + i + ';renderTplDraft()">' + (d.kind === 'pdf' ? '📕' : d.kind === 'image' ? '📘' : '📗') + ' ' + esc(d.fileName) + '</button>').join('')
+    '<button class="sm ' + (i === state._tplDraftIdx ? 'ok' : 'ghost') + '" title="' + esc(d.fileName) + '" onclick="state._tplDraftIdx=' + i + ';renderTplDraft()">' + (d._reject ? '⛔' : d.kind === 'pdf' ? '📕' : d.kind === 'image' ? '📘' : d.kind === 'excel' ? '📗' : '📄') + ' ' + esc(d.name || d.fileName)
+    + ' <span style="opacity:.75">(' + fmt((d.definition.pageCount || 1), 0) + ' ص · ' + fmt(((d.definition.fields || []).length), 0) + ' خانة)</span></button>').join('')
     || '<span class="muted">لا مسودات — ارفع ملف Excel أو PDF أو Word من بطاقة «نماذج البنك».</span>';
   const d = tplDraft();
   if (!d) { body.innerHTML = '<div class="muted">كل المسودات حُفظت أو تُركت ✅</div>'; return; }
@@ -9605,7 +10127,7 @@ function renderTplDraft() {
     + '<div><label>البنك *</label><input id="tplBank" list="trBankList" value="' + esc(d.bank_name) + '" style="width:100%" onchange="tplDraft().bank_name=this.value" /></div>'
     + '<div><label>نوع النموذج</label><select id="tplType" style="width:100%" onchange="tplDraft().form_type=this.value">'
     + Object.entries(TPL_TYPE_LBL).map(([k, v]) => '<option value="' + k + '"' + (d.form_type === k ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></div>'
-    + '<div><label>الملف</label><div class="muted">' + (d.kind === 'pdf' ? '📕 PDF' : d.kind === 'image' ? '📘 Word/صورة' : '📗 Excel') + ' — ' + esc(d.fileName) + ' — ' + fmt(fields.length, 0) + ' خانة' + (d.kind === 'image' ? ' — ' + fmt((d.definition.pageCount || 1), 0) + ' صفحة' : '') + '</div></div>'
+    + '<div><label>الملف</label><div class="muted">' + (d.kind === 'pdf' ? '📕 PDF' : d.kind === 'image' ? '📘 Word/صورة' : '📗 Excel') + ' — ' + esc(d.fileName) + ' — ' + fmt(fields.length, 0) + ' خانة' + ((d.kind === 'image' || d.kind === 'pdf') ? ' — ' + fmt((d.definition.pageCount || 1), 0) + ' صفحة' : '') + '</div></div>'
     + '</div>'
     + pdfEditor
     + '<div class="tblwrap" style="margin-top:10px;max-height:320px;overflow:auto"><table class="tpl-fields-tbl"><thead><tr><th>عنوان الخانة</th><th>' + (d.kind === 'excel' ? 'خلية القيمة' : 'الموضع') + '</th><th>تُملأ من</th><th>النوع</th><th>إلزامية</th><th></th></tr></thead><tbody>'
@@ -9655,6 +10177,7 @@ async function saveTplDraft() {
   d.name = ($('tplName') ? $('tplName').value : d.name).trim();
   d.bank_name = ($('tplBank') ? $('tplBank').value : d.bank_name).trim();
   if (!d.name || !d.bank_name) { toast('اكتب اسم القالب واسم البنك أولاً.'); return; }
+  if (d._reject) { toast(d.error || 'هذا الملف مرفوض — تخطَّ هذه المسودة.'); return; }
   if (!(d.definition.fields || []).length) { toast('القالب بلا خانات — أضف خانة واحدة على الأقل.'); return; }
   tplAssignKeys(d.definition.fields);
   const definition = JSON.parse(JSON.stringify(d.definition));
@@ -9682,7 +10205,7 @@ async function saveTplDraft() {
         delete definition.pageImages;
         filePath = definition.pageImagePaths[0];
       }
-      if (d.file && !d.editId) {
+      if (d.file && !d.editId && !(d.kind === 'image' && d._bgBlobs && d._bgBlobs.length)) { /* مثال مملوء: لا يُرفع الأصلي بقيمه */
         filePath = state.org + '/templates/' + bkStamp() + '-' + d.fileName.replace(/[^\w.\-]+/g, '_');
         const up = await db.storage.from('transfer-docs').upload(filePath, d.file, { contentType: d.file.type || undefined });
         if (up.error) throw up.error;
