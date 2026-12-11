@@ -408,14 +408,32 @@
   .ac-item.sel,.ac-item:hover{background:#eff6ff}
   body.dark .ac-item.sel,body.dark .ac-item:hover{background:#1f2534}
   .ac-hint{padding:6px 12px;font-size:11px;color:var(--mut);border-top:1px solid var(--line)}
-  #splash{position:fixed;inset:0;background:#eef2f7;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s}
+  /* v5.23: انترو اللوجو — ثانيتان بهوية SigmaFlow (طلب محمود: نغمة/انترو مميز يأخذ وقتاً أكثر) */
+  #splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .4s;cursor:pointer;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#17569F 0%,#0F3560 55%,#0a2547 100%)}
   #splash.fade{opacity:0;pointer-events:none}
-  #splash img{width:110px;height:110px;object-fit:contain;background:#fff;border-radius:20px;padding:10px;animation:splashPulse 1.4s ease-in-out infinite}
-  @keyframes splashPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-  .splash-title{font-size:18px;font-weight:bold;color:#1e40af}
-  .splash-bar{width:220px;height:6px;background:#dbeafe;border-radius:99px;overflow:hidden}
-  .splash-bar i{display:block;height:100%;width:40%;background:#1d4ed8;border-radius:99px;animation:splashBar 1.2s ease-in-out infinite}
-  @keyframes splashBar{0%{transform:translateX(160px)}100%{transform:translateX(-160px)}}
+  .intro-scene{width:min(330px,88vw);max-width:100%;filter:drop-shadow(0 10px 28px rgba(30,155,215,.35))}
+  .intro-sigma{stroke-dasharray:340;stroke-dashoffset:340;animation:introDraw .9s .1s ease forwards}
+  @keyframes introDraw{to{stroke-dashoffset:0}}
+  .intro-ship{animation:introSail 1.5s .15s cubic-bezier(.22,.8,.3,1) both}
+  @keyframes introSail{from{transform:translateX(150px);opacity:0}35%{opacity:1}to{transform:translateX(0);opacity:1}}
+  .intro-wave{animation:introWave 1.1s ease-in-out infinite alternate}
+  .intro-wave.w2{animation-delay:.25s}
+  @keyframes introWave{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
+  .intro-glow{animation:introGlow 1.6s .5s ease-in-out both}
+  @keyframes introGlow{0%{opacity:0}55%{opacity:.55}100%{opacity:.28}}
+  .splash-title{font-size:34px;font-weight:800;letter-spacing:.5px;color:#fff;direction:ltr;line-height:1.1}
+  .splash-title .fl{color:#1E9BD7}
+  .splash-title span{display:inline-block;opacity:0;transform:translateY(14px);animation:introLetter .45s ease forwards}
+  @keyframes introLetter{to{opacity:1;transform:translateY(0)}}
+  .splash-sub{color:#bcd9f2;font-size:13.5px;margin-top:-8px;opacity:0;animation:introLetter .5s 1.15s ease forwards}
+  .splash-bar{width:min(220px,60vw);height:5px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+  .splash-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1E9BD7,#7fd0f5);border-radius:99px;animation:introBar 2s linear forwards}
+  @keyframes introBar{to{width:100%}}
+  .splash-skip{color:rgba(188,217,242,.75);font-size:11.5px}
+  @media(prefers-reduced-motion:reduce){
+    .intro-sigma,.intro-ship,.intro-wave,.intro-glow,.splash-title span,.splash-sub,.splash-bar i{animation:none!important}
+    .intro-sigma{stroke-dashoffset:0}.splash-title span,.splash-sub{opacity:1;transform:none}.splash-bar i{width:100%}
+  }
   .crumbs{font-size:12px;color:var(--mut);margin-bottom:8px}
   .crumbs b{color:var(--pri)}
   .crumbs button{margin:0 2px}
@@ -513,11 +531,23 @@
 </style>
 </head>
 <body>
-<div id="splash">
-  <img src="images/sigmaflow-icon.png" alt="SigmaFlow" onerror="this.style.display='none'" />
-  <div class="splash-title">SigmaFlow</div>
+<div id="splash" role="img" aria-label="SigmaFlow">
+  <svg class="intro-scene" viewBox="0 0 330 170" aria-hidden="true">
+    <ellipse class="intro-glow" cx="165" cy="78" rx="118" ry="58" fill="#1E9BD7" opacity="0"/>
+    <path class="intro-sigma" d="M118 22 H212 L160 78 L212 134 H118" fill="none" stroke="#ffffff" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+    <g class="intro-ship">
+      <rect x="196" y="96" width="30" height="17" rx="3" fill="#1E9BD7"/>
+      <rect x="228" y="96" width="30" height="17" rx="3" fill="#17569F"/>
+      <rect x="212" y="77" width="30" height="17" rx="3" fill="#7fd0f5"/>
+      <path d="M188 116 H272 L258 136 H202 Z" fill="#0a2547" stroke="#7fd0f5" stroke-width="2"/>
+    </g>
+    <path class="intro-wave" d="M18 148 q18 -11 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0" fill="none" stroke="#1E9BD7" stroke-width="4" stroke-linecap="round"/>
+    <path class="intro-wave w2" d="M18 162 q18 -11 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0" fill="none" stroke="rgba(127,208,245,.55)" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div class="splash-title"><span style="animation-delay:0.550s">S</span><span style="animation-delay:0.605s">i</span><span style="animation-delay:0.660s">g</span><span style="animation-delay:0.715s">m</span><span style="animation-delay:0.770s">a</span><span style="animation-delay:0.825s" class=fl>F</span><span style="animation-delay:0.880s" class=fl>l</span><span style="animation-delay:0.935s" class=fl>o</span><span style="animation-delay:0.990s" class=fl>w</span></div>
+  <div class="splash-sub">من الاعتماد… إلى رصيد المخزن</div>
   <div class="splash-bar"><i></i></div>
-  <div class="muted">جاري تحميل البيانات...</div>
+  <div class="splash-skip">اضغط للتخطي</div>
 </div>
 <div id="printHeader" class="print-only">
   <img src="images/sigmaflow-icon.png" alt="SigmaFlow" onerror="this.style.display='none'" />
@@ -6213,7 +6243,33 @@ async function loadFxHistory() {
 }
 
 /* ================= v5: أدوات عامة ================= */
-function hideSplash() { const s = $('splash'); if (!s) return; s.classList.add('fade'); setTimeout(() => { if (s.parentNode) s.parentNode.removeChild(s); }, 600); }
+/* v5.23: انترو اللوجو ثانيتان مرة واحدة في الجلسة — قابل للتخطي بالضغط،
+   ويحترم تقليل الحركة. hideSplash تنتظر اكتمال الانترو قبل الإخفاء. */
+const INTRO_MS = 2000, INTRO_REDUCED_MS = 350;
+let _introStart = Date.now(), _introDone = false, _introTimer = null;
+function introReduced() { try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+function introTargetMs() { return introReduced() ? INTRO_REDUCED_MS : INTRO_MS; }
+function finishIntro() {
+  if (_introDone) return; _introDone = true;
+  if (_introTimer) { clearTimeout(_introTimer); _introTimer = null; }
+  try { sessionStorage.setItem('sigma_intro_shown', '1'); } catch (e) {}
+  const s = $('splash'); if (!s) return;
+  s.classList.add('fade'); setTimeout(() => { if (s.parentNode) s.parentNode.removeChild(s); }, 450);
+}
+function hideSplash() {
+  const s = $('splash'); if (!s || _introDone) return;
+  const remain = introTargetMs() - (Date.now() - _introStart);
+  if (remain > 0) { if (!_introTimer) _introTimer = setTimeout(finishIntro, remain); return; }
+  finishIntro();
+}
+function initIntro() {
+  const s = $('splash'); if (!s) return;
+  let shown = false; try { shown = sessionStorage.getItem('sigma_intro_shown') === '1'; } catch (e) {}
+  if (shown) { _introDone = true; if (s.parentNode) s.parentNode.removeChild(s); return; }
+  _introStart = Date.now();
+  s.addEventListener('pointerdown', () => finishIntro());
+  setTimeout(hideSplash, introTargetMs() + 50);
+}
 function openV5Modal(id) { const m = $(id); if (m) m.classList.add('show'); }
 function closeV5Modal(id) { const m = $(id); if (m) m.classList.remove('show'); }
 function showDetailModal(title, html) { $('mdTitle').textContent = title; $('mdBody').innerHTML = html; $('detailModal').classList.add('show'); }
@@ -10676,15 +10732,19 @@ async function bulkApplyAll() {
 
 /* ================= صوت الترحيب — بصمة SigmaFlow الصوتية =================
    نغمة مولّدة بـ WebAudio بلا ملف خارجي: ثلاث نغمات صاعدة ناعمة (مي–صول–دو)
-   فوق موجة منخفضة هادئة توحي بالموج والسفينة — حوالي 1.5 ثانية.
+   فوق موجة منخفضة هادئة توحي بالموج والسفينة — حوالي ثانيتين (v5.23).
    المتصفح يمنع الصوت قبل أول تفاعل، فتُسمع مرة واحدة في الجلسة مع أول
    لمسة/ضغطة بعد الفتح (ومنها ضغطة الدخول نفسها). */
 const WELCOME_KEY = 'sigma_welcome_sound';
+/* v5.23: بصمة أطول وأميز — حوالي ثانيتين: مي–صول–سي–مي صاعدة فوق موج
+   منخفض ونفخة سفينة ناعمة عند النغمة الأخيرة. */
 const WELCOME_NOTES = [
-  { f: 329.63, at: 0.00, dur: 0.55, gain: 0.16 },  /* E4 مي */
-  { f: 392.00, at: 0.22, dur: 0.60, gain: 0.16 },  /* G4 صول */
-  { f: 523.25, at: 0.44, dur: 0.95, gain: 0.20 }   /* C5 دو */
+  { f: 329.63, at: 0.00, dur: 0.60, gain: 0.15 },  /* E4 مي */
+  { f: 392.00, at: 0.28, dur: 0.65, gain: 0.15 },  /* G4 صول */
+  { f: 493.88, at: 0.56, dur: 0.70, gain: 0.16 },  /* B4 سي */
+  { f: 659.25, at: 0.84, dur: 1.10, gain: 0.19 }   /* E5 مي عالية — ختام */
 ];
+const WELCOME_TOTAL_SEC = 2.0;
 let _welcomePlayed = false, _welcomeCtx = null;
 function welcomeEnabled() { try { return localStorage.getItem(WELCOME_KEY) !== '0'; } catch (e) { return true; } }
 function syncWelcomeToggles() {
@@ -10711,11 +10771,18 @@ function playWelcomeSound() {
     const wave = ctx.createOscillator(), wg = ctx.createGain();
     wave.type = 'sine';
     wave.frequency.setValueAtTime(98, t0);
-    wave.frequency.linearRampToValueAtTime(130.81, t0 + 1.4);
+    wave.frequency.linearRampToValueAtTime(146.83, t0 + 1.9);
     wg.gain.setValueAtTime(0.0001, t0);
-    wg.gain.exponentialRampToValueAtTime(0.05, t0 + 0.5);
-    wg.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.5);
-    wave.connect(wg); wg.connect(master); wave.start(t0); wave.stop(t0 + 1.55);
+    wg.gain.exponentialRampToValueAtTime(0.055, t0 + 0.7);
+    wg.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.0);
+    wave.connect(wg); wg.connect(master); wave.start(t0); wave.stop(t0 + 2.05);
+    /* نفخة سفينة ناعمة منخفضة مع النغمة الأخيرة */
+    const horn = ctx.createOscillator(), hg2 = ctx.createGain();
+    horn.type = 'triangle'; horn.frequency.value = 82.41;
+    hg2.gain.setValueAtTime(0.0001, t0 + 0.84);
+    hg2.gain.exponentialRampToValueAtTime(0.045, t0 + 1.05);
+    hg2.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.95);
+    horn.connect(hg2); hg2.connect(master); horn.start(t0 + 0.84); horn.stop(t0 + 2.0);
     WELCOME_NOTES.forEach(n => {
       const osc = ctx.createOscillator(), g = ctx.createGain();
       osc.type = 'sine'; osc.frequency.value = n.f;
@@ -12365,7 +12432,7 @@ function initLoginMarketing() {
 /* ============ بدء التشغيل ============ */
 /* v5.1: سحب زر الدعم نُقل إلى initSupportDock() أعلاه — مع حفظ الموضع في localStorage وزر تصغير وتمييز الضغطة عن السحب. */
 (async function init() {
-  applyTheme(); initInstallPrompt(); initWelcomeSound(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, 2500);
+  applyTheme(); initIntro(); initInstallPrompt(); initWelcomeSound(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, 2600);
   document.addEventListener('pointerdown', () => { state.soundOn = true; }, { once: true });
   document.addEventListener('click', (e) => { const p = $('notifPanel'); if (p && p.classList.contains('show') && !p.contains(e.target) && e.target.id !== 'notifBtn') p.classList.remove('show'); const pm = $('profileMenu'); if (pm && !pm.classList.contains('hide') && !pm.contains(e.target) && !(e.target.closest && e.target.closest('#userChip'))) pm.classList.add('hide'); });
   // v5.6: Escape يغلق أي نافذة/لوحة مفتوحة (النوافذ أولاً ثم الشات والإشعارات والملف الشخصي)
