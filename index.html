@@ -759,6 +759,17 @@
   .home-alert-row{display:flex;gap:10px;align-items:center;width:100%;min-height:44px;text-align:right;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;color:var(--ink);cursor:pointer}
   @media(max-width:430px){.home-greet{gap:6px}.home-greet .hg-name{font-size:18px;white-space:nowrap}.fx-cell{padding:10px 8px;min-width:0}.fx-cell .fv{overflow-wrap:anywhere}}
 
+
+  /* v5.53: دليل الدور */
+  .rg-sec{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--card)}
+  .rg-sec h3{margin:0 0 8px;font-size:15px}
+  .rg-sec ol,.rg-sec ul{margin:6px 0;padding-inline-start:22px;line-height:1.9}
+  .rg-screens{display:flex;flex-wrap:wrap;gap:6px}
+  .rg-chip{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px}
+  .rg-chip b{color:#0e9f8a}
+  .rg-mission{font-size:14px;line-height:1.9}
+  .rg-out{border-color:#19d9a655;background:#19d9a614}
+  .rg-warn{border-color:#f0a93c66;background:#f0a93c14}
 </style>
 </head>
 <body>
@@ -842,6 +853,7 @@
 <div id="profileMenu" class="hide" style="position:fixed;top:60px;left:16px;width:min(340px,92vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.25);z-index:80;padding:14px">
   <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="document.getElementById('profileMenu').classList.add('hide')">✕</button>
   <b>👤 الملف الشخصي</b>
+  <button class="ok" style="width:100%;margin:10px 0 4px;min-height:44px" onclick="openRoleGuide()">📖 دليل دوري — مهامي ونتائجي</button>
   <div id="hdrUtilitySlot"></div>
   <div style="margin:12px 0;border-top:1px solid var(--line);padding-top:12px">
     <h3 style="margin:0 0 6px;font-size:14px">🎨 شكل الشاشة الرئيسية</h3>
@@ -1689,6 +1701,14 @@
           <select id="usRole"><option value="accountant">محاسب</option><option value="viewer">مشاهد</option><option value="logistics">مسؤولة اللوجستيكس</option><option value="cfo">المدير المالي</option><option value="finance_manager">مدير القطاع المالي</option><option value="accounts_manager">مدير حسابات</option><option value="cust_accountant">محاسب عملاء</option><option value="ext_sup_eng">محاسب موردين خارجيين (هندسي)</option><option value="ext_sup_ind">محاسب موردين خارجيين (صناعي)</option><option value="local_sup_accountant">محاسب موردين محليين</option><option value="manager">مشرف</option></select>
           <button class="ok" onclick="addUser()">إضافة مستخدم</button>
         </div>
+        <div class="row" style="margin:8px 0">
+          <label>📖 معاينة دليل دور:
+            <select id="adminGuideRole">
+              <option value="manager">مشرف</option><option value="accountant">محاسب</option><option value="accounts_manager">مدير حسابات</option><option value="cust_accountant">محاسب عملاء</option><option value="cfo">المدير المالي</option><option value="finance_manager">مدير القطاع المالي</option><option value="logistics">مسؤولة اللوجستيكس</option><option value="ext_sup_eng">محاسب موردين خارجيين (هندسي)</option><option value="ext_sup_ind">محاسب موردين خارجيين (صناعي)</option><option value="local_sup_accountant">محاسب موردين محليين</option><option value="viewer">مشاهد</option>
+            </select>
+          </label>
+          <button class="sec" onclick="openRoleGuide(document.getElementById('adminGuideRole').value)">عرض الدليل</button>
+        </div>
         <div class="muted">يُنشأ المستخدم من هنا (المدير فقط) — كلمة المرور الأولية يغيّرها المستخدم بعد أول دخول. التعطيل يمنع الدخول فوراً.</div>
         <div class="tblwrap" style="margin-top:12px">
           <table>
@@ -2222,7 +2242,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.52</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.53</span></footer>
 </div>
 </div>
 
@@ -2419,6 +2439,7 @@
     <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('helpModal')">✕</button>
     <h2 style="margin-top:0">📖 دليل استخدام البرنامج</h2>
     <div class="muted" style="margin-bottom:10px">خطوات قصيرة لكل شاشة — مبنية على مميزات التطبيق الحقيقية فقط.</div>
+    <div class="row" style="margin-bottom:10px"><button class="ok" onclick="closeV5Modal('helpModal');openRoleGuide()">📖 دليل دوري — مهامي اليومية والنتائج المتوقعة مني</button></div>
     <div id="helpBody">
       <div class="help-sec" id="help-login"><h3>🔐 تسجيل الدخول والتسجيل والوضع التجريبي</h3><ol><li>اكتب بريدك وكلمة المرور ثم «دخول». إن نسيت كلمة المرور اضغط «نسيت كلمة المرور؟» بعد كتابة بريدك.</li><li>عضو جديد؟ اضغط «تسجيل عضو جديد»، املأ الاسم والبريد وكلمة المرور واختر الدور — حسابك يبقى بانتظار موافقة المدير قبل رؤية البيانات.</li><li>للتجربة بلا حساب: اضغط «🧪 جرّب الوضع التجريبي» — بيانات للعرض فقط ولا يُحفظ أي تعديل.</li></ol></div>
       <div class="help-sec" id="help-dash"><h3>📊 لوحة المراقبة</h3><ol><li>مقسمة أقساماً حسب الإدارة: 📑 الاعتمادات، 🤝 الموردين، 📦 المخازن، 👥 العملاء — وكل قسم فيه أرقامه وتحليله وزر «عرض الكل» لشاشته. فوق الأقسام شريط بالعملات والدولار الجمركي وأهم التنبيهات.</li><li>كل دور يرى أقسام الشاشات المسموحة له فقط، ومحاسبا المورّدين الخارجيين يريان أرقام قطاعهما.</li><li>التقويم أسفل الشاشة: اضغط على يوم لعرض اعتماداته وحركاته. «؟ كيف يعمل هذا التقرير» يشرح كل رقم.</li><li>الهيدر مشهد سماء وبحر يتغير حسب وقتك (فجر/نهار/غروب/ليل — السفينة بأنوارها ليلاً)، وشريحة الطقس تعرض المدينة ودرجة الحرارة والحالة. الافتراضي القاهرة؛ اضغط الشريحة لاستخدام موقعك الحقيقي — الموقع يُستخدم للطقس فقط، ولا يُحفظ إلا اسم المدينة ودرجة الحرارة محلياً على جهازك. زر 🌙 يبدّل: تلقائي حسب الوقت ← غامق ← فاتح.</li></ol></div>
@@ -2440,6 +2461,24 @@
       <div class="help-sec" id="help-notif"><h3>🔔 الإشعارات والمحادثات</h3><ol><li>الجرس أعلى الصفحة يعرض الإشعارات الداخلية بين المستخدمين (من المشرف أو من زميل، ورسائل المحادثات الجديدة) إضافة إلى تنبيهات التعديلات والأعضاء الجدد ونقص المخزون. النقطة الحمراء بعدد غير المقروء، وفتح الجرس يعلّم الإشعارات الداخلية كمقروءة.</li><li>من الجرس نفسه: «✉️ إرسال إشعار لزميل» يرسل إشعاراً داخلياً لأي زميل (والمشرف يقدر يرسل لكل المستخدمين).</li><li>زر 💬 العائم يفتح الرسائل: اختر مستخدماً واكتب رسالة أو أرسل صورة أو ملفاً، أو اضغط «🎤 صوت» لتسجيل رسالة صوتية (حتى 3 دقائق) — اسمعها قبل الإرسال ثم «إرسال الصوت» أو «إلغاء».</li><li>يمكنك سحب زر 💬 لأي مكان في الشاشة (يُحفظ مكانه بعد التحديث) وتصغيره بزر «−» حتى لا يغطي شيئاً، والضغط على النقطة الصغيرة يعيده.</li><li>اضغط على اسمك/صورتك في الهيدر لفتح «الملف الشخصي»: تغيير صورتك وكلمة المرور.</li></ol></div>
     </div>
     <div class="row" style="margin-top:14px"><button class="ghost" onclick="closeV5Modal('helpModal')">إغلاق</button></div>
+  </div>
+</div>
+
+<!-- v5.53: دليل استخدام خاص بكل دور -->
+<div class="modal" id="roleGuideModal" onclick="if(event.target===this)closeV5Modal('roleGuideModal')">
+  <div class="box" style="max-width:720px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('roleGuideModal')">✕</button>
+    <h2 style="margin-top:0" id="roleGuideTitle">📖 دليل دوري</h2>
+    <div class="row" style="margin-bottom:8px">
+      <input id="roleGuideSearch" type="search" placeholder="🔎 ابحث في الدليل…" style="flex:1;min-width:180px;min-height:44px" oninput="filterRoleGuide(this.value)" />
+      <label id="roleGuidePickWrap" class="hide">الدور:
+        <select id="roleGuidePick" onchange="renderRoleGuide(this.value)" style="min-height:44px"></select>
+      </label>
+      <button class="sec" onclick="printRoleGuide()" style="min-height:44px">🖨️ طباعة الدليل</button>
+    </div>
+    <div id="roleGuideBody"></div>
+    <div class="muted" id="roleGuideNoHit" style="display:none">لا نتائج مطابقة لبحثك في هذا الدليل.</div>
+    <div class="row" style="margin-top:14px"><button class="ok" onclick="closeV5Modal('roleGuideModal')">تمام، فهمت دوري</button></div>
   </div>
 </div>
 <!-- v5.15: تعليمات تثبيت آيفون -->
@@ -2685,7 +2724,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.52'; /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.53'; /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
@@ -19079,6 +19118,166 @@ function seedDemoEmailInbox(dOff) {
 /* v5.44: كتلة مواعيد العمل أعلاه خارج init عمداً — دوالها تُستدعى من onclick
    ومن enterDemo/loadUsers/switchAdminSection، فلو كانت داخل init لصارت غير
    مرئية عالمياً (typeof === 'undefined') وبقيت قائمة الموظفين فارغة بصمت. */
+/* ================= v5.53: دليل استخدام خاص بكل دور =================
+   المحتوى مكتوب لكل دور، وقائمة «شاشاتك» تُشتق لحظياً من permFor/SCREENS
+   حتى تعكس مصفوفة الصلاحيات الحالية لا نسخة قديمة. الدوال عالمية خارج init. */
+const ROLE_GUIDES = {
+manager:{mission:'أنت المسؤول عن سلامة البيانات والفريق: تفعّل الأعضاء وتضبط الصلاحيات والمواعيد، وتراجع التنبيهات والقرارات المتأخرة قبل ما تكبر. نجاحك إن كل دور شغال على بيانات محدثة وبلا صلاحيات زائدة.',
+daily:['افتح «المراقبة» وراجع «اللي محتاج منك النهاردة» والتنبيهات العالية ووزّعها على أصحابها.','راجع طلبات العضوية المعلّقة في الأدمن ← المستخدمين وفعّل أو ارفض.','تابع الاعتمادات والتحويلات المتعثرة وبريد البنوك غير المقروء.'],
+weekly:['أسبوعياً: راجع إحصائيات الاستخدام وأداء الأدوار والأشخاص وعالج الخاملين.','شهرياً: راجع مصفوفة الصلاحيات ومواعيد العمل وعتبات التنبيهات وأرشيف النسخ.','قبل الإقفال: تأكد من باكب حديث ومن تصنيف الموردين والاعتمادات بلا قطاع.'],
+steps:[['تفعيل عضو','الأدمن ← المستخدمون ← راجع الدور المطلوب ← «تفعيل» ← جرّب «شوفها زي ما هو شايفها» للتأكد من شاشاته.'],['ضبط صلاحية','الأدمن ← صلاحيات الشاشات ← علّم/ألغِ عرض/كتابة/حذف/تصدير — تُطبق فوراً، ثم عاين كالعضو.'],['متابعة قرار متأخر','المراقبة ← عرض كل التنبيهات ← افتح السجل ← حدّد المسؤول والموعد وتابع من الشات أو الإشعارات.']],
+outputs:['فريق مفعّل بصلاحيات صحيحة ومواعيد واضحة.','تنبيهات عالية لها صاحب وموعد، لا قائمة مهملة.','قرارات موثقة في سجل التعديلات وباكب قابل للاسترجاع.'],
+mistakes:['منح دور مشرف لمن لا يحتاجه.','تفعيل عضو قبل التأكد من دوره وقطاعه.','تجاهل «غير مصنّف» في الموردين فتختفي أرصدة عن محاسبيها.'],
+escalate:'صعّد للإدارة العليا عند تعارض صلاحيات أو اشتباه تسريب بيانات أو تعطل يمنع الإقفال، ومعك لقطة ورسالة الخطأ بالضبط.'},
+accountant:{mission:'أنت محرك الإدخال اليومي: الاعتمادات والمخازن والعملاء والتحويلات والتسويات تدخل من عندك صحيحة ومحدثة. نجاحك إن الأرقام اللي يشوفها المديرون مطابقة للمستندات بلا فروق صامتة.',
+daily:['راجع بريد البنوك الجديد وصنّفه واربطه باعتماده أو تحويله.','حدّث الاعتمادات والتحويلات بمراحلها ومستنداتها، وسجّل حركات المخزن الواردة والمنصرفة.','راجع كشوف البنوك اليومية وطابقها، وتابع فواتير وتحصيلات العملاء.'],
+weekly:['أسبوعياً: طابق أرصدة المخازن تحت حد الطلب والراكد مع أمناء المخازن.','شهرياً: جهّز القوائم المالية وميزان الموردين الشامل وراجع الفروق قبل الإقفال.'],
+steps:[['رفع شيت','افتح الشاشة ← ارفع Excel ← راجع الباكب والفروق ← طبّق فقط بعد التأكد من الجديد/المعدّل/الغائب.'],['تسوية بنكية','التسوية البنكية ← ارفع الكشف والدفتر ← شغّل المطابقة ← اعتمد/ارفض المحتملة حتى يصير الفرق صفراً.'],['تحويل خارجي','التحويلات ← افتح التحويل ← حدّث المرحلة والمستندات ← عبّئ نموذج ٤ وراجعه قبل الإرسال.']],
+outputs:['بيانات محدثة في نفس اليوم بلا إدخال مكرر.','تسويات بفرق صفر وفروق موثقة بسببها.','أرصدة عملاء وموردين جاهزة للمديرين في أي وقت.'],
+mistakes:['تطبيق شيت دون مراجعة شاشة الفروق.','تسجيل رصيد افتتاحي كوارد فيضخّم الحركة.','اعتماد مطابقة محتملة دون مستند.'],
+escalate:'صعّد لمدير الحسابات عند فرق تسوية لا يُفسَّر، وللمشرف عند خطأ صلاحية أو بيانات تخص قطاعاً غير قطاعك.'},
+accounts_manager:{mission:'أنت مراجع الحسابات الشاملة: ترى كل شاشات المحاسبة والمالية للعرض والتصدير، وتصنّف غير المصنّف وتتابع جودة الإدخال. نجاحك إن الموقف الشامل مكتمل ولا رصيد ضائع بين الشرائح.',
+daily:['راجع الداشبورد والموقف الشامل للموردين والعملاء والتنبيهات المالية.','صنّف الموردين والاعتمادات «غير مصنّف» حتى تصل لشريحة محاسبها.','راجع بريد البنوك والتحويلات المتعثرة ووجّه المحاسب المختص.'],
+weekly:['أسبوعياً: راجع أداء الأدوار والأشخاص واكتمال شرائح الموردين.','شهرياً: راجع القوائم المالية ونسبها ومقارنات الفترات قبل عرضها على المدير المالي.'],
+steps:[['تصنيف غير المصنّف','الموردين ← بطاقة التصنيف ← حدّد النوع/القطاع والمسؤول ← تأكد ظهوره في «بياناتي» عند محاسبه.'],['مراجعة موقف شامل','المراقبة/القوائم المالية ← الموقف الشامل ← قارنه بمجموع الشرائح وفسّر أي فرق.']],
+outputs:['لا أرصدة غير مصنّفة معلّقة.','تقارير مالية مصدّرة بأرقام مفسّرة لا مفاجآت.','محاسبون يعرف كلٌّ منهم شريحته ومسؤوليته.'],
+mistakes:['تعديل بيانات ليست من اختصاصك بدل توجيه صاحبها (دورك عرض وتصدير).','تصنيف مورد بقطاع خاطئ فيراه محاسب غير مختص.'],
+escalate:'صعّد للمدير المالي عند فرق جوهري في الموقف الشامل، وللمشرف عند صلاحية ناقصة تمنع المراجعة.'},
+cust_accountant:{mission:'أنت مسؤول حسابات العملاء: الفواتير والتحصيلات وأعمار الديون والمطابقات. نجاحك إن كل جنيه مستحق معروف صاحبه وعمره وموعد تحصيله.',
+daily:['ارفع فواتير الفترة واربطها بأوامر البيع والضمانات.','راجع تحويلات ACH الواردة وأكّد المطابقات الصحيحة فقط.','تابع المتأخرات حسب العمر وحدّث التحصيلات وكشوف الحسابات.'],
+weekly:['أسبوعياً: قائمة متأخرات مرتبة بالأقدم مع خطة متابعة لكل عميل.','شهرياً: تحليل أعمار وتركيز ونسبة تحصيل وراكد، ومقارنة فترات.'],
+steps:[['مطابقة دفعة','العملاء ← اقتراحات المطابقة ← راجع الفرق ← أكّد التامة، والجزئية بوعي.'],['مراجعة ACH','العملاء ← مراجعة ACH ← ارفع الإشعارات ← أكّد العميل والفاتورة، والمرفوض لا يُؤكَّد.'],['كشف حساب','العملاء ← اضغط العميل ← راجع الرصيد الجاري ← اطبع/صدّر.']],
+outputs:['أعمار ديون محدثة ونسبة تحصيل معروفة.','دفعات مربوطة بفواتيرها لا مبالغ معلّقة.','عملاء متأخرون لهم متابعة موثقة.'],
+mistakes:['تأكيد مطابقة قريبة دون تسجيل الفرق.','خلط الحسابات الخاصة (دفعات مقدمة/تأمينات/وهمي) بإجمالي العملاء الحقيقيين.','تأكيد إشعار ACH مرفوض كدفعة.'],
+escalate:'صعّد لمدير الحسابات عند عميل متنازع على رصيده أو دفعة بلا مرجع، وللمشرف عند خطأ في حساب وهمي/خاص.'},
+cfo:{mission:'أنت صاحب القرار المالي: تقرأ الموقف الشامل والقوائم والتنبيهات وتحوّلها لقرارات سيولة وتمويل. دورك عرض وتصدير — نجاحك قرار مبكر مبني على رقم موثوق.',
+daily:['راجع «اللي محتاج منك النهاردة» وأقرب الاستحقاقات والتنبيهات العالية.','اطّلع على بريد البنوك المهم والتحويلات المتعثرة عند البنوك.'],
+weekly:['أسبوعياً: توقع التدفق 30/60/90 يوماً ومتأخرات العملاء والموردين.','شهرياً: القوائم المالية ونسبها ومقارنة الفترات وانحراف تكلفة الاعتمادات.'],
+steps:[['قراءة موقف','المراقبة ← الأقسام المالية ← افتح الرقم لمصدره قبل القرار.'],['طلب تصحيح','حدّد الرقم والمستند والمسؤول وأرسل من الشات/الإشعارات بدل تعديله بنفسك.']],
+outputs:['قرارات سيولة واستحقاقات في موعدها.','أسئلة دقيقة للفريق بأرقام ومصادر.','تصديرات جاهزة للإدارة العليا.'],
+mistakes:['الاعتماد على إجمالي دون فتح مصدره.','طلب تعديل شفهي بلا توثيق في التطبيق.'],
+escalate:'صعّد للمشرف عند رقم لا يطابق مستنده أو صلاحية عرض ناقصة، وللإدارة العليا عند عجز سيولة متوقع.'},
+finance_manager:{mission:'أنت مدير القطاع المالي: تتابع الاعتمادات والتكاليف والبنوك والتحليلات للعرض والتصدير وتوجّه فريق المالية. نجاحك إن تكلفة كل اعتماد وانحرافها معروفان قبل الإفراج.',
+daily:['راجع الاعتمادات المستحقة والتحويلات عند البنوك وبريد البنوك.','تابع تنبيهات الشحن المرتفع وتركّز الموردين وغياب التأمين.'],
+weekly:['أسبوعياً: انحراف تكلفة الاعتمادات وترتيب تأخير الموردين.','شهرياً: القوائم المالية والتسويات المعلّقة وخطة الاستحقاقات.'],
+steps:[['مراجعة اعتماد','متابعة الاعتمادات ← تفاصيل ← قارن التكلفة بالمقدّر وفسّر الانحراف.'],['متابعة تحويل','التحويلات ← المتعثرة ← راجع سجل المتابعة ووجّه المحاسب/اللوجستيكس.']],
+outputs:['انحرافات تكلفة مفسّرة لا مفاجآت عند الإفراج.','استحقاقات بنكية مجدولة ومعروفة.','توجيهات موثقة لفريق المالية.'],
+mistakes:['الحكم على اعتماد من إجماليه دون بنود الشحن والتأمين.','تجاهل ملاحظات البنك المتكررة في النماذج.'],
+escalate:'صعّد للمدير المالي عند انحراف جوهري أو تعثر بنكي، وللمشرف عند نقص صلاحية عرض.'},
+logistics:{mission:'أنت مسؤولة حركة الشحنة: بيانات الشحن ومراحله ومستنداته من المورد حتى الإفراج. نجاحك إن كل شحنة لها موعد وصول ومستندات كاملة ولا مفاجآت عند المستخلص.',
+daily:['حدّث حقول الشحن ومراحل التحويلات: بانتظار الشحن/في الطريق/عند المستخلص.','راجع المستندات الناقصة (فاتورة، باكنج ليست، بوليصة) وطارد المورد/الشاحن.','تابع الشحنات فائتة موعد الوصول والمتعثرة.'],
+weekly:['أسبوعياً: مقارنة شركات الشحن والتأمين ووسائل الشحن بالتكلفة والمدة.','شهرياً: شحنات بلا حركة واعتمادات بلا تأمين وخطط الشحن القادمة.'],
+steps:[['تحديث شحنة','متابعة الاعتمادات/التحويلات ← افتح السجل ← عدّل حقول الشحن فقط ← احفظ وتأكد من رسالة النجاح.'],['إكمال مستندات','التحويلات ← التفاصيل ← قائمة المستندات ← علّم/ارفق الناقص قبل «عند البنك».']],
+outputs:['مواعيد وصول محدثة يثق بها المحاسبون.','مستندات كاملة قبل وصول الشحنة.','تكاليف شحن قابلة للمقارنة بين الشركات.'],
+mistakes:['تحديث مرحلة دون مستند يثبتها.','ترك موعد وصول قديماً فيظهر تعثر وهمي.','محاولة تعديل بيانات مالية ليست من حقول الشحن.'],
+escalate:'صعّد للمحاسب عند اختلاف قيمة/مستند مالي، وللمشرف عند حفظ شحن لا يتم أو صلاحية ناقصة.'},
+ext_sup_eng:{mission:'أنت محاسب الموردين الخارجيين للقطاع الهندسي: شريحتك فقط في «بياناتي» واعتمادات قطاعك. نجاحك إن أرصدة مورديك الهندسيين مكوّدة ومطابقة ولا شيء من قطاعك عند غيرك.',
+daily:['راجع «بياناتي» واعتمادات القطاع الهندسي وأرصدة مورديك.','حدّث/ارفع بيان مورديك وطابق الأرصدة المدينة والدائنة.'],
+weekly:['أسبوعياً: موردون بلا كود حساب أو بلا حركة ومتابعة الفروق.','شهرياً: ميزان مراجعة شريحتك جاهزاً للموقف الشامل.'],
+steps:[['رفع بيان مورديك','الموردين ← رفع بيان مورديني ← راجع الباكب والفروق ← طبّق.'],['إضافة كود','الموردين ← ميزان مراجعة بياناتي ← غير المكوّد ← أضف كود الحساب حتى يسمع في الميزان.']],
+outputs:['شريحة هندسية مكوّدة بالكامل ومطابقة.','فروق موردين مفسّرة ومتابَعة.'],
+mistakes:['رفع ميزان شامل بدل بيان شريحتك دون تنسيق.','ترك مورد بلا كود فيختفي من الميزان.','الاهتمام بمورد صناعي ليس من قطاعك.'],
+escalate:'صعّد لمدير الحسابات عند مورد غير مصنّف يخصك أو فرق ميزان، وللمشرف عند ظهور قطاع غير قطاعك.'},
+ext_sup_ind:{mission:'أنت محاسب الموردين الخارجيين للقطاع الصناعي: شريحتك فقط في «بياناتي» واعتمادات قطاعك، وقد ترفع الميزان الشامل فيتوزع شرائح. نجاحك إن كل شريحة وصلت لصاحبها وموقفك الصناعي مطابق.',
+daily:['راجع «بياناتي» واعتمادات القطاع الصناعي وأرصدة مورديك.','عند وصول موقف الموردين الكامل ارفعه شاملاً بتاريخه فيتوزع على الشرائح.'],
+weekly:['أسبوعياً: غير المصنّف بعد الرفع الشامل وموردون بلا كود.','شهرياً: ميزان شريحتك الصناعية جاهزاً للموقف الشامل.'],
+steps:[['رفع الميزان الشامل','الموردين ← رفع ميزان مراجعة الموردين الشامل ← حدّد التاريخ ← راجع الفروق ← طبّق؛ الصفوف لا تُسند لك.'],['متابعة شريحتك','الموردين ← بياناتي ← طابق المدين/الدائن وفسّر الفروق.']],
+outputs:['ميزان شامل موزع بلا أرصدة ضائعة.','شريحة صناعية مكوّدة ومطابقة.'],
+mistakes:['رفع الشامل دون تاريخ موقف صحيح.','اعتبار غير المصنّف من شريحتك قبل تصنيفه.','مورد بلا كود لا يسمع في الميزان.'],
+escalate:'صعّد لمدير الحسابات عند غير مصنّف متكرر أو فرق توزيع، وللمشرف عند خلط قطاعات.'},
+local_sup_accountant:{mission:'أنت محاسب الموردين المحليين: الموردون المحليون فقط في «بياناتي» مع المراقبة والأرصدة للعرض والتصدير. نجاحك إن أرصدة المحليين مكوّدة ومطابقة ولا مورد أجنبي في شريحتك.',
+daily:['راجع «بياناتي» وأرصدة الموردين المحليين وأي فرق جديد.','تابع الأصناف تحت حد الطلب المرتبطة بمورديك من الأرصدة.'],
+weekly:['أسبوعياً: موردون محليون بلا كود أو بلا حركة.','شهرياً: ميزان شريحتك المحلية جاهزاً للموقف الشامل.'],
+steps:[['مراجعة شريحة','الموردين ← بياناتي ← راجع المدين/الدائن والمكوّد فقط في الميزان.'],['طلب تصنيف','إن غاب مورد محلي أبلغ المشرف/مدير الحسابات لتصنيفه محلياً ومسؤولاً عنك.']],
+outputs:['شريحة محلية نظيفة مكوّدة ومطابقة.','فروق محلية متابَعة بأسماء ومواعيد.'],
+mistakes:['توقع رؤية مورد قبل تصنيفه «محلي» — التصنيف عند المشرف.','ترك مورد بلا كود حساب.'],
+escalate:'صعّد لمدير الحسابات عند مورد محلي غير مصنّف أو فرق رصيد، وللمشرف عند ظهور مورد أجنبي في شريحتك.'},
+viewer:{mission:'أنت مشاهد: تطلع على المراقبة والاعتمادات والمخازن والحركات والأصناف دون تعديل. نجاحك إنك تجيب من الرقم ومصدره وتطلب التصحيح من صاحبه بدل تغييره.',
+daily:['راجع المراقبة وأقرب الاستحقاقات والتنبيهات التي تخص عملك.','ابحث في الاعتمادات والأصناف والحركات قبل السؤال عن رقم.'],
+weekly:['أسبوعياً: راجع الأصناف تحت حد الطلب والحركات الأخيرة ذات الصلة.'],
+steps:[['البحث عن رقم','افتح الشاشة ← ابحث بالرقم/الاسم ← افتح التفاصيل واذكر المصدر عند السؤال.'],['طلب تصحيح','أرسل لصاحب البيانات من الشات برقم السجل والقيمة الصحيحة ومستندها.']],
+outputs:['أسئلة دقيقة بمصدر ورقم سجل.','لا تعديلات غير مقصودة على البيانات.'],
+mistakes:['اعتبار رقم تجريبي أو قديم رقماً حياً — راجع التاريخ والشارة.','طلب صلاحية كتابة بدل توجيه التصحيح لصاحبه.'],
+escalate:'صعّد للمشرف عند شاشة تحتاجها غير ظاهرة أو رقم يبدو خاطئاً بمستند يثبته.'}
+};
+let _roleGuideRole = null;
+function roleGuideScreensHtml(role){
+  const items = SCREENS.filter(([k]) => permFor(role, k).view).map(([k, label]) => {
+    const p = permFor(role, k);
+    const badges = [p.write ? 'كتابة' : 'عرض', p.del ? 'حذف' : '', p.exp ? 'تصدير' : ''].filter(Boolean).join(' · ');
+    return '<span class="rg-chip">' + esc(label) + ' <b>' + esc(badges) + '</b></span>';
+  }).join('');
+  return items || '<span class="muted">لا شاشات مسموحة حالياً — راجع المشرف.</span>';
+}
+function roleGuideList(title, arr, cls){
+  return '<section class="rg-sec ' + (cls || '') + '" data-rg-sec><h3>' + title + '</h3><ol>' +
+    arr.map(x => '<li data-rg-item>' + esc(x) + '</li>').join('') + '</ol></section>';
+}
+function renderRoleGuide(role){
+  if (!ROLE_GUIDES[role]) role = 'viewer';
+  _roleGuideRole = role;
+  const g = ROLE_GUIDES[role];
+  const pick = $('roleGuidePick'); if (pick) pick.value = role;
+  $('roleGuideTitle').textContent = '📖 دليل دوري — ' + (ROLE_LBL[role] || role);
+  $('roleGuideBody').innerHTML =
+    '<section class="rg-sec" data-rg-sec><h3>🎯 وظيفتك</h3><p class="rg-mission" data-rg-item>' + esc(g.mission) + '</p></section>' +
+    '<section class="rg-sec" data-rg-sec><h3>🖥️ شاشاتك (حسب صلاحياتك الحالية)</h3><div class="rg-screens" data-rg-item>' + roleGuideScreensHtml(role) + '</div></section>' +
+    roleGuideList('☀️ مهامك اليومية بالترتيب', g.daily) +
+    roleGuideList('🗓️ مهام أسبوعية / شهرية', g.weekly) +
+    '<section class="rg-sec" data-rg-sec><h3>👣 خطوات كل مهمة</h3><ol>' +
+      g.steps.map(([t, d]) => '<li data-rg-item><b>' + esc(t) + ':</b> ' + esc(d) + '</li>').join('') + '</ol></section>' +
+    roleGuideList('✅ النتائج المتوقعة منك', g.outputs, 'rg-out') +
+    roleGuideList('⚠️ أخطاء شائعة تتجنبها', g.mistakes, 'rg-warn') +
+    '<section class="rg-sec" data-rg-sec><h3>⬆️ إمتى تصعّد ولمين</h3><p data-rg-item>' + esc(g.escalate) + '</p></section>';
+  const q = $('roleGuideSearch'); if (q && q.value) filterRoleGuide(q.value);
+}
+function openRoleGuide(role){
+  const mine = (state.viewAs && state.viewAs.role) || state.role || 'viewer';
+  const canPick = state.demo || state.role === 'manager';
+  const pick = $('roleGuidePick'), wrap = $('roleGuidePickWrap');
+  if (pick && !pick.options.length) pick.innerHTML = ALL_ROLES.map(r => '<option value="' + r + '">' + esc(ROLE_LBL[r]) + '</option>').join('');
+  if (wrap) wrap.classList.toggle('hide', !canPick);
+  renderRoleGuide(canPick && role ? role : (role && canPick ? role : mine));
+  const pm = $('profileMenu'); if (pm) pm.classList.add('hide');
+  openV5Modal('roleGuideModal');
+}
+function filterRoleGuide(q){
+  q = String(q || '').trim();
+  let any = false;
+  document.querySelectorAll('#roleGuideBody [data-rg-sec]').forEach(sec => {
+    let secHit = !q;
+    sec.querySelectorAll('[data-rg-item]').forEach(it => {
+      const hit = !q || it.textContent.includes(q) || sec.querySelector('h3').textContent.includes(q);
+      it.style.display = hit ? '' : 'none';
+      if (hit) secHit = true;
+    });
+    sec.style.display = secHit ? '' : 'none';
+    if (secHit) any = true;
+  });
+  const nh = $('roleGuideNoHit'); if (nh) nh.style.display = any ? 'none' : '';
+}
+function printRoleGuide(){
+  const role = _roleGuideRole || state.role || 'viewer';
+  const w = window.open('', '_blank');
+  if (!w) { window.print(); return; }
+  w.document.write('<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>دليل دوري — ' +
+    esc(ROLE_LBL[role] || role) + '</title><style>body{font-family:sans-serif;line-height:1.9;padding:24px}section{border:1px solid #ccc;border-radius:10px;padding:10px 14px;margin:10px 0}.rg-chip{border:1px solid #bbb;border-radius:999px;padding:2px 9px;margin:2px;display:inline-block;font-size:12px}</style></head><body>' +
+    '<h1>📖 دليل دوري — ' + esc(ROLE_LBL[role] || role) + '</h1><p>SigmaFlow — نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء</p>' +
+    $('roleGuideBody').innerHTML + '<script>window.onload=function(){window.print()}<\/script></body></html>');
+  w.document.close();
+}
+function maybeRoleGuidePrompt(){
+  if (state.demo || state.pending || !state.roleReady || !state.role || !ROLE_GUIDES[state.role]) return;
+  const key = 'sigma-role-guide-seen-' + state.role + '-' + (state.myId || state.myMemberId || 'me');
+  try {
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, '1');
+  } catch (e) { return; }
+  setTimeout(() => openRoleGuide(state.role), 600);
+}
+setInterval(maybeRoleGuidePrompt, 2000);
+
+
 (async function init() {
   applyTheme(); initHeaderScene(); initHeaderClock(); if (typeof initWorkHours === 'function') initWorkHours(); initWeather(); initQrCards(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); initBackNav(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
   document.addEventListener('pointerdown', () => { state.soundOn = true; }, { once: true });
