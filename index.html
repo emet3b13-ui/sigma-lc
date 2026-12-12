@@ -1143,7 +1143,9 @@
     </div>
     <!-- ========== الموردين والمخازن ========== -->
     <div id="p-partners" class="panel">
-      <div class="row"><input id="ptSearch" placeholder="بحث في المخازن والموردين" oninput="renderPartners()" style="min-width:260px" /></div>
+      <div class="row"><input id="ptSearch" placeholder="بحث في المخازن والموردين" oninput="renderPartners()" style="min-width:260px" />
+        <select id="spKindFilter" onchange="renderPartners()" title="نوع المورد"><option value="">كل الموردين</option><option value="local">محليون فقط</option><option value="foreign">خارجيون فقط</option></select></div>
+      <div class="muted hide" id="localSupNote" style="margin:6px 0">🏠 أنت محاسب موردين محليين — تظهر لك الموردون المحليون فقط.</div>
       <div class="grid2">
         <div class="card">
           <h2>🏭 المخازن <button class="sm ghost helpq" onclick="openHelp('partners')" title="تعليمات هذا التبويب">؟</button></h2>
@@ -1162,10 +1164,11 @@
             <input id="sName" placeholder="اسم المورد" />
             <input id="sCountry" placeholder="الدولة" style="width:100px" />
             <input id="sPhone" placeholder="الهاتف" style="width:110px" />
+            <select id="sKind" style="width:110px" title="نوع المورد"><option value="foreign">خارجي</option><option value="local">محلي</option></select>
             <select id="sSector" style="width:120px" title="قطاع المورد"><option value="">القطاع: —</option><option value="eng">هندسي</option><option value="ind">صناعي</option></select>
             <button class="ok sm" onclick="addPartner('suppliers')">إضافة</button>
           </div>
-          <div class="tblwrap"><table><thead><tr><th>الكود</th><th>المورد</th><th>الدولة</th><th>الهاتف</th><th>القطاع</th><th></th></tr></thead><tbody id="spBody"></tbody></table></div>
+          <div class="tblwrap"><table><thead><tr><th>الكود</th><th>المورد</th><th>الدولة</th><th>الهاتف</th><th>النوع</th><th>القطاع</th><th></th></tr></thead><tbody id="spBody"></tbody></table></div>
         </div>
       </div>
     </div>
@@ -1307,6 +1310,7 @@
         <div class="muted">تحكم كامل من مكان واحد: المستخدمون وصلاحياتهم، إظهار/إخفاء الشاشات لكل دور، صور الإعلانات، إرسال إشعارات داخلية، وإعدادات الشركة. للمشرف فقط.</div>
         <div class="admin-nav" id="adminNav">
           <button class="admin-chip" data-admin-sec="users" onclick="switchAdminSection('users')">👥 المستخدمون</button>
+          <button class="admin-chip" data-admin-sec="leads" onclick="switchAdminSection('leads')">📝 تسجيلات جديدة <span id="leadsBadge" class="sector-badge sector-ind hide">0</span></button>
           <button class="admin-chip" data-admin-sec="usage" onclick="switchAdminSection('usage')">📊 إحصائيات الاستخدام</button>
           <button class="admin-chip" data-admin-sec="perms" onclick="switchAdminSection('perms')">🔐 صلاحيات الشاشات</button>
           <button class="admin-chip" data-admin-sec="slides" onclick="switchAdminSection('slides')">🖼️ صور الإعلانات</button>
@@ -1321,7 +1325,7 @@
         <div class="row">
           <input id="usEmail" type="email" placeholder="البريد الإلكتروني" style="min-width:240px" />
           <span class="pw-wrap"><input id="usPass" type="password" placeholder="كلمة المرور الأولية (6 أحرف على الأقل)" autocomplete="new-password" style="min-width:220px" /><button type="button" class="eye-btn" onclick="togglePw('usPass',this)" title="إظهار / إخفاء">👁️</button></span>
-          <select id="usRole"><option value="accountant">محاسب</option><option value="viewer">مشاهد</option><option value="logistics">مسؤولة اللوجستيكس</option><option value="cfo">المدير المالي</option><option value="finance_manager">مدير القطاع المالي</option><option value="accounts_manager">مدير حسابات</option><option value="cust_accountant">محاسب عملاء</option><option value="ext_sup_eng">محاسب موردين خارجيين (هندسي)</option><option value="ext_sup_ind">محاسب موردين خارجيين (صناعي)</option><option value="manager">مشرف</option></select>
+          <select id="usRole"><option value="accountant">محاسب</option><option value="viewer">مشاهد</option><option value="logistics">مسؤولة اللوجستيكس</option><option value="cfo">المدير المالي</option><option value="finance_manager">مدير القطاع المالي</option><option value="accounts_manager">مدير حسابات</option><option value="cust_accountant">محاسب عملاء</option><option value="ext_sup_eng">محاسب موردين خارجيين (هندسي)</option><option value="ext_sup_ind">محاسب موردين خارجيين (صناعي)</option><option value="local_sup_accountant">محاسب موردين محليين</option><option value="manager">مشرف</option></select>
           <button class="ok" onclick="addUser()">إضافة مستخدم</button>
         </div>
         <div class="muted">يُنشأ المستخدم من هنا (المدير فقط) — كلمة المرور الأولية يغيّرها المستخدم بعد أول دخول. التعطيل يمنع الدخول فوراً.</div>
@@ -1336,6 +1340,19 @@
         <h2>👥 تفعيل الأعضاء المعلّقين</h2>
         <div class="muted">الأعضاء الجدد المسجلين ذاتياً يظهرون هنا بانتظار الموافقة — فعّلهم من قسم «المستخدمون» في نفس لوحة الأدمن (زر «تفعيل») ويمكنك تغيير دورهم من نفس القسم.</div>
         <div class="tblwrap" style="margin-top:12px"><table><thead><tr><th>العضو</th><th>الدور المطلوب</th><th>تاريخ التسجيل</th><th>الحالة</th></tr></thead><tbody id="pendingBody"><tr><td colspan="4" class="muted">—</td></tr></tbody></table></div>
+      </div>
+      </div>
+      <div class="admin-sec hide" id="adminSec-leads">
+      <div class="card">
+        <h2>📝 تسجيلات جديدة</h2>
+        <div class="muted">مين سجّل بياناته من نافذة أول فتح، إمتى بالظبط، ومكانه فين (إن وافق على مشاركته). دي تسجيلات اهتمام منفصلة عن الأعضاء المعلّقين في قسم «المستخدمون» — بعد التواصل وافق على عضويته من هناك. للمشرف فقط.</div>
+        <div class="row no-print" style="margin-top:10px">
+          <label>الحالة: <select id="leadsFilter" onchange="renderLeads()"><option value="">الكل</option><option value="new">جديد</option><option value="contacted">تم التواصل</option><option value="converted">تحوّل لعضو</option></select></label>
+          <button class="sec" onclick="loadLeads(true)">🔄 تحديث</button>
+          <button class="sec" onclick="exportLeads()">⬇️ تصدير Excel</button>
+          <span class="muted" id="leadsMsg"></span>
+        </div>
+        <div class="tblwrap" style="margin-top:12px"><table><thead><tr><th>الاسم</th><th>سجّل إمتى</th><th>المكان</th><th>الهاتف</th><th>البريد</th><th>الدور/المسمى</th><th>الشركة</th><th>الحالة</th><th>تواصل</th></tr></thead><tbody id="leadsBody"><tr><td colspan="9" class="muted">—</td></tr></tbody></table></div>
       </div>
       </div>
       <div class="admin-sec hide" id="adminSec-usage">
@@ -1745,7 +1762,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.29</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.30</span></footer>
 </div>
 </div>
 
@@ -1905,6 +1922,26 @@
 </div>
 
 <!-- v5: جولة تعريفية في التقرير -->
+<!-- v5.30: نافذة تسجيل البيانات أول مرة بعد الانترو -->
+<div class="modal" id="firstOpenModal" onclick="if(event.target===this)snoozeFirstOpen()">
+  <div class="box" style="max-width:480px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="snoozeFirstOpen()">✕</button>
+    <h2 style="margin-top:0">👋 سجّل بياناتك</h2>
+    <div class="muted" style="margin-bottom:10px">أهلاً بيك في SigmaFlow — سجّل بياناتك عشان نجهّز لك حسابك. بياناتك تُستخدم لإنشاء الحساب والتواصل معك فقط.</div>
+    <div class="row"><input id="foName" placeholder="الاسم الكامل *" style="flex:1" autocomplete="name" /></div>
+    <div class="row"><input id="foEmail" type="email" placeholder="البريد الإلكتروني *" style="flex:1" autocomplete="email" /></div>
+    <div class="row"><input id="foPhone" type="tel" placeholder="رقم الهاتف (واتساب)" style="flex:1" autocomplete="tel" /></div>
+    <div class="row"><input id="foJob" placeholder="المسمى الوظيفي / الدور المطلوب" style="flex:1" /></div>
+    <div class="row"><input id="foCompany" placeholder="اسم الشركة (اختياري)" style="flex:1" autocomplete="organization" /></div>
+    <div class="row"><button class="ghost sm" id="foLocBtn" onclick="firstOpenAddLocation()">📍 إضافة موقعي (اختياري)</button><span class="muted" id="foLocTxt"></span></div>
+    <div class="msg hide" id="foErr" style="color:#b91c1c"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="ok" onclick="submitFirstOpen()">تسجيل</button>
+      <button class="ghost" onclick="snoozeFirstOpen()">تخطي الآن</button>
+      <button class="sec" onclick="firstOpenHaveAccount()">عندي حساب — دخول</button>
+    </div>
+  </div>
+</div>
 <div class="modal" id="tourModal" onclick="if(event.target===this)closeV5Modal('tourModal')">
   <div class="box" style="max-width:640px">
     <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('tourModal')">✕</button>
@@ -2162,11 +2199,11 @@ function fillSelect(el, values, first) {
 const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' || /does not exist|schema cache/i.test(e.message || ''));
 
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
-const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)' };
-const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'viewer'];
-const APP_VERSION = 'v5.29'; /* v5.29: رقم الإصدار في الفوتر */
-function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن العشرة المسموحة في قاعدة البيانات */
-state.role = null;          // أحد الأدوار العشرة (انظر ROLE_LBL)
+const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
+const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
+const APP_VERSION = 'v5.30'; /* v5.30: رقم الإصدار في الفوتر */
+function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
+state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
 function canWrite() { if (state.demo) return false; return state.roleReady && (state.role === 'manager' || state.role === 'accountant'); } // can_write = مدير/محاسب فقط
 function canEditShipping() { return state.role === 'manager' || state.role === 'accountant' || state.role === 'logistics'; } // تعديل حقول الشحن فقط
@@ -2177,6 +2214,10 @@ const SECTOR_LBL = { eng: 'هندسي', ind: 'صناعي' };
 const ROLE_SECTOR = { ext_sup_eng: 'eng', ext_sup_ind: 'ind' };
 function roleSector(role) { return ROLE_SECTOR[role] || null; }
 function supplierSector(s) { return (s && (s.sector === 'eng' || s.sector === 'ind')) ? s.sector : null; }
+/* v5.30: نوع المورّد محلي/خارجي — التاريخي بلا kind يُعامل خارجياً؛ محاسب الموردين المحليين يرى المحلي فقط */
+const KIND_LBL = { local: 'محلي', foreign: 'خارجي' };
+function supplierKind(s) { return (s && s.kind === 'local') ? 'local' : 'foreign'; }
+function isLocalSupRole(role) { return (role || state.role) === 'local_sup_accountant'; }
 function lcSector(r) {
   if (!r) return null;
   const sups = state.suppliers || [];
@@ -2258,7 +2299,13 @@ function lcVisibleForRole(r, role) {
   return s === null || s === sec;
 }
 function visibleLcs() { return (state.lcs || []).filter(r => lcVisibleForRole(r)); }
-function visibleSuppliers() { const sec = roleSector(state.role); if (!sec) return state.suppliers || []; return (state.suppliers || []).filter(s => supplierSector(s) === null || supplierSector(s) === sec); }
+function visibleSuppliers() {
+  let list = state.suppliers || [];
+  if (isLocalSupRole()) list = list.filter(s => supplierKind(s) === 'local'); /* v5.30: المحلي فقط */
+  const sec = roleSector(state.role);
+  if (sec) list = list.filter(s => supplierSector(s) === null || supplierSector(s) === sec);
+  return list;
+}
 function guardWrite() {
   if (state.demo) { toast('هذه نسخة تجريبية — سجّل الدخول للتعديل.'); return false; }
   if (canWrite()) return true;
@@ -2287,6 +2334,7 @@ function renderRoleUI() {
   document.body.classList.toggle('role-accounts_manager', state.roleReady && state.role === 'accounts_manager');
   document.body.classList.toggle('role-ext_sup_eng', state.roleReady && state.role === 'ext_sup_eng');
   document.body.classList.toggle('role-ext_sup_ind', state.roleReady && state.role === 'ext_sup_ind');
+  document.body.classList.toggle('role-local_sup_accountant', state.roleReady && state.role === 'local_sup_accountant');
   applyPagePerms();
 }
 async function loadRole() {
@@ -3730,9 +3778,12 @@ function renderPartners() {
   const q = $('ptSearch').value.trim().toLowerCase();
   const f = (a) => a.filter(x => !q || JSON.stringify(x).toLowerCase().includes(q));
   $('whBody').innerHTML = f(state.warehouses).map(w => `<tr class="clickable" onclick="openWarehouseDetail('${w.id}')"><td>${esc(w.code)}</td><td>${esc(w.name)}</td><td>${esc(w.location)}</td><td>${canDelete() ? `<button class="sm bad" onclick="event.stopPropagation();delPartner('warehouses','${w.id}')">حذف</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">لا توجد مخازن.</td></tr>';
-  $('spBody').innerHTML = f(visibleSuppliers()).map(s => `<tr class="clickable" onclick="openSupplierDetail('${s.id}')"><td>${esc(s.code)}</td><td>${esc(s.name)}</td><td>${esc(s.country)}</td><td>${esc(s.phone)}</td><td>${canWrite() ? `<select onchange="event.stopPropagation();setSupplierSector('${s.id}',this.value)" title="قطاع المورد"><option value="">—</option><option value="eng" ${supplierSector(s) === 'eng' ? 'selected' : ''}>هندسي</option><option value="ind" ${supplierSector(s) === 'ind' ? 'selected' : ''}>صناعي</option></select>` : esc(SECTOR_LBL[supplierSector(s)] || '—')}</td><td>${canDelete() ? `<button class="sm bad" onclick="event.stopPropagation();delPartner('suppliers','${s.id}')">حذف</button>` : ''}</td></tr>`).join('') || ((state.suppliers || []).length === 0 && !q
-    ? '<tr><td colspan="6">' + emptyGuideHtml('suppliers') + '</td></tr>'
-    : '<tr><td colspan="6" class="muted">لا موردين مطابقون للبحث.</td></tr>');
+  const kf = ($('spKindFilter') && $('spKindFilter').value) || '';
+  const note = $('localSupNote'); if (note) note.classList.toggle('hide', !isLocalSupRole());
+  const supList = visibleSuppliers().filter(s => !kf || supplierKind(s) === kf);
+  $('spBody').innerHTML = f(supList).map(s => `<tr class="clickable" onclick="openSupplierDetail('${s.id}')"><td>${esc(s.code)}</td><td>${esc(s.name)}</td><td>${esc(s.country)}</td><td>${esc(s.phone)}</td><td>${canWrite() ? `<select onchange="event.stopPropagation();setSupplierKind('${s.id}',this.value)" title="نوع المورد"><option value="foreign" ${supplierKind(s) === 'foreign' ? 'selected' : ''}>خارجي</option><option value="local" ${supplierKind(s) === 'local' ? 'selected' : ''}>محلي</option></select>` : `<span class="sector-badge ${supplierKind(s) === 'local' ? 'sector-eng' : 'sector-none'}">${KIND_LBL[supplierKind(s)]}</span>`}</td><td>${canWrite() ? `<select onchange="event.stopPropagation();setSupplierSector('${s.id}',this.value)" title="قطاع المورد"><option value="">—</option><option value="eng" ${supplierSector(s) === 'eng' ? 'selected' : ''}>هندسي</option><option value="ind" ${supplierSector(s) === 'ind' ? 'selected' : ''}>صناعي</option></select>` : esc(SECTOR_LBL[supplierSector(s)] || '—')}</td><td>${canDelete() ? `<button class="sm bad" onclick="event.stopPropagation();delPartner('suppliers','${s.id}')">حذف</button>` : ''}</td></tr>`).join('') || ((state.suppliers || []).length === 0 && !q
+    ? '<tr><td colspan="7">' + emptyGuideHtml('suppliers') + '</td></tr>'
+    : '<tr><td colspan="7" class="muted">لا موردين مطابقون للبحث.</td></tr>');
 }
 async function setSupplierSector(id, val) {
   const sector = (val === 'eng' || val === 'ind') ? val : null;
@@ -3742,6 +3793,15 @@ async function setSupplierSector(id, val) {
   if (error) { logErr('setSupplierSector', error); setMsg('تعذّر حفظ القطاع — نفّذ ملف ترحيل v5.11 في قاعدة البيانات أولاً (عمود sector).'); renderPartners(); return; }
   const s = (state.suppliers || []).find(x => String(x.id) === String(id)); if (s) s.sector = sector;
   toast('تم حفظ القطاع'); renderPartners();
+}
+async function setSupplierKind(id, val) {
+  const kind = val === 'local' ? 'local' : 'foreign';
+  if (state.demo) { const s = (state.suppliers || []).find(x => String(x.id) === String(id)); if (s) s.kind = kind; toast('تم حفظ النوع (تجريبي — لا يُحفظ)'); renderPartners(); return; }
+  if (!guardWrite()) { renderPartners(); return; }
+  const { error } = await db.from('suppliers').update({ kind }).eq('id', id);
+  if (error) { logErr('setSupplierKind', error); setMsg('تعذّر حفظ النوع — نفّذ ملف ترحيل v5.30 في قاعدة البيانات أولاً (عمود kind).'); renderPartners(); return; }
+  const s = (state.suppliers || []).find(x => String(x.id) === String(id)); if (s) s.kind = kind;
+  toast('تم حفظ نوع المورد: ' + KIND_LBL[kind]); renderPartners();
 }
 async function addPartner(kind) {
   if (!guardWrite()) return;
@@ -3760,9 +3820,12 @@ async function addPartner(kind) {
       if (secErr) sectorNote = ' — القطاع لم يُحفظ: نفّذ ملف ترحيل v5.11 في قاعدة البيانات أولاً.';
       else { const s = (state.suppliers || []).find(x => x.code === rec.code); if (s) s.sector = sec; }
     }
+    const kd = ($('sKind') && $('sKind').value) === 'local' ? 'local' : 'foreign';
+    const { error: kindErr } = await db.from('suppliers').update({ kind: kd }).eq('org_id', state.org).eq('code', rec.code);
+    if (kindErr) sectorNote += ' — النوع لم يُحفظ: نفّذ ملف ترحيل v5.30 أولاً.';
   }
   ['wCode', 'wName', 'wLoc', 'sCode', 'sName', 'sCountry', 'sPhone'].forEach(id => $(id).value = '');
-  if ($('sSector')) $('sSector').value = '';
+  if ($('sSector')) $('sSector').value = ''; if ($('sKind')) $('sKind').value = 'foreign';
   toast('تم الحفظ' + sectorNote); await loadPartners(); renderAll();
 }
 async function delPartner(kind, id) {
@@ -5541,7 +5604,7 @@ const DEMO_DATA = {
     { id: 'd-wh-1', code: 'WH-01', name: 'المخزن الرئيسي', location: 'المصنع' },
     { id: 'd-wh-2', code: 'WH-02', name: 'منتج نهائى', location: 'المصنع' }
   ],
-  suppliers: [ { id: 'd-sp-1', code: 'SUP-001', name: 'مورد تجريبي', country: 'الصين', phone: '', sector: 'eng' }, { id: 'd-sp-2', code: 'SUP-002', name: 'مورد صناعي تجريبي', country: 'ألمانيا', phone: '', sector: 'ind' } ],
+  suppliers: [ { id: 'd-sp-1', code: 'SUP-001', name: 'مورد تجريبي', country: 'الصين', phone: '', sector: 'eng', kind: 'foreign' }, { id: 'd-sp-2', code: 'SUP-002', name: 'مورد صناعي تجريبي', country: 'ألمانيا', phone: '', sector: 'ind', kind: 'foreign' }, { id: 'd-sp-3', code: 'SUP-003', name: 'مورد محلي تجريبي', country: 'مصر', phone: '', sector: null, kind: 'local' } ],
   /* v5.13: مستخدمون تجريبيون للوحة الأدمن والمحادثات والإشعارات في الوضع التجريبي */
   users: [
     { id: 'd-mem-1', user_id: 'd-user-me', display_name: 'أنت (مشرف تجريبي)', email: 'manager@demo.example', role: 'manager', is_active: true, created_at: '2026-01-01', avatar_url: null },
@@ -5737,6 +5800,7 @@ function permFor(role, screen) {
   if (role === 'cust_accountant') { const ok = ['dash', 'lctrack', 'finstmt', 'bankrec', 'archive', 'customers'].includes(screen); return { view: ok, write: screen === 'customers', del: false, exp: ['finstmt', 'bankrec', 'archive', 'customers'].includes(screen) }; }
   if (role === 'accounts_manager') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'partners', 'analysis', 'finstmt', 'bankrec', 'audit', 'archive'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
   if (role === 'ext_sup_eng' || role === 'ext_sup_ind') { const ok = ['lctrack', 'partners'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
+  if (role === 'local_sup_accountant') { const ok = ['dash', 'partners', 'stock'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; } /* v5.30: افتراضي قراءة+تصدير: مراقبة/موردون/أرصدة — الكتابة من المصفوفة */
   if (role === 'viewer') return { view: ['dash', 'lctrack', 'stock', 'moves', 'items'].includes(screen), write: false, del: false, exp: false };
   return PERM_DEFAULTS[role] || PERM_DEFAULTS.viewer;
 }
@@ -5793,7 +5857,7 @@ function renderControl() {
 }
 
 /* ================= v5.13: لوحة الأدمن — أقسام + صور إعلانات + إشعارات داخلية ================= */
-const ADMIN_SECTIONS = ['users', 'usage', 'perms', 'slides', 'notify', 'settings']; /* v5.24: + إحصائيات الاستخدام */
+const ADMIN_SECTIONS = ['users', 'leads', 'usage', 'perms', 'slides', 'notify', 'settings']; /* v5.30: + تسجيلات جديدة */
 function switchAdminSection(sec, silent) {
   if (!ADMIN_SECTIONS.includes(sec)) sec = 'users';
   state.adminSection = sec;
@@ -5802,6 +5866,7 @@ function switchAdminSection(sec, silent) {
   document.querySelectorAll('#adminNav .admin-chip').forEach(c => c.classList.toggle('on', c.dataset.adminSec === sec));
   if (sec === 'users') loadUsers().catch(() => {});
   if (sec === 'usage') loadUsageStats(); /* v5.24 */
+  if (sec === 'leads') loadLeads(); /* v5.30 */
   if (sec === 'slides') renderAdminSlides();
   if (sec === 'notify') renderNotifyAdmin();
 }
@@ -6599,6 +6664,7 @@ function finishIntro() {
   try { sessionStorage.setItem('sigma_intro_shown', '1'); } catch (e) {}
   const s = $('splash'); if (!s) return;
   s.classList.add('fade'); setTimeout(() => { if (s.parentNode) s.parentNode.removeChild(s); }, 450);
+  setTimeout(maybeShowFirstOpen, 600); /* v5.30: نافذة التسجيل بعد الانترو */
 }
 function hideSplash() {
   const s = $('splash'); if (!s || _introDone) return;
@@ -6610,11 +6676,123 @@ function initIntro() {
   const s = $('splash'); if (!s) return;
   _introHTML = s.innerHTML; /* v5.25: لإعادة تشغيل الانترو في معاينة الصوت */
   let shown = false; try { shown = sessionStorage.getItem('sigma_intro_shown') === '1'; } catch (e) {}
-  if (shown) { _introDone = true; if (s.parentNode) s.parentNode.removeChild(s); return; }
+  if (shown) { _introDone = true; if (s.parentNode) s.parentNode.removeChild(s); setTimeout(maybeShowFirstOpen, 600); return; }
   _introStart = Date.now();
   s.addEventListener('pointerdown', () => finishIntro());
   setTimeout(hideSplash, introTargetMs() + 50);
 }
+
+/* ================= v5.30: نافذة تسجيل أول مرة + تسجيلات الأدمن ================= */
+let _foLoc = null; /* {city,lat,lng} اختياري بإذن صريح أو من شريحة الطقس */
+function firstOpenDue(now) {
+  if (lsGet('sigma_first_open_done') === '1') return false;
+  const until = Number(lsGet('sigma_first_open_snooze_until') || 0);
+  return !(until && (now || Date.now()) < until);
+}
+function maybeShowFirstOpen() {
+  if (state.demo) return; /* لا تظهر في الديمو أبداً */
+  if (!firstOpenDue()) return;
+  const m = $('firstOpenModal'); if (!m) return;
+  const wx = (typeof wxCacheRead === 'function') ? wxCacheRead() : null;
+  if (wx && !wx.isDefault && wx.city) { _foLoc = { city: wx.city, lat: wx.lat, lng: wx.lon }; const t = $('foLocTxt'); if (t) t.textContent = '📍 ' + wx.city; }
+  m.classList.add('show');
+  const n = $('foName'); if (n) setTimeout(() => n.focus(), 80);
+}
+function closeFirstOpen() { const m = $('firstOpenModal'); if (m) m.classList.remove('show'); }
+function snoozeFirstOpen() { lsSet('sigma_first_open_snooze_until', String(Date.now() + 7 * 24 * 3600 * 1000)); closeFirstOpen(); }
+function firstOpenHaveAccount() { lsSet('sigma_first_open_done', '1'); closeFirstOpen(); const e = $('loginEmail') || document.querySelector('input[type=email]'); if (e) e.focus(); }
+function foError(msg) { const e = $('foErr'); if (e) { e.textContent = msg; e.classList.toggle('hide', !msg); } }
+function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim()); }
+function validPhone(v) { const d = String(v || '').replace(/[\s\-()]/g, ''); return !d || /^\+?\d{7,15}$/.test(d); }
+function firstOpenAddLocation() {
+  const t = $('foLocTxt');
+  if (!navigator.geolocation) { if (t) t.textContent = 'الموقع غير متاح على هذا الجهاز — اختياري، كمّل عادي.'; return; }
+  if (t) t.textContent = 'جاري تحديد الموقع…';
+  navigator.geolocation.getCurrentPosition(async (pos) => {
+    const lat = pos.coords.latitude, lng = pos.coords.longitude;
+    const city = (typeof reverseCity === 'function') ? await reverseCity(lat, lng) : (lat.toFixed(2) + '، ' + lng.toFixed(2));
+    _foLoc = { city, lat, lng };
+    if (t) t.textContent = '📍 ' + city;
+  }, () => { if (t) t.textContent = 'لم يتم منح إذن الموقع — اختياري، كمّل عادي.'; }, { timeout: 8000 });
+}
+function leadPayload(d) {
+  return { name: d.name.slice(0, 120), email: d.email.slice(0, 160), phone: (d.phone || '').slice(0, 32) || null,
+    role_interest: (d.job || '').slice(0, 120) || null, company: (d.company || '').slice(0, 160) || null,
+    city: (_foLoc && _foLoc.city) ? String(_foLoc.city).slice(0, 120) : null,
+    lat: _foLoc ? _foLoc.lat : null, lng: _foLoc ? _foLoc.lng : null,
+    device: /iphone|ipad/i.test(navigator.userAgent) ? 'ios' : /android/i.test(navigator.userAgent) ? 'android' : 'desktop',
+    status: 'new' };
+}
+async function submitFirstOpen() {
+  const d = { name: $('foName').value.trim(), email: $('foEmail').value.trim(), phone: $('foPhone').value.trim(), job: $('foJob').value.trim(), company: $('foCompany').value.trim() };
+  if (!d.name) return foError('من فضلك اكتب الاسم الكامل.');
+  if (!validEmail(d.email)) return foError('البريد الإلكتروني غير صحيح — راجعه وحاول مجدداً.');
+  if (!validPhone(d.phone)) return foError('رقم الهاتف غير صحيح — اكتبه بالأرقام فقط مع كود الدولة إن أمكن.');
+  foError('');
+  lsSet('sigma_first_open_done', '1');
+  lsSet('sigma_first_open_data', JSON.stringify(d));
+  /* حفظ التسجيل للأدمن — فشل صامت (أوفلاين/قبل SQL) ولا يعطّل التسجيل */
+  try { await db.from('registration_leads').insert(leadPayload(d)); } catch (e) {}
+  closeFirstOpen();
+  let user = null;
+  try { const r = await db.auth.getUser(); user = r && r.data && r.data.user; } catch (e) {}
+  if (user && state.org && !state.demo) { /* مسجّل دخول: حدّث ملفه */
+    try {
+      const upd = { display_name: d.name };
+      const { error } = await db.from('org_members').update({ ...upd, phone: d.phone || null, job_title: d.job || null }).eq('org_id', state.org).eq('user_id', user.id);
+      if (error) await db.from('org_members').update(upd).eq('org_id', state.org).eq('user_id', user.id);
+    } catch (e) {}
+    toast('تم حفظ بياناتك ✅ شكراً ' + d.name);
+    return;
+  }
+  /* تعبئة فورم التسجيل الذاتي وفتحه — الحقول نفسها بلا تغيير */
+  if ($('suName')) $('suName').value = d.name;
+  if ($('suEmail')) $('suEmail').value = d.email;
+  const box = $('signupBox'); if (box) { box.classList.remove('hide'); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  const p = $('suPass'); if (p) setTimeout(() => p.focus(), 350);
+  toast('كمّل كلمة المرور واضغط تسجيل ✅');
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const m = $('firstOpenModal'); if (m && m.classList.contains('show')) snoozeFirstOpen(); } });
+
+/* v5.30: قسم التسجيلات في الأدمن */
+const LEAD_STATUS = { new: '🆕 جديد', contacted: '📞 تم التواصل', converted: '✅ تحوّل لعضو' };
+const DEMO_LEADS = [
+  { id: 'dl-1', name: 'زائر تجريبي', email: 'visitor@demo.example', phone: '01000000000', role_interest: 'محاسب', company: 'شركة تجريبية', city: 'القاهرة', status: 'new', created_at: new Date(Date.now() - 3600e3).toISOString() },
+  { id: 'dl-2', name: 'زائرة تجريبية', email: 'visitor2@demo.example', phone: '', role_interest: 'محاسب موردين محليين', company: '', city: 'الجيزة', status: 'contacted', created_at: new Date(Date.now() - 86400e3).toISOString() }
+];
+async function loadLeads(force) {
+  if (state.demo) { state.leads = DEMO_LEADS.map(x => ({ ...x })); renderLeads(); return; }
+  if (state.role !== 'manager') return;
+  if (state.leads && !force) { renderLeads(); return; }
+  const { data, error } = await db.from('registration_leads').select('*').order('created_at', { ascending: false }).limit(500);
+  if (error) { const m = $('leadsMsg'); if (m) m.textContent = 'جدول التسجيلات غير موجود بعد — نفّذ schema-fix-v530.sql.'; state.leads = []; renderLeads(); return; }
+  state.leads = data || []; renderLeads();
+}
+function leadsNewCount() { return (state.leads || []).filter(l => l.status === 'new').length; }
+function renderLeads() {
+  const badge = $('leadsBadge');
+  if (badge) { const n = leadsNewCount(); badge.textContent = n; badge.classList.toggle('hide', !n); }
+  const body = $('leadsBody'); if (!body) return;
+  const f = ($('leadsFilter') && $('leadsFilter').value) || '';
+  const rows = (state.leads || []).filter(l => !f || l.status === f);
+  body.innerHTML = rows.map(l => {
+    const when = l.created_at ? new Date(l.created_at).toLocaleString('ar-EG', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+    const wa = l.phone ? `<a class="sm" target="_blank" rel="noopener" href="https://wa.me/${String(l.phone).replace(/\D/g, '')}">واتساب</a>` : '';
+    const mail = l.email ? `<a class="sm" href="mailto:${esc(l.email)}">إيميل</a>` : '';
+    return `<tr><td>${esc(l.name)}</td><td>${esc(when)}</td><td>${esc(l.city || '—')}</td><td dir="ltr">${esc(l.phone || '—')}</td><td dir="ltr">${esc(l.email || '—')}</td><td>${esc(l.role_interest || '—')}</td><td>${esc(l.company || '—')}</td><td><select onchange="setLeadStatus('${l.id}',this.value)">${Object.keys(LEAD_STATUS).map(k => `<option value="${k}" ${l.status === k ? 'selected' : ''}>${LEAD_STATUS[k]}</option>`).join('')}</select></td><td>${wa} ${mail}</td></tr>`;
+  }).join('') || '<tr><td colspan="9" class="muted">لا تسجيلات بعد — هتظهر هنا أول ما حد يسجّل من نافذة أول فتح.</td></tr>';
+}
+async function setLeadStatus(id, status) {
+  const l = (state.leads || []).find(x => String(x.id) === String(id)); if (l) l.status = status;
+  if (!state.demo) { const { error } = await db.from('registration_leads').update({ status }).eq('id', id); if (error) toast('تعذّر حفظ الحالة'); }
+  renderLeads();
+}
+function exportLeads() {
+  const rows = (state.leads || []).map(l => ({ 'الاسم': l.name || '', 'التاريخ والوقت': l.created_at || '', 'المكان': l.city || '', 'الهاتف': l.phone || '', 'البريد': l.email || '', 'الدور/المسمى': l.role_interest || '', 'الشركة': l.company || '', 'الحالة': LEAD_STATUS[l.status] || l.status || '' }));
+  if (!rows.length) { toast('لا تسجيلات لتصديرها'); return; }
+  downloadXlsx(rows, 'تسجيلات جديدة', 'sigmaflow-leads.xlsx');
+}
+
 function openV5Modal(id) { const m = $(id); if (m) m.classList.add('show'); }
 function closeV5Modal(id) { const m = $(id); if (m) m.classList.remove('show'); }
 function showDetailModal(title, html) { $('mdTitle').textContent = title; $('mdBody').innerHTML = html; $('detailModal').classList.add('show'); }
