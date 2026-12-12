@@ -364,7 +364,19 @@
   .cust-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px}
   .cust-form-grid label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
   .cust-form-grid input,.cust-form-grid select,.cust-form-grid textarea{width:100%;box-sizing:border-box}
-  @media print{.dept-sec{break-inside:avoid}.dept-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  /* ===== v5.48: أقسام المراقبة قابلة للطي ===== */
+  .dept-head{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .dept-chev-btn{flex:0 0 auto;width:40px;height:40px;min-width:40px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .dept-chev{display:inline-block;font-size:17px;line-height:1;transition:transform .35s ease}
+  .dept-sec.collapsed .dept-chev{transform:rotate(-90deg)}
+  .dept-collapse{display:grid;grid-template-rows:1fr;transition:grid-template-rows .35s ease,visibility 0s}
+  .dept-collapse-in{overflow:hidden;min-height:0}
+  .dept-sec.collapsed .dept-collapse{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s ease,visibility 0s .35s}
+  .dept-kpi-sum{display:none;width:100%;font-size:12.5px;font-weight:bold;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:9px;padding:5px 10px;overflow-wrap:anywhere}
+  .dept-sec.collapsed .dept-kpi-sum{display:block}
+  .dept-sec.collapsed .dept-sub{display:none}
+  @media (prefers-reduced-motion:reduce){.dept-collapse,.dept-sec.collapsed .dept-collapse,.dept-chev{transition:none}}
+  @media print{.dept-sec{break-inside:avoid}.dept-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}.dept-sec.collapsed .dept-collapse{grid-template-rows:1fr!important;visibility:visible!important}.dept-sec.collapsed .dept-sub{display:block}.dept-kpi-sum,.dept-chev-btn{display:none!important}}
   /* ===== v5.14: أرشيف النسخ الاحتياطية + نافذة الفروق ===== */
   .bk-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
   #bkDiffModal .box{max-width:860px}
@@ -946,6 +958,8 @@
         <button class="sec sm" onclick="openTour('dash')">؟ كيف يعمل هذا التقرير</button>
         <button class="sec sm" onclick="openHelp('dash')">؟ تعليمات الاستخدام</button>
         <button class="ghost sm" onclick="printReport('dash')">🖨️ طباعة / PDF</button>
+        <button class="sec sm no-print" data-va-allow onclick="dashCollapseAll(true)">⬆️ طي الكل</button>
+        <button class="sec sm no-print" data-va-allow onclick="dashCollapseAll(false)">⬇️ فتح الكل</button>
       </div>
       <!-- v5.16: شريط علوي — عملات ودولار جمركي وأهم التنبيهات -->
       <div class="dash-top" id="dashTopStrip"></div>
@@ -2051,7 +2065,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.47</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.48</span></footer>
 </div>
 </div>
 
@@ -2506,7 +2520,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.47'; /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.48'; /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
@@ -4735,6 +4749,7 @@ function renderDash() {
 
   renderDashTransfers();
   renderCalendar(); renderActivity(); renderHistTab(state._histTab || 'hist');
+  if (typeof updateDeptSummaries === 'function') updateDeptSummaries(); /* v5.48: ملخص KPI في هيدر القسم المطوي */
 }
 
 /* ================= v5.8: شاشة متابعة الاعتمادات — رسوم التكاليف + الحالة + التنبيهات ================= */
@@ -18193,6 +18208,96 @@ async function mcResetPassword(memberId) {
   toast(error ? 'تعذّر إرسال الرابط — تأكد من الاتصال وحاول مجدداً.' : 'أُرسل رابط إعادة التعيين إلى بريد العضو ✅', 5000);
   if (error) logErr('mcResetPassword', error);
 }
+
+/* ============ v5.48: أقسام شاشة المراقبة قابلة للطي ============
+   طلب محمود: «اقسام شاشة المراقبة تكون قابلة للطي». كل قسم إدارة
+   (.dept-sec) يُطوى/يُفتح من هيدره بسهم دوّار وحركة ناعمة، والحالة
+   محفوظة لكل قسم في localStorage (الافتراضي مفتوح)، و«طي الكل / فتح
+   الكل» أعلى الشاشة، وملخص أهم KPI يبقى ظاهراً في الهيدر وهو مطوي،
+   والطباعة تفتح الكل. الدوال عالمية خارج init عمداً (درس v5.44). */
+const DASH_COLLAPSE_KEY = 'sigma-lc-dash-collapsed-v1';
+function dashCollapseState() {
+  try { const v = JSON.parse(localStorage.getItem(DASH_COLLAPSE_KEY) || '{}'); return (v && typeof v === 'object') ? v : {}; }
+  catch (e) { return {}; }
+}
+function dashCollapseSave(st) { try { localStorage.setItem(DASH_COLLAPSE_KEY, JSON.stringify(st || {})); } catch (e) {} }
+function dashSections() { return Array.prototype.slice.call(document.querySelectorAll('#p-dash .dept-sec')); }
+function deptSummaryText(sec) {
+  const kpis = Array.prototype.slice.call(sec.querySelectorAll('.dept-body .kpi')).slice(0, 3);
+  const parts = kpis.map(k => {
+    const l = k.querySelector('.l'), v = k.querySelector('.v');
+    const lt = l ? l.textContent.trim() : '', vt = v ? v.textContent.trim() : '';
+    return vt ? (lt ? lt + ': ' + vt : vt) : '';
+  }).filter(Boolean);
+  if (parts.length) return parts.join(' • ');
+  const body = sec.querySelector('.dept-body');
+  const txt = body ? body.textContent.replace(/\s+/g, ' ').trim() : '';
+  return txt ? txt.slice(0, 110) + (txt.length > 110 ? '…' : '') : '';
+}
+function updateDeptSummaries() {
+  dashSections().forEach(sec => {
+    const sum = sec.querySelector('.dept-kpi-sum');
+    if (sum) sum.textContent = deptSummaryText(sec);
+  });
+}
+function applyDashCollapse(sec, collapsed, save) {
+  if (!sec) return false;
+  sec.classList.toggle('collapsed', !!collapsed);
+  const btn = sec.querySelector('.dept-chev-btn');
+  if (btn) { btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true'); btn.title = collapsed ? 'فتح القسم' : 'طي القسم'; }
+  const wrap = sec.querySelector('.dept-collapse');
+  if (wrap) wrap.setAttribute('aria-hidden', collapsed ? 'true' : 'false');
+  if (save !== false && sec.id) { const st = dashCollapseState(); st[sec.id] = !!collapsed; dashCollapseSave(st); }
+  return true;
+}
+function toggleDashSection(id) {
+  const sec = document.getElementById(id);
+  if (!sec) return false;
+  updateDeptSummaries(); /* الملخص بأحدث أرقام قبل الطي */
+  return applyDashCollapse(sec, !sec.classList.contains('collapsed'), true);
+}
+function dashCollapseAll(collapsed) {
+  updateDeptSummaries();
+  const st = dashCollapseState();
+  dashSections().forEach(sec => { applyDashCollapse(sec, !!collapsed, false); if (sec.id) st[sec.id] = !!collapsed; });
+  dashCollapseSave(st);
+  return true;
+}
+function initDashCollapse() {
+  const st = dashCollapseState();
+  dashSections().forEach(sec => {
+    if (sec.dataset.collapseInit) return;
+    const head = sec.querySelector('.dept-head'), body = sec.querySelector(':scope > .dept-body');
+    if (!head || !body) return;
+    sec.dataset.collapseInit = '1';
+    /* لفّ الجسم في حاوية شبكية للحركة الناعمة (1fr ← 0fr) */
+    const wrap = document.createElement('div'); wrap.className = 'dept-collapse';
+    const inner = document.createElement('div'); inner.className = 'dept-collapse-in';
+    sec.insertBefore(wrap, body); inner.appendChild(body); wrap.appendChild(inner);
+    /* سهم الطي أول الهيدر + ملخص KPI يظهر وهو مطوي */
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'dept-chev-btn no-print';
+    btn.setAttribute('data-va-allow', ''); btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-label', 'طي أو فتح القسم'); btn.title = 'طي القسم';
+    btn.innerHTML = '<span class="dept-chev" aria-hidden="true">▾</span>';
+    btn.onclick = () => toggleDashSection(sec.id);
+    head.insertBefore(btn, head.firstChild);
+    const sum = document.createElement('div'); sum.className = 'dept-kpi-sum no-print';
+    head.appendChild(sum);
+    head.title = 'اضغط لطي أو فتح القسم';
+    head.addEventListener('click', e => {
+      if (e.target.closest && e.target.closest('button,a,select,input,label')) return; /* «عرض الكل» والسهم لهما عملهما */
+      toggleDashSection(sec.id);
+    });
+    applyDashCollapse(sec, !!st[sec.id], false); /* الحالة المحفوظة، والافتراضي مفتوح */
+  });
+  updateDeptSummaries();
+  return true;
+}
+/* الطباعة تفتح الكل ثم ترجع الحالة المحفوظة بعدها */
+window.addEventListener('beforeprint', () => { dashSections().forEach(sec => applyDashCollapse(sec, false, false)); });
+window.addEventListener('afterprint', () => { const st = dashCollapseState(); dashSections().forEach(sec => applyDashCollapse(sec, !!st[sec.id], false)); });
+initDashCollapse();
 
 /* v5.44: كتلة مواعيد العمل أعلاه خارج init عمداً — دوالها تُستدعى من onclick
    ومن enterDemo/loadUsers/switchAdminSection، فلو كانت داخل init لصارت غير
