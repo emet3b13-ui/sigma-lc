@@ -86,6 +86,9 @@
   .wx-chip .wx-temp{font-weight:bold;font-size:14px}
   /* v5.39: ساعة حية أعلى الهيدر + شريحة الطقس في صف علوي واحد يلتف على الموبايل */
   .hdr-top-row{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+  .work-chip{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center;background:rgba(6,30,60,.48);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;backdrop-filter:blur(3px);max-width:100%;min-width:0;white-space:nowrap}
+  .work-chip.soon{background:rgba(146,64,14,.72);border-color:#fbbf24}
+  .work-chip.off{opacity:.85}
   .clock-chip{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center;background:rgba(6,30,60,.48);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;backdrop-filter:blur(3px);max-width:100%;min-width:0}
   .clock-time{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";font-weight:bold;font-size:16px;letter-spacing:.5px;white-space:nowrap}
   .clock-meta{font-size:11.5px;color:#e0f2fe;white-space:normal;overflow-wrap:anywhere}
@@ -673,6 +676,7 @@
   <div class="hdr-top-row">
     <span class="clock-chip" id="clockChip" role="timer" aria-label="الساعة الآن بتوقيت مكانك" title="الساعة الآن بتوقيت مكانك"><span aria-hidden="true">🕐</span><span class="clock-time" id="clockTime" dir="ltr">--:--:--</span><span class="clock-meta" id="clockMeta">جاري الوقت…</span></span>
     <button type="button" class="wx-chip" id="wxChip" onclick="wxChipTap()" title="الطقس — اضغط لاستخدام موقعك الحالي">🌡️ <span id="wxTxt">جاري الطقس…</span></button>
+    <span class="work-chip hide" id="workChip" role="timer" aria-label="المتبقي على انتهاء العمل" title="مواعيد العمل"><span id="workChipTxt">⏰ مواعيد العمل…</span></span>
   </div>
   <div class="brand clickable" onclick="openCompanyModal()" title="بيانات الشركة — اضغط لعرضها">
     <img id="logoImg" class="logo" src="images/sigmaflow-icon.png" alt="SigmaFlow" onerror="this.classList.add('hide');document.getElementById('logoFallback').classList.remove('hide')" />
@@ -733,6 +737,11 @@
     <h3 style="margin:0 0 6px;font-size:14px">🎵 صوت الترحيب</h3>
     <div class="muted" style="margin-bottom:8px">صوت مميز متزامن مع رسم اللوجو في الانترو (ثانيتان): مسح صاعد مع رسم Σ، موج وصفارة سفينة، رنين مع الحروف، وختام دافئ. يُسمع مع أول لمسة إن منع المتصفح الصوت قبل التفاعل، ويبدأ من نفس لحظة الانترو لا من الصفر.</div>
     <div class="row"><button class="sm sec welcomeToggleBtn" onclick="toggleWelcomeSound()">🔊 صوت الترحيب: يعمل</button><button class="sm ghost" onclick="previewWelcomeSound()">▶️ سماع</button></div>
+  </div>
+  <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+    <h3 style="margin:0 0 6px;font-size:14px">⏰ تنبيهات انتهاء العمل</h3>
+    <div class="muted" style="margin-bottom:8px">تنبيه قبل انتهاء عملك بساعة وبنصف ساعة — داخل التطبيق أثناء فتحه فقط (ليس إشعار دفع على الهاتف).</div>
+    <div class="row"><button class="sm sec" id="workAlertToggleBtn" onclick="toggleWorkAlerts()">🔔 تنبيهات انتهاء العمل: تعمل</button><button class="sm sec" id="workSoundToggleBtn" onclick="toggleWorkAlertSound()">🔊 صوت التنبيه: يعمل</button></div>
   </div>
   <div id="installProfileBox" class="hide" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
     <h3 style="margin:0 0 6px;font-size:14px">📲 تثبيت التطبيق</h3>
@@ -881,6 +890,8 @@
       </div>
       <!-- v5.16: شريط علوي — عملات ودولار جمركي وأهم التنبيهات -->
       <div class="dash-top" id="dashTopStrip"></div>
+      <!-- v5.40: مواعيد العمل — عدّاد الموظف وقائمة المشرف -->
+      <div class="card" id="dashWorkCard"><div class="muted">⏰ جاري مواعيد العمل…</div></div>
       <!-- v5.16: قسم الاعتمادات -->
       <div class="card dept-sec dept-lc" id="dashSecLc">
         <div class="dept-head"><h2>📑 قسم الاعتمادات</h2><button class="sm no-print" onclick="switchTab('lctrack')">عرض الكل ←</button><div class="dept-sub">قيمة البضاعة والتكلفة والتحميل ومراحل الاعتمادات</div></div>
@@ -1498,6 +1509,21 @@
         <div class="muted">الأعضاء الجدد المسجلين ذاتياً يظهرون هنا بانتظار الموافقة — فعّلهم من قسم «المستخدمون» في نفس لوحة الأدمن (زر «تفعيل») ويمكنك تغيير دورهم من نفس القسم.</div>
         <div class="tblwrap" style="margin-top:12px"><table><thead><tr><th>العضو</th><th>الدور المطلوب</th><th>تاريخ التسجيل</th><th>الحالة</th></tr></thead><tbody id="pendingBody"><tr><td colspan="4" class="muted">—</td></tr></tbody></table></div>
       </div>
+      <div class="card" id="memberWorkCard">
+        <h2>⏰ مواعيد عمل خاصة بموظف</h2>
+        <div class="muted">للمشرف فقط. اختر موظفاً وحدّد مواعيده الخاصة (بداية/نهاية/أيام/استراحة) فتُطبَّق عليه بدل مواعيد الشركة العامة، أو امسحها ليرجع للعامة.</div>
+        <div class="row" style="margin-top:10px">
+          <label>الموظف<br /><select id="mwMember" onchange="fillMemberWorkForm()" style="min-width:220px"></select></label>
+          <label>بداية<br /><input id="mwStart" type="time" value="09:00" /></label>
+          <label>نهاية<br /><input id="mwEnd" type="time" value="17:00" /></label>
+          <label><input type="checkbox" id="mwBreakOn" /> استراحة</label>
+          <label>من<br /><input id="mwBreakStart" type="time" value="13:00" /></label>
+          <label>إلى<br /><input id="mwBreakEnd" type="time" value="14:00" /></label>
+        </div>
+        <div class="row" style="margin-top:6px"><span class="muted">أيام عمله:</span><label class="sm"><input type="checkbox" class="mwDay" value="6" /> السبت</label><label class="sm"><input type="checkbox" class="mwDay" value="0" /> الأحد</label><label class="sm"><input type="checkbox" class="mwDay" value="1" /> الاثنين</label><label class="sm"><input type="checkbox" class="mwDay" value="2" /> الثلاثاء</label><label class="sm"><input type="checkbox" class="mwDay" value="3" /> الأربعاء</label><label class="sm"><input type="checkbox" class="mwDay" value="4" /> الخميس</label><label class="sm"><input type="checkbox" class="mwDay" value="5" /> الجمعة</label></div>
+        <div class="row" style="margin-top:10px"><button class="ok" onclick="saveMemberWorkHours()">💾 حفظ مواعيده الخاصة</button><button class="ghost" onclick="clearMemberWorkHours()">↩️ رجوع لمواعيد الشركة</button><span class="muted" id="mwSaveMsg"></span></div>
+        <div id="mwOverridesList" style="margin-top:8px"></div>
+      </div>
       </div>
       <div class="admin-sec hide" id="adminSec-leads">
       <div class="card">
@@ -1651,6 +1677,20 @@
           <button class="ghost" onclick="resetLogo()">استعادة شعار سيجما الأصلي</button>
         </div>
         <div class="muted">رفع شعار جديد يحفظه على هذا المتصفح فقط (تجاوز محلي)، و«استعادة شعار سيجما الأصلي» يرجع images/logo.jpg.</div>
+      </div>
+      <div class="card" id="workHoursCard">
+        <h2>⏰ مواعيد عمل الشركة</h2>
+        <div class="muted">للمشرف فقط. المواعيد العامة لكل الموظفين — تظهر لكل موظف شريحة «فاضل قد إيه على انتهاء العمل» في الهيدر والداشبورد، مع تنبيه داخل التطبيق قبل الانتهاء بساعة وبنصف ساعة (أثناء فتح التطبيق فقط، ليس إشعار دفع على الهاتف). الموظف الذي له مواعيد خاصة من قسم «المستخدمون» تُطبَّق مواعيده هو بدل العامة.</div>
+        <div class="muted" id="whSourceNote" style="margin-top:6px"></div>
+        <div class="row" style="margin-top:10px">
+          <label>بداية العمل<br /><input id="whStart" type="time" value="09:00" /></label>
+          <label>نهاية العمل<br /><input id="whEnd" type="time" value="17:00" /></label>
+          <label><input type="checkbox" id="whBreakOn" /> استراحة</label>
+          <label>من<br /><input id="whBreakStart" type="time" value="13:00" /></label>
+          <label>إلى<br /><input id="whBreakEnd" type="time" value="14:00" /></label>
+        </div>
+        <div class="row" style="margin-top:6px"><span class="muted">أيام العمل:</span><label class="sm"><input type="checkbox" class="whDay" value="6" /> السبت</label><label class="sm"><input type="checkbox" class="whDay" value="0" /> الأحد</label><label class="sm"><input type="checkbox" class="whDay" value="1" /> الاثنين</label><label class="sm"><input type="checkbox" class="whDay" value="2" /> الثلاثاء</label><label class="sm"><input type="checkbox" class="whDay" value="3" /> الأربعاء</label><label class="sm"><input type="checkbox" class="whDay" value="4" /> الخميس</label><label class="sm"><input type="checkbox" class="whDay" value="5" /> الجمعة</label></div>
+        <div class="row" style="margin-top:10px"><button class="ok" onclick="saveCompanyWorkHours()">💾 حفظ مواعيد الشركة</button><span class="muted" id="whSaveMsg"></span></div>
       </div>
       <div class="card" id="welcomeCard">
         <h2>🎵 صوت الترحيب — بصمة SigmaFlow</h2>
@@ -1921,7 +1961,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.39</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.40</span></footer>
 </div>
 </div>
 
@@ -2376,7 +2416,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.39'; /* v5.39: ساعة الهيدر + مكان دقيق (حي/مدينة) */
+const APP_VERSION = 'v5.40'; /* v5.40: مواعيد عمل الشركة والموظفين + عدّاد انتهاء العمل وتنبيهات */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
@@ -3674,15 +3714,15 @@ function forgotPassword() {
 async function loadUsers() {
   const tb = $('usBody'); if (!tb) return;
   if (state.demo) { renderUsersTable(); renderPendingUsers(); return; }
-  let { data, error } = await db.from('org_members').select('id,user_id,role,created_at,is_active,display_name,avatar_url,email').eq('org_id', state.org).order('created_at');
-  if (error && /email|column/i.test(error.message || '')) {
+  let { data, error } = await db.from('org_members').select('id,user_id,role,created_at,is_active,display_name,avatar_url,email,work_hours').eq('org_id', state.org).order('created_at');
+  if (error && /email|work_hours|column/i.test(error.message || '')) {
     /* قبل ترحيل v5.27: لا عمود بريد بعد — الدليل يعمل والبريد يظهر بعد الترحيل */
     ({ data, error } = await db.from('org_members').select('id,user_id,role,created_at,is_active,display_name,avatar_url').eq('org_id', state.org).order('created_at'));
   }
   if (error) { logErr('loadUsers', error); tb.innerHTML = '<tr><td colspan="5" class="muted">تعذّر تحميل المستخدمين — تأكد من الاتصال بالإنترنت وحاول مجدداً.</td></tr>'; return; }
   state.users = data || [];
   state.users.forEach(u => { if (u.display_name) u._name = u.display_name; state.memberNames[u.user_id] = u.display_name || state.memberNames[u.user_id]; });
-  renderUsersTable(); renderPendingUsers(); renderMemberEmailCard();
+  renderUsersTable(); renderPendingUsers(); renderMemberEmailCard(); if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); if (typeof renderWorkDash === 'function') renderWorkDash();
 }
 function renderPendingUsers() {
   renderOnboarding();
@@ -4463,6 +4503,7 @@ function renderDash() {
   const show = (id, screen) => { const el = $(id); if (el) el.style.display = canView(screen) ? '' : 'none'; };
   show('dashSecLc', 'lctrack'); show('dashSecSup', 'partners'); show('dashSecWh', 'stock'); show('dashSecCust', 'customers');
   renderDashStrip();
+  if (typeof renderWorkDash === 'function') renderWorkDash(); /* v5.40 */
 
   /* ---- قسم الاعتمادات ---- */
   const overhead = d.totEgp > 0 ? (d.totCost - d.totEgp) / d.totEgp * 100 : 0;
@@ -8354,7 +8395,7 @@ const DEMO_DATA = {
   /* v5.13: مستخدمون تجريبيون للوحة الأدمن والمحادثات والإشعارات في الوضع التجريبي */
   users: [
     { id: 'd-mem-1', user_id: 'd-user-me', display_name: 'أنت (مشرف تجريبي)', email: 'manager@demo.example', role: 'manager', is_active: true, created_at: '2026-01-01', avatar_url: null },
-    { id: 'd-mem-2', user_id: 'd-user-acc', display_name: 'أحمد المحاسب', email: 'ahmed@demo.example', role: 'accountant', is_active: true, created_at: '2026-01-05', avatar_url: null },
+    { id: 'd-mem-2', user_id: 'd-user-acc', display_name: 'أحمد المحاسب', email: 'ahmed@demo.example', role: 'accountant', is_active: true, created_at: '2026-01-05', avatar_url: null, work_hours: { start: '10:00', end: '18:00', days: [6,0,1,2,3,4], breakStart: '14:00', breakEnd: '15:00' } },
     { id: 'd-mem-3', user_id: 'd-user-cfo', display_name: 'سارة المدير المالي', email: 'sara@demo.example', role: 'cfo', is_active: true, created_at: '2026-01-10', avatar_url: null },
     { id: 'd-mem-4', user_id: 'd-user-log', display_name: 'منى اللوجستيكس', email: 'mona@demo.example', role: 'logistics', is_active: true, created_at: '2026-02-01', avatar_url: null },
     { id: 'd-mem-5', user_id: 'd-user-new', display_name: 'كريم جديد', email: 'karim@demo.example', role: 'viewer', is_active: false, created_at: '2026-12-10', avatar_url: null },
@@ -9903,7 +9944,7 @@ async function loadOrgInfo() {
     /* v5.20: خانات البيانات الثابتة الجديدة قد تكون محفوظة محلياً قبل SQL */
     const local = companyLocalProfile();
     COMPANY_NEW_COLS.forEach(c => { if (!data[c] && local[c]) data[c] = local[c]; });
-    state.orgInfo = data; applyServerThresholds(data); renderOrgInfo(); renderOnboarding();
+    state.orgInfo = data; applyServerThresholds(data); if (typeof applyServerWorkHours === 'function') applyServerWorkHours(data); renderOrgInfo(); renderOnboarding(); if (typeof loadMyWorkHours === 'function') loadMyWorkHours();
   } catch (e) {}
 }
 function orgLineText() {
@@ -17283,7 +17324,339 @@ async function saveEmailDirectConfigured(checked) {
 /* ============ بدء التشغيل ============ */
 /* v5.1: سحب زر الدعم نُقل إلى initSupportDock() أعلاه — مع حفظ الموضع في localStorage وزر تصغير وتمييز الضغطة عن السحب. */
 (async function init() {
-  applyTheme(); initHeaderScene(); initHeaderClock(); initWeather(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); initBackNav(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
+
+/* ================= v5.40: مواعيد عمل الشركة والموظفين =================
+   المشرف يحدد من الإعدادات مواعيد الشركة العامة (بداية/نهاية/أيام/استراحة
+   اختيارية) وتُحفظ على الخادم organizations.work_hours مشتركة للكل، مع
+   بديل محلي قبل ترحيل v5.40. ولكل موظف مواعيد خاصة اختيارية
+   org_members.work_hours تتغلب على العامة. يرى الموظف عدّاد «فاضل قد إيه
+   على انتهاء العمل» في الهيدر والداشبورد بتوقيت مكانه (ساعة الهيدر)،
+   وتنبيه داخل التطبيق قبل الانتهاء بساعة وبنصف ساعة مرة واحدة في اليوم
+   لكل عتبة — أثناء فتح التطبيق فقط، ليس إشعار دفع على الهاتف. */
+const WH_DEFAULT = { start: '09:00', end: '17:00', days: [6, 0, 1, 2, 3, 4], breakStart: null, breakEnd: null }; /* السبت–الخميس، الجمعة إجازة */
+const WH_DAY_LBL = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const WH_COMPANY_KEY = 'sigma_work_hours_company';
+const WH_ALERTS_KEY = 'sigma_work_alerts_fired';
+state._companyWorkHours = null; state._workHoursShared = false; state._myWorkHours = undefined;
+function whParseTime(v) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(v || '').trim());
+  if (!m) return null;
+  const h = Number(m[1]), mi = Number(m[2]);
+  if (h > 23 || mi > 59) return null;
+  return h * 60 + mi;
+}
+function whFmtTime(mins) {
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+}
+function whNormalize(obj) { /* يعيد جدولاً صالحاً أو null */
+  if (!obj || typeof obj !== 'object') return null;
+  const start = whParseTime(obj.start), end = whParseTime(obj.end);
+  if (start === null || end === null || end <= start) return null;
+  let days = Array.isArray(obj.days) ? [...new Set(obj.days.map(Number).filter(d => d >= 0 && d <= 6))] : [];
+  if (!days.length) days = WH_DEFAULT.days.slice();
+  let bs = whParseTime(obj.breakStart), be = whParseTime(obj.breakEnd);
+  if (bs === null || be === null || be <= bs || bs < start || be > end) { bs = null; be = null; }
+  return { start: whFmtTime(start), end: whFmtTime(end), days,
+    breakStart: bs === null ? null : whFmtTime(bs), breakEnd: be === null ? null : whFmtTime(be) };
+}
+function whEffective(company, memberHours) { /* الخاصة تتغلب على العامة */
+  return whNormalize(memberHours) || whNormalize(company) || { ...WH_DEFAULT };
+}
+function whStatusAt(schedule, day, minutes) { /* day: 0 الأحد..6 السبت */
+  const sch = whNormalize(schedule) || { ...WH_DEFAULT };
+  const start = whParseTime(sch.start), end = whParseTime(sch.end);
+  const bs = whParseTime(sch.breakStart), be = whParseTime(sch.breakEnd);
+  const base = { schedule: sch, start, end, minsLeft: null, minsToStart: null, minsToBreakEnd: null };
+  if (!sch.days.includes(day)) {
+    /* أقرب يوم عمل قادم */
+    let add = 1; while (add <= 7 && !sch.days.includes((day + add) % 7)) add++;
+    return { ...base, state: 'off', nextWorkInDays: add, nextWorkDay: (day + add) % 7 };
+  }
+  if (minutes < start) return { ...base, state: 'before', minsToStart: start - minutes, minsLeft: end - minutes };
+  if (minutes >= end) return { ...base, state: 'ended', minsLeft: 0 };
+  if (bs !== null && minutes >= bs && minutes < be)
+    return { ...base, state: 'break', minsLeft: end - minutes, minsToBreakEnd: be - minutes };
+  return { ...base, state: 'working', minsLeft: end - minutes };
+}
+function whFmtDuration(mins) {
+  const m = Math.max(0, Math.round(mins));
+  if (m < 60) return m + ' دقيقة';
+  const h = Math.floor(m / 60), r = m % 60;
+  return h + ':' + String(r).padStart(2, '0') + ' ساعة';
+}
+function whCountdownText(st) {
+  if (!st) return '';
+  if (st.state === 'working') return '⏰ فاضل ' + whFmtDuration(st.minsLeft) + ' على انتهاء العمل';
+  if (st.state === 'break') return '☕ استراحة — فاضل ' + whFmtDuration(st.minsLeft) + ' على انتهاء العمل';
+  if (st.state === 'before') return '⏰ العمل يبدأ بعد ' + whFmtDuration(st.minsToStart) + ' (' + st.schedule.start + ')';
+  if (st.state === 'ended') return '✅ انتهى العمل اليوم (' + st.schedule.end + ')';
+  return '🌴 يوم إجازة — العمل القادم ' + WH_DAY_LBL[st.nextWorkDay] + ' ' + st.schedule.start;
+}
+function whAlertDue(st, fired) { /* عتبة 60 ثم 30، مرة واحدة — الأقرب عند فتح متأخر */
+  if (!st || (st.state !== 'working' && st.state !== 'break')) return null;
+  const done = fired || [];
+  if (st.minsLeft <= 30 && !done.includes(30)) return 30;
+  if (st.minsLeft <= 60 && st.minsLeft > 30 && !done.includes(60)) return 60;
+  return null;
+}
+function whNowParts(date, timeZone) { /* يوم/دقائق/ثوانٍ بتوقيت مكان المستخدم */
+  const d = date instanceof Date ? date : new Date(date);
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: timeZone || undefined, weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(d);
+    const get = (t) => (parts.find(x => x.type === t) || {}).value;
+    const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    const h = Number(get('hour')) % 24, mi = Number(get('minute')), sec = Number(get('second'));
+    return { day: dayMap[get('weekday')], minutes: h * 60 + mi, seconds: sec,
+      dateKey: new Intl.DateTimeFormat('en-CA', { timeZone: timeZone || undefined, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d) };
+  } catch (e) { return whNowParts(d, undefined); }
+}
+function whTimeZone() {
+  const cache = (typeof wxCacheRead === 'function') ? wxCacheRead() : null;
+  return clockPlace(cache, deviceTimeZone()).timeZone;
+}
+function companyWorkHours() {
+  if (state._companyWorkHours) return state._companyWorkHours;
+  try { const local = whNormalize(JSON.parse(lsGet(WH_COMPANY_KEY) || 'null')); if (local) return local; } catch (e) {}
+  return { ...WH_DEFAULT };
+}
+function myWorkSchedule() {
+  const me = (state.users || []).find(u => String(u.user_id) === String(state.myId));
+  const mine = state._myWorkHours !== undefined ? state._myWorkHours : (me ? me.work_hours : null);
+  return whEffective(companyWorkHours(), mine);
+}
+function myWorkStatus(now) {
+  const parts = whNowParts(now || new Date(), whTimeZone());
+  return { ...whStatusAt(myWorkSchedule(), parts.day, parts.minutes), parts };
+}
+function workAlertsOn() { return lsGet('sigma_work_alerts_on') !== '0'; }
+function workAlertSoundOn() { return lsGet('sigma_work_alert_sound') !== '0'; }
+function syncWorkAlertBtns() {
+  const a = $('workAlertToggleBtn'), b = $('workSoundToggleBtn');
+  if (a) a.textContent = workAlertsOn() ? '🔔 تنبيهات انتهاء العمل: تعمل' : '🔕 تنبيهات انتهاء العمل: متوقفة';
+  if (b) b.textContent = workAlertSoundOn() ? '🔊 صوت التنبيه: يعمل' : '🔇 صوت التنبيه: متوقف';
+}
+function toggleWorkAlerts() { lsSet('sigma_work_alerts_on', workAlertsOn() ? '0' : '1'); syncWorkAlertBtns(); toast(workAlertsOn() ? '🔔 تنبيهات انتهاء العمل تعمل — قبل الانتهاء بساعة وبنصف ساعة' : '🔕 توقفت تنبيهات انتهاء العمل'); }
+function toggleWorkAlertSound() { lsSet('sigma_work_alert_sound', workAlertSoundOn() ? '0' : '1'); syncWorkAlertBtns(); if (workAlertSoundOn()) workAlertBeep(); }
+function workAlertBeep() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    if (!window._workCtx) window._workCtx = new AC();
+    const ctx = window._workCtx; if (ctx.state === 'suspended') ctx.resume();
+    [880, 1174.66].forEach((freq, i) => {
+      const t = ctx.currentTime + i * 0.22, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.22);
+    });
+  } catch (e) {}
+}
+function whFiredToday(dateKey) {
+  try { const all = JSON.parse(lsGet(WH_ALERTS_KEY) || '{}'); return Array.isArray(all[dateKey]) ? all[dateKey] : []; }
+  catch (e) { return []; }
+}
+function whMarkFired(dateKey, threshold) {
+  let all = {}; try { all = JSON.parse(lsGet(WH_ALERTS_KEY) || '{}'); } catch (e) {}
+  const list = Array.isArray(all[dateKey]) ? all[dateKey] : [];
+  /* فتح التطبيق داخل آخر نصف ساعة: عتبة الساعة فاتت — تُعلَّم حتى لا تظهر بعدها */
+  [60, 30].forEach(t => { if (t >= threshold && !list.includes(t)) list.push(t); });
+  lsSet(WH_ALERTS_KEY, JSON.stringify({ [dateKey]: list }));
+}
+function checkWorkAlerts(now) {
+  if (!workAlertsOn() || (!state.demo && !state.myId)) return null;
+  const st = myWorkStatus(now);
+  const due = whAlertDue(st, whFiredToday(st.parts.dateKey));
+  if (!due) return null;
+  whMarkFired(st.parts.dateKey, due);
+  const title = due === 30 ? '⏰ فاضل نصف ساعة على انتهاء العمل' : '⏰ فاضل ساعة على انتهاء العمل';
+  const body = 'ينتهي عملك الساعة ' + st.schedule.end + ' — فاضل ' + whFmtDuration(st.minsLeft) + '.';
+  toast(title + ' (' + st.schedule.end + ')', 8000);
+  state.notifs.unshift({ key: 'work-' + st.parts.dateKey + '-' + due, kind: 'work', senderName: 'مواعيد العمل',
+    title, body, ts: new Date().toISOString(), read: false });
+  if (typeof renderNotifs === 'function') renderNotifs();
+  if (workAlertSoundOn()) workAlertBeep();
+  if (!state.demo && state.myId && typeof insertNotifications === 'function')
+    insertNotifications([{ receiver_id: state.myId, title, body, kind: 'work' }]).catch(() => {});
+  return due;
+}
+function renderWorkChip(now) {
+  const chip = $('workChip'), txt = $('workChipTxt'); if (!chip || !txt) return;
+  if (!state.demo && !state.myId) { chip.classList.add('hide'); return; }
+  const st = myWorkStatus(now);
+  chip.classList.remove('hide');
+  txt.textContent = whCountdownText(st);
+  chip.classList.toggle('soon', (st.state === 'working' || st.state === 'break') && st.minsLeft <= 60);
+  chip.classList.toggle('off', st.state === 'off' || st.state === 'ended');
+  const secsLeft = st.minsLeft === null ? null : Math.max(0, st.minsLeft * 60 - st.parts.seconds);
+  chip.title = 'مواعيد عملك: ' + st.schedule.start + ' – ' + st.schedule.end
+    + ' · ' + st.schedule.days.map(d => WH_DAY_LBL[d]).join('، ')
+    + (st.schedule.breakStart ? ' · استراحة ' + st.schedule.breakStart + ' – ' + st.schedule.breakEnd : '')
+    + (secsLeft !== null && (st.state === 'working' || st.state === 'break')
+      ? ' · المتبقي بالثواني: ' + Math.floor(secsLeft / 3600) + ':' + String(Math.floor(secsLeft % 3600 / 60)).padStart(2, '0') + ':' + String(secsLeft % 60).padStart(2, '0') : '');
+}
+function whScheduleLabel(sch) {
+  const s = whNormalize(sch) || { ...WH_DEFAULT };
+  return s.start + ' – ' + s.end + ' · ' + s.days.slice().sort((a, b) => ((a + 1) % 7) - ((b + 1) % 7)).map(d => WH_DAY_LBL[d]).join('، ')
+    + (s.breakStart ? ' · استراحة ' + s.breakStart + ' – ' + s.breakEnd : '');
+}
+function renderWorkDash(now) {
+  const el = $('dashWorkCard'); if (!el) return;
+  if (!state.demo && !state.myId) { el.innerHTML = ''; return; }
+  const st = myWorkStatus(now);
+  const stateLbl = { working: '🟢 أثناء العمل', break: '☕ استراحة', before: '🕘 قبل بدء العمل', ended: '✅ انتهى العمل', off: '🌴 يوم إجازة' };
+  let html = '<h2>⏰ مواعيد العمل</h2>'
+    + '<div style="font-size:20px;font-weight:bold;margin:6px 0">' + esc(whCountdownText(st)) + '</div>'
+    + '<div class="muted">' + esc(stateLbl[st.state]) + ' — مواعيدك: ' + esc(whScheduleLabel(st.schedule))
+    + (whNormalize(state._myWorkHours) ? ' (مواعيد خاصة بك)' : ' (مواعيد الشركة العامة)')
+    + ' · تنبيه قبل الانتهاء بساعة وبنصف ساعة داخل التطبيق أثناء فتحه.</div>';
+  if (state.role === 'manager' || state.demo) {
+    const parts = whNowParts(now || new Date(), whTimeZone());
+    const rows = (state.users || []).filter(u => u.is_active !== false).map(u => {
+      const sch = whEffective(companyWorkHours(), u.work_hours);
+      const s2 = whStatusAt(sch, parts.day, parts.minutes);
+      return { u, sch, s2, custom: !!whNormalize(u.work_hours) };
+    }).sort((a, b) => (a.s2.minsLeft === null ? 9999 : a.s2.minsLeft) - (b.s2.minsLeft === null ? 9999 : b.s2.minsLeft));
+    const working = rows.filter(r => r.s2.state === 'working' || r.s2.state === 'break');
+    const soon = working.filter(r => r.s2.minsLeft <= 60);
+    html += '<h3 style="margin:14px 0 6px;font-size:14px">👥 مين لسه شغال ومين قرب يخلص</h3>'
+      + '<div class="muted" style="margin-bottom:6px">شغال الآن: ' + working.length + ' · ينتهي عملهم خلال ساعة: ' + soon.length + ' · إجمالي الأعضاء المفعّلين: ' + rows.length + '</div>'
+      + (rows.length ? '<div class="tblwrap"><table><thead><tr><th>الموظف</th><th>الحالة</th><th>فاضل على الانتهاء</th><th>مواعيده</th></tr></thead><tbody>'
+        + rows.map(r => '<tr><td><b>' + esc(r.u.display_name || String(r.u.user_id || '').slice(0, 8)) + '</b>' + (r.custom ? ' <span class="muted">(خاصة)</span>' : '') + '</td>'
+          + '<td>' + esc(stateLbl[r.s2.state]) + '</td>'
+          + '<td>' + ((r.s2.state === 'working' || r.s2.state === 'break') ? esc(whFmtDuration(r.s2.minsLeft)) + (r.s2.minsLeft <= 60 ? ' ⚠️' : '') : '—') + '</td>'
+          + '<td>' + esc(whScheduleLabel(r.sch)) + '</td></tr>').join('')
+        + '</tbody></table></div>' : '<div class="muted">افتح قسم «المستخدمون» في الأدمن لتحميل قائمة الفريق.</div>');
+  }
+  el.innerHTML = html;
+}
+function whFillForm(prefix, sch) {
+  const s = whNormalize(sch) || { ...WH_DEFAULT };
+  if ($(prefix + 'Start')) $(prefix + 'Start').value = s.start;
+  if ($(prefix + 'End')) $(prefix + 'End').value = s.end;
+  if ($(prefix + 'BreakOn')) $(prefix + 'BreakOn').checked = !!s.breakStart;
+  if ($(prefix + 'BreakStart')) $(prefix + 'BreakStart').value = s.breakStart || '13:00';
+  if ($(prefix + 'BreakEnd')) $(prefix + 'BreakEnd').value = s.breakEnd || '14:00';
+  document.querySelectorAll('.' + prefix + 'Day').forEach(c => { c.checked = s.days.includes(Number(c.value)); });
+}
+function whReadForm(prefix) {
+  const days = [...document.querySelectorAll('.' + prefix + 'Day')].filter(c => c.checked).map(c => Number(c.value));
+  const raw = { start: $(prefix + 'Start') ? $(prefix + 'Start').value : '', end: $(prefix + 'End') ? $(prefix + 'End').value : '',
+    days, breakStart: $(prefix + 'BreakOn') && $(prefix + 'BreakOn').checked ? $(prefix + 'BreakStart').value : null,
+    breakEnd: $(prefix + 'BreakOn') && $(prefix + 'BreakOn').checked ? $(prefix + 'BreakEnd').value : null };
+  if (!days.length) return { error: 'اختر يوم عمل واحداً على الأقل.' };
+  const sch = whNormalize(raw);
+  if (!sch) return { error: 'راجع المواعيد: النهاية بعد البداية، والاستراحة داخل مواعيد العمل.' };
+  if (raw.breakStart && !sch.breakStart) return { error: 'الاستراحة لازم تكون داخل مواعيد العمل ونهايتها بعد بدايتها.' };
+  return { schedule: sch };
+}
+function whSourceNoteText() {
+  if (state.demo) return 'الوضع التجريبي: المواعيد للعرض فقط ولا تُحفظ على الخادم.';
+  if (state._workHoursShared) return '✅ مواعيد مشتركة على الخادم — يراها ويطبقها كل الموظفين.';
+  return '⚠️ المواعيد محفوظة على هذا المتصفح فقط حتى تشغيل ملف ترحيل v5.40 على قاعدة البيانات — بعدها اضغط «حفظ مواعيد الشركة» مرة واحدة فتصبح مشتركة لكل الفريق.';
+}
+function renderWorkSettings() {
+  whFillForm('wh', companyWorkHours());
+  const n = $('whSourceNote'); if (n) n.textContent = whSourceNoteText();
+  renderMemberWorkCard();
+}
+async function saveCompanyWorkHours() {
+  if (state.role !== 'manager' && !state.demo) { toast('مواعيد عمل الشركة للمشرف فقط.'); return; }
+  const r = whReadForm('wh');
+  if (r.error) { toast(r.error); return; }
+  state._companyWorkHours = r.schedule;
+  lsSet(WH_COMPANY_KEY, JSON.stringify(r.schedule));
+  let shared = false;
+  if (!state.demo) {
+    try {
+      const { error } = await db.from('organizations').update({ work_hours: r.schedule }).eq('id', state.org);
+      if (error) throw error;
+      shared = true; state._workHoursShared = true;
+    } catch (e) { logErr('saveCompanyWorkHours', e); }
+  }
+  const msg = $('whSaveMsg');
+  if (msg) msg.textContent = state.demo ? 'حُفظت (تجريبي) ✅' : shared ? 'حُفظت على الخادم لكل الفريق ✅' : 'حُفظت على هذا المتصفح — شغّل ترحيل v5.40 ثم احفظ مرة أخرى لتعميمها ⚠️';
+  toast('⏰ حُفظت مواعيد عمل الشركة: ' + whScheduleLabel(r.schedule));
+  renderWorkSettings(); renderWorkChip(); renderWorkDash();
+}
+function renderMemberWorkCard() {
+  const sel = $('mwMember'); if (!sel) return;
+  const users = (state.users || []).filter(u => u.is_active !== false);
+  const cur = sel.value;
+  sel.innerHTML = users.map(u => '<option value="' + esc(u.id) + '">' + esc(u.display_name || String(u.user_id || '').slice(0, 8)) + ' — ' + esc(ROLE_LBL[u.role] || u.role || '') + (whNormalize(u.work_hours) ? ' (مواعيد خاصة)' : '') + '</option>').join('')
+    || '<option value="">لا أعضاء محمّلين بعد</option>';
+  if (cur && users.some(u => String(u.id) === cur)) sel.value = cur;
+  fillMemberWorkForm();
+  const list = $('mwOverridesList');
+  if (list) {
+    const over = users.filter(u => whNormalize(u.work_hours));
+    list.innerHTML = over.length
+      ? '<div class="muted">مواعيد خاصة حالياً:</div>' + over.map(u => '<div class="row" style="margin:2px 0"><span>⏰ <b>' + esc(u.display_name || '') + '</b> — ' + esc(whScheduleLabel(u.work_hours)) + '</span></div>').join('')
+      : '<div class="muted">لا مواعيد خاصة — الكل على مواعيد الشركة العامة.</div>';
+  }
+}
+function fillMemberWorkForm() {
+  const sel = $('mwMember'); if (!sel) return;
+  const u = (state.users || []).find(x => String(x.id) === String(sel.value));
+  whFillForm('mw', u && whNormalize(u.work_hours) ? u.work_hours : companyWorkHours());
+}
+async function saveMemberWorkHours(clear) {
+  if (state.role !== 'manager' && !state.demo) { toast('مواعيد الموظفين الخاصة للمشرف فقط.'); return; }
+  const sel = $('mwMember');
+  const u = (state.users || []).find(x => String(x.id) === String(sel && sel.value));
+  if (!u) { toast('اختر موظفاً أولاً — افتح قسم المستخدمين لتحميل الفريق.'); return; }
+  let sch = null;
+  if (!clear) {
+    const r = whReadForm('mw');
+    if (r.error) { toast(r.error); return; }
+    sch = r.schedule;
+  }
+  if (state.demo) {
+    u.work_hours = sch;
+    if (String(u.user_id) === String(state.myId)) state._myWorkHours = sch;
+    toast(clear ? 'رجع لمواعيد الشركة (تجريبي)' : 'حُفظت مواعيده الخاصة (تجريبي) ✅');
+    renderMemberWorkCard(); renderWorkChip(); renderWorkDash(); return;
+  }
+  try {
+    const { error } = await db.from('org_members').update({ work_hours: sch }).eq('id', u.id).eq('org_id', state.org);
+    if (error) throw error;
+    u.work_hours = sch;
+    if (String(u.user_id) === String(state.myId)) state._myWorkHours = sch;
+    const msg = $('mwSaveMsg'); if (msg) msg.textContent = clear ? 'رجع لمواعيد الشركة ✅' : 'حُفظت مواعيده الخاصة ✅';
+    toast(clear ? '↩️ ' + (u.display_name || 'الموظف') + ' رجع لمواعيد الشركة' : '⏰ مواعيد خاصة لـ' + (u.display_name || 'الموظف') + ': ' + whScheduleLabel(sch));
+  } catch (e) {
+    logErr('saveMemberWorkHours', e);
+    toast('تعذّر الحفظ على الخادم — شغّل ملف ترحيل v5.40 أولاً ثم حاول مجدداً.');
+    return;
+  }
+  renderMemberWorkCard(); renderWorkChip(); renderWorkDash();
+}
+function clearMemberWorkHours() { saveMemberWorkHours(true); }
+function applyServerWorkHours(orgRow) {
+  if (!orgRow) return;
+  const sch = whNormalize(orgRow.work_hours);
+  if (sch) { state._companyWorkHours = sch; state._workHoursShared = true; }
+  else if (orgRow.work_hours !== undefined) state._workHoursShared = false;
+  renderWorkSettings(); renderWorkChip(); renderWorkDash();
+}
+async function loadMyWorkHours() {
+  if (state.demo || !state.org || !state.myId) return;
+  try {
+    const { data, error } = await db.from('org_members').select('work_hours').eq('org_id', state.org).eq('user_id', state.myId).maybeSingle();
+    if (error) throw error;
+    state._myWorkHours = data ? whNormalize(data.work_hours) : null;
+  } catch (e) { state._myWorkHours = null; /* قبل ترحيل v5.40: مواعيد الشركة العامة */ }
+  renderWorkChip(); renderWorkDash();
+}
+let workTimer = null;
+function initWorkHours() {
+  syncWorkAlertBtns(); renderWorkSettings(); renderWorkChip(); renderWorkDash(); checkWorkAlerts();
+  if (workTimer) clearInterval(workTimer);
+  workTimer = setInterval(() => { renderWorkChip(); checkWorkAlerts(); }, 20000); /* عدّاد كل دقيقة عملياً + تنبيه عند العتبة */
+  setInterval(() => renderWorkDash(), 60000);
+}
+
+  applyTheme(); initHeaderScene(); initHeaderClock(); if (typeof initWorkHours === 'function') initWorkHours(); initWeather(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); initBackNav(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
   document.addEventListener('pointerdown', () => { state.soundOn = true; }, { once: true });
   document.addEventListener('click', (e) => { const p = $('notifPanel'); if (p && p.classList.contains('show') && !p.contains(e.target) && e.target.id !== 'notifBtn') p.classList.remove('show'); const pm = $('profileMenu'); if (pm && !pm.classList.contains('hide') && !pm.contains(e.target) && !(e.target.closest && e.target.closest('#userChip'))) pm.classList.add('hide'); });
   // v5.6: Escape يغلق أي نافذة/لوحة مفتوحة (النوافذ أولاً ثم الشات والإشعارات والملف الشخصي)
