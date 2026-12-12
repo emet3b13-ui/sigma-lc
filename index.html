@@ -375,6 +375,35 @@
   .lc-cost-svg .clickable{cursor:pointer}
   .ei-flash{outline:3px solid #f59e0b!important;transition:outline .3s}
 
+  /* v5.59: تحليل منبثق عند الضغط على البطاقات */
+  .analysis-tile{cursor:pointer}
+  .analysis-tile:focus-visible{outline:3px solid #19D9A6;outline-offset:2px}
+  .analysis-hint{display:block;margin-top:6px;font-size:11px;font-weight:bold;color:var(--acc,#17569F);opacity:.85}
+  #analysisPopModal .box{max-width:560px}
+  .analysis-value{font-size:30px;font-weight:bold;margin:6px 0 10px;overflow-wrap:anywhere}
+  #analysisPopBody h3{margin:14px 0 6px;font-size:15px}
+  .analysis-bars{display:grid;gap:6px}
+  .analysis-bar-row{display:flex;align-items:center;gap:8px;font-size:13px}
+  .analysis-bar-row .abl{flex:0 0 34%;overflow-wrap:anywhere}
+  .analysis-bar-row .abt{flex:1;height:12px;background:var(--card2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+  .analysis-bar-row .abt i{display:block;height:100%;background:linear-gradient(90deg,#17569F,#19D9A6);border-radius:99px}
+
+  /* v5.59: مكان شريط الشاشات — تحت أو على اليمين */
+  .nav-pos-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .nav-pos-btns button{min-height:44px}
+  .nav-pos-btns button.on{background:#17569F;color:#fff;border-color:#17569F;font-weight:bold}
+  body.nav-right #unifiedBar{top:60px;bottom:0;right:0;left:auto;width:84px;flex-direction:column;border-top:none;border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(15,23,42,.10);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+  body.nav-right .ubar-scroll{flex-direction:column;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y proximity;scroll-padding-block:12px;padding:4px 0}
+  body.nav-right .ubar-item{min-width:0;width:100%;white-space:normal;text-align:center;padding:8px 4px;scroll-snap-align:center}
+  body.nav-right .ubar-sound{width:100%;min-height:40px}
+  body.nav-right .shell-main{padding-right:92px;padding-bottom:24px}
+  body.nav-right[data-tab="dash"] .shell-main{padding-bottom:96px}
+  body.nav-right .home-primary{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  body.nav-right #supportDock{bottom:20px}
+  body.nav-right[data-tab="dash"] #supportDock{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  body.nav-right #chatPanel{bottom:20px}
+  @media print{body.nav-right .shell-main{padding-right:0}}
+
   .dept-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 18px;color:#fff}
   .dept-head h2{margin:0;font-size:17px;flex:1;min-width:140px}
   .dept-head .dept-sub{font-size:12px;opacity:.88;width:100%}
@@ -719,6 +748,15 @@
   .qr-box .qr-slot svg{width:100%;height:100%;display:block}
   .qr-box .qr-cap{font-weight:bold;color:#0f3560;margin-top:8px}
   .qr-box .qr-url{font-size:11px;color:#64748b;direction:ltr;word-break:break-all;margin-top:2px}
+  /* v5.60: تكبير الباركود */
+  .qr-slot{cursor:zoom-in;position:relative}
+  .qr-slot:focus-visible{outline:3px solid #19D9A6;outline-offset:3px}
+  .qr-slot::after{content:'🔍 اضغط للتكبير';position:absolute;inset-inline:0;bottom:-22px;text-align:center;font-size:11px;font-weight:bold;color:var(--muted,#64748b)}
+  .qr-box .qr-slot,.qr-mini .qr-slot{margin-bottom:24px}
+  #qrZoomModal .box{background:#fff;color:#0f3560;max-width:min(94vw,560px);text-align:center}
+  #qrZoomModal .qr-zoom-img{width:min(82vw,440px);height:min(82vw,440px);margin:10px auto;background:#fff}
+  #qrZoomModal .qr-zoom-img svg,#qrZoomModal .qr-zoom-img img{width:100%;height:100%;display:block;object-fit:contain}
+  #qrZoomModal .qr-zoom-url{direction:ltr;word-break:break-all;color:#475569;font-size:13px}
   .qr-company{text-align:center;margin-top:10px}
   .qr-company b{color:#0f3560;font-size:16px}
   body.dark .qr-company b{color:#7dd3fc}
@@ -918,6 +956,12 @@
       <button type="button" data-home-theme-btn="teal" onclick="setHomeTheme('teal')">أخضر مزرق</button>
       <button type="button" data-home-theme-btn="red" onclick="setHomeTheme('red')">أحمر</button>
     </div>
+    <h3 style="margin:14px 0 6px;font-size:14px">📍 مكان شريط الشاشات</h3>
+    <div class="nav-pos-btns" id="navPosBtns">
+      <button type="button" class="sm sec" data-nav-pos-btn="bottom" onclick="setNavPos('bottom')">⬇️ تحت</button>
+      <button type="button" class="sm sec" data-nav-pos-btn="right" onclick="setNavPos('right')">➡️ على اليمين</button>
+    </div>
+    <div class="muted" style="margin-top:6px;font-size:12px">يتحفظ على الجهاز ده — بدّل في أي وقت من قائمة ⋮.</div>
     <div class="row" style="margin-top:10px">
       <button class="sm sec" onclick="openHelp()">؟ تعليمات الاستخدام</button>
       <button class="sm sec" onclick="toggleTheme()">🌗 فاتح / غامق</button>
@@ -2375,7 +2419,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.58</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.60</span></footer>
 </div>
 </div>
 
@@ -2793,6 +2837,13 @@
     </div>
   </div>
 </div>
+<div class="modal" id="analysisPopModal" onclick="if(event.target===this)closeV5Modal('analysisPopModal')">
+  <div class="box">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('analysisPopModal')">✕</button>
+    <h2 style="margin-top:0" id="analysisPopTitle">📊 تحليل</h2>
+    <div id="analysisPopBody"></div>
+  </div>
+</div>
 <div id="toast"></div>
 
 <script>
@@ -2857,7 +2908,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.58'; /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.60'; /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -18759,7 +18810,43 @@ function renderQrCards() {
     catch (e) { el.innerHTML = '<div class="muted" style="font-size:12px;padding:8px">' + qrUrl(el.getAttribute('data-qr')) + '</div>'; }
   });
   document.querySelectorAll('.qr-company-name').forEach(el => { el.textContent = qrCompanyName(); });
+  if(typeof initQrZoom==='function')initQrZoom();
 }
+
+/* v5.60: الضغط على أي باركود يفتحه كبيراً */
+function qrZoomTitle(kind){return kind==='register'?'📝 تسجيل عضو جديد':'📱 دخول التطبيق';}
+function closeQrZoom(){const m=document.getElementById('qrZoomModal');if(m)m.classList.remove('show');}
+function openQrZoom(kind,slot){
+  kind=(kind==='register')?'register':'app';
+  let m=document.getElementById('qrZoomModal');
+  if(!m){m=document.createElement('div');m.id='qrZoomModal';m.className='modal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+    m.innerHTML='<div class="box"><button class="x" aria-label="إغلاق" onclick="closeQrZoom()">✕</button><h2 id="qrZoomTitle"></h2><div class="qr-zoom-img" id="qrZoomImg"></div><div class="qr-zoom-url" id="qrZoomUrl"></div><div class="muted" style="margin-top:6px">امسح الباركود بكاميرا الموبايل</div><div class="qr-btns"><button class="ok" id="qrZoomShare">📤 مشاركة</button><button class="sec" id="qrZoomWa">💬 واتساب</button><button class="ghost" id="qrZoomCopy">📋 نسخ اللينك</button><button class="ghost" onclick="qrPrintCard()">🖨️ طباعة كارت</button></div></div>';
+    document.body.appendChild(m);
+    m.addEventListener('click',e=>{if(e.target===m)closeQrZoom();});
+  }
+  document.getElementById('qrZoomTitle').textContent=qrZoomTitle(kind)+' — SigmaFlow';
+  const img=document.getElementById('qrZoomImg');
+  try{img.innerHTML=qrSvg(qrUrl(kind));}catch(e){img.innerHTML=slot?slot.innerHTML:'';}
+  document.getElementById('qrZoomUrl').textContent=qrUrl(kind);
+  document.getElementById('qrZoomShare').onclick=()=>qrShare(kind);
+  document.getElementById('qrZoomWa').onclick=()=>qrWhatsApp(kind);
+  document.getElementById('qrZoomCopy').onclick=()=>qrCopy(kind);
+  m.classList.add('show');
+}
+function initQrZoom(){
+  document.querySelectorAll('.qr-slot[data-qr]').forEach(el=>{el.setAttribute('tabindex','0');el.setAttribute('title','اضغط لتكبير الباركود');});
+  if(window.__qrZoomInit)return;window.__qrZoomInit=true;
+  document.addEventListener('click',e=>{
+    const slot=e.target.closest&&e.target.closest('.qr-slot[data-qr], img[data-qr], svg[data-qr]');
+    if(!slot||slot.closest('#qrZoomModal'))return;
+    e.preventDefault();e.stopPropagation();openQrZoom(slot.getAttribute('data-qr'),slot);
+  },true);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape')closeQrZoom();
+    const t=(e.target&&e.target.closest&&e.target.closest('.qr-slot[data-qr]'))||document.activeElement;if((e.key==='Enter'||e.key===' ')&&t&&t.classList&&t.classList.contains('qr-slot')){e.preventDefault();openQrZoom(t.getAttribute('data-qr'),t);}
+  });
+}
+
 function qrShareText(kind) {
   return kind === 'register'
     ? '📝 تسجيل عضو جديد في SigmaFlow — ' + qrCompanyName() + '\nنظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء\nسجّل من هنا: ' + QR_REGISTER_URL
@@ -20249,6 +20336,309 @@ function maybeRoleGuidePrompt(){
 }
 setInterval(maybeRoleGuidePrompt, 2000);
 
+
+
+/* ================= v5.59: 📊 تحليل منبثق عند الضغط على أي بطاقة =================
+   طلب محمود (لقطة إحصائيات الاستخدام): «لما ادوس علي اي حاجة في الابلكيشن
+   يتفتحلي التحليلي بتاعها في شاشة صغيرة منبثقة».
+   آلية عامة: وسم تلقائي لبطاقات KPI/أرقام اليوم/العملات/شرائح الداشبورد/
+   بطاقات شارتس تكلفة الاعتمادات/أعمدة الاستخدام بـ data-analysis، ومعالج
+   مفوّض واحد (capture) يفتح نافذة صغيرة: القيمة، معناها، تفصيل، مقارنة،
+   شارت أعمدة مصغّر، أكبر المساهمين، إجراء مقترح، وزر فتح الشاشة الكاملة.
+   الأزرار والمدخلات والروابط داخل البطاقة تعمل كما هي ولا تفتح التحليل،
+   ونقر البطاقة نفسها لا ينفّذ onclick القديم (الانتقال من زر النافذة).
+   البيانات من حالة التطبيق الحالية فقط؛ ما لا يتوفر يُقال صراحة. */
+const ANALYSIS_TILE_SEL = '.kpi,.today-num,.fx-cell,.dash-chip,.lc-cost-card,.usage-bar';
+let _analysisFullAction = null;
+function analysisAreaOf(el) {
+  if (!el || !el.closest) return 'dash';
+  if (el.closest('#usageCards,#adminSec-usage')) return 'usage';
+  if (el.closest('#dashSecLcCost,#lcCostBody')) return 'lccost';
+  if (el.closest('#homeTop')) return 'home';
+  if (el.closest('#dashSecCust,#p-customers')) return 'customers';
+  if (el.closest('#dashSecSup,#p-partners')) return 'suppliers';
+  if (el.closest('#dashSecWh,#p-stock,#p-moves,#p-items')) return 'warehouses';
+  if (el.closest('#dashSecTransfers,#p-transfers')) return 'transfers';
+  if (el.closest('#p-bankrec')) return 'banks';
+  if (el.closest('#dashSecLc,#p-lctrack')) return 'lc';
+  if (el.closest('#p-emailinbox')) return 'email';
+  if (el.closest('#p-control')) return 'admin';
+  const panel = el.closest('.panel');
+  return panel ? panel.id.replace(/^p-/, '') : 'dash';
+}
+const ANALYSIS_AREA_LBL = { home: 'شاشة المراقبة — النهاردة', dash: 'لوحة المراقبة', lc: 'الاعتمادات',
+  lccost: 'تحليل تكاليف الاعتمادات', suppliers: 'الموردون', warehouses: 'المخازن', customers: 'العملاء',
+  transfers: 'التحويلات الخارجية', banks: 'البنوك والتسوية', usage: 'إحصائيات الاستخدام', admin: 'لوحة الأدمن',
+  email: 'بريد البنوك', analysis: 'تحليل وتوصيات', finstmt: 'القوائم المالية', archive: 'الأرشيف', audit: 'السجل', import: 'الاستيراد' };
+const ANALYSIS_AREA_TAB = { home: 'dash', dash: 'dash', lc: 'lctrack', lccost: 'lctrack', suppliers: 'partners',
+  warehouses: 'stock', customers: 'customers', transfers: 'transfers', banks: 'bankrec', usage: 'control',
+  admin: 'control', email: 'emailinbox' };
+function analysisTileInfo(el) {
+  const txt = (sel) => { const n = el.querySelector(sel); return n ? n.textContent.trim().replace(/\s+/g, ' ') : ''; };
+  let title = txt('.l') || txt('.fl') || txt('h3') || '';
+  let value = txt('.v') || txt('.n') || txt('.fv') || '';
+  const sub = txt('.sub') || txt('.tr') || '';
+  if (el.classList.contains('dash-chip')) { title = el.textContent.trim().replace(/\s+/g, ' '); value = title; }
+  if (el.classList.contains('usage-bar')) { title = 'فتحات يوم ' + (el.getAttribute('title') || txt('.ud')); value = txt('.uv') || '0'; }
+  if (el.classList.contains('lc-cost-card')) { title = txt('h3'); value = sub || 'شارت مقارنة'; }
+  if (!title) title = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 70) || 'بطاقة';
+  if (!value) value = sub || '—';
+  return { title, value, sub };
+}
+function analysisNum(s) {
+  const m = String(s || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+  return m ? Number(m[0]) : null;
+}
+function analysisSiblings(el) {
+  const parent = el.parentElement;
+  if (!parent) return [];
+  return [...parent.children].filter(c => c !== el && c.matches && c.matches(ANALYSIS_TILE_SEL))
+    .map(c => { const i = analysisTileInfo(c); return { label: i.title, value: analysisNum(i.value), text: i.value }; })
+    .filter(x => x.value !== null && isFinite(x.value));
+}
+function analysisMeaning(area, title) {
+  const t = title || '';
+  const rules = [
+    [/كل الأعضاء|الأعضاء/, 'عدد أعضاء المنشأة المسجلين في التطبيق — الأساس الذي تُحسب منه نسب النشاط والاعتماد.'],
+    [/نشطون اليوم/, 'من فتح التطبيق أو قام بنشاط خلال آخر 24 ساعة، ونسبتهم من كل الأعضاء.'],
+    [/نشطون آخر 7/, 'من كان نشطاً خلال آخر 7 أيام — وهو أساس نسبة الاعتماد على التطبيق.'],
+    [/نشطون آخر 30/, 'من كان نشطاً خلال آخر 30 يوماً — يقيس الوصول الشهري للفريق.'],
+    [/ثبّتوا|تثبيت/, 'من ثبّت التطبيق على شاشته الرئيسية أو فتحه كتطبيق مثبّت.'],
+    [/فتحات/, 'عدد مرات فتح التطبيق اليوم مقابل آخر 7 أيام.'],
+    [/متوسط الجلسة/, 'متوسط مدة الجلسة الواحدة بالدقائق من نبضات الاستخدام المسجلة.'],
+    [/نسبة الاعتماد/, 'النشطون آخر 7 أيام مقسومين على كل الأعضاء — كلما اقتربت من 100٪ كان الفريق يعتمد على التطبيق فعلياً.'],
+    [/قراءة سريعة/, 'خلاصة قاعدية لحالة اعتماد الفريق على التطبيق من أرقام الاستخدام الحالية.'],
+    [/مستحقة خلال 7/, 'اعتمادات مرتبطة بتحويلات مفتوحة ميعاد وصولها خلال 7 أيام (الاعتماد نفسه بلا تاريخ استحقاق).'],
+    [/بنود متأخرة|المتأخر/, 'بنود فات ميعادها وتحتاج متابعة: فواتير/شيكات/تحويلات/ضمانات حسب نطاق دورك.'],
+    [/تحت حد الطلب/, 'أصناف رصيدها أقل من حد الطلب المضبوط لها وتحتاج إعادة طلب.'],
+    [/دولار|يورو|إسترليني|درهم|USD|EUR|GBP|AED|جمركي/, 'سعر الصرف الحالي بالجنيه كما هو محمّل في التطبيق الآن.'],
+    [/قيمة البضاعة/, 'قيمة بضاعة الاعتمادات بالجنيه قبل المصاريف والتحميل.'],
+    [/إجمالي التكلفة|التكلفة \(ج/, 'قيمة البضاعة مضافاً إليها كل بنود المصاريف حتى الوصول.'],
+    [/المصاريف/, 'مجموع بنود المصاريف فوق قيمة البضاعة (جمارك/شحن/تأمين/بنكية/أخرى).'],
+    [/تحميل/, 'المصاريف كنسبة من قيمة البضاعة — مؤشر كلفة الاستيراد فوق سعر البضاعة.'],
+    [/بلا تأمين/, 'اعتمادات لها تكلفة مسجلة بلا بند تأمين — راجع إن كان التأمين ناقصاً فعلاً.'],
+    [/عدد الاعتمادات|الفواتير/, 'عدد الاعتمادات/الفواتير في نطاق رؤيتك والفلاتر الحالية.'],
+    [/مستحقات/, 'ما للشركة عند العملاء (أرصدة مدينة) في النطاق المعروض.'],
+    [/فواتير الشهر/, 'قيمة فواتير العملاء الصادرة هذا الشهر.'],
+    [/تحصيلات الشهر/, 'ما تم تحصيله من العملاء هذا الشهر.'],
+    [/مورد|الموقف الشامل|بياناتي|غير مصنّف|تركّز/, 'موقف الموردين في نطاق رؤيتك — الشامل مجمّع، و«بياناتي» شريحتك فقط.'],
+    [/مخزون|أصناف|راكد|وارد|منصرف/, 'موقف المخازن من الأرصدة والحركات المحمّلة حالياً.'],
+    [/تحويلات|عند البنك|دفع إلكتروني|متعثرة/, 'موقف التحويلات الخارجية في مراحلها من التحويل حتى الإفراج.'],
+    [/مطابقة|غير مطابقة/, 'نتيجة مطابقة كشف البنك مع الدفتر في جلسة التسوية الحالية.'],
+    [/توزيع بنود|أعلى 10|مقارنة|الاتجاه|ترتيب بنود/, 'شارت مقارنة من بيانات الاعتمادات المفلترة حالياً — التفاصيل والمساهمون تحت.']
+  ];
+  for (const [re, txt] of rules) if (re.test(t)) return txt;
+  return 'رقم من ' + (ANALYSIS_AREA_LBL[area] || area) + ' محسوب من البيانات المحمّلة حالياً في نطاق رؤيتك وفلاتر الشاشة.';
+}
+function analysisAction(area, title, valueNum) {
+  const t = title || '';
+  if (/متأخر|تحت حد الطلب|بلا تأمين|غير مصنّف|متعثرة|لم يظهر/.test(t) && valueNum > 0)
+    return 'فيه بند محتاج متابعة — افتح القائمة الكاملة وابدأ بالأقدم/الأكبر.';
+  if (area === 'usage' && /اعتماد|نشطون|ثبّتوا/.test(t))
+    return 'راجع الخاملين في جدول إحصائيات الاستخدام وتابعهم على التثبيت والفتح اليومي.';
+  if (area === 'lccost' || /تحميل/.test(t))
+    return 'قارن أعلى اعتماد/مورّد تحميلاً بالمتوسط، وراجع أكبر بند مصاريف قبل الاعتماد الجاي.';
+  if (area === 'customers' && /مستحقات|متأخر/.test(t))
+    return 'ابدأ بأكبر عميل متأخر وابعث له كشف حساب/تذكير من شاشة العملاء.';
+  return 'افتح الشاشة الكاملة لو عايز التفاصيل أو تعديل/تصدير.';
+}
+function analysisEnrich(area, title) {
+  /* تفصيل/مقارنة/مساهمون من الحالة الحقيقية — كل قسم اختياري وصادق عند الغياب */
+  const out = { breakdown: [], compare: '', contributors: [] };
+  try {
+    if (area === 'usage' && state.usageAgg) {
+      const a = state.usageAgg;
+      out.breakdown = [['كل الأعضاء', a.totalMembers], ['نشطون اليوم', a.activeToday], ['آخر 7 أيام', a.active7],
+        ['آخر 30 يوماً', a.active30], ['ثبّتوا التطبيق', a.installedCount], ['فتحات 7 أيام', a.opens7]]
+        .map(([label, value]) => ({ label, value, text: fmt(value, 0) }));
+      out.compare = 'الاعتماد ' + a.adoptionPct + '٪ (نشطو 7 أيام ÷ الأعضاء) — اليوم ' + a.dailyRatioPct + '٪، ومتوسط الجلسة ' + a.avgSessionMin + ' دقيقة.';
+      const people = (a.people || []).slice();
+      const key = /ثبّتوا/.test(title) ? null : 'opens';
+      out.contributors = (key ? people.sort((x, y) => y.opens - x.opens) : people.filter(p => p.installed))
+        .slice(0, 5).map(p => ({ label: p.name || p.email || roleLabel(p.role) || 'عضو', value: key ? p.opens : 1,
+          text: key ? fmt(p.opens, 0) + ' فتحة · ' + fmt(p.minutes, 0) + ' دقيقة' : 'مثبّت 📲' }));
+      const idle = people.filter(p => p.status === 'idle');
+      if (idle.length) out.compare += ' خاملون (بلا نشاط 7 أيام): ' + idle.length + '.';
+    } else if ((area === 'lccost' || area === 'lc') && typeof lcCostCurrentAgg === 'function') {
+      const agg = lcCostCurrentAgg();
+      out.breakdown = agg.parts.filter(p => p.value !== 0).map(p => ({ label: p.label, value: p.value, text: fmt(p.value, 0) + ' ج.م' }));
+      out.compare = 'التحميل الكلي ' + fmt(agg.overhead, 1) + '% ومتوسط تحميل الاعتماد ' + fmt(agg.avgLcOverhead, 1)
+        + '% على ' + fmt(agg.lcs.length, 0) + ' اعتماد.';
+      out.contributors = agg.lcs.slice(0, 5).map(g => ({ label: g.lc_number + (g.supplier ? ' — ' + g.supplier : ''),
+        value: g.total, text: fmt(g.total, 0) + ' ج.م · تحميل ' + fmt(g.overhead, 1) + '%' }));
+    } else if (area === 'customers' && typeof custTotals === 'function') {
+      const t = custTotals(!!state.custShowSpecial);
+      out.breakdown = [['المستحقات', t.receivables], ['المتأخر', t.overdue], ['فواتير الشهر', t.monthInvoices],
+        ['تحصيلات الشهر', t.monthPayments], ['أرصدة دائنة', t.credit]]
+        .map(([label, value]) => ({ label, value, text: fmt(value, 0) + ' ج.م' }));
+      out.compare = t.receivables > 0 ? 'المتأخر ' + fmt(t.overdue / t.receivables * 100, 1) + '% من المستحقات، عند ' + fmt(t.overdueCust, 0) + ' عميل.' : 'لا مستحقات حالياً للمقارنة.';
+      out.contributors = t.rows.filter(r => r.balance > 0).sort((x, y) => y.balance - x.balance).slice(0, 5)
+        .map(r => ({ label: r.customer.name || 'عميل', value: r.balance, text: fmt(r.balance, 0) + ' ج.م' + (r.overdue > 0 ? ' · متأخر ' + fmt(r.overdue, 0) : '') }));
+    } else if (area === 'suppliers') {
+      const sups = state.suppliers || [];
+      const coded = sups.filter(s => (s.account_code || '').toString().trim());
+      out.breakdown = [['موردون في نطاقك', sups.length], ['متكودون', coded.length], ['غير متكودين', sups.length - coded.length],
+        ['هندسي', sups.filter(s => supplierSector(s) === 'eng').length], ['صناعي', sups.filter(s => supplierSector(s) === 'ind').length],
+        ['محلي', sups.filter(s => supplierKind(s) === 'local').length]]
+        .map(([label, value]) => ({ label, value, text: fmt(value, 0) }));
+      out.compare = sups.length ? 'المتكودون ' + fmt(coded.length / sups.length * 100, 0) + '% — غير المتكود لا يدخل ميزان المراجعة.' : 'لا موردون محمّلون في نطاقك بعد.';
+      out.contributors = coded.map(s => ({ label: s.name || 'مورّد', value: Math.abs(num(s.balance_credit) - num(s.balance_debit)),
+        text: fmt(num(s.balance_credit) - num(s.balance_debit), 0) + ' صافي دائن' })).sort((x, y) => y.value - x.value).slice(0, 5);
+    } else if (area === 'warehouses' && typeof computeBalances === 'function') {
+      const bal = computeBalances();
+      const val = bal.reduce((s, b) => s + Math.max(b.value || 0, 0), 0);
+      const low = bal.filter(b => b.low);
+      const cutoff90 = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
+      const recentItems = new Set((state.moves || []).filter(m => (m.movement_date || '') >= cutoff90).map(m => m.item_id));
+      const stale = bal.filter(b => b.bal > 0 && !recentItems.has(b.item && b.item.id));
+      out.breakdown = [['أصناف', bal.length], ['قيمة المخزون', val], ['تحت حد الطلب', low.length], ['راكدة', stale.length]]
+        .map(([label, value]) => ({ label, value, text: fmt(value, 0) }));
+      out.compare = bal.length ? 'تحت حد الطلب ' + fmt(low.length / bal.length * 100, 1) + '% من الأصناف.' : 'لا أصناف محمّلة بعد.';
+      out.contributors = bal.slice().sort((x, y) => (y.value || 0) - (x.value || 0)).slice(0, 5)
+        .map(b => ({ label: (b.item && (b.item.name || b.item.code)) || 'صنف', value: Math.max(b.value || 0, 0), text: fmt(b.value || 0, 0) + ' ج.م · رصيد ' + fmt(b.bal, 0) }));
+    } else if (area === 'transfers') {
+      const all = state.transfers || [];
+      const byStage = {};
+      all.forEach(t => { byStage[t.stage || '—'] = (byStage[t.stage || '—'] || 0) + 1; });
+      out.breakdown = Object.entries(byStage).map(([label, value]) => ({ label: (typeof TR_STAGE_LBL !== 'undefined' && TR_STAGE_LBL[label]) || label, value, text: fmt(value, 0) }));
+      out.compare = 'إجمالي التحويلات المحمّلة: ' + fmt(all.length, 0) + '.';
+      out.contributors = all.slice().sort((x, y) => num(y.amount) - num(x.amount)).slice(0, 5)
+        .map(t => ({ label: (t.supplier_name || t.bank_name || t.lc_number || 'تحويل'), value: num(t.amount), text: fmt(t.amount, 0) + ' ' + (t.currency || '') }));
+    } else if (area === 'banks') {
+      const banks = state.banks || [], accts = state.bankAccounts || [];
+      out.breakdown = [['بنوك', banks.length], ['حسابات', accts.length]]
+        .map(([label, value]) => ({ label, value, text: fmt(value, 0) }));
+      out.compare = banks.length ? 'متوسط الحسابات لكل بنك: ' + fmt(accts.length / banks.length, 1) + '.' : 'لا بنوك محمّلة بعد — علّم البرنامج صيغة كشف بنك من شاشة التسوية.';
+      out.contributors = banks.slice(0, 5).map(b => ({ label: b.name || 'بنك', value: accts.filter(a => String(a.bank_id) === String(b.id)).length,
+        text: fmt(accts.filter(a => String(a.bank_id) === String(b.id)).length, 0) + ' حساب' }));
+    } else if (area === 'home' && typeof homeTodayData === 'function') {
+      const d = homeTodayData();
+      out.breakdown = [['اعتمادات مستحقة 7 أيام', d.lcDue], ['بنود متأخرة', d.overdueCount], ['تحت حد الطلب', d.low]]
+        .map(([label, value]) => ({ label, value, text: fmt(value, 0) }));
+      out.compare = d.nearestDue ? 'أقرب حاجة: ' + d.nearestDue.type + ' ' + d.nearestDue.number + ' تستحق ' + d.nearestDue.due + '.' : 'مفيش حاجة مستحقة قريبة في نطاقك.';
+    }
+  } catch (e) { logErr('analysisEnrich', e); }
+  return out;
+}
+function analysisBarsHtml(items) {
+  const rows = (items || []).filter(x => x.value !== null && isFinite(x.value)).slice(0, 8);
+  if (!rows.length) return '<div class="muted">لا تفصيل رقمي متاح لهذه البطاقة بعد.</div>';
+  const max = Math.max(...rows.map(x => Math.abs(x.value)), 1);
+  return '<div class="analysis-bars">' + rows.map(x =>
+    '<div class="analysis-bar-row"><span class="abl">' + esc(x.label) + '</span>'
+    + '<span class="abt"><i style="width:' + Math.max(2, Math.abs(x.value) / max * 100) + '%"></i></span>'
+    + '<b>' + esc(x.text || fmt(x.value, 0)) + '</b></div>').join('') + '</div>';
+}
+function openAnalysisPopup(el) {
+  if (!el) return;
+  const area = el.dataset.analysisArea || analysisAreaOf(el);
+  const info = analysisTileInfo(el);
+  const valueNum = analysisNum(info.value);
+  const sibs = analysisSiblings(el);
+  const enrich = analysisEnrich(area, info.title);
+  const breakdown = enrich.breakdown.length ? enrich.breakdown : sibs;
+  let compare = enrich.compare;
+  if (!compare && valueNum !== null && sibs.length) {
+    const avg = sibs.reduce((s, x) => s + x.value, 0) / sibs.length;
+    compare = 'متوسط البطاقات المجاورة في نفس القسم: ' + fmt(avg, 1) + ' — هذه البطاقة ' + (valueNum >= avg ? 'أعلى' : 'أقل') + ' منه بـ ' + fmt(Math.abs(valueNum - avg), 1) + '.';
+  }
+  if (!compare) compare = 'لا مقارنة سابقة/متوسط متاح لهذه البطاقة من البيانات المحمّلة بعد.';
+  const titleEl = $('analysisPopTitle'), body = $('analysisPopBody');
+  if (!titleEl || !body) return;
+  titleEl.textContent = '📊 تحليل: ' + info.title;
+  body.innerHTML =
+    '<div class="analysis-value">' + esc(info.value) + (info.sub && info.sub !== info.value ? '<div class="muted" style="font-size:13px">' + esc(info.sub) + '</div>' : '') + '</div>'
+    + '<p><b>يعني إيه؟</b> ' + esc(analysisMeaning(area, info.title)) + '</p>'
+    + '<h3>التفصيل</h3>' + analysisBarsHtml(breakdown)
+    + '<h3>المقارنة</h3><p>' + esc(compare) + '</p>'
+    + (enrich.contributors.length ? '<h3>أكبر المساهمين</h3>' + analysisBarsHtml(enrich.contributors) : '')
+    + '<h3>الإجراء المقترح</h3><p>💡 ' + esc(analysisAction(area, info.title, valueNum)) + '</p>'
+    + '<div class="row" style="margin-top:12px"><button type="button" class="ok" onclick="analysisOpenFull()">فتح الشاشة الكاملة ←</button>'
+    + '<button type="button" class="ghost" onclick="closeV5Modal(\'analysisPopModal\')">إغلاق</button></div>';
+  const orig = el.getAttribute('data-analysis-onclick') || '';
+  const tab = ANALYSIS_AREA_TAB[area] || area;
+  _analysisFullAction = () => {
+    closeV5Modal('analysisPopModal');
+    const m = orig.match(/switchTab\('([a-z]+)'\)/);
+    if (m) { switchTab(m[1]); return; }
+    const kind = el.dataset.homeKind;
+    if (kind && typeof homeOpen === 'function') { homeOpen(kind); return; }
+    if (tab && document.getElementById('p-' + tab)) switchTab(tab);
+  };
+  openV5Modal('analysisPopModal');
+}
+function analysisOpenFull() { if (_analysisFullAction) _analysisFullAction(); }
+function tagAnalysisTiles(root) {
+  const scope = root && root.querySelectorAll ? root : document;
+  scope.querySelectorAll(ANALYSIS_TILE_SEL).forEach(el => {
+    if (el.closest('.modal') || el.closest('#loginCard')) return;
+    if (!el.dataset.analysis) {
+      el.dataset.analysis = '1';
+      el.dataset.analysisArea = analysisAreaOf(el);
+      const oc = el.getAttribute('onclick');
+      if (oc) el.setAttribute('data-analysis-onclick', oc);
+      el.classList.add('analysis-tile');
+      el.setAttribute('title', 'اضغط للتحليل');
+      if (!/^(BUTTON|A)$/.test(el.tagName)) { el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); }
+      if ((el.classList.contains('kpi') || el.classList.contains('today-num') || el.classList.contains('fx-cell'))
+          && !el.querySelector('.analysis-hint')) {
+        const hint = document.createElement('span');
+        hint.className = 'analysis-hint'; hint.textContent = '📊 اضغط للتحليل';
+        el.appendChild(hint);
+      }
+    }
+  });
+}
+function initAnalysisPopup() {
+  if (window._analysisPopupReady) return;
+  window._analysisPopupReady = true;
+  document.addEventListener('click', (e) => {
+    const tile = e.target.closest && e.target.closest('[data-analysis]');
+    if (!tile || tile.disabled || tile.getAttribute('aria-disabled') === 'true') return;
+    const inner = e.target.closest('button,a,input,select,textarea,label,[onclick]');
+    if (inner && inner !== tile) return; /* أزرار/مدخلات داخل البطاقة تعمل كما هي */
+    e.preventDefault(); e.stopPropagation();
+    openAnalysisPopup(tile);
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const tile = e.target.closest && e.target.closest('[data-analysis]');
+    if (!tile || /^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    e.preventDefault(); openAnalysisPopup(tile);
+  });
+  tagAnalysisTiles(document);
+  if (typeof MutationObserver !== 'undefined') {
+    let queued = false;
+    new MutationObserver(() => {
+      if (queued) return; queued = true;
+      setTimeout(() => { queued = false; tagAnalysisTiles(document); }, 60);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+}
+document.addEventListener('DOMContentLoaded', initAnalysisPopup);
+setTimeout(initAnalysisPopup, 800);
+
+
+
+/* v5.59: 📍 مكان شريط الشاشات — تحت / على اليمين (محفوظ على الجهاز) */
+const NAV_POS_KEY = 'sigma-nav-pos';
+function navPos() { try { return localStorage.getItem(NAV_POS_KEY) === 'right' ? 'right' : 'bottom'; } catch (e) { return 'bottom'; } }
+function setNavPos(pos, quiet) {
+  pos = pos === 'right' ? 'right' : 'bottom';
+  document.body.classList.toggle('nav-right', pos === 'right');
+  document.body.dataset.navPos = pos;
+  try { localStorage.setItem(NAV_POS_KEY, pos); } catch (e) {}
+  document.querySelectorAll('[data-nav-pos-btn]').forEach(b => {
+    const on = b.dataset.navPosBtn === pos;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  if (typeof ubarSyncLayout === 'function') setTimeout(ubarSyncLayout, 60);
+  if (!quiet && typeof toast === 'function') toast(pos === 'right' ? '📍 شريط الشاشات بقى على اليمين' : '📍 شريط الشاشات رجع تحت');
+  return pos;
+}
+function toggleNavPos() { return setNavPos(navPos() === 'right' ? 'bottom' : 'right'); }
+document.addEventListener('DOMContentLoaded', () => setNavPos(navPos(), true));
+setTimeout(() => setNavPos(navPos(), true), 300);
 
 (async function init() {
   applyTheme(); initHeaderScene(); initHeaderClock(); if (typeof initWorkHours === 'function') initWorkHours(); initWeather(); initQrCards(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); if (typeof initWorkEmailAlert === 'function') initWorkEmailAlert(); initBackNav(); /* v5.58 */ initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
