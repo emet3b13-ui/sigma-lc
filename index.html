@@ -356,6 +356,25 @@
   .dash-chip.alert{background:#fef2f2;border-color:#fecaca;color:#991b1b;font-weight:bold}
   body.dark .dash-chip.alert{background:#3a1414;border-color:#7f1d1d;color:#fecaca}
   .dept-sec{padding:0;overflow:hidden}
+  /* v5.58: تحليل تكاليف الاعتمادات */
+  .lc-cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:760px){.lc-cost-grid{grid-template-columns:1fr}}
+  .lc-cost-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card2)}
+  .lc-cost-card h3{margin:0 0 8px;font-size:15px}
+  .lc-cost-legend{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+  .lc-cost-leg{display:flex;align-items:center;gap:8px;cursor:pointer;padding:6px 8px;border-radius:8px;min-height:36px}
+  .lc-cost-leg:hover{background:var(--card)}
+  .lc-cost-dot{width:14px;height:14px;border-radius:4px;flex:none}
+  .lc-cost-hbar{display:flex;align-items:center;gap:8px;margin:6px 0;cursor:pointer;min-height:36px}
+  .lc-cost-hbar .lbl{flex:0 0 34%;font-size:13px}
+  .lc-cost-hbar .track{flex:1;background:var(--card);border-radius:99px;height:16px;overflow:hidden}
+  .lc-cost-hbar .fill{height:100%;border-radius:99px}
+  .lc-cost-hbar .val{flex:0 0 auto;font-size:13px;font-weight:bold}
+  .lc-cost-svg{width:100%;height:auto;display:block}
+  .lc-cost-svg text{fill:var(--muted);font-size:11px}
+  .lc-cost-svg .clickable{cursor:pointer}
+  .ei-flash{outline:3px solid #f59e0b!important;transition:outline .3s}
+
   .dept-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 18px;color:#fff}
   .dept-head h2{margin:0;font-size:17px;flex:1;min-width:140px}
   .dept-head .dept-sub{font-size:12px;opacity:.88;width:100%}
@@ -939,6 +958,11 @@
     <div class="row"><button class="sm sec welcomeToggleBtn" onclick="toggleWelcomeSound()">🔊 صوت الترحيب: يعمل</button><button class="sm ghost" onclick="previewWelcomeSound()">▶️ سماع</button></div>
   </div>
   <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+    <h3 style="margin:0 0 6px;font-size:14px">🔔 صوت تنبيه بريد الشغل</h3>
+    <div class="muted" style="margin-bottom:8px">رنين واضح مكرر مرتين عند وصول إيميل شغل جديد (اعتماد/تحويل/كشف حساب/مستندات شحن — لا «أخرى») أثناء فتح التطبيق. ارفع صوت الجهاز حتى تسمعه، ويبدأ الصوت بعد أول لمسة في التطبيق (قاعدة المتصفح لمنع الصوت المفاجئ).</div>
+    <div class="row"><button class="sm sec workEmailSoundBtn" onclick="toggleWorkEmailSound()">🔔 صوت تنبيه بريد الشغل: يعمل</button><button class="sm ghost" onclick="testWorkEmailSound()">▶️ اختبار الصوت</button></div>
+  </div>
+  <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
     <h3 style="margin:0 0 6px;font-size:14px">⏰ تنبيهات انتهاء العمل</h3>
     <div class="muted" style="margin-bottom:8px">تنبيه قبل انتهاء عملك بساعة وبنصف ساعة — داخل التطبيق أثناء فتحه فقط (ليس إشعار دفع على الهاتف).</div>
     <div class="row"><button class="sm sec" id="workAlertToggleBtn" onclick="toggleWorkAlerts()">🔔 تنبيهات انتهاء العمل: تعمل</button><button class="sm sec" id="workSoundToggleBtn" onclick="toggleWorkAlertSound()">🔊 صوت التنبيه: يعمل</button></div>
@@ -1148,6 +1172,27 @@
           <div class="card portfolio-card" id="portfolioCard" style="margin-bottom:12px"></div>
           <div class="kpis" id="dashLcKpis"></div>
           <div id="dashLcBody"></div>
+        </div>
+      </div>
+      <!-- v5.58: تحليل تكاليف الاعتمادات — شارتس مقارنة -->
+      <div class="card dept-sec dept-lc" id="dashSecLcCost">
+        <div class="dept-head"><h2>📊 تحليل تكاليف الاعتمادات</h2><button class="sm no-print" onclick="switchTab('lctrack')">الاعتمادات ←</button><div class="dept-sub">بنود التكلفة والمصاريف ونسبة التحميل — مقارنة بالمورّد والقطاع والشهر</div></div>
+        <div class="dept-body">
+          <div class="row no-print" style="flex-wrap:wrap;gap:8px">
+            <label class="muted">الفترة <select id="lcCostPeriod" onchange="lcCostSetFilter('period',this.value)"><option value="all">كل الفترات</option><option value="3">آخر 3 شهور</option><option value="6">آخر 6 شهور</option><option value="12">آخر 12 شهراً</option><option value="ytd">السنة الحالية</option></select></label>
+            <label class="muted">القطاع <select id="lcCostSector" onchange="lcCostSetFilter('sector',this.value)"><option value="all">كل القطاعات</option><option value="eng">هندسي</option><option value="ind">صناعي</option><option value="none">غير مصنّف</option></select></label>
+            <label class="muted">المورّد <select id="lcCostSupplier" onchange="lcCostSetFilter('supplier',this.value)"><option value="all">كل الموردين</option></select></label>
+            <button class="ok sm" onclick="exportLcCostDash()">تصدير Excel</button>
+            <button class="ghost sm" onclick="printReport('dash')">🖨️ طباعة / PDF</button>
+          </div>
+          <div id="lcCostBody"><div class="muted">جاري تحليل التكاليف…</div></div>
+        </div>
+      </div>
+      <div class="modal" id="lcCostDrillModal" onclick="if(event.target===this)closeV5Modal('lcCostDrillModal')">
+        <div class="box" style="max-width:640px">
+          <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('lcCostDrillModal')">✕</button>
+          <h2 style="margin-top:0" id="lcCostDrillTitle">الاعتمادات</h2>
+          <div id="lcCostDrillBody"></div>
         </div>
       </div>
       <!-- v5.16: قسم الموردين -->
@@ -2299,6 +2344,11 @@
           <select id="eiStatusFilter" onchange="renderEmailInbox()"><option value="">كل الحالات</option><option value="new">جديد</option><option value="read">مقروء</option><option value="actioned">تم الإجراء</option></select>
           <button class="sec sm" onclick="loadEmailInbox().then(renderEmailInbox)">🔄 تحديث</button>
         </div>
+        <div class="row no-print" style="margin-top:10px;align-items:center;flex-wrap:wrap">
+          <button class="sm sec workEmailSoundBtn" onclick="toggleWorkEmailSound()">🔔 صوت تنبيه بريد الشغل: يعمل</button>
+          <button class="sm ghost" onclick="testWorkEmailSound()">▶️ اختبار الصوت</button>
+          <span class="muted">رنين مكرر مرتين لإيميلات الاعتماد/التحويل/كشف الحساب/الشحن الجديدة أثناء فتح التطبيق — ارفع صوت الجهاز، والصوت يبدأ بعد أول لمسة (قاعدة المتصفح).</span>
+        </div>
         <div id="eiList" style="margin-top:12px"></div>
       </div>
       <div class="card no-print">
@@ -2325,7 +2375,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.57</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.58</span></footer>
 </div>
 </div>
 
@@ -2787,7 +2837,7 @@ let toastT, toastFadeT, toastSeq = 0;
 function toast(t, ms = 2500) {
   const el = $('toast'); if (!el) return;
   const seq = ++toastSeq; /* رسالة جديدة/مكررة تستبدل الحالية وتصفّر المؤقّت — لا تكديس */
-  el.textContent = t; el.style.display = 'block';
+  el.textContent = t; el.style.display = 'block'; el.style.pointerEvents = ''; el.style.cursor = ''; el.onclick = null; /* v5.58: تنبيه البريد وحده قابل للضغط */
   clearTimeout(toastT); clearTimeout(toastFadeT);
   requestAnimationFrame(() => { if (seq === toastSeq) el.classList.add('show'); });
   toastT = setTimeout(() => {
@@ -2807,7 +2857,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.57'; /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.58'; /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -4926,7 +4976,7 @@ function renderDash() {
   const tn = $('totalsNotice');
   if (tn) tn.classList.toggle('hide', state.demo || !state.totalsEstimated); /* v5.28: يظهر فقط عند فشل حساب السيرفر فعلياً، لا في الديمو */
   const show = (id, screen) => { const el = $(id); if (el) el.style.display = canView(screen) ? '' : 'none'; };
-  show('dashSecLc', 'lctrack'); show('dashSecSup', 'partners'); show('dashSecWh', 'stock'); show('dashSecCust', 'customers');
+  show('dashSecLc', 'lctrack'); show('dashSecLcCost', 'lctrack'); /* v5.58 */ show('dashSecSup', 'partners'); show('dashSecWh', 'stock'); show('dashSecCust', 'customers');
   renderDashStrip();
   if (typeof renderHomeTop === 'function') renderHomeTop(); /* v5.50 */
   if (typeof renderWorkDash === 'function') renderWorkDash(); /* v5.40 */
@@ -4956,6 +5006,7 @@ function renderDash() {
       + dashMiniRows(top3.map(g => ({ label: g.lc_number, sub: g.supplier || '', value: g.total_cost, text: fmt(g.total_cost, 0) + ' ج.م' })));
   }
   renderPortfolio();
+  if (typeof renderLcCostDash === 'function') renderLcCostDash(); /* v5.58 */
 
   /* ---- قسم الموردين ---- */
   const sups = visibleSuppliers();
@@ -5067,6 +5118,316 @@ function renderDash() {
   renderDashTransfers();
   renderCalendar(); renderActivity(); renderHistTab(state._histTab || 'hist');
   if (typeof updateDeptSummaries === 'function') updateDeptSummaries(); /* v5.48: ملخص KPI في هيدر القسم المطوي */
+}
+
+
+/* ================= v5.58: تحليل تكاليف الاعتمادات في الداشبورد =================
+   شارتس SVG نقية بلا مكتبات. كل بنود التكلفة بالجنيه أصلاً في البيانات
+   (amount_egp + بنود المصاريف + total_cost)؛ القيمة الأجنبية تُعرض منفصلة
+   لكل عملة ولا تُجمع عبر عملات. النطاق: دور المستخدم وقطاعه (visibleLcs
+   بنفس قواعد v5.11، والمعاينة كدور بقطاع الدور المعايَن). */
+function lcCostResidual(r) {
+  const comp = num(r.import_duty) + num(r.freight_cost) + num(r.insurance_cost)
+    + num(r.admin_bank_fees) + num(r.clearance_cost) + num(r.misc_cost);
+  return (num(r.other_costs_total) - comp) + (num(r.total_cost) - num(r.amount_egp) - num(r.other_costs_total));
+}
+const LC_COST_PARTS = [
+  { key: 'goods', label: 'قيمة البضاعة', color: '#17569F', get: r => num(r.amount_egp) },
+  { key: 'duty', label: 'جمارك ورسوم استيراد', color: '#d97706', get: r => num(r.import_duty) },
+  { key: 'freight', label: 'شحن', color: '#1E9BD7', get: r => num(r.freight_cost) },
+  { key: 'insurance', label: 'تأمين', color: '#16a34a', get: r => num(r.insurance_cost) },
+  { key: 'bank', label: 'مصاريف بنكية وإدارية', color: '#7c3aed', get: r => num(r.admin_bank_fees) },
+  { key: 'other', label: 'أخرى (تخليص ومتنوعة وتسوية)', color: '#dc2626', get: r => num(r.clearance_cost) + num(r.misc_cost) + lcCostResidual(r) }
+];
+function lcCostBaseRows() {
+  const role = (state.viewAs && state.viewAs.role) || state.role;
+  return (state.lcs || []).filter(r => lcVisibleForRole(r, role));
+}
+function lcCostFilter() {
+  if (!state.lcCostF) state.lcCostF = { period: 'all', sector: 'all', supplier: 'all' };
+  return state.lcCostF;
+}
+function lcCostSetFilter(k, v) { lcCostFilter()[k] = v; renderLcCostDash(); }
+function lcCostResetFilters() { state.lcCostF = { period: 'all', sector: 'all', supplier: 'all' }; renderLcCostDash(); }
+function lcCostFiltered(rows) {
+  const f = lcCostFilter();
+  let cutoff = '';
+  if (f.period === 'ytd') cutoff = today().slice(0, 4) + '-01-01';
+  else if (['3', '6', '12'].includes(f.period)) {
+    const d = new Date(); d.setMonth(d.getMonth() - Number(f.period));
+    cutoff = d.toISOString().slice(0, 10);
+  }
+  return (rows || []).filter(r => {
+    if (cutoff && !(r.invoice_date && String(r.invoice_date).slice(0, 10) >= cutoff)) return false;
+    if (f.sector !== 'all' && (lcSector(r) || 'none') !== f.sector) return false;
+    if (f.supplier !== 'all') {
+      const n = String(r.supplier || '').trim() || '__none';
+      if (n !== f.supplier) return false;
+    }
+    return true;
+  });
+}
+function lcCostAgg(rows) {
+  const parts = LC_COST_PARTS.map(p => ({ key: p.key, label: p.label, color: p.color, value: 0 }));
+  const byLc = new Map(), bySup = new Map(), bySec = {}, byMon = new Map(), byCur = new Map();
+  ['eng', 'ind', 'none'].forEach(k => bySec[k] = { key: k, count: 0, goods: 0, total: 0 });
+  let goods = 0, total = 0, noIns = new Set();
+  (rows || []).forEach(r => {
+    LC_COST_PARTS.forEach((p, i) => parts[i].value += p.get(r));
+    goods += num(r.amount_egp); total += num(r.total_cost);
+    if (num(r.total_cost) > 0 && num(r.insurance_cost) === 0) noIns.add(r.lc_number);
+    const k = r.lc_number || '—';
+    if (!byLc.has(k)) byLc.set(k, { lc_number: k, supplier: '', sector: lcSector(r), date: r.invoice_date || '',
+      goods: 0, total: 0, count: 0, parts: {} });
+    const g = byLc.get(k);
+    g.goods += num(r.amount_egp); g.total += num(r.total_cost); g.count++;
+    if ((r.invoice_date || '') > g.date) g.date = r.invoice_date;
+    if (!g.supplier && String(r.supplier || '').trim()) g.supplier = String(r.supplier).trim();
+    if (!g.sector) g.sector = lcSector(r);
+    LC_COST_PARTS.forEach(p => g.parts[p.key] = (g.parts[p.key] || 0) + p.get(r));
+    const sn = String(r.supplier || '').trim() || 'بلا مورّد';
+    if (!bySup.has(sn)) bySup.set(sn, { name: sn, sector: lcSector(r), lcs: new Set(), goods: 0, total: 0 });
+    const sg = bySup.get(sn); sg.lcs.add(k); sg.goods += num(r.amount_egp); sg.total += num(r.total_cost);
+    if (!sg.sector) sg.sector = lcSector(r);
+    const sec = bySec[lcSector(r) || 'none']; sec.count++; sec.goods += num(r.amount_egp); sec.total += num(r.total_cost);
+    const m = monthOf(r.invoice_date);
+    if (m) { if (!byMon.has(m)) byMon.set(m, { month: m, goods: 0, total: 0, count: 0 });
+      const mg = byMon.get(m); mg.goods += num(r.amount_egp); mg.total += num(r.total_cost); mg.count++; }
+    const cur = String(r.currency || 'غير محددة').trim() || 'غير محددة';
+    if (!byCur.has(cur)) byCur.set(cur, { currency: cur, count: 0, foreign: 0, goods: 0, total: 0 });
+    const cg = byCur.get(cur); cg.count++; cg.foreign += num(r.foreign_amount); cg.goods += num(r.amount_egp); cg.total += num(r.total_cost);
+  });
+  const overhead = goods > 0 ? (total - goods) / goods * 100 : 0;
+  const lcs = [...byLc.values()].map(g => ({ ...g, expenses: g.total - g.goods,
+    overhead: g.goods > 0 ? (g.total - g.goods) / g.goods * 100 : 0,
+    variancePp: (g.goods > 0 ? (g.total - g.goods) / g.goods * 100 : 0) - overhead }));
+  const suppliers = [...bySup.values()].map(x => ({ ...x, count: x.lcs.size,
+    overhead: x.goods > 0 ? (x.total - x.goods) / x.goods * 100 : 0 }))
+    .sort((a, b) => b.overhead - a.overhead);
+  const sectors = ['eng', 'ind', 'none'].map(k => ({ ...bySec[k],
+    label: k === 'none' ? 'غير مصنّف' : SECTOR_LBL[k],
+    overhead: bySec[k].goods > 0 ? (bySec[k].total - bySec[k].goods) / bySec[k].goods * 100 : 0 }));
+  const months = [...byMon.values()].sort((a, b) => a.month.localeCompare(b.month))
+    .map(x => ({ ...x, overhead: x.goods > 0 ? (x.total - x.goods) / x.goods * 100 : 0 }));
+  const expenses = parts.filter(p => p.key !== 'goods').slice().sort((a, b) => b.value - a.value);
+  return { rows: rows || [], parts, goods, total, expensesTotal: total - goods, overhead,
+    lcs, suppliers, sectors, months, expenses, currencies: [...byCur.values()].sort((a, b) => b.total - a.total),
+    noInsCount: noIns.size,
+    avgLcOverhead: lcs.length ? lcs.reduce((a, x) => a + x.overhead, 0) / lcs.length : 0 };
+}
+function lcCostDonutSvg(agg) {
+  const pos = agg.parts.filter(p => p.value > 0);
+  const sum = pos.reduce((a, p) => a + p.value, 0);
+  if (!sum) return '<div class="muted">لا بنود تكلفة موجبة لعرضها.</div>';
+  const R = 70, C = 2 * Math.PI * R; let off = 0;
+  const segs = pos.map(p => {
+    const frac = p.value / sum, len = frac * C;
+    const el = '<circle class="clickable" data-lc-cost-part="' + p.key + '" cx="90" cy="90" r="' + R + '" fill="none" stroke="' + p.color
+      + '" stroke-width="34" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2)
+      + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 90 90)" onclick="lcCostDrillPart(\'' + p.key + '\')"><title>'
+      + esc(p.label) + ': ' + fmt(p.value, 0) + ' ج.م (' + fmt(frac * 100, 1) + '%)</title></circle>';
+    off += len; return el;
+  }).join('');
+  return '<svg class="lc-cost-svg" viewBox="0 0 180 180" role="img" aria-label="توزيع بنود تكلفة الاعتمادات" style="max-width:230px;margin:auto">'
+    + segs + '<text x="90" y="86" text-anchor="middle" style="font-size:15px;font-weight:bold;fill:var(--text)">' + fmt(agg.total, 0) + '</text>'
+    + '<text x="90" y="104" text-anchor="middle">ج.م إجمالي التكلفة</text></svg>';
+}
+function lcCostBarsLineSvg(items, barLabel, lineLabel) {
+  if (!items.length) return '<div class="muted">لا بيانات.</div>';
+  const W = 560, H = 270, padL = 8, padB = 58, padT = 26;
+  const maxV = Math.max(...items.map(x => Math.max(x.value, 0)), 1);
+  const maxO = Math.max(...items.map(x => Math.max(x.overhead, 0)), 1);
+  const bw = (W - padL * 2) / items.length;
+  const y = v => H - padB - (v / maxV) * (H - padB - padT);
+  const yo = v => H - padB - (v / maxO) * (H - padB - padT);
+  let h = '<svg class="lc-cost-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(barLabel) + '">';
+  items.forEach((x, i) => {
+    const bx = padL + i * bw + bw * 0.18, bwid = bw * 0.64;
+    h += '<rect class="clickable" x="' + bx.toFixed(1) + '" y="' + y(Math.max(x.value, 0)).toFixed(1) + '" width="' + bwid.toFixed(1)
+      + '" height="' + Math.max(2, H - padB - y(Math.max(x.value, 0))).toFixed(1) + '" rx="4" fill="' + (x.color || '#17569F')
+      + '" onclick="' + x.onclick + '"><title>' + esc(x.label) + ': ' + fmt(x.value, 0) + ' ج.م — تحميل ' + fmt(x.overhead, 1) + '%</title></rect>'
+      + '<text x="' + (bx + bwid / 2).toFixed(1) + '" y="' + (y(Math.max(x.value, 0)) - 5).toFixed(1) + '" text-anchor="middle">' + fmt(x.value / 1000000, 2) + 'م</text>'
+      + '<text transform="translate(' + (bx + bwid / 2).toFixed(1) + ' ' + (H - padB + 10) + ') rotate(-32)" text-anchor="end">' + esc(x.label) + '</text>';
+  });
+  const pts = items.map((x, i) => (padL + i * bw + bw / 2).toFixed(1) + ',' + yo(Math.max(x.overhead, 0)).toFixed(1)).join(' ');
+  h += '<polyline points="' + pts + '" fill="none" stroke="#f0a93c" stroke-width="2.5"/>';
+  items.forEach((x, i) => {
+    h += '<circle cx="' + (padL + i * bw + bw / 2).toFixed(1) + '" cy="' + yo(Math.max(x.overhead, 0)).toFixed(1)
+      + '" r="4" fill="#f0a93c"><title>' + esc(lineLabel) + ' ' + esc(x.label) + ': ' + fmt(x.overhead, 1) + '%</title></circle>';
+  });
+  h += '<text x="' + padL + '" y="16">■ ' + esc(barLabel) + ' (مليون ج.م)　● ' + esc(lineLabel) + ' %</text></svg>';
+  return h;
+}
+function lcCostHbars(items) {
+  if (!items.length) return '<div class="muted">لا بيانات.</div>';
+  const max = Math.max(...items.map(x => Math.abs(x.value)), 1);
+  return items.map(x => '<div class="lc-cost-hbar" onclick="' + x.onclick + '" title="' + esc(x.title || x.label) + '">'
+    + '<span class="lbl">' + esc(x.label) + (x.sub ? ' <span class="muted">' + esc(x.sub) + '</span>' : '') + '</span>'
+    + '<span class="track"><span class="fill" style="display:block;width:' + Math.max(2, Math.abs(x.value) / max * 100) + '%;background:' + (x.color || '#17569F') + '"></span></span>'
+    + '<span class="val">' + esc(x.text) + '</span></div>').join('');
+}
+function lcCostDrillList(title, lcs, amountOf) {
+  const t = $('lcCostDrillTitle'), b = $('lcCostDrillBody');
+  if (!t || !b) return;
+  t.textContent = title;
+  const rows = (lcs || []).slice().sort((a, c) => amountOf(c) - amountOf(a));
+  b.innerHTML = rows.length ? '<div class="tblwrap"><table><thead><tr><th>الاعتماد</th><th>المورّد</th><th>المبلغ (ج.م)</th><th>التحميل</th><th></th></tr></thead><tbody>'
+    + rows.map(g => '<tr><td><b>' + esc(g.lc_number) + '</b></td><td>' + esc(g.supplier || 'بلا مورّد') + '</td><td>' + fmt(amountOf(g), 0)
+      + '</td><td>' + fmt(g.overhead, 1) + '%</td><td><button class="sm sec" onclick="closeV5Modal(\'lcCostDrillModal\');openLcByNumber(\''
+      + esc(g.lc_number).replace(/'/g, '') + '\')">فتح ←</button></td></tr>').join('')
+    + '</tbody></table></div><div class="muted" style="margin-top:6px">إجمالي المعروض: ' + fmt(rows.reduce((a, g) => a + amountOf(g), 0), 0) + ' ج.م — ' + fmt(rows.length, 0) + ' اعتماد</div>'
+    : '<div class="muted">لا اعتمادات في هذا البند ضمن الفلاتر الحالية.</div>';
+  openV5Modal('lcCostDrillModal');
+}
+function lcCostCurrentAgg() { return lcCostAgg(lcCostFiltered(lcCostBaseRows())); }
+function lcCostDrillPart(key) {
+  const agg = lcCostCurrentAgg();
+  const part = LC_COST_PARTS.find(p => p.key === key);
+  lcCostDrillList('📊 ' + (part ? part.label : key) + ' — الاعتمادات المساهمة',
+    agg.lcs.filter(g => (g.parts[key] || 0) !== 0), g => g.parts[key] || 0);
+}
+function lcCostDrillSupplier(name) {
+  const agg = lcCostCurrentAgg();
+  lcCostDrillList('🤝 اعتمادات ' + name,
+    agg.lcs.filter(g => (g.supplier || 'بلا مورّد') === name), g => g.total);
+}
+function lcCostDrillSector(key) {
+  const agg = lcCostCurrentAgg();
+  lcCostDrillList('🏭 اعتمادات القطاع ' + (key === 'none' ? 'غير المصنّف' : SECTOR_LBL[key]),
+    agg.lcs.filter(g => (g.sector || 'none') === key), g => g.total);
+}
+function lcCostDrillMonth(month) {
+  const agg = lcCostCurrentAgg();
+  lcCostDrillList('📅 اعتمادات شهر ' + month,
+    agg.lcs.filter(g => monthOf(g.date) === month), g => g.total);
+}
+function renderLcCostDash() {
+  const body = $('lcCostBody'); if (!body) return;
+  const base = lcCostBaseRows();
+  const f = lcCostFilter();
+  const supSel = $('lcCostSupplier');
+  if (supSel) {
+    const names = [...new Set(base.map(r => String(r.supplier || '').trim()).filter(Boolean))].sort();
+    const hasNone = base.some(r => !String(r.supplier || '').trim());
+    supSel.innerHTML = '<option value="all">كل الموردين</option>'
+      + names.map(n => '<option value="' + esc(n) + '">' + esc(n) + '</option>').join('')
+      + (hasNone ? '<option value="__none">بلا مورّد</option>' : '');
+    supSel.value = [...supSel.options].some(o => o.value === f.supplier) ? f.supplier : 'all';
+    f.supplier = supSel.value;
+  }
+  ['lcCostPeriod', 'lcCostSector'].forEach((id, i) => {
+    const el = $(id); if (el) el.value = i === 0 ? f.period : f.sector;
+  });
+  const rows = lcCostFiltered(base);
+  const agg = lcCostAgg(rows);
+  state._lcCostAgg = agg;
+  if (!base.length) {
+    body.innerHTML = '<div class="muted">لا اعتمادات في نطاق رؤيتك بعد — تظهر الشارتس هنا فور تسجيل اعتمادات ببنود تكلفة.</div>';
+    return;
+  }
+  if (!rows.length) {
+    body.innerHTML = '<div class="muted">لا اعتمادات مطابقة للفلاتر الحالية (' + fmt(base.length, 0) + ' فاتورة في نطاقك).</div>'
+      + '<button class="sm sec no-print" style="margin-top:8px" onclick="lcCostResetFilters()">إعادة الفلاتر</button>';
+    return;
+  }
+  const th = (typeof getThresholds === 'function') ? getThresholds().overhead : 25;
+  const top10 = agg.lcs.slice().sort((a, b) => b.total - a.total).slice(0, 10);
+  const worst = agg.lcs.slice().sort((a, b) => b.overhead - a.overhead)[0];
+  const biggestExp = agg.expenses[0];
+  const loadedNote = (!state.demo && (state.lcTotal || 0) > (state.lcs || []).length)
+    ? ' — من الاعتمادات المحمّلة (' + fmt((state.lcs || []).length, 0) + ' من ' + fmt(state.lcTotal, 0) + ' فاتورة)' : '';
+  let h = '<div class="kpis">'
+    + '<div class="kpi"><div class="l">إجمالي التكلفة (ج.م)</div><div class="v">' + fmt(agg.total, 0) + '</div><div class="sub">' + fmt(agg.lcs.length, 0) + ' اعتماد — ' + fmt(rows.length, 0) + ' فاتورة</div></div>'
+    + '<div class="kpi"><div class="l">قيمة البضاعة (ج.م)</div><div class="v">' + fmt(agg.goods, 0) + '</div><div class="sub">' + fmt(agg.total ? agg.goods / agg.total * 100 : 0, 1) + '% من التكلفة</div></div>'
+    + '<div class="kpi"><div class="l">إجمالي المصاريف (ج.م)</div><div class="v">' + fmt(agg.expensesTotal, 0) + '</div><div class="sub">تحميل ' + fmt(agg.overhead, 1) + '% فوق البضاعة</div></div>'
+    + '<div class="kpi"><div class="l">متوسط تحميل الاعتماد</div><div class="v">' + fmt(agg.avgLcOverhead, 1) + '%</div><div class="sub">متوسط بسيط لكل اعتماد</div></div>'
+    + '<div class="kpi ' + (worst && worst.overhead > th ? 'bad' : 'ok') + '"><div class="l">أعلى تحميل</div><div class="v">' + (worst ? fmt(worst.overhead, 1) + '%' : '—') + '</div><div class="sub">' + (worst ? esc(worst.lc_number) : '') + '</div></div>'
+    + '<div class="kpi ' + (agg.noInsCount ? 'bad' : 'ok') + '"><div class="l">اعتمادات بلا تأمين</div><div class="v">' + fmt(agg.noInsCount, 0) + '</div></div>'
+    + '</div>';
+  h += '<div class="lc-cost-grid">';
+  h += '<div class="lc-cost-card"><h3>🍩 توزيع بنود التكلفة</h3>' + lcCostDonutSvg(agg)
+    + '<div class="lc-cost-legend">' + agg.parts.map(p => '<div class="lc-cost-leg" data-lc-cost-part="' + p.key + '" onclick="lcCostDrillPart(\'' + p.key + '\')">'
+      + '<span class="lc-cost-dot" style="background:' + p.color + '"></span><span style="flex:1">' + esc(p.label) + '</span>'
+      + '<b>' + fmt(p.value, 0) + ' ج.م</b><span class="muted">' + fmt(agg.total ? p.value / agg.total * 100 : 0, 1) + '%</span></div>').join('')
+    + '</div><div class="muted" style="font-size:12px">اضغط أي بند لعرض الاعتمادات المساهمة فيه.</div></div>';
+  h += '<div class="lc-cost-card"><h3>🏆 أعلى 10 اعتمادات تكلفة + نسبة التحميل</h3>'
+    + lcCostBarsLineSvg(top10.map(g => ({ label: g.lc_number, value: g.total, overhead: g.overhead,
+        onclick: "openLcByNumber('" + esc(g.lc_number).replace(/'/g, '') + "')" })), 'إجمالي التكلفة', 'نسبة التحميل')
+    + '<div class="muted" style="font-size:12px">العمود = التكلفة، والخط البرتقالي = التحميل %. اضغط عموداً لفتح الاعتماد.</div></div>';
+  h += '<div class="lc-cost-card"><h3>🤝 مقارنة الموردين — متوسط نسبة التحميل</h3>'
+    + lcCostHbars(agg.suppliers.slice(0, 10).map(x => ({ label: x.name,
+        sub: fmt(x.count, 0) + ' اعتماد — ' + (x.sector ? SECTOR_LBL[x.sector] : 'غير مصنّف'),
+        value: x.overhead, text: fmt(x.overhead, 1) + '%',
+        color: x.overhead > th ? '#dc2626' : '#17569F',
+        title: x.name + ': بضاعة ' + fmt(x.goods, 0) + ' — تكلفة ' + fmt(x.total, 0) + ' ج.م',
+        onclick: "lcCostDrillSupplier('" + esc(x.name).replace(/'/g, '') + "')" })))
+    + '<div class="muted" style="font-size:12px">مرتبة بالأعلى تحميلاً؛ الأحمر فوق حد التنبيه (' + fmt(th, 0) + '%).</div></div>';
+  h += '<div class="lc-cost-card"><h3>🏭 مقارنة القطاعات — هندسي / صناعي / غير مصنّف</h3>'
+    + lcCostBarsLineSvg(agg.sectors.map(x => ({ label: x.label + ' (' + fmt(x.count, 0) + ')', value: x.total,
+        overhead: x.overhead, color: x.key === 'eng' ? '#17569F' : x.key === 'ind' ? '#0f766e' : '#94a3b8',
+        onclick: "lcCostDrillSector('" + x.key + "')" })), 'إجمالي التكلفة', 'نسبة التحميل')
+    + '<div class="muted" style="font-size:12px">القطاع يرث من مورّد الاعتماد؛ غير المصنّف بلا مورّد مسجل بقطاع.</div></div>';
+  h += '<div class="lc-cost-card"><h3>📈 الاتجاه الشهري — التكلفة والتحميل</h3>'
+    + lcCostBarsLineSvg(agg.months.slice(-12).map(x => ({ label: x.month, value: x.total, overhead: x.overhead,
+        color: '#1E9BD7', onclick: "lcCostDrillMonth('" + x.month + "')" })), 'إجمالي التكلفة', 'نسبة التحميل')
+    + '<div class="muted" style="font-size:12px">حسب تاريخ الفاتورة، آخر 12 شهراً بها بيانات.</div></div>';
+  h += '<div class="lc-cost-card"><h3>🧾 ترتيب بنود المصاريف</h3>'
+    + lcCostHbars(agg.expenses.map(p => ({ label: p.label,
+        sub: fmt(agg.expensesTotal ? p.value / agg.expensesTotal * 100 : 0, 1) + '% من المصاريف',
+        value: p.value, text: fmt(p.value, 0) + ' ج.م', color: p.color,
+        onclick: "lcCostDrillPart('" + p.key + "')" })))
+    + '<div class="muted" style="font-size:12px">اضغط بنداً لعرض اعتماداته.</div></div>';
+  h += '</div>';
+  /* تحليل قواعدي صريح */
+  const insights = [];
+  if (biggestExp && agg.expensesTotal > 0) insights.push('أكبر بند مصاريف: <b>' + esc(biggestExp.label) + '</b> بقيمة ' + fmt(biggestExp.value, 0) + ' ج.م (' + fmt(biggestExp.value / agg.expensesTotal * 100, 1) + '% من المصاريف).');
+  if (worst) insights.push('أعلى تحميل: اعتماد <b>' + esc(worst.lc_number) + '</b> بنسبة ' + fmt(worst.overhead, 1) + '% — انحراف ' + fmt(worst.variancePp, 1) + ' نقطة عن المتوسط المرجح ' + fmt(agg.overhead, 1) + '%.');
+  const supWorst = agg.suppliers.find(x => x.name !== 'بلا مورّد');
+  if (supWorst) insights.push('أعلى مورّد تحميلاً: <b>' + esc(supWorst.name) + '</b> بمتوسط ' + fmt(supWorst.overhead, 1) + '% على ' + fmt(supWorst.count, 0) + ' اعتماد.');
+  const engS = agg.sectors[0], indS = agg.sectors[1];
+  if (engS.count && indS.count) insights.push('الهندسي تحميله ' + fmt(engS.overhead, 1) + '% مقابل الصناعي ' + fmt(indS.overhead, 1) + '% — فرق ' + fmt(Math.abs(engS.overhead - indS.overhead), 1) + ' نقطة.');
+  if (agg.months.length >= 2) {
+    const last = agg.months[agg.months.length - 1], prev = agg.months[agg.months.length - 2];
+    insights.push('آخر شهر (' + esc(last.month) + ') تحميله ' + fmt(last.overhead, 1) + '% مقابل ' + fmt(prev.overhead, 1) + '% في ' + esc(prev.month) + '.');
+  }
+  if (agg.noInsCount) insights.push('⚠️ ' + fmt(agg.noInsCount, 0) + ' اعتماد بلا تكلفة تأمين مسجلة — راجع تغطيتها.');
+  if (top10.length && agg.total > 0) insights.push('أكبر اعتماد يمثل ' + fmt(top10[0].total / agg.total * 100, 1) + '% من إجمالي التكلفة في النطاق المعروض.');
+  h += '<h3 style="margin:14px 0 6px">💡 تحليل سريع (قواعد حسابية على الأرقام أعلاه)</h3><div class="mini-list">'
+    + insights.map(t => '<div class="mini-row"><span>' + t + '</span></div>').join('') + '</div>';
+  /* جدول الاعتمادات والانحراف */
+  const tbl = agg.lcs.slice().sort((a, b) => b.total - a.total);
+  h += '<h3 style="margin:14px 0 6px">📋 الاعتمادات — التكلفة والانحراف عن المتوسط</h3>'
+    + '<div class="tblwrap" style="max-height:420px;overflow:auto"><table><thead><tr><th>الاعتماد</th><th>المورّد</th><th>القطاع</th><th>التاريخ</th><th>البضاعة</th><th>المصاريف</th><th>الإجمالي</th><th>التحميل</th><th>الانحراف عن المتوسط</th></tr></thead><tbody>'
+    + tbl.map(g => '<tr class="clickable" onclick="openLcByNumber(\'' + esc(g.lc_number).replace(/'/g, '') + '\')">'
+      + '<td><b>' + esc(g.lc_number) + '</b>' + (g.overhead > th ? ' <span style="color:#dc2626;font-weight:bold">⚠️ تحميل عالٍ</span>' : '') + '</td>'
+      + '<td>' + esc(g.supplier || 'بلا مورّد') + '</td><td>' + (g.sector ? SECTOR_LBL[g.sector] : 'غير مصنّف') + '</td>'
+      + '<td>' + esc(String(g.date || '').slice(0, 10)) + '</td><td>' + fmt(g.goods, 0) + '</td><td>' + fmt(g.expenses, 0)
+      + '</td><td><b>' + fmt(g.total, 0) + '</b></td><td class="' + (g.overhead > th ? 'low' : '') + '">' + fmt(g.overhead, 1) + '%</td>'
+      + '<td>' + (g.variancePp >= 0 ? '+' : '') + fmt(g.variancePp, 1) + ' نقطة</td></tr>').join('')
+    + '</tbody></table></div>';
+  /* العملات منفصلة */
+  h += '<h3 style="margin:14px 0 6px">💱 العملات — القيمة الأجنبية منفصلة لكل عملة</h3>'
+    + '<div class="tblwrap"><table><thead><tr><th>العملة</th><th>فواتير</th><th>القيمة الأجنبية</th><th>البضاعة (ج.م)</th><th>متوسط سعر التحويل الضمني</th><th>إجمالي التكلفة (ج.م)</th></tr></thead><tbody>'
+    + agg.currencies.map(c => '<tr><td>' + esc(c.currency) + '</td><td>' + fmt(c.count, 0) + '</td><td>' + fmt(c.foreign, 0)
+      + '</td><td>' + fmt(c.goods, 0) + '</td><td>' + (c.foreign > 0 ? fmt(c.goods / c.foreign, 4) : '—') + '</td><td>' + fmt(c.total, 0) + '</td></tr>').join('')
+    + '</tbody></table></div>'
+    + '<div class="muted" style="font-size:12px;margin-top:6px">كل بنود التكلفة والمصاريف مسجلة بالجنيه أصلاً، وقيمة البضاعة بالجنيه محوّلة بسعر تحويل كل فاتورة — لذلك تُجمع الشارتس بالجنيه، والقيمة الأجنبية لا تُجمع عبر عملات مختلفة.' + loadedNote + '</div>';
+  body.innerHTML = h;
+}
+function exportLcCostDash() {
+  if (!canExport('lctrack')) { toast('صلاحيتك لا تشمل تصدير الاعتمادات.'); return; }
+  const agg = state._lcCostAgg || lcCostCurrentAgg();
+  if (!agg.lcs.length) { toast('لا بيانات تكلفة للتصدير ضمن الفلاتر الحالية.'); return; }
+  const rows = agg.lcs.slice().sort((a, b) => b.total - a.total).map(g => ({
+    'الاعتماد': g.lc_number, 'المورّد': g.supplier || 'بلا مورّد',
+    'القطاع': g.sector ? SECTOR_LBL[g.sector] : 'غير مصنّف', 'آخر تاريخ': String(g.date || '').slice(0, 10),
+    'قيمة البضاعة (ج.م)': Math.round(g.goods), 'جمارك ورسوم': Math.round(g.parts.duty || 0),
+    'شحن': Math.round(g.parts.freight || 0), 'تأمين': Math.round(g.parts.insurance || 0),
+    'مصاريف بنكية وإدارية': Math.round(g.parts.bank || 0), 'أخرى': Math.round(g.parts.other || 0),
+    'إجمالي المصاريف': Math.round(g.expenses), 'إجمالي التكلفة (ج.م)': Math.round(g.total),
+    'نسبة التحميل %': Number(g.overhead.toFixed(2)), 'الانحراف عن المتوسط (نقطة)': Number(g.variancePp.toFixed(2))
+  }));
+  downloadXlsx(rows, 'تحليل تكاليف الاعتمادات', 'lc-cost-analysis.xlsx');
 }
 
 /* ================= v5.8: شاشة متابعة الاعتمادات — رسوم التكاليف + الحالة + التنبيهات ================= */
@@ -9477,6 +9838,7 @@ function renderNotifs() {
 }
 function markNotifRead(key) {
   const n = state.notifs.find(x => x.key === key);
+  if (n && n.emailId && typeof openWorkEmail === 'function') { n.read = true; renderNotifs(); openWorkEmail(n.emailId); return; } /* v5.58 */
   if (n && n.dbId) { markDbNotifsRead([n.dbId]); renderNotifs(); return; }
   const ids = readNotifIds(); if (!ids.includes(key)) ids.push(key);
   lsSet(NOTIF_READ_KEY, JSON.stringify(ids));
@@ -9542,7 +9904,7 @@ function initNotifs() {
   } catch (e) { /* Realtime غير متاح — الاستطلاع يكفي */ }
   checkPendingUsers();
   loadDbNotifs();
-  if (!notifTimer) notifTimer = setInterval(() => { checkPendingUsers(); loadDbNotifs(); if (state.role === 'manager') loadUsers(); }, 30000);
+  if (!notifTimer) notifTimer = setInterval(() => { checkPendingUsers(); loadDbNotifs(); if (typeof pollEmailInboxAlerts === 'function') pollEmailInboxAlerts(); /* v5.58 */ if (state.role === 'manager') loadUsers(); }, 30000);
 }
 
 /* (ز) أيقونة الدعم العائمة + المحادثات */
@@ -19276,6 +19638,7 @@ async function loadEmailInbox() {
       return e;
     });
     state.emailInboxReady = true;
+    if (typeof eiAfterLoad === 'function') eiAfterLoad(); /* v5.58: أول تحميل يبذر المعروف، والجديد بعده يُنبَّه */
   } catch (e) { state.emailInboxReady = false; }
 }
 function emailUnreadImportant() {
@@ -19286,6 +19649,7 @@ function eiWhen(v) {
   try { return new Date(v).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return String(v); }
 }
 function renderEmailInbox() {
+  if (typeof syncWorkEmailSoundBtns === 'function') syncWorkEmailSoundBtns(); /* v5.58 */
   const list = $('eiList'); if (!list) return;
   const all = state.emailInbox || [];
   const unreadImp = emailUnreadImportant();
@@ -19312,7 +19676,7 @@ function renderEmailInbox() {
       .concat((sum.refs || []).map(r => '🔖 ' + esc(r)))
       .concat((sum.ibans || []).map(i => '🏦 IBAN ' + esc(i)))
       .concat((e.attachments || []).map(a => '📎 ' + esc(a.name || a)));
-    return '<div class="card" style="margin:0 0 10px;' + (e.status === 'new' && sum.important ? 'border-inline-start:4px solid #dc2626' : '') + '">'
+    return '<div class="card" id="eiCard-' + esc(e.id) + '" style="margin:0 0 10px;' + (e.status === 'new' && sum.important ? 'border-inline-start:4px solid #dc2626' : '') + '">'
       + '<div class="row" style="justify-content:space-between"><b>' + esc(e.subject || '(بلا عنوان)') + '</b>'
       + '<span>' + EI_CAT_LBL[e.category] + ' · ' + EI_STATUS_LBL[e.status] + '</span></div>'
       + '<div class="muted">من: ' + esc(e.from_addr || '—') + (sum.bank ? ' · ' + esc(sum.bank) : '') + ' · ' + esc(eiWhen(e.received_at || e.created_at))
@@ -19375,11 +19739,15 @@ async function eiAddEmail(parsed, source) {
     status: 'new', source: source || 'manual' };
   if (state.demo) {
     const local = { id: 'd-em-' + Date.now(), created_at: new Date().toISOString(), ...rec };
-    state.emailInbox.unshift(local); return local;
+    state.emailInbox.unshift(local);
+    if (typeof eiMarkSeen === 'function') eiMarkSeen(local.id); /* v5.58: إضافتي اليدوية لا تُرنّ */
+    return local;
   }
   const { data, error } = await db.from('email_inbox').insert(rec).select('*').single();
   if (error) throw error;
-  state.emailInbox.unshift(data); return data;
+  state.emailInbox.unshift(data);
+  if (typeof eiMarkSeen === 'function') eiMarkSeen(data.id); /* v5.58: إضافتي اليدوية لا تُرنّ */
+  return data;
 }
 async function eiAddManual() {
   if (!eiGuardWrite()) return;
@@ -19415,6 +19783,169 @@ async function eiUploadFile(input) {
     if (msg) msg.textContent = 'تعذّرت قراءة/حفظ الملف — ' + (e.message || e);
   }
 }
+
+/* ================= v5.58: تنبيه صوتي لبريد الشغل =================
+   إيميل جديد مصنّف شغل (اعتماد/تحويل/كشف حساب/مستندات شحن — لا «أخرى»)
+   يرنّ رنيناً واضحاً مكرراً مرتين + توست قابل للضغط + شارة جرس. الوصول:
+   Realtime على email_inbox + استطلاع كل 30 ثانية احتياطياً. إزالة تكرار
+   بالـid، وأول تحميل يبذر المعروف فلا رنين للقديم، والإضافة اليدوية
+   الذاتية تُعلَّم معروفة فلا ترنّ. الصوت داخل التطبيق أثناء فتحه وبعد
+   أول لمسة (قاعدة المتصفح) — يُقال ذلك في الإعدادات صراحة. */
+const EI_WORK_CATS = ['lc', 'transfer', 'statement', 'shipping'];
+const EI_SOUND_KEY = 'sigma-work-email-sound';
+function eiCategoryOf(e) {
+  if (!e) return 'other';
+  if (e.category) return e.category;
+  try { return eiAnalyze(e).category; } catch (err) { return 'other'; }
+}
+function eiIsWorkEmail(e) { return EI_WORK_CATS.includes(eiCategoryOf(e)); }
+function workEmailSoundEnabled() {
+  try { return localStorage.getItem(EI_SOUND_KEY) !== '0'; } catch (e) { return true; }
+}
+function syncWorkEmailSoundBtns() {
+  const on = workEmailSoundEnabled();
+  document.querySelectorAll('.workEmailSoundBtn').forEach(b => {
+    b.textContent = on ? '🔔 صوت تنبيه بريد الشغل: يعمل' : '🔇 صوت تنبيه بريد الشغل: مكتوم';
+  });
+  return on;
+}
+function toggleWorkEmailSound() {
+  const on = !workEmailSoundEnabled();
+  try { localStorage.setItem(EI_SOUND_KEY, on ? '1' : '0'); } catch (e) {}
+  syncWorkEmailSoundBtns();
+  toast(on ? '🔔 صوت تنبيه بريد الشغل يعمل — رنين مكرر مرتين لإيميلات الشغل الجديدة' : '🔇 كُتم صوت تنبيه بريد الشغل');
+  if (on) playWorkEmailChime(true);
+  return on;
+}
+function testWorkEmailSound() {
+  const okPlay = playWorkEmailChime(true);
+  toast(okPlay ? '🔔 ده صوت تنبيه بريد الشغل — هيتكرر مرتين عند وصول إيميل شغل جديد' : 'تعذّر تشغيل الصوت على هذا الجهاز/المتصفح.');
+  return okPlay;
+}
+function playWorkEmailChime(force) {
+  if (!force && !workEmailSoundEnabled()) return false;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    const ctx = window._eiAudioCtx || (window._eiAudioCtx = new AC());
+    if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+    const master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+    const notes = [1046.5, 1318.5, 1568.0]; /* دو-مي-صول: رنين لطيف مميز عن صوت الترحيب والجرس */
+    [0, 0.6].forEach(repOff => { /* مكرر مرتين */
+      notes.forEach((freq, i) => {
+        const t = ctx.currentTime + 0.03 + repOff + i * 0.13;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.38, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+        o.connect(g); g.connect(master);
+        o.start(t); o.stop(t + 0.48);
+        const h = ctx.createOscillator(), hg = ctx.createGain();
+        h.type = 'sine'; h.frequency.value = freq * 2;
+        hg.gain.setValueAtTime(0.0001, t);
+        hg.gain.exponentialRampToValueAtTime(0.1, t + 0.03);
+        hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+        h.connect(hg); hg.connect(master);
+        h.start(t); h.stop(t + 0.36);
+      });
+    });
+    state._eiChimeCount = (state._eiChimeCount || 0) + 1;
+    try { if (navigator.vibrate) navigator.vibrate([140, 70, 140]); } catch (e) {}
+    return true;
+  } catch (e) { return false; }
+}
+function eiSeenSet() {
+  if (!state._eiSeenIds) state._eiSeenIds = new Set();
+  return state._eiSeenIds;
+}
+function eiMarkSeen(id) { if (id !== undefined && id !== null) eiSeenSet().add(String(id)); }
+function eiSeedSeen() {
+  (state.emailInbox || []).forEach(e => eiMarkSeen(e.id));
+  state._eiAlertReady = true;
+}
+function eiAfterLoad() {
+  if (!state._eiAlertReady) { eiSeedSeen(); initEmailAlertChannel(); return; }
+  (state.emailInbox || []).slice().reverse().forEach(e => {
+    if (!eiSeenSet().has(String(e.id))) eiHandleIncoming(e, 'poll');
+  });
+}
+function eiHandleIncoming(email, source) {
+  if (!email || email.id === undefined || email.id === null) return false;
+  if (eiSeenSet().has(String(email.id))) return false; /* إزالة تكرار بالـid */
+  eiMarkSeen(email.id);
+  const e = { ...email };
+  if (!e.summary || !e.summary.summary) { const a = eiAnalyze(e); e.summary = a; e.category = a.category; }
+  if (!(state.emailInbox || []).some(x => String(x.id) === String(e.id))) {
+    state.emailInbox = [e].concat(state.emailInbox || []);
+  }
+  if (typeof renderEmailInbox === 'function') renderEmailInbox();
+  if (typeof renderDashStrip === 'function') renderDashStrip();
+  if (!eiIsWorkEmail(e) || !canView('emailinbox')) return true; /* «أخرى» لا ترنّ */
+  playWorkEmailChime(false);
+  const title = '📥 إيميل شغل جديد — ' + (EI_CAT_LBL[eiCategoryOf(e)] || '');
+  const body = (e.subject || '(بلا عنوان)') + (e.from_addr ? ' — من ' + e.from_addr : '');
+  if (!state.notifs.some(n => n.key === 'email-' + e.id)) {
+    state.notifs.unshift({ key: 'email-' + e.id, emailId: e.id, title, body,
+      ts: new Date().toISOString(), read: false });
+    state.notifs = state.notifs.slice(0, 60);
+    renderNotifs();
+  }
+  toast(title + ': ' + (e.subject || '') + ' — اضغط لفتح الإيميل', 8000);
+  const el = $('toast');
+  if (el) {
+    el.style.pointerEvents = 'auto'; el.style.cursor = 'pointer';
+    el.onclick = () => { el.classList.remove('show'); el.style.display = 'none'; openWorkEmail(e.id); };
+  }
+  try {
+    if (window.Notification && Notification.permission === 'granted') new Notification(title, { body });
+  } catch (err) {}
+  return true;
+}
+function openWorkEmail(id) {
+  switchTab('emailinbox');
+  const go = () => {
+    const card = $('eiCard-' + id);
+    if (card) {
+      if (card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.add('ei-flash');
+      setTimeout(() => card.classList.remove('ei-flash'), 2600);
+    }
+  };
+  if (state.demo) { renderEmailInbox(); go(); }
+  else loadEmailInbox().then(() => { renderEmailInbox(); go(); });
+  return true;
+}
+function initEmailAlertChannel() {
+  if (state.demo || !state.org || state._eiChan) return false;
+  try {
+    state._eiChan = db.channel('lc-email-' + state.org)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'email_inbox', filter: 'org_id=eq.' + state.org },
+        (payload) => { eiHandleIncoming(payload.new || {}, 'realtime'); })
+      .subscribe();
+    return true;
+  } catch (e) { return false; /* الاستطلاع يكفي */ }
+}
+async function pollEmailInboxAlerts() {
+  if (state.demo || !state.org || !canView('emailinbox')) return;
+  await loadEmailInbox(); /* eiAfterLoad يكشف الجديد ويرنّ */
+  if (typeof renderDashStrip === 'function') renderDashStrip();
+}
+function initWorkEmailAlert() {
+  syncWorkEmailSoundBtns();
+  document.addEventListener('pointerdown', () => {
+    state.soundOn = true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        const ctx = window._eiAudioCtx || (window._eiAudioCtx = new AC());
+        if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      }
+    } catch (e) {}
+  }, { once: true }); /* فتح الصوت بأول لمسة — قاعدة المتصفح */
+  return true;
+}
+
 function seedDemoEmailInbox(dOff) {
   const mk = (id, daysAgo, from, subject, body, attachments) => {
     const e = { id, org_id: 'demo', from_addr: from, subject, body_text: body,
@@ -19437,6 +19968,7 @@ function seedDemoEmailInbox(dOff) {
       [{ name: 'BL-99120.pdf' }, { name: 'packing-list.pdf' }])
   ];
   state.emailInboxReady = true;
+  if (typeof eiSeedSeen === 'function') eiSeedSeen(); /* v5.58: عينات التجريبي لا تُرنّ */
 }
 
 /* v5.44: كتلة مواعيد العمل أعلاه خارج init عمداً — دوالها تُستدعى من onclick
@@ -19719,7 +20251,7 @@ setInterval(maybeRoleGuidePrompt, 2000);
 
 
 (async function init() {
-  applyTheme(); initHeaderScene(); initHeaderClock(); if (typeof initWorkHours === 'function') initWorkHours(); initWeather(); initQrCards(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); initBackNav(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
+  applyTheme(); initHeaderScene(); initHeaderClock(); if (typeof initWorkHours === 'function') initWorkHours(); initWeather(); initQrCards(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); if (typeof initWorkEmailAlert === 'function') initWorkEmailAlert(); initBackNav(); /* v5.58 */ initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
   document.addEventListener('pointerdown', () => { state.soundOn = true; }, { once: true });
   document.addEventListener('click', (e) => { const p = $('notifPanel'); if (p && p.classList.contains('show') && !p.contains(e.target) && e.target.id !== 'notifBtn') p.classList.remove('show'); const pm = $('profileMenu'); if (pm && !pm.classList.contains('hide') && !pm.contains(e.target) && !(e.target.closest && e.target.closest('#userChip'))) pm.classList.add('hide'); });
   // v5.6: Escape يغلق أي نافذة/لوحة مفتوحة (النوافذ أولاً ثم الشات والإشعارات والملف الشخصي)
