@@ -148,9 +148,17 @@
   .classify-row .grow{flex:1;min-width:180px}.classify-row select{min-width:200px;max-width:100%}
   .b-in{background:var(--ok)} .b-out{background:var(--bad)} .b-adj{background:var(--warn)} .b-open{background:#0284c7}
   .low{color:var(--bad);font-weight:bold}
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  /* v5.54: ترتيب طبقات موحّد — النوافذ فوق الهيدر والشريط السفلي والشات والزرار اللاصق */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:1300;padding:16px;overscroll-behavior:contain}
   .modal.show{display:flex}
-  .modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+  .modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:560px;width:100%;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  #profileMenu,#notifPanel{z-index:1200!important;max-height:calc(100dvh - 76px);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  #chatPanel{z-index:1250!important}
+  #toast{z-index:1400!important}
+  .view-as-btn{min-height:44px;padding:10px 16px;font-size:14px;font-weight:bold;border-radius:12px;background:#7c3aed;color:#fff;border:2px solid #5b21b6;cursor:pointer;white-space:nowrap}
+  .view-as-btn:hover{background:#6d28d9}
+  .custom-role-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:10px}
+  .custom-role-screen{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
   /* v5.6: زرار إغلاق ✕ موحّد لكل النوافذ واللوحات */
   .modal .box{position:relative}
   .modal .box h2{padding-left:52px}
@@ -1197,8 +1205,12 @@
         </div>
       </div>
       <div class="card no-print hide" id="lcClassifyCard">
-        <h2>🏷️ تصنيف مورّدي الاعتمادات</h2>
-        <div id="lcClassifyBody"></div>
+        <h2 style="margin:0"><button type="button" id="lcClassifyToggle" data-va-allow aria-expanded="false" onclick="toggleLcClassify()" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;font:inherit">
+          <span id="lcClassifyChevron" aria-hidden="true" style="display:inline-block;transition:transform .25s">▾</span>
+          <span>🏷️ تصنيف مورّدي الاعتمادات</span>
+          <span class="muted" id="lcClassifyCount" style="font-size:12px;font-weight:normal"></span>
+        </button></h2>
+        <div id="lcClassifyBody" class="hide"></div>
       </div>
       <div class="card">
         <h2>تقرير الاعتمادات وتكلفتها <button class="sm ghost helpq" onclick="openHelp('lctrack')" title="تعليمات هذا التبويب">؟</button></h2>
@@ -1693,6 +1705,34 @@
       </div>
       <div class="card" id="onboardCard"></div>
       <div class="admin-sec" id="adminSec-users">
+      <div class="card" id="viewAsExplainCard" style="border:2px solid #7c3aed">
+        <h2>👁️ شوفها زي ما هو شايفها — كل واحد شايف إيه بالظبط؟</h2>
+        <div class="muted">من جدول المستخدمين تحت، دوس الزرار البنفسجي الكبير <b>«👁️ شوفها زي ما هو شايفها»</b> جنب أي عضو، فتفتح التطبيق بواجهته وصلاحياته وشاشاته وقطاعه ومواعيده بالظبط كما تظهر له — معاينة فقط بلا حفظ أي تعديل، وشريط بنفسجي فوق يذكّرك وزر خروج يرجّعك مشرفاً. البيانات المعروضة من جلستك كمشرّف مفلترة بنطاق العضو.</div>
+      </div>
+      <div class="card" id="customRolesCard">
+        <h2>🏷️ أدوار مخصصة — اعمل رول باسمك وافتح له شاشات</h2>
+        <div class="muted">أنشئ دوراً باسم عربي من عندك، اختر دوره الأساسي (لأمان البيانات على الخادم) ثم علّم على الشاشات وصلاحياتها (عرض/كتابة/حذف/تصدير). بعد الإنشاء يظهر الدور في قائمة أدوار كل عضو في الجدول تحت وفي مصفوفة الصلاحيات ودليل الدور. الحذف متاح فقط لو لا أعضاء عليه.</div>
+        <div class="row" style="margin-top:10px">
+          <label>اسم الرول الجديد<br /><input id="crName" placeholder="مثال: مراجع مخازن العبور" maxlength="60" style="min-width:240px" /></label>
+          <label>الدور الأساسي (أمان الخادم)<br /><select id="crBaseRole">
+            <option value="viewer">مشاهد — عرض فقط على الخادم</option>
+            <option value="accountant">محاسب — كتابة على الخادم</option>
+            <option value="logistics">مسؤولة اللوجستيكس</option>
+            <option value="cust_accountant">محاسب عملاء</option>
+            <option value="accounts_manager">مدير حسابات</option>
+            <option value="cfo">المدير المالي</option>
+            <option value="finance_manager">مدير القطاع المالي</option>
+            <option value="ext_sup_eng">محاسب موردين خارجيين (هندسي)</option>
+            <option value="ext_sup_ind">محاسب موردين خارجيين (صناعي)</option>
+            <option value="local_sup_accountant">محاسب موردين محليين</option>
+          </select></label>
+          <button class="ok" style="min-height:44px" onclick="createCustomRole()">➕ إنشاء الرول</button>
+          <span class="muted" id="crMsg"></span>
+        </div>
+        <div id="crScreens" class="custom-role-grid"></div>
+        <h3 style="margin:16px 0 6px;font-size:14px">الأدوار المخصصة الحالية</h3>
+        <div id="crList"><div class="muted">لا أدوار مخصصة بعد.</div></div>
+      </div>
       <div class="card">
         <h2>👥 المستخدمون <button class="sm ghost helpq" onclick="openHelp('control')" title="تعليمات هذا التبويب">؟</button></h2>
         <div class="row">
@@ -2242,7 +2282,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.53</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.54</span></footer>
 </div>
 </div>
 
@@ -2675,7 +2715,7 @@ const state = { org: '', lcs: [], items: [], moves: [], stockReady: true, sort: 
   /* v5.16 العملاء */
   customers: [], customerInvoices: [], customerPayments: [], paymentAllocations: [], allocReady: true, achEntries: [], achReady: true, salesOrders: [], guaranteeLetters: [], soReady: true, _soDetailId: null, customersReady: true, custDetailId: null, custShowSpecial: false, periodSnapshots: [], periodRows: [], periodsReady: true, custReportExport: null,
   /* v5.24 إحصائيات الاستخدام */
-  usagePeriod: 30, usageEvents: null, usageAgg: null };
+  usagePeriod: 30, usageEvents: null, usageAgg: null, customRoles: [], baseRole: null }; /* v5.54 أدوار مخصصة */
 
 /* v5.4: رسائل الخطأ للمستخدم عربية ومفهومة فقط — التفاصيل التقنية (الإنجليزية) تُسجَّل في الكونسول ولا تظهر للمستخدم */
 function safeErr(e) { const m = (e && e.message) || (typeof e === 'string' ? e : ''); return /[A-Za-z]/.test(m) ? '' : m; }
@@ -2724,13 +2764,18 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.53'; /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
-function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
+const APP_VERSION = 'v5.54'; /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
+function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
+function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
+function allRoleKeys(){ return ALL_ROLES.concat((state.customRoles || []).map(r => r.role_key)); }
+function effectiveMemberRole(u){ return (u && (u.custom_role_key || u.role)) || ''; }
+function isAllowedRole(role){ return ALL_ROLES.includes(role) || !!customRoleByKey(role); } /* v5.54: الأحد عشر + المخصصة المعرفة في المنشأة */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
-function canWrite() { if (state.viewAs) return false; /* v5.47 معاينة فقط */ if (state.demo) return false; return state.roleReady && (state.role === 'manager' || state.role === 'accountant'); } // can_write = مدير/محاسب فقط
+function canWrite() { if (state.viewAs) return false; if (state.demo) return false; const b = state.baseRole || state.role; return state.roleReady && (b === 'manager' || b === 'accountant'); } /* v5.54: كتابة الخادم حسب الدور الأساسي */ // can_write = مدير/محاسب فقط
 function canEditShipping() { if (state.viewAs) return false; return state.role === 'manager' || state.role === 'accountant' || state.role === 'logistics'; } // تعديل حقول الشحن فقط
-function canDelete() { if (state.viewAs) return false; if (state.demo) return false; return state.roleReady && state.role === 'manager'; }
+function canDelete() { if (state.viewAs) return false; if (state.demo) return false; return state.roleReady && (state.baseRole || state.role) === 'manager'; }
 
 /* v5.11: نطاق القطاع لدوري مورّدي الخارجيين — القطاع على المورّد، والاعتماد يرث قطاع مورّده (supplier_id أو اسم المورّد)؛ غير المصنّف يظهر للجميع حتى تُصنَّف البيانات التاريخية. */
 const SECTOR_LBL = { eng: 'هندسي', ind: 'صناعي' };
@@ -2989,7 +3034,7 @@ function rolePersonAnalytics(input) {
       if (m.role === 'manager' && pendMembers) pending.push({ kind: 'pending-members', count: pendMembers, label: 'أعضاء بانتظار التفعيل' });
     }
     return {
-      memberId: m.id, userId: m.user_id, name: m.display_name || m.email || '', email: m.email || '', role: m.role,
+      memberId: m.id, userId: m.user_id, name: m.display_name || m.email || '', email: m.email || '', role: m.custom_role_key || m.role,
       isActive: m.is_active !== false,
       suppliers: { count: mine.length, coded: mineCoded.length, uncoded: uncodedMine,
         debit: mineCoded.reduce((a, s) => a + num(s.balance_debit), 0), credit: mineCoded.reduce((a, s) => a + num(s.balance_credit), 0) },
@@ -3013,7 +3058,7 @@ function rolePersonAnalytics(input) {
     };
   });
   const persons = seeAll ? personsAll : personsAll.filter(p => String(p.memberId) === String(viewer.memberId) || String(p.userId) === String(viewer.userId));
-  const roles = ALL_ROLES.map(role => {
+  const roles = allRoleKeys().map(role => { /* v5.54 */
     const ps = personsAll.filter(p => p.role === role);
     if (!ps.length) return null;
     const slice = roleSupplierSlice(role);
@@ -3908,6 +3953,19 @@ function canClassifyLcs() { return state.demo || canWrite(); }
 function lcClassifyOptions() {
   return '<option value="">— اختر المورّد —</option>' + (state.suppliers || []).map(x => { const sec = supplierSector(x); return `<option value="${esc(x.name || '')}">${esc(x.name || '')} — ${sec ? SECTOR_LBL[sec] : 'غير مصنّف'}</option>`; }).join('');
 }
+function lcClassifyOpen(){ try { return localStorage.getItem('sigma-lc-classify-open') === '1'; } catch (e) { return false; } } /* v5.54: مطوي افتراضياً */
+function applyLcClassifyCollapse(){
+  const open = lcClassifyOpen(), body = $('lcClassifyBody'), btn = $('lcClassifyToggle'), ch = $('lcClassifyChevron');
+  if (body) body.classList.toggle('hide', !open);
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (ch) ch.style.transform = open ? '' : 'rotate(-90deg)';
+  return open;
+}
+function toggleLcClassify(force){
+  const open = (typeof force === 'boolean') ? force : !lcClassifyOpen();
+  try { localStorage.setItem('sigma-lc-classify-open', open ? '1' : '0'); } catch (e) {}
+  return applyLcClassifyCollapse();
+}
 function renderLcClassify() {
   const card = $('lcClassifyCard'), body = $('lcClassifyBody'); if (!card || !body) return;
   if (!canClassifyLcs()) { card.classList.add('hide'); body.innerHTML = ''; return; }
@@ -3923,6 +3981,9 @@ function renderLcClassify() {
   if (unknown.length) h += `<h3 style="margin:16px 0 4px">أسماء مورّدين غير موجودة في قائمة الموردين (${fmt(unknown.length, 0)})</h3><div class="muted">هذه الأسماء لا ترث قطاعاً حتى تُصحَّح إلى اسم مورّد مسجل.</div>` + unknown.map(r => rowHtml(r, true)).join('');
   if (empty.length || unknown.length) h += '<div class="row" style="margin-top:12px"><button class="ok" onclick="saveAllLcSuppliers()">حفظ الكل</button></div>';
   body.innerHTML = h;
+  const cnt = $('lcClassifyCount');
+  if (cnt) cnt.textContent = (empty.length || unknown.length) ? ('— ' + fmt(empty.length, 0) + ' بلا مورّد' + (unknown.length ? ' و' + fmt(unknown.length, 0) + ' اسم غير مسجل' : '') + ' · دوس للفتح/الطي') : '— الكل مصنّف ✅';
+  applyLcClassifyCollapse(); /* v5.54: إعادة الرسم لا تلغي اختيار الطي */
 }
 async function saveLcSupplier(btn) {
   const wrap = btn && btn.closest ? btn.closest('.classify-row') : null;
@@ -3981,14 +4042,14 @@ function renderRoleUI() {
   const b = $('roleBadge');
   if (!b) return;
   if (state.roleReady && state.role) {
-    b.textContent = ROLE_LBL[state.role] || state.role;
+    b.textContent = roleLabel(state.role);
     b.classList.remove('hide');
   } else {
     b.classList.add('hide');
   }
   document.body.classList.toggle('role-viewer', state.roleReady && state.role === 'viewer');
   document.body.classList.toggle('role-accountant', state.roleReady && state.role === 'accountant');
-  document.body.classList.toggle('role-manager', state.roleReady && state.role === 'manager');
+  document.body.classList.toggle('role-manager', state.roleReady && (state.baseRole || state.role) === 'manager'); /* v5.54 */
   document.body.classList.toggle('role-logistics', state.roleReady && state.role === 'logistics');
   document.body.classList.toggle('role-cfo', state.roleReady && state.role === 'cfo');
   document.body.classList.toggle('role-finance_manager', state.roleReady && state.role === 'finance_manager');
@@ -4004,10 +4065,12 @@ async function loadRole() {
   try {
     const { data: { user } } = await db.auth.getUser();
     if (!user || !state.org) return;
-    const { data, error } = await db.from('org_members').select('id,role,is_active,avatar_url').eq('org_id', state.org).eq('user_id', user.id).maybeSingle();
-    if (error || !data || !data.role) { state.role = 'viewer'; state.roleReady = true; return; }
-    if (data.is_active === false) { state.pending = true; state.role = 'viewer'; state.roleReady = true; return; }
-    state.role = data.role; state.roleReady = true; state.myAvatar = data.avatar_url || null; state.myMemberId = data.id || null; renderUserChip();
+    let { data, error } = await db.from('org_members').select('id,role,custom_role_key,is_active,avatar_url').eq('org_id', state.org).eq('user_id', user.id).maybeSingle();
+    if (error && /custom_role_key|column/i.test(error.message || '')) /* قبل ترحيل v5.54 */
+      ({ data, error } = await db.from('org_members').select('id,role,is_active,avatar_url').eq('org_id', state.org).eq('user_id', user.id).maybeSingle());
+    if (error || !data || !data.role) { state.role = 'viewer'; state.baseRole = 'viewer'; state.roleReady = true; return; }
+    if (data.is_active === false) { state.pending = true; state.role = 'viewer'; state.baseRole = data.role; state.roleReady = true; return; }
+    state.baseRole = data.role; state.role = data.custom_role_key || data.role; state.roleReady = true; state.myAvatar = data.avatar_url || null; state.myMemberId = data.id || null; renderUserChip();
   } catch (e) { state.role = 'viewer'; state.roleReady = true; }
 }
 
@@ -4025,8 +4088,8 @@ function forgotPassword() {
 async function loadUsers() {
   const tb = $('usBody'); if (!tb) return;
   if (state.demo) { renderUsersTable(); renderPendingUsers(); if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); if (typeof renderWorkDash === 'function') renderWorkDash(); return; } /* v5.43 */
-  let { data, error } = await db.from('org_members').select('id,user_id,role,created_at,is_active,display_name,avatar_url,email,work_hours').eq('org_id', state.org).order('created_at');
-  if (error && /email|work_hours|column/i.test(error.message || '')) {
+  let { data, error } = await db.from('org_members').select('id,user_id,role,custom_role_key,created_at,is_active,display_name,avatar_url,email,work_hours').eq('org_id', state.org).order('created_at');
+  if (error && /custom_role_key|email|work_hours|column/i.test(error.message || '')) {
     /* قبل ترحيل v5.27: لا عمود بريد بعد — الدليل يعمل والبريد يظهر بعد الترحيل */
     ({ data, error } = await db.from('org_members').select('id,user_id,role,created_at,is_active,display_name,avatar_url').eq('org_id', state.org).order('created_at'));
   }
@@ -4039,19 +4102,19 @@ function renderPendingUsers() {
   renderOnboarding();
   const pb = $('pendingBody'); if (!pb) return;
   const pend = (state.users || []).filter(u => u.is_active === false);
-  pb.innerHTML = pend.length ? pend.map(u => `<tr><td>${esc(u.display_name || String(u.user_id || '').slice(0, 8))}</td><td>${esc(ROLE_LBL[u.role] || u.role || '')}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>⏳ بانتظار الموافقة</td></tr>`).join('') : '<tr><td colspan="4" class="muted">لا يوجد أعضاء بانتظار الموافقة.</td></tr>';
+  pb.innerHTML = pend.length ? pend.map(u => `<tr><td>${esc(u.display_name || String(u.user_id || '').slice(0, 8))}</td><td>${esc(roleLabel(effectiveMemberRole(u)))}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>⏳ بانتظار الموافقة</td></tr>`).join('') : '<tr><td colspan="4" class="muted">لا يوجد أعضاء بانتظار الموافقة.</td></tr>';
 }
 function renderUsersTable() {
   const tb = $('usBody'); if (!tb) return;
   tb.innerHTML = state.users.map(u => {
     const em = memberEmail(u);
-    const mgr = state.role === 'manager' || state.demo;
+    const mgr = (state.baseRole || state.role) === 'manager' || state.demo; /* v5.54 */
     return `<tr><td><label title="تحديد للبريد"><input type="checkbox" ${state._emailSelected[u.id] ? 'checked' : ''} onchange="toggleEmailSelect('${u.id}',this.checked)" /></label> <span style="display:inline-flex;align-items:center;gap:6px">${u.avatar_url ? `<img class="avatar-img" src="${esc(u.avatar_url)}" alt="" style="width:28px;height:28px;border-radius:50%" />` : `<span class="avatar-init" style="width:28px;height:28px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold">${esc((u.display_name || u.user_id || '?').trim().charAt(0))}</span>`}<span>${esc(u.display_name || String(u.user_id || '').slice(0, 8) + '…')}</span></span>`
       + (mgr
         ? `<div style="margin-top:4px"><input type="email" dir="ltr" value="${esc(em)}" placeholder="بريد العضو — member@email.com" style="min-width:210px" onchange="saveMemberEmail('${u.id}',this.value)" title="بريد العضو — يُحفظ عند الخروج من الخانة" /></div>`
         : (em ? `<div class="muted" dir="ltr" style="font-size:12px">${esc(em)}</div>` : '<div class="muted" style="font-size:12px">لا بريد مسجل</div>'))
-      + `</td><td>${state.role === 'manager' ? `<select onchange="changeUserRole('${u.id}',this.value)">${ALL_ROLES.map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${ROLE_LBL[r]}</option>`).join('')}</select>` : esc(ROLE_LBL[u.role] || u.role || '')}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>${u.is_active === false ? '⏳ بانتظار الموافقة / معطّل' : 'نشط'}</td>`
-      + `<td style="white-space:nowrap">${mgr && !state.viewAs ? `<button class="sm" onclick="enterViewAs('${u.id}')" title="معاينة الواجهة والصلاحيات كما يراها هذا العضو">👁️ شوفها زي ما هو شايفها</button> <button class="sm sec" onclick="openMemberControl('${u.id}')">🎛️ تحكم كامل</button> ` : ''}${mgr ? `<button class="sm sec" onclick="openMemberEmail('${u.id}')" ${em ? '' : 'disabled title="املأ بريد العضو أولاً"'}>✉️ إرسال للعضو</button> ` : ''}${state.role === 'manager' ? `<button class="sm ${u.is_active === false ? 'ok' : 'bad'}" onclick="toggleUser('${u.id}', ${u.is_active === false})">${u.is_active === false ? 'تفعيل' : 'تعطيل'}</button> <button class="sm ghost" onclick="pickAvatarForUser('${u.user_id}')" title="تغيير صورة المستخدم">📷 صورة</button>` : ''}</td></tr>`;
+      + `</td><td>${(state.baseRole || state.role) === 'manager' ? `<select onchange="changeUserRole('${u.id}',this.value)">${allRoleKeys().map(r => `<option value="${r}" ${effectiveMemberRole(u) === r ? 'selected' : ''}>${esc(roleLabel(r))}</option>`).join('')}</select>` : esc(roleLabel(effectiveMemberRole(u)))}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>${u.is_active === false ? '⏳ بانتظار الموافقة / معطّل' : 'نشط'}</td>`
+      + `<td style="white-space:nowrap">${mgr && !state.viewAs ? `<button class="view-as-btn" onclick="enterViewAs('${u.id}')" title="معاينة الواجهة والصلاحيات كما يراها هذا العضو">👁️ شوفها زي ما هو شايفها</button> <button class="sm sec" onclick="openMemberControl('${u.id}')">🎛️ تحكم كامل</button> ` : ''}${mgr ? `<button class="sm sec" onclick="openMemberEmail('${u.id}')" ${em ? '' : 'disabled title="املأ بريد العضو أولاً"'}>✉️ إرسال للعضو</button> ` : ''}${state.role === 'manager' ? `<button class="sm ${u.is_active === false ? 'ok' : 'bad'}" onclick="toggleUser('${u.id}', ${u.is_active === false})">${u.is_active === false ? 'تفعيل' : 'تعطيل'}</button> <button class="sm ghost" onclick="pickAvatarForUser('${u.user_id}')" title="تغيير صورة المستخدم">📷 صورة</button>` : ''}</td></tr>`;
   }).join('') || '<tr><td colspan="5" class="muted">لا يوجد مستخدمون.</td></tr>';
   if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); /* v5.43: نفس مصدر state.users */
 }
@@ -4534,7 +4597,7 @@ async function afterLogin(explicitLogin) {
     $('loginCard').classList.add('hide'); $('app').classList.remove('hide'); $('logoutBtn').classList.remove('hide'); document.body.classList.add('auth-ok');
     $('mvDate').value = today();
     setMsg('جاري تحميل البيانات...');
-    await loadPagePerms(); applyPagePerms();
+    await loadCustomRoles(); await loadPagePerms(); renderRoleUI(); applyPagePerms(); /* v5.54 */
     await loadAll();
     await loadOrgInfo();
     setMsg('تم تحميل البيانات.');
@@ -4767,7 +4830,7 @@ function renderRoleAnalytics() {
   const when = (t) => t ? usageFmtWhen(t) : '—';
   let h = '<h3 style="margin:10px 0 6px">📋 ملخص كل رول</h3>'
     + '<div class="tblwrap"><table><thead><tr><th>الرول</th><th>أعضاء (مفعّل)</th><th>موردون متكود/الكل</th><th>مدين / دائن (متكود)</th><th>اعتمادات</th><th>رفع شيتات</th><th>فتح/دخول</th><th>آخر نشاط</th><th>معلّق</th></tr></thead><tbody>'
-    + a.roles.map(r => '<tr><td><b>' + esc(ROLE_LBL[r.role] || r.role) + '</b></td><td>' + fmt(r.members, 0) + ' (' + fmt(r.active, 0) + ')</td>'
+    + a.roles.map(r => '<tr><td><b>' + esc(roleLabel(r.role)) + '</b></td><td>' + fmt(r.members, 0) + ' (' + fmt(r.active, 0) + ')</td>'
       + '<td>' + fmt(r.suppliers.coded, 0) + ' / ' + fmt(r.suppliers.count, 0) + '</td><td>' + fmt(r.suppliers.debit, 0) + ' / ' + fmt(r.suppliers.credit, 0) + '</td>'
       + '<td>' + fmt(r.lcs, 0) + '</td><td>' + fmt(r.uploads, 0) + '</td><td>' + fmt(r.opens, 0) + ' / ' + fmt(r.logins, 0) + '</td>'
       + '<td style="white-space:nowrap">' + esc(when(r.last)) + '</td><td>' + (r.pending ? '<b style="color:#dc2626">' + fmt(r.pending, 0) + '</b>' : '—') + '</td></tr>').join('')
@@ -4775,7 +4838,7 @@ function renderRoleAnalytics() {
     + '<h3 style="margin:16px 0 6px">👤 موقف كل شخص ومسؤولياته</h3>'
     + '<div class="tblwrap"><table><thead><tr><th>الشخص</th><th>الرول</th><th>موردوه متكود/الكل</th><th>اعتماداته</th><th>رفع</th><th>فتح/دخول</th><th>آخر ظهور</th><th>معلّق</th><th></th></tr></thead><tbody>'
     + a.persons.map((p, i) => '<tr><td><b>' + esc(p.name || p.email || '—') + '</b>' + (p.isActive ? '' : '<br><span class="muted">⏳ غير مفعّل</span>') + '</td>'
-      + '<td>' + esc(ROLE_LBL[p.role] || p.role) + '</td><td>' + fmt(p.suppliers.coded, 0) + ' / ' + fmt(p.suppliers.count, 0) + '</td>'
+      + '<td>' + esc(roleLabel(p.role)) + '</td><td>' + fmt(p.suppliers.coded, 0) + ' / ' + fmt(p.suppliers.count, 0) + '</td>'
       + '<td>' + fmt(Math.max(p.lcs.count, p.lcs.sliceCount), 0) + '</td><td>' + fmt(p.uploads, 0) + '</td>'
       + '<td>' + fmt(p.usage.opens, 0) + ' / ' + fmt(p.usage.logins, 0) + '</td><td style="white-space:nowrap">' + esc(when(p.usage.last)) + '</td>'
       + '<td>' + (p.pending.length ? '<b style="color:#dc2626">' + fmt(p.pending.reduce((x, y) => x + y.count, 0), 0) + '</b>' : '—') + '</td>'
@@ -4802,10 +4865,10 @@ function togglePersonDetail(i) { const el = $('raDetail-' + i); if (el) el.class
 function exportRoleAnalytics() {
   const a = state.raData;
   if (!a) { toast('اضغط «تحديث» في قسم أداء الأدوار أولاً.'); return; }
-  const rows = a.roles.map(r => ({ 'النوع': 'رول', 'الاسم': ROLE_LBL[r.role] || r.role, 'أعضاء': r.members, 'مفعّلون': r.active,
+  const rows = a.roles.map(r => ({ 'النوع': 'رول', 'الاسم': roleLabel(r.role), 'أعضاء': r.members, 'مفعّلون': r.active,
     'موردون': r.suppliers.count, 'متكودون': r.suppliers.coded, 'مدين': r.suppliers.debit, 'دائن': r.suppliers.credit,
     'اعتمادات': r.lcs, 'رفع شيتات': r.uploads, 'فتحات': r.opens, 'دخولات': r.logins, 'معلّق': r.pending }));
-  a.persons.forEach(p => rows.push({ 'النوع': 'شخص', 'الاسم': p.name || p.email, 'الرول': ROLE_LBL[p.role] || p.role,
+  a.persons.forEach(p => rows.push({ 'النوع': 'شخص', 'الاسم': p.name || p.email, 'الرول': roleLabel(p.role),
     'موردوه': p.suppliers.count, 'متكودون': p.suppliers.coded, 'غير متكود': p.suppliers.uncoded,
     'مدين': p.suppliers.debit, 'دائن': p.suppliers.credit, 'اعتمادات': Math.max(p.lcs.count, p.lcs.sliceCount),
     'رفع شيتات': p.uploads, 'فتحات': p.usage.opens, 'دخولات': p.usage.logins, 'أيام نشطة': p.usage.activeDays,
@@ -5884,7 +5947,7 @@ function renderSupplierClassify() {
   card.classList.toggle('hide', !rows.length);
   if (!rows.length) { body.innerHTML = ''; return; }
   const members = (state.users || []).filter(u => u.is_active !== false);
-  const memOpts = '<option value="">— المسؤول —</option>' + members.map(u => '<option value="' + esc(u.id) + '">' + esc(u.display_name || u.email || u.id) + ' (' + esc(ROLE_LBL[u.role] || u.role) + ')</option>').join('');
+  const memOpts = '<option value="">— المسؤول —</option>' + members.map(u => '<option value="' + esc(u.id) + '">' + esc(u.display_name || u.email || u.id) + ' (' + esc(roleLabel(effectiveMemberRole(u))) + ')</option>').join('');
   body.innerHTML = '<div class="tblwrap"><table><thead><tr><th>المورد</th><th>كود الحساب</th><th>الرصيد</th><th>النوع</th><th>القطاع</th><th>المسؤول</th><th></th></tr></thead><tbody>'
     + rows.map(x => '<tr data-sup-id="' + esc(x.id) + '"><td><b>' + esc(x.name) + '</b></td><td>' + esc(x.account_code || 'غير متكود') + '</td>'
       + '<td>' + (num(x.balance_debit) ? 'مدين ' + fmt(x.balance_debit) : '') + (num(x.balance_credit) ? 'دائن ' + fmt(x.balance_credit) : '') + (!num(x.balance_debit) && !num(x.balance_credit) ? '—' : '') + ' ' + esc(x.currency || 'EGP') + '</td>'
@@ -8842,7 +8905,7 @@ function enterDemo() {
   if (typeof seedDemoEmailInbox === 'function') seedDemoEmailInbox(dOff); /* v5.49: بريد تجريبي */
   state.lcTotal = state.lcs.length; state.movesTotal = state.moves.length;
   state.serverTotals = null; state.totalsEstimated = false; /* v5.28: الديمو بأرقام الديمو — لا شريط تقديري */
-  state.users = DEMO_DATA.users.map(x => ({ ...x }));
+  state.users = DEMO_DATA.users.map(x => ({ ...x })); state.baseRole = 'manager'; if (typeof renderCustomRoles === 'function') renderCustomRoles(); /* v5.54 */
   state.memberNames = {}; state.users.forEach(u => { state.memberNames[u.user_id] = u.display_name; });
   if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); /* v5.43 */
   state._demoChat = {}; state.chatWith = null; state.chatMsgs = [];
@@ -8909,15 +8972,17 @@ async function registerMember() {
   $('signupBox').classList.add('hide');
   $('pendingMsg').classList.remove('hide');
   setMsg('تم تسجيلك بنجاح ✅ — حسابك الآن بانتظار موافقة المدير قبل رؤية البيانات.');
-  if (state.notifs) pushNotif('member-pending-' + user.id, 'عضو جديد بانتظار الموافقة', name + ' (' + (ROLE_LBL[role] || role) + ') سجّل وينتظر التفعيل.');
+  if (state.notifs) pushNotif('member-pending-' + user.id, 'عضو جديد بانتظار الموافقة', name + ' (' + (roleLabel(role)) + ') سجّل وينتظر التفعيل.');
 }
 async function changeUserRole(id, role) {
-  if (state.viewAs) { toast('👁️ معاينة فقط — اخرج من المعاينة للتحكم.'); return; } if (state.role !== 'manager') return;
+  if (state.viewAs) { toast('👁️ معاينة فقط — اخرج من المعاينة للتحكم.'); return; } if ((state.baseRole || state.role) !== 'manager' && !state.demo) return;
   if (!isAllowedRole(role)) { toast('الدور المختار غير مسموح به — اختر دوراً من القائمة.'); await loadUsers(); return; }
-  if (state.demo) { const u = state.users.find(x => x.id === id); if (u) u.role = role; toast('تم تغيير الدور (تجريبي — لن يُحفظ)'); renderUsersTable(); return; }
-  const { error } = await db.from('org_members').update({ role }).eq('id', id);
-  if (error) { logErr('changeRole', error); setMsg('تعذّر تغيير الدور — حاول مجدداً.'); await loadUsers(); return; }
-  toast('تم تغيير الدور'); await loadUsers();
+  const custom = customRoleByKey(role);
+  if (state.demo) { const u = state.users.find(x => x.id === id); if (u) { if (custom) { u.custom_role_key = role; u.role = custom.base_role || 'viewer'; } else { u.role = role; u.custom_role_key = null; } } toast('تم تغيير الدور إلى «' + roleLabel(role) + '» (تجريبي — لن يُحفظ)'); renderUsersTable(); return; }
+  const patch = custom ? { role: custom.base_role || 'viewer', custom_role_key: role } : { role, custom_role_key: null };
+  const { data, error } = await db.from('org_members').update(patch).eq('id', id).select('id').maybeSingle();
+  if (error || !data) { logErr('changeRole', error || 'no row'); setMsg('تعذّر تغيير الدور' + (custom ? ' — تأكد أن ترحيل v5.54 (الأدوار المخصصة) منفّذ على قاعدة البيانات.' : ' — حاول مجدداً.')); await loadUsers(); return; }
+  toast('تم تغيير الدور إلى «' + roleLabel(role) + '» ✅'); await loadUsers();
 }
 
 /* (د) لوحة التحكم — صلاحيات الصفحات */
@@ -8961,6 +9026,7 @@ function permFor(role, screen) {
   if (role === 'ext_sup_eng' || role === 'ext_sup_ind') { const ok = ['lctrack', 'partners'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
   if (role === 'local_sup_accountant') { const ok = ['dash', 'partners', 'stock'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; } /* v5.30: افتراضي قراءة+تصدير: مراقبة/موردون/أرصدة — الكتابة من المصفوفة */
   if (role === 'viewer') return { view: ['dash', 'lctrack', 'stock', 'moves', 'items'].includes(screen), write: false, del: false, exp: false };
+  if (isCustomRoleKey(role)) return { view: false, write: false, del: false, exp: false }; /* v5.54: المخصص بلا صف صلاحية = لا شيء */
   return PERM_DEFAULTS[role] || PERM_DEFAULTS.viewer;
 }
 function canView(screen) { if (state.viewAs) return permFor(state.viewAs.role, screen).view; /* v5.47 */ if (state.demo) return true; return permFor(state.role, screen).view; }
@@ -9007,13 +9073,14 @@ async function savePerm(role, screen, field, value) {
 }
 function renderControl() {
   const tb = $('permBody'); if (!tb) return;
-  const roles = ALL_ROLES.map(r => [r, ROLE_LBL[r]]);
+  const roles = allRoleKeys().map(r => [r, roleLabel(r)]); /* v5.54 */
+  const head = document.querySelector('#adminSec-perms .perm-tbl thead tr'); if (head) head.innerHTML = '<th>الشاشة</th>' + roles.map(([, l]) => '<th>' + esc(l) + '</th>').join('');
   const fields = [['can_view', 'عرض'], ['can_write', 'كتابة'], ['can_delete', 'حذف'], ['can_export', 'تصدير']];
   tb.innerHTML = SCREENS.map(([key, label]) => `<tr><td><b>${esc(label)}</b></td>` + roles.map(([r]) => {
     const p = permFor(r, key);
     return `<td>${fields.map(([f, fl]) => `<label style="display:inline-block;margin:2px 6px 2px 0;white-space:nowrap"><input type="checkbox" ${p[{ can_view: 'view', can_write: 'write', can_delete: 'del', can_export: 'exp' }[f]] ? 'checked' : ''} onchange="savePerm('${r}','${key}','${f}',this.checked)" /> ${fl}</label>`).join('')}</td>`;
   }).join('') + `</tr>`).join('');
-  loadUsers().catch(() => {});
+  loadUsers().catch(() => {}); if (typeof renderCustomRoles === 'function') renderCustomRoles();
   renderOnboarding();
   renderMemberEmailCard(); loadEmailLog();
   renderNewsAdmin(); fillOrgSettings(); fillThresholdInputs();
@@ -9169,10 +9236,10 @@ function ntTargetChange() {
 }
 async function renderNotifyAdmin() {
   const roleSel = $('ntRole'), userSel = $('ntUser');
-  if (roleSel && !roleSel.options.length) roleSel.innerHTML = ALL_ROLES.map(r => `<option value="${r}">${ROLE_LBL[r]}</option>`).join('');
+  if (roleSel) { const cur = roleSel.value; roleSel.innerHTML = allRoleKeys().map(r => `<option value="${r}">${esc(roleLabel(r))}</option>`).join(''); if (cur) roleSel.value = cur; } /* v5.54 */
   if (!state.demo && (!state.users || !state.users.length)) { try { await loadUsers(); } catch (e) {} }
   if (userSel) userSel.innerHTML = (state.users || []).filter(u => u.user_id !== state.myId)
-    .map(u => `<option value="${u.user_id}">${esc(u.display_name || String(u.user_id).slice(0, 8))} — ${esc(ROLE_LBL[u.role] || u.role || '')}</option>`).join('') || '<option value="">لا يوجد مستخدمون آخرون</option>';
+    .map(u => `<option value="${u.user_id}">${esc(u.display_name || String(u.user_id).slice(0, 8))} — ${esc(roleLabel(effectiveMemberRole(u)))}</option>`).join('') || '<option value="">لا يوجد مستخدمون آخرون</option>';
   ntTargetChange();
   renderSentNotifs();
 }
@@ -9233,7 +9300,7 @@ async function fillBellSendUsers() {
   let users = state.demo ? (state.users || []) : (state.chatUsers && state.chatUsers.length ? state.chatUsers : state.users || []);
   if (!state.demo && !users.length) { await loadChatUsers().catch(() => {}); users = state.chatUsers || []; }
   sel.innerHTML = users.filter(u => u.user_id !== state.myId && u.is_active !== false)
-    .map(u => `<option value="${u.user_id}">${esc(u.display_name || String(u.user_id).slice(0, 8))} — ${esc(ROLE_LBL[u.role] || u.role || '')}</option>`).join('') || '<option value="">لا يوجد زملاء بعد</option>';
+    .map(u => `<option value="${u.user_id}">${esc(u.display_name || String(u.user_id).slice(0, 8))} — ${esc(roleLabel(effectiveMemberRole(u)))}</option>`).join('') || '<option value="">لا يوجد زملاء بعد</option>';
   bellSendTargetChange();
 }
 function bellSendTargetChange() {
@@ -9359,7 +9426,7 @@ async function checkPendingUsers() {
   if (state.demo || !state.org || state.role !== 'manager') return;
   try {
     const { data } = await db.from('org_members').select('id,display_name,role').eq('org_id', state.org).eq('is_active', false);
-    (data || []).forEach(u => pushNotif('pending-' + u.id, '👤 عضو جديد بانتظار الموافقة', (u.display_name || 'عضو جديد') + ' (' + (ROLE_LBL[u.role] || u.role) + ') — فعّله من لوحة الأدمن ← المستخدمون.'));
+    (data || []).forEach(u => pushNotif('pending-' + u.id, '👤 عضو جديد بانتظار الموافقة', (u.display_name || 'عضو جديد') + ' (' + (roleLabel(effectiveMemberRole(u))) + ') — فعّله من لوحة الأدمن ← المستخدمون.'));
   } catch (e) {}
 }
 function initNotifs() {
@@ -9406,7 +9473,7 @@ async function loadChatUsers() {
   const el = $('chatUsers'); if (!el) return;
   if (state.demo) {
     state.chatUsers = (state.users || []).filter(u => u.user_id !== state.myId);
-    el.innerHTML = state.chatUsers.map(u => `<div class="cu ${state.chatWith === u.user_id ? 'on' : ''}" onclick="selectChatUser('${u.user_id}')"><span class="avatar-init" style="width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:11px;vertical-align:middle">${esc((u.display_name || '?').trim().charAt(0))}</span> ${esc(u.display_name)}<div class="muted">${esc(ROLE_LBL[u.role] || u.role || '')}${u.is_active === false ? ' — معطّل' : ''}</div></div>`).join('') || '<div class="muted" style="padding:10px">لا يوجد مستخدمون آخرون بعد.</div>';
+    el.innerHTML = state.chatUsers.map(u => `<div class="cu ${state.chatWith === u.user_id ? 'on' : ''}" onclick="selectChatUser('${u.user_id}')"><span class="avatar-init" style="width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:11px;vertical-align:middle">${esc((u.display_name || '?').trim().charAt(0))}</span> ${esc(u.display_name)}<div class="muted">${esc(roleLabel(effectiveMemberRole(u)))}${u.is_active === false ? ' — معطّل' : ''}</div></div>`).join('') || '<div class="muted" style="padding:10px">لا يوجد مستخدمون آخرون بعد.</div>';
     return;
   }
   if (!state.org) { el.innerHTML = '<div class="muted" style="padding:10px">سجّل الدخول أولاً.</div>'; return; }
@@ -9419,7 +9486,7 @@ async function loadChatUsers() {
   }
   const { data: { user } } = await db.auth.getUser().catch(() => ({ data: {} }));
   state.chatUsers = (data || []).filter(u => user && u.user_id !== user.id);
-  el.innerHTML = state.chatUsers.length ? state.chatUsers.map(u => `<div class="cu ${state.chatWith === u.user_id ? 'on' : ''}" onclick="selectChatUser('${u.user_id}')">${u.avatar_url ? `<img class="avatar-img" src="${esc(u.avatar_url)}" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle" />` : `<span class="avatar-init" style="width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:11px;vertical-align:middle">${esc((u.display_name || u.user_id || '?').trim().charAt(0))}</span>`} ${esc(u.display_name || String(u.user_id || '').slice(0, 8))}<div class="muted">${esc(ROLE_LBL[u.role] || u.role || '')}${u.is_active === false ? ' — معطّل' : ''}</div></div>`).join('') : '<div class="muted" style="padding:10px">لا يوجد مستخدمون آخرون بعد.</div>';
+  el.innerHTML = state.chatUsers.length ? state.chatUsers.map(u => `<div class="cu ${state.chatWith === u.user_id ? 'on' : ''}" onclick="selectChatUser('${u.user_id}')">${u.avatar_url ? `<img class="avatar-img" src="${esc(u.avatar_url)}" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle" />` : `<span class="avatar-init" style="width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:11px;vertical-align:middle">${esc((u.display_name || u.user_id || '?').trim().charAt(0))}</span>`} ${esc(u.display_name || String(u.user_id || '').slice(0, 8))}<div class="muted">${esc(roleLabel(effectiveMemberRole(u)))}${u.is_active === false ? ' — معطّل' : ''}</div></div>`).join('') : '<div class="muted" style="padding:10px">لا يوجد مستخدمون آخرون بعد.</div>';
 }
 async function selectChatUser(userId) {
   state.chatWith = userId; loadChatUsers(); await loadChatMessages();
@@ -11055,7 +11122,7 @@ function bkBackupBlob(g, opts) {
     company: bkCompanyName(),
     title: 'نسخة احتياطية — ' + (cfg.label || g.section) + (g.title ? ' — ' + g.title : ''),
     subtitle: 'النسخة السابقة قبل استيراد شيت جديد' + (opts && opts.fileName ? ' (الملف الجديد: ' + opts.fileName + ')' : ''),
-    meta: 'التاريخ والوقت: ' + bkWhen(new Date().toISOString()) + ' — بواسطة: ' + bkMyName() + ' (' + (ROLE_LBL[state.role] || state.role || '') + ') — عدد الصفوف: ' + fmt(g.oldRows.length, 0),
+    meta: 'التاريخ والوقت: ' + bkWhen(new Date().toISOString()) + ' — بواسطة: ' + bkMyName() + ' (' + (roleLabel(state.role)) + ') — عدد الصفوف: ' + fmt(g.oldRows.length, 0),
     sheetName: (cfg.label || 'باكب').slice(0, 30),
     cols: g.backupCols, rows: g.oldRows, totals: g.backupTotals || null
   });
@@ -11281,7 +11348,7 @@ function renderArchiveList() {
       const diffTxt = 'جديد ' + fmt(d.added || 0, 0) + ' / معدّل ' + fmt(d.changed || 0, 0) + ' / غير موجود ' + fmt(d.missing || 0, 0);
       return '<tr><td>' + (cfg.icon || '') + ' ' + esc(cfg.label || b.section) + '</td>'
         + '<td style="white-space:nowrap">' + esc(bkWhen(b.created_at)) + '</td>'
-        + '<td>' + esc(b.created_by_name || '—') + (b.created_by_role ? ' <span class="muted">(' + esc(ROLE_LBL[b.created_by_role] || b.created_by_role) + ')</span>' : '') + '</td>'
+        + '<td>' + esc(b.created_by_name || '—') + (b.created_by_role ? ' <span class="muted">(' + esc(roleLabel(b.created_by_role)) + ')</span>' : '') + '</td>'
         + '<td>' + fmt(b.rows_count || 0, 0) + '</td><td class="muted">' + esc(diffTxt) + '</td><td>' + bkFmtSize(b.file_size) + '</td>'
         + '<td style="white-space:nowrap"><button class="sm ok" onclick="downloadBackup(\'' + b.id + '\')">⬇️ تنزيل</button> '
         + '<button class="sm ghost" onclick="printBackup(\'' + b.id + '\')">🖨️ طباعة</button>'
@@ -16614,7 +16681,7 @@ function renderUsageStats() {
   const stLbl = { today: '<span class="st-on">🟢 نشط اليوم</span>', week: '<span class="st-week">🟡 هذا الأسبوع</span>', idle: '<span class="st-idle">⚪ خامل</span>' };
   $('usageBody').innerHTML = a.people.map(p => `<tr>
     <td><b>${esc(p.name || p.email || String(p.user_id).slice(0, 8))}</b>${p.email && p.name ? '<br><span class="muted" dir="ltr">' + esc(p.email) + '</span>' : ''}${p.is_active ? '' : '<br><span class="muted">⏳ غير مفعّل</span>'}</td>
-    <td>${esc(ROLE_LBL[p.role] || p.role || '—')}</td>
+    <td>${esc(roleLabel(p.role) || '—')}</td>
     <td>${p.installed ? '📲 مثبّت' : '—'}</td>
     <td style="white-space:nowrap">${esc(usageFmtWhen(p.first))}</td>
     <td style="white-space:nowrap"><b>${esc(usageFmtWhen(p.last))}</b></td>
@@ -16627,7 +16694,7 @@ function exportUsageXlsx() {
   const a = state.usageAgg;
   if (!a) { toast('افتح إحصائيات الاستخدام أولاً.'); return; }
   const rows = a.people.map(p => ({
-    'الشخص': p.name || '', 'البريد': p.email || '', 'الدور': ROLE_LBL[p.role] || p.role || '',
+    'الشخص': p.name || '', 'البريد': p.email || '', 'الدور': roleLabel(p.role),
     'مثبّت التطبيق': p.installed ? 'نعم' : 'لا',
     'أول ظهور': p.first ? new Date(p.first).toISOString().slice(0, 16).replace('T', ' ') : '',
     'آخر ظهور': p.last ? new Date(p.last).toISOString().slice(0, 16).replace('T', ' ') : '',
@@ -17978,7 +18045,7 @@ function renderMemberWorkCard() {
   if (state.demo && !(state.users || []).length && typeof DEMO_DATA !== 'undefined' && DEMO_DATA.users) state.users = DEMO_DATA.users.map(x => ({ ...x })); /* v5.43 */
   const users = (state.users || []).filter(u => u.is_active !== false);
   const cur = sel.value;
-  sel.innerHTML = users.map(u => '<option value="' + esc(u.id) + '">' + esc(u.display_name || String(u.user_id || '').slice(0, 8)) + ' — ' + esc(ROLE_LBL[u.role] || u.role || '') + (whNormalize(u.work_hours) ? ' (مواعيد خاصة)' : '') + '</option>').join('')
+  sel.innerHTML = users.map(u => '<option value="' + esc(u.id) + '">' + esc(u.display_name || String(u.user_id || '').slice(0, 8)) + ' — ' + esc(roleLabel(effectiveMemberRole(u))) + (whNormalize(u.work_hours) ? ' (مواعيد خاصة)' : '') + '</option>').join('')
     || '<option value="">' + (state._mwUsersLoading ? 'جاري تحميل الأعضاء…' : 'لا أعضاء — حدّث الصفحة') + '</option>';
   if (cur && users.some(u => String(u.id) === cur)) sel.value = cur;
   fillMemberWorkForm();
@@ -18307,21 +18374,22 @@ function enterViewAs(memberId) {
   if (!(state.demo || state.role === 'manager')) { toast('المعاينة كعضو للمشرف فقط.'); return false; }
   const u = (state.users || []).find(x => String(x.id) === String(memberId));
   if (!u) { toast('العضو غير موجود في القائمة — حدّث قسم المستخدمين.'); return false; }
-  if (!isAllowedRole(u.role)) { toast('دور العضو غير معروف: ' + (u.role || '—')); return false; }
+  const effRole = effectiveMemberRole(u);
+  if (!isAllowedRole(effRole)) { toast('دور العضو غير معروف: ' + (effRole || '—')); return false; }
   const curTab = (document.querySelector('.tab.active') || {}).dataset;
-  state.viewAs = { memberId: u.id, userId: u.user_id, name: vaMemberName(u), role: u.role,
+  state.viewAs = { memberId: u.id, userId: u.user_id, name: vaMemberName(u), role: effRole, baseRole: u.role,
     work_hours: u.work_hours || null, prevRole: state.role, prevTab: curTab ? curTab.tab : 'control' };
-  state.role = u.role; /* الواجهة كلها تطبق دور العضو: canView/القطاع/النوع/المسؤولية */
+  state.role = effRole; /* الواجهة كلها تطبق دور العضو الفعلي (مخصص أو أساسي) */
   document.body.classList.add('view-as');
   const b = $('viewAsBanner'), t = $('viewAsTxt');
-  if (t) t.innerHTML = 'أنت تشاهد كـ <b>' + esc(state.viewAs.name) + ' — ' + esc(ROLE_LBL[u.role] || u.role) + '</b> (معاينة فقط) — معاينة واجهة وصلاحيات، البيانات المعروضة من جلسة المشرف مفلترة بقطاع/نوع العضو، ولا تُحفظ أي تعديلات.';
+  if (t) t.innerHTML = 'أنت تشاهد كـ <b>' + esc(state.viewAs.name) + ' — ' + esc(roleLabel(effectiveMemberRole(u))) + '</b> (معاينة فقط) — معاينة واجهة وصلاحيات، البيانات المعروضة من جلسة المشرف مفلترة بقطاع/نوع العضو، ولا تُحفظ أي تعديلات.';
   if (b) b.classList.remove('hide');
   closeV5Modal('memberControlModal');
   renderRoleUI(); /* يطبق مصفوفة الشاشات + شارة الدور */
   if (typeof renderWorkChip === 'function') renderWorkChip();
   const first = SCREENS.map(x => x[0]).find(k => canView(k));
   if (first) switchTab(first);
-  toast('👁️ معاينة كـ ' + state.viewAs.name + ' — ' + (ROLE_LBL[u.role] || u.role));
+  toast('👁️ معاينة كـ ' + state.viewAs.name + ' — ' + (roleLabel(effectiveMemberRole(u))));
   return true;
 }
 function exitViewAs() {
@@ -18377,23 +18445,23 @@ function openMemberControl(memberId) {
   const u = (state.users || []).find(x => String(x.id) === String(memberId));
   const body = $('memberControlBody'); if (!u || !body) return false;
   const em = (typeof memberEmail === 'function') ? memberEmail(u) : (u.email || '');
-  const slice = roleSupplierSlice(u.role);
+  const slice = roleSupplierSlice(effectiveMemberRole(u));
   const resp = (state.suppliers || []).filter(x => supplierRespId(x) === String(u.id));
-  const screens = SCREENS.filter(([k]) => permFor(u.role, k).view).map(([, l]) => l);
+  const screens = SCREENS.filter(([k]) => permFor(effectiveMemberRole(u), k).view).map(([, l]) => l);
   const wh = (typeof whScheduleLabel === 'function') ? whScheduleLabel((typeof whEffective === 'function') ? whEffective(companyWorkHours(), u.work_hours) : u.work_hours) : '—';
   body.innerHTML =
-    '<div style="font-size:17px"><b>' + esc(vaMemberName(u)) + '</b> — ' + esc(ROLE_LBL[u.role] || u.role || '')
+    '<div style="font-size:17px"><b>' + esc(vaMemberName(u)) + '</b> — ' + esc(roleLabel(effectiveMemberRole(u)))
     + ' · ' + (u.is_active === false ? '⏳ بانتظار الموافقة / معطّل' : '✅ نشط') + '</div>'
     + '<div class="muted" dir="ltr" style="text-align:right">' + esc(em || 'لا بريد مسجل') + '</div>'
     + '<div class="row" style="margin-top:12px"><button class="ok" onclick="enterViewAs(\'' + u.id + '\')">👁️ شوفها زي ما هو شايفها</button></div>'
     + '<h3 style="margin:16px 0 6px;font-size:14px">الدور والحالة</h3>'
     + '<div class="row"><label>الدور<br /><select id="mcRole" onchange="changeUserRole(\'' + u.id + '\',this.value)">'
-    + ALL_ROLES.map(r => '<option value="' + r + '"' + (u.role === r ? ' selected' : '') + '>' + ROLE_LBL[r] + '</option>').join('') + '</select></label>'
+    + allRoleKeys().map(r => '<option value="' + r + '"' + (effectiveMemberRole(u) === r ? ' selected' : '') + '>' + esc(roleLabel(r)) + '</option>').join('') + '</select></label>'
     + '<button class="sm ' + (u.is_active === false ? 'ok' : 'bad') + '" onclick="toggleUser(\'' + u.id + '\',' + (u.is_active === false) + ')">' + (u.is_active === false ? '✅ تفعيل العضو' : '⛔ تعطيل العضو') + '</button>'
     + '<button class="sm ghost" onclick="pickAvatarForUser(\'' + u.user_id + '\')">📷 صورة العضو</button></div>'
     + '<h3 style="margin:16px 0 6px;font-size:14px">نطاقه وشاشاته</h3>'
     + '<div class="muted">شريحة الموردين: <b>' + esc(slice ? SUP_SLICE_LBL[slice] : 'كل الشرائح المصنّفة') + '</b>'
-    + (roleSector(u.role) ? ' · القطاع: <b>' + esc(SECTOR_LBL[roleSector(u.role)]) + '</b>' : '')
+    + (roleSector(effectiveMemberRole(u)) ? ' · القطاع: <b>' + esc(SECTOR_LBL[roleSector(effectiveMemberRole(u))]) + '</b>' : '')
     + ' · موردون مسؤول عنهم: <b>' + resp.length + '</b>' + (resp.length ? ' (' + esc(resp.slice(0, 5).map(x => x.name).join('، ')) + (resp.length > 5 ? '…' : '') + ')' : '') + '</div>'
     + '<div class="muted" style="margin-top:4px">الشاشات الظاهرة له (' + screens.length + '): ' + esc(screens.join(' · ') || 'لا شاشات') + '</div>'
     + '<div class="row" style="margin-top:8px"><button class="sm sec" onclick="closeV5Modal(\'memberControlModal\');switchTab(\'control\');switchAdminSection(\'perms\')">🧩 مصفوفة صلاحيات الشاشات</button>'
@@ -18644,7 +18712,7 @@ function renderHomeTop() {
   const now = new Date();
   const dateTxt = days[now.getDay()] + ' ' + now.getDate() + ' ' + months[now.getMonth()];
   const greetHtml = '<div class="home-greet"><span class="hg-name">' + greet + (name ? '، ' + esc(name) : '') + '</span>'
-    + (state.role ? '<span class="hg-role">' + esc(ROLE_LBL[state.role] || state.role) + '</span>' : '')
+    + (state.role ? '<span class="hg-role">' + esc(roleLabel(state.role)) + '</span>' : '')
     + '<span class="hg-date">' + dateTxt + '</span></div>';
   if (state._homeLoading) {
     el.innerHTML = greetHtml + '<div class="home-state" aria-busy="true"><b>جاري تحميل بيانات النهاردة…</b><div class="home-skel"></div><div class="home-skel" style="width:72%"></div><div class="home-skel" style="width:48%"></div></div>';
@@ -19118,6 +19186,110 @@ function seedDemoEmailInbox(dOff) {
 /* v5.44: كتلة مواعيد العمل أعلاه خارج init عمداً — دوالها تُستدعى من onclick
    ومن enterDemo/loadUsers/switchAdminSection، فلو كانت داخل init لصارت غير
    مرئية عالمياً (typeof === 'undefined') وبقيت قائمة الموظفين فارغة بصمت. */
+
+/* ================= v5.54: أدوار مخصصة =================
+   الدور المخصص = اسم عربي + دور أساسي (أمان RLS على الخادم) + صفوف
+   page_permissions بمفتاح custom_* تتحكم في الشاشات. العضو يحمل
+   custom_role_key فوق role الأساسي؛ الواجهة تعرض الاسم المخصص.
+   SQL: schema-fix-v554.sql (custom_roles + org_members.custom_role_key). */
+function customRoleKeyGen(){
+  return 'custom_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+async function loadCustomRoles(){
+  if (state.demo) { renderCustomRoles(); return state.customRoles; }
+  if (!state.org) return state.customRoles;
+  try {
+    const { data, error } = await db.from('custom_roles').select('id,org_id,role_key,name_ar,base_role,created_at').eq('org_id', state.org).order('created_at');
+    if (error) { state.customRoles = state.customRoles || []; return state.customRoles; } /* قبل ترحيل v5.54 */
+    state.customRoles = data || [];
+  } catch (e) { /* جدول غير موجود بعد */ }
+  renderCustomRoles();
+  return state.customRoles;
+}
+function renderCustomRoleScreens(){
+  const box = $('crScreens'); if (!box || box.dataset.built) return;
+  box.dataset.built = '1';
+  box.innerHTML = SCREENS.map(([k, label]) =>
+    '<div class="custom-role-screen"><b>' + esc(label) + '</b><div class="row" style="margin:6px 0 0">' +
+    [['view','عرض'],['write','كتابة'],['del','حذف'],['exp','تصدير']].map(([f, fl]) =>
+      '<label class="sm"><input type="checkbox" data-cr-screen="' + k + '" data-cr-field="' + f + '"' + (k === 'dash' && (f === 'view' || f === 'exp') ? ' checked' : '') + ' /> ' + fl + '</label>').join('') +
+    '</div></div>').join('');
+}
+function renderCustomRoles(){
+  renderCustomRoleScreens();
+  const list = $('crList'); if (!list) return;
+  const roles = state.customRoles || [];
+  list.innerHTML = roles.length ? roles.map(r => {
+    const members = (state.users || []).filter(u => u.custom_role_key === r.role_key).length;
+    const screens = SCREENS.filter(([k]) => permFor(r.role_key, k).view).map(([, l]) => l);
+    return '<div class="row" style="border-top:1px solid var(--line);padding:8px 0;margin:0;align-items:center">' +
+      '<b>🏷️ ' + esc(r.name_ar) + '</b><span class="muted">أساسي: ' + esc(roleLabel(r.base_role || 'viewer')) + ' · أعضاء: ' + members + ' · شاشات: ' + esc(screens.join('، ') || 'لا شاشات بعد') + '</span>' +
+      '<button class="sm sec" onclick="openRoleGuide(\'' + r.role_key + '\')">📖 دليله</button>' +
+      '<button class="sm bad" onclick="deleteCustomRole(\'' + r.role_key + '\')">🗑️ حذف الرول</button></div>';
+  }).join('') : '<div class="muted">لا أدوار مخصصة بعد — أنشئ أول رول من فوق.</div>';
+  const guideSel = $('adminGuideRole');
+  if (guideSel) { const cur = guideSel.value; guideSel.innerHTML = allRoleKeys().map(r => '<option value="' + r + '">' + esc(roleLabel(r)) + '</option>').join(''); if (cur) guideSel.value = cur; }
+}
+function collectCustomRolePerms(){
+  const out = {};
+  document.querySelectorAll('[data-cr-screen]').forEach(cb => {
+    const k = cb.dataset.crScreen, f = cb.dataset.crField;
+    out[k] = out[k] || { view: false, write: false, del: false, exp: false };
+    out[k][f] = !!cb.checked;
+    if (out[k].write || out[k].del || out[k].exp) out[k].view = true;
+  });
+  return out;
+}
+async function createCustomRole(){
+  if (state.viewAs) { toast('👁️ معاينة فقط — اخرج من المعاينة للتحكم.'); return false; }
+  if (!state.demo && (state.baseRole || state.role) !== 'manager') { toast('إنشاء الأدوار المخصصة للمشرف فقط.'); return false; }
+  const name = (($('crName') || {}).value || '').trim();
+  const base = (($('crBaseRole') || {}).value || 'viewer');
+  const msg = $('crMsg');
+  if (name.length < 2) { if (msg) msg.textContent = 'اكتب اسم الرول أولاً (حرفان على الأقل).'; return false; }
+  if ((state.customRoles || []).some(r => r.name_ar === name)) { if (msg) msg.textContent = 'في رول بنفس الاسم أصلاً — اختر اسماً مختلفاً.'; return false; }
+  const key = customRoleKeyGen();
+  const perms = collectCustomRolePerms();
+  const rec = { org_id: state.org || 'demo', role_key: key, name_ar: name, base_role: base };
+  if (!state.demo) {
+    const { data, error } = await db.from('custom_roles').insert(rec).select('id,org_id,role_key,name_ar,base_role,created_at').single();
+    if (error || !data) { logErr('createCustomRole', error || 'no row'); if (msg) msg.textContent = 'تعذّر إنشاء الرول — تأكد أن ترحيل v5.54 منفّذ على قاعدة البيانات.'; return false; }
+    rec.id = data.id; rec.created_at = data.created_at;
+    const rows = SCREENS.map(([screen]) => ({ org_id: state.org, role: key, screen,
+      can_view: !!perms[screen].view, can_write: !!perms[screen].write, can_delete: !!perms[screen].del, can_export: !!perms[screen].exp }));
+    const { error: pErr } = await db.from('page_permissions').upsert(rows, { onConflict: 'org_id,role,screen' });
+    if (pErr) { logErr('createCustomRolePerms', pErr); if (msg) msg.textContent = 'اتعمل الرول لكن تعذّر حفظ شاشاته — عدّلها من مصفوفة الصلاحيات.'; }
+    rows.forEach(r => { state.pagePerms[key + '|' + r.screen] = r; });
+  } else {
+    SCREENS.forEach(([screen]) => { state.pagePerms[key + '|' + screen] = { org_id: 'demo', role: key, screen,
+      can_view: !!perms[screen].view, can_write: !!perms[screen].write, can_delete: !!perms[screen].del, can_export: !!perms[screen].exp }; });
+  }
+  state.customRoles = (state.customRoles || []).concat([rec]);
+  if ($('crName')) $('crName').value = '';
+  if (msg) msg.textContent = 'اتعمل رول «' + name + '» ✅ — عيّنه لأي عضو من قائمة دوره في جدول المستخدمين.';
+  toast('🏷️ اتعمل رول «' + name + '»');
+  renderCustomRoles(); renderUsersTable(); renderControl();
+  return rec;
+}
+async function deleteCustomRole(key){
+  if (state.viewAs) { toast('👁️ معاينة فقط.'); return false; }
+  if (!state.demo && (state.baseRole || state.role) !== 'manager') { toast('حذف الأدوار المخصصة للمشرف فقط.'); return false; }
+  const r = customRoleByKey(key); if (!r) return false;
+  const members = (state.users || []).filter(u => u.custom_role_key === key);
+  if (members.length) { toast('مش هينفع حذف رول «' + r.name_ar + '» — عليه ' + members.length + ' عضو. انقلهم لدور تاني الأول.'); return false; }
+  if (!confirm('حذف رول «' + r.name_ar + '» وصلاحيات شاشاته؟')) return false;
+  if (!state.demo) {
+    const { data, error } = await db.from('custom_roles').delete().eq('org_id', state.org).eq('role_key', key).select('id');
+    if (error || !data || !data.length) { logErr('deleteCustomRole', error || 'no row'); toast('تعذّر حذف الرول — قد يكون عليه أعضاء على الخادم، حدّث المستخدمين وحاول مجدداً.'); return false; }
+    await db.from('page_permissions').delete().eq('org_id', state.org).eq('role', key);
+  }
+  state.customRoles = (state.customRoles || []).filter(x => x.role_key !== key);
+  Object.keys(state.pagePerms || {}).forEach(k => { if (k.startsWith(key + '|')) delete state.pagePerms[k]; });
+  toast('اتحذف رول «' + r.name_ar + '»');
+  renderCustomRoles(); renderUsersTable(); renderControl();
+  return true;
+}
+
 /* ================= v5.53: دليل استخدام خاص بكل دور =================
    المحتوى مكتوب لكل دور، وقائمة «شاشاتك» تُشتق لحظياً من permFor/SCREENS
    حتى تعكس مصفوفة الصلاحيات الحالية لا نسخة قديمة. الدوال عالمية خارج init. */
@@ -19213,12 +19385,23 @@ function roleGuideList(title, arr, cls){
   return '<section class="rg-sec ' + (cls || '') + '" data-rg-sec><h3>' + title + '</h3><ol>' +
     arr.map(x => '<li data-rg-item>' + esc(x) + '</li>').join('') + '</ol></section>';
 }
+function customRoleGuide(role){
+  const c = customRoleByKey(role); if (!c) return null;
+  const screens = SCREENS.filter(([k]) => permFor(role, k).view).map(([, l]) => l);
+  return { mission:'دور مخصص أنشأه المشرف باسم «' + c.name_ar + '» على أساس دور «' + roleLabel(c.base_role || 'viewer') + '». شاشاتك وصلاحياتك هي المفتوحة لك فقط في قائمة «شاشاتك» تحت — اشتغل داخلها وبلّغ المشرف لو احتجت شاشة غير ظاهرة.',
+    daily:['افتح «المراقبة» إن كانت مفتوحة لك وراجع ما يخص شاشاتك: ' + (screens.join('، ') || 'لا شاشات مفتوحة بعد — راجع المشرف') + '.','نفّذ مهامك داخل الشاشات المسموحة وسجّل عملك في نفس اليوم.','راجع التنبيهات التي تخص شاشاتك وبلّغ صاحب القرار.'],
+    weekly:['أسبوعياً: راجع اكتمال بيانات شاشاتك والفروق المعلّقة.','شهرياً: تأكد مع المشرف أن صلاحياتك ما زالت مناسبة لعملك.'],
+    steps:[['العمل داخل صلاحيتك','افتح الشاشة المسموحة ← نفّذ/راجع ← احفظ وتأكد من رسالة النجاح؛ الكتابة والحذف والتصدير حسب شارات كل شاشة.'],['طلب شاشة','لو احتجت شاشة غير ظاهرة اطلبها من المشرف باسمها وسببها — لا تستخدم حساب زميل.']],
+    outputs:['عمل موثق داخل شاشاتك يراه المشرف والمديرون.','فروق أو نواقص مبلغة مبكراً لا مفاجآت.'],
+    mistakes:['افتراض أن شاشة غير ظاهرة خطأ — غالباً صلاحية مقصودة.','مشاركة حسابك مع زميل بدل طلب صلاحية.'],
+    escalate:'صعّد للمشرف عند شاشة تحتاجها غير مفتوحة أو حفظ يفشل برسالة صلاحية، ومعك اسم الشاشة ورسالة الخطأ.' };
+}
 function renderRoleGuide(role){
-  if (!ROLE_GUIDES[role]) role = 'viewer';
+  if (!ROLE_GUIDES[role] && !customRoleByKey(role)) role = 'viewer';
   _roleGuideRole = role;
-  const g = ROLE_GUIDES[role];
+  const g = ROLE_GUIDES[role] || customRoleGuide(role);
   const pick = $('roleGuidePick'); if (pick) pick.value = role;
-  $('roleGuideTitle').textContent = '📖 دليل دوري — ' + (ROLE_LBL[role] || role);
+  $('roleGuideTitle').textContent = '📖 دليل دوري — ' + (roleLabel(role));
   $('roleGuideBody').innerHTML =
     '<section class="rg-sec" data-rg-sec><h3>🎯 وظيفتك</h3><p class="rg-mission" data-rg-item>' + esc(g.mission) + '</p></section>' +
     '<section class="rg-sec" data-rg-sec><h3>🖥️ شاشاتك (حسب صلاحياتك الحالية)</h3><div class="rg-screens" data-rg-item>' + roleGuideScreensHtml(role) + '</div></section>' +
@@ -19235,7 +19418,7 @@ function openRoleGuide(role){
   const mine = (state.viewAs && state.viewAs.role) || state.role || 'viewer';
   const canPick = state.demo || state.role === 'manager';
   const pick = $('roleGuidePick'), wrap = $('roleGuidePickWrap');
-  if (pick && !pick.options.length) pick.innerHTML = ALL_ROLES.map(r => '<option value="' + r + '">' + esc(ROLE_LBL[r]) + '</option>').join('');
+  if (pick) pick.innerHTML = allRoleKeys().map(r => '<option value="' + r + '">' + esc(roleLabel(r)) + '</option>').join(''); /* v5.54 */
   if (wrap) wrap.classList.toggle('hide', !canPick);
   renderRoleGuide(canPick && role ? role : (role && canPick ? role : mine));
   const pm = $('profileMenu'); if (pm) pm.classList.add('hide');
@@ -19261,13 +19444,13 @@ function printRoleGuide(){
   const w = window.open('', '_blank');
   if (!w) { window.print(); return; }
   w.document.write('<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>دليل دوري — ' +
-    esc(ROLE_LBL[role] || role) + '</title><style>body{font-family:sans-serif;line-height:1.9;padding:24px}section{border:1px solid #ccc;border-radius:10px;padding:10px 14px;margin:10px 0}.rg-chip{border:1px solid #bbb;border-radius:999px;padding:2px 9px;margin:2px;display:inline-block;font-size:12px}</style></head><body>' +
-    '<h1>📖 دليل دوري — ' + esc(ROLE_LBL[role] || role) + '</h1><p>SigmaFlow — نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء</p>' +
+    esc(roleLabel(role)) + '</title><style>body{font-family:sans-serif;line-height:1.9;padding:24px}section{border:1px solid #ccc;border-radius:10px;padding:10px 14px;margin:10px 0}.rg-chip{border:1px solid #bbb;border-radius:999px;padding:2px 9px;margin:2px;display:inline-block;font-size:12px}</style></head><body>' +
+    '<h1>📖 دليل دوري — ' + esc(roleLabel(role)) + '</h1><p>SigmaFlow — نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء</p>' +
     $('roleGuideBody').innerHTML + '<script>window.onload=function(){window.print()}<\/script></body></html>');
   w.document.close();
 }
 function maybeRoleGuidePrompt(){
-  if (state.demo || state.pending || !state.roleReady || !state.role || !ROLE_GUIDES[state.role]) return;
+  if (state.demo || state.pending || !state.roleReady || !state.role || (!ROLE_GUIDES[state.role] && !customRoleByKey(state.role))) return;
   const key = 'sigma-role-guide-seen-' + state.role + '-' + (state.myId || state.myMemberId || 'me');
   try {
     if (localStorage.getItem(key)) return;
