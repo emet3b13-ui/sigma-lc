@@ -744,6 +744,11 @@
   .home-primary{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:30;min-height:52px}
   body[data-tab="dash"] #supportDock{bottom:calc(144px + env(safe-area-inset-bottom,0px))}
   body[data-tab="dash"] .shell-main{padding-bottom:150px}
+  /* v5.52: مسافة أمان تحت الزرار اللاصق حتى لا يغطي «آخر حركة» أو الأقسام */
+  .home-primary-spacer{height:84px;flex:none}
+  .home-last{scroll-margin-bottom:150px}
+  body[data-tab="dash"] .shell-main{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
+  body[data-tab="dash"] #supportDock{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
   .home-state{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;font-size:13px}
   .home-state button{min-height:44px}
   .home-skel{height:18px;border-radius:8px;background:linear-gradient(90deg,var(--card2),var(--line),var(--card2));margin:10px 0;animation:homePulse 1.2s ease-in-out infinite}
@@ -2217,7 +2222,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.51</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.52</span></footer>
 </div>
 </div>
 
@@ -2680,7 +2685,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.51'; /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.52'; /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
@@ -18657,7 +18662,8 @@ function renderHomeTop() {
     + '<div class="fx-cell"><div class="fl">الدولار الجمركي</div><div class="fv">' + (cu ? fmt(cu.usd_rate, 4) : '—') + '</div>' + cuCh + '</div>'
     + '</div></div>'
     + '<h3 style="font-size:13px;margin:0 0 8px">آخر حركة</h3>' + lastHtml
-    + '<button type="button" class="home-primary" onclick="openAllAlerts()">🔔 عرض كل التنبيهات <span class="pb">' + fmt(d.uni.length, 0) + '</span></button>';
+    + '<button type="button" class="home-primary" onclick="openAllAlerts()">🔔 عرض كل التنبيهات <span class="pb">' + fmt(d.uni.length, 0) + '</span></button>'
+    + '<div class="home-primary-spacer" aria-hidden="true"></div>'; /* v5.52: spacer يمنع تغطية آخر حركة */
 }
 /* نقل ساعة الحائط والطقس ومواعيد العمل لقائمة ⋮ — الهيدر يبقى 60px نظيفاً */
 function relocateHeaderUtility() {
