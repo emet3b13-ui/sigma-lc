@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SigmaFlow — متابعة الاعتمادات المستندية والتكاليف والمخازن</title>
+<title>SigmaFlow — نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء</title>
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#0F3560" />
-<meta name="description" content="SigmaFlow — نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة" />
+<meta name="description" content="SigmaFlow — نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -672,7 +672,7 @@
   </div>
   <div class="muted" id="printDate" style="font-size:11px;white-space:nowrap"></div>
 </div>
-<div id="printFooter" class="print-only">أُعدّ بواسطة نظام متابعة الاعتمادات المستندية — سيجما<span class="page-num"></span></div>
+<div id="printFooter" class="print-only">أُعدّ بواسطة نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما<span class="page-num"></span></div>
 
 <header data-phase="day" data-wx="clear">
   <div class="hdr-scene" aria-hidden="true"><div class="hdr-sky"><span class="sky-dawn"></span><span class="sky-day"></span><span class="sky-sunset"></span><span class="sky-night"></span></div><div class="hdr-stars"></div><div class="hdr-orb"></div><div class="hdr-cloud c1"></div><div class="hdr-cloud c2"></div><div class="hdr-cloud c3"></div><div class="hdr-cloud c4 cloud-extra"></div><div class="hdr-cloud c5 cloud-extra"></div><div class="hdr-sea"><svg class="w1" viewBox="0 0 800 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 30 Q50 12 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 V60 H0 Z" fill="rgba(255,255,255,.20)"/></svg><svg class="w2" viewBox="0 0 800 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 30 Q50 12 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 V60 H0 Z" fill="rgba(255,255,255,.13)"/></svg></div><div class="hdr-reflect"></div><div class="hdr-rain"></div></div>
@@ -687,7 +687,7 @@
     <span id="logoFallback" class="hide">سيجما</span>
     <div>
       <h1 class="app-title">SigmaFlow</h1>
-      <div class="app-sub">متابعة الاعتمادات المستندية والتكاليف والمخازن</div>
+      <div class="app-sub">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء</div>
       <div id="orgNameLine" class="org-name">اعتمادات 2026</div>
       <div id="orgInfoLine" class="org-line hide"></div>
     </div>
@@ -795,7 +795,7 @@
           <div class="login-brand-sub">سيجما للهندسة المتطورة</div>
         </div>
       </div>
-      <div class="login-tagline">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن</div>
+      <div class="login-tagline">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء</div>
       <div class="login-divider"></div>
       <div id="loginOrgInfo" class="muted"></div>
       <h2>تسجيل الدخول</h2>
@@ -849,7 +849,7 @@
         </svg>
       </div>
       <h2 class="lm-title">Sigma<span>Flow</span> — من الاعتماد… لحد المخزن</h2>
-      <p class="lm-sub">نظام واحد يتابع الاعتمادات المستندية والتحويلات الخارجية والعملاء والمخازن والتكاليف، ويلخّص الشغل اللي بياخد وقت في شاشات واضحة.</p>
+      <p class="lm-sub">نظام واحد يتابع الاعتمادات والمخازن والحسابات والبنوك والعملاء والتحويلات الخارجية والتكاليف، ويلخّص الشغل اللي بياخد وقت في شاشات واضحة.</p>
       <div class="lm-carousel" id="lmCarousel">
         <div class="lm-track" id="lmTrack"></div>
         <button type="button" class="lm-arrow lm-prev" aria-label="السابق" onclick="lmGo(lmIdx-1)">›</button>
@@ -1967,7 +1967,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.44</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.45</span></footer>
 </div>
 </div>
 
@@ -2422,7 +2422,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.44'; /* v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.45'; /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
