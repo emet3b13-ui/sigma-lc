@@ -373,6 +373,10 @@
   .bar i{display:block;height:100%;background:var(--acc)}
   body.dark .bar{background:#232a38}
   #demoBanner{background:#fef3c7;color:#92400e}
+  /* v5.47: معاينة كعضو */
+  #viewAsBanner{background:#ede9fe;color:#4c1d95;border:2px solid #7c3aed;font-weight:bold}
+  body.dark #viewAsBanner{background:#2e1065;color:#ddd6fe}
+  body.view-as .panel button:not([data-va-allow]),body.view-as .panel input[type=file]{opacity:.55}
   body.dark #demoBanner{background:#3a2f10;color:#fde68a}
   /* ===== v4: تجاوزات الوضع الداكن (الفاتح هو الافتراضي) ===== */
   body.dark button.sec{background:#334155;color:#e8ecf3}
@@ -641,6 +645,21 @@
   .scan-ghost{position:absolute;background:rgba(255,255,255,.85);border:2px dashed #dc2626;pointer-events:none}
   .scan-guide{position:absolute;inset:2% 6%;border:2px dashed rgba(37,99,235,.75);border-radius:4px;pointer-events:none}
   .scan-guide span{position:absolute;top:2px;inset-inline-start:6px;background:rgba(37,99,235,.9);color:#fff;font-size:11px;padding:1px 7px;border-radius:9px}
+  /* v5.46: دخول بالباركود + فرورد سريع */
+  .qr-wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .qr-box{text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;min-width:210px}
+  .qr-box .qr-slot{width:190px;height:190px;margin:0 auto}
+  .qr-box .qr-slot svg{width:100%;height:100%;display:block}
+  .qr-box .qr-cap{font-weight:bold;color:#0f3560;margin-top:8px}
+  .qr-box .qr-url{font-size:11px;color:#64748b;direction:ltr;word-break:break-all;margin-top:2px}
+  .qr-company{text-align:center;margin-top:10px}
+  .qr-company b{color:#0f3560;font-size:16px}
+  body.dark .qr-company b{color:#7dd3fc}
+  .qr-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+  .qr-mini{display:flex;gap:12px;align-items:center}
+  .qr-mini .qr-slot{width:104px;height:104px;flex:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
+  .qr-mini .qr-slot svg{width:100%;height:100%;display:block}
+  @media(max-width:430px){.qr-box{min-width:0;width:100%}.qr-box .qr-slot{width:min(220px,70vw);height:min(220px,70vw)}}
 </style>
 </head>
 <body>
@@ -747,6 +766,20 @@
     <div class="muted" style="margin-bottom:8px">تنبيه قبل انتهاء عملك بساعة وبنصف ساعة — داخل التطبيق أثناء فتحه فقط (ليس إشعار دفع على الهاتف).</div>
     <div class="row"><button class="sm sec" id="workAlertToggleBtn" onclick="toggleWorkAlerts()">🔔 تنبيهات انتهاء العمل: تعمل</button><button class="sm sec" id="workSoundToggleBtn" onclick="toggleWorkAlertSound()">🔊 صوت التنبيه: يعمل</button></div>
   </div>
+  <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+    <h3 style="margin:0 0 6px;font-size:14px">🔳 دخول بالباركود</h3>
+    <div class="qr-mini">
+      <div class="qr-slot" data-qr="app" role="img" aria-label="باركود دخول SigmaFlow"></div>
+      <div>
+        <div class="muted" style="font-size:12.5px;margin-bottom:8px">خلي زميلك يمسح الباركود بكاميرا موبايله فيفتح التطبيق على طول — أو ابعتله اللينك فرورد.</div>
+        <div class="row" style="margin:0">
+          <button class="sm ok" onclick="qrShare('app')">📤 مشاركة</button>
+          <button class="sm sec" onclick="qrWhatsApp('app')">💬 واتساب</button>
+          <button class="sm ghost" onclick="qrCopy('app')">📋 نسخ اللينك</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <div id="installProfileBox" class="hide" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
     <h3 style="margin:0 0 6px;font-size:14px">📲 تثبيت التطبيق</h3>
     <div class="muted" style="margin-bottom:8px">ثبّت SigmaFlow على الشاشة الرئيسية عشان يفتح زي أي تطبيق، من غير ما تدور على الرابط كل مرة.</div>
@@ -822,6 +855,20 @@
         <button type="button" class="ghost sm" onclick="snoozeInstall()">مش دلوقتي</button>
       </div>
     </div>
+    <div id="qrLoginBox" style="margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:12px">
+      <div class="qr-mini">
+        <div class="qr-slot" data-qr="app" role="img" aria-label="باركود دخول SigmaFlow"></div>
+        <div>
+          <div style="font-weight:bold;margin-bottom:4px">🔳 دخول بالباركود</div>
+          <div class="muted" style="font-size:13px">امسح الباركود بكاميرا الموبايل عشان تفتح SigmaFlow على جهاز تاني، أو ابعته لزميلك فرورد.</div>
+          <div class="row" style="margin:8px 0 0">
+            <button type="button" class="sm ok" onclick="qrShare('app')">📤 مشاركة</button>
+            <button type="button" class="sm sec" onclick="qrWhatsApp('app')">💬 واتساب</button>
+            <button type="button" class="sm ghost" onclick="qrCopy('app')">📋 نسخ اللينك</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <div id="signupBox" class="hide" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
       <h2 style="font-size:15px">تسجيل عضو جديد</h2>
       <div class="row"><input id="suName" placeholder="الاسم الكامل" style="flex:1" /></div>
@@ -866,6 +913,14 @@
 
   <div id="app" class="hide">
     <div id="demoBanner" class="msg hide">🧪 <b>وضع تجريبي</b> — بيانات تجريبية للعرض فقط، ولا يُحفظ أي تعديل. <button class="sm bad" onclick="exitDemo()">خروج من الوضع التجريبي</button></div>
+    <div id="viewAsBanner" class="msg hide">👁️ <span id="viewAsTxt"></span> <button class="sm bad" data-va-allow onclick="exitViewAs()">✕ خروج من المعاينة والرجوع كمشرف</button></div>
+    <div class="modal" id="memberControlModal" onclick="if(event.target===this)closeV5Modal('memberControlModal')">
+      <div class="box" style="max-width:640px">
+        <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('memberControlModal')">✕</button>
+        <h2 style="margin-top:0">🎛️ تحكم كامل بالعضو</h2>
+        <div id="memberControlBody"></div>
+      </div>
+    </div>
     <div class="tabs">
       <div class="tab active" data-tab="dash">لوحة المراقبة</div>
       <div class="tab" data-tab="lctrack">📑 متابعة الاعتمادات</div>
@@ -1650,6 +1705,35 @@
       </div>
       </div>
       <div class="admin-sec hide" id="adminSec-settings">
+      <div class="card" id="qrCard">
+        <h2>🔳 دخول بالباركود — فرورد للفريق</h2>
+        <div class="muted">اطبع الكارت وعلّقه جوا الشركة أو ابعته واتساب: أي حد يمسح الباركود بكاميرا موبايله يفتح التطبيق على طول. الباركود التاني بيفتح شاشة تسجيل عضو جديد مباشرة (العضوية بتتفعّل من عندك بعد المراجعة).</div>
+        <div class="qr-wrap" style="margin-top:12px">
+          <div class="qr-box">
+            <div class="qr-slot" data-qr="app" role="img" aria-label="باركود دخول التطبيق"></div>
+            <div class="qr-cap">📱 دخول التطبيق</div>
+            <div class="qr-url">emet3b13-ui.github.io/sigma-lc</div>
+          </div>
+          <div class="qr-box">
+            <div class="qr-slot" data-qr="register" role="img" aria-label="باركود تسجيل عضو جديد"></div>
+            <div class="qr-cap">📝 تسجيل عضو جديد</div>
+            <div class="qr-url">emet3b13-ui.github.io/sigma-lc/?register=1</div>
+          </div>
+        </div>
+        <div class="qr-company"><b class="qr-company-name">سيجما للهندسة المتطورة</b><div class="muted" style="font-size:12.5px">SigmaFlow — نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء</div></div>
+        <div class="qr-btns">
+          <button class="ok" onclick="qrShare('app')">📤 مشاركة</button>
+          <button class="sec" onclick="qrWhatsApp('app')">💬 واتساب</button>
+          <button class="ghost" onclick="qrCopy('app')">📋 نسخ اللينك</button>
+          <button class="ghost" onclick="qrPrintCard()">🖨️ طباعة كارت</button>
+          <button class="ghost" onclick="qrDownloadPng()">⬇️ تحميل صورة الكارت PNG</button>
+        </div>
+        <div class="qr-btns" style="margin-top:6px">
+          <span class="muted" style="font-size:12px">لينك التسجيل:</span>
+          <button class="sm sec" onclick="qrWhatsApp('register')">💬 واتساب التسجيل</button>
+          <button class="sm ghost" onclick="qrCopy('register')">📋 نسخ لينك التسجيل</button>
+        </div>
+      </div>
       <div class="card" id="settingsCard">
         <h2>⚙️ الإعدادات — بيانات الشركة الثابتة والشعار <button class="sm ghost helpq" onclick="openHelp('control')" title="تعليمات هذا التبويب">؟</button></h2>
         <div class="muted">للمشرف فقط. هذه هي <b>بيانات الشركة الثابتة</b>: تظهر في الهيدر وشاشة الدخول والتقارير، وتُملأ تلقائياً في كل نماذج البنوك (نموذج ٤ وطلبات التحويل وقوالب Excel/PDF/Word) كل مرة — عدّلها هنا مرة واحدة فتتحدث في كل النماذج القادمة.</div>
@@ -1967,7 +2051,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.45</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.47</span></footer>
 </div>
 </div>
 
@@ -2422,13 +2506,13 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.45'; /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.47'; /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
-function canWrite() { if (state.demo) return false; return state.roleReady && (state.role === 'manager' || state.role === 'accountant'); } // can_write = مدير/محاسب فقط
-function canEditShipping() { return state.role === 'manager' || state.role === 'accountant' || state.role === 'logistics'; } // تعديل حقول الشحن فقط
-function canDelete() { if (state.demo) return false; return state.roleReady && state.role === 'manager'; }
+function canWrite() { if (state.viewAs) return false; /* v5.47 معاينة فقط */ if (state.demo) return false; return state.roleReady && (state.role === 'manager' || state.role === 'accountant'); } // can_write = مدير/محاسب فقط
+function canEditShipping() { if (state.viewAs) return false; return state.role === 'manager' || state.role === 'accountant' || state.role === 'logistics'; } // تعديل حقول الشحن فقط
+function canDelete() { if (state.viewAs) return false; if (state.demo) return false; return state.roleReady && state.role === 'manager'; }
 
 /* v5.11: نطاق القطاع لدوري مورّدي الخارجيين — القطاع على المورّد، والاعتماد يرث قطاع مورّده (supplier_id أو اسم المورّد)؛ غير المصنّف يظهر للجميع حتى تُصنَّف البيانات التاريخية. */
 const SECTOR_LBL = { eng: 'هندسي', ind: 'صناعي' };
@@ -3560,6 +3644,7 @@ function soGuaranteeKpis(orders, invoices, payments, allocs, guarantees, achEntr
 /* /v5.35 pure */
 
 function myMemberId() {
+  if (state.viewAs) return state.viewAs.memberId; /* v5.47: مسؤولية الموردين كما يراها العضو */
   if (state.myMemberId) return state.myMemberId;
   const u = (state.users || []).find(x => String(x.user_id) === String(state.myId));
   return u ? u.id : null;
@@ -3664,11 +3749,13 @@ function visibleSuppliers() {
   return (state.suppliers || []).filter(s => supplierVisibleForRole(s, state.role, myMemberId()));
 }
 function guardWrite() {
+  if (state.viewAs) { toast('👁️ معاينة فقط — لا تُحفظ أي تعديلات أثناء المشاهدة كعضو.'); return false; } /* v5.47 */
   if (state.demo) { toast('هذه نسخة تجريبية — سجّل الدخول للتعديل.'); return false; }
   if (canWrite()) return true;
   toast('صلاحيتك للعرض فقط، مش للتعديل.'); return false;
 }
 function guardDelete() {
+  if (state.viewAs) { toast('👁️ معاينة فقط — الحذف متوقف أثناء المشاهدة كعضو.'); return false; }
   if (canDelete()) return true;
   toast('الحذف متاح للمدير فقط.'); return false;
 }
@@ -3746,11 +3833,12 @@ function renderUsersTable() {
         ? `<div style="margin-top:4px"><input type="email" dir="ltr" value="${esc(em)}" placeholder="بريد العضو — member@email.com" style="min-width:210px" onchange="saveMemberEmail('${u.id}',this.value)" title="بريد العضو — يُحفظ عند الخروج من الخانة" /></div>`
         : (em ? `<div class="muted" dir="ltr" style="font-size:12px">${esc(em)}</div>` : '<div class="muted" style="font-size:12px">لا بريد مسجل</div>'))
       + `</td><td>${state.role === 'manager' ? `<select onchange="changeUserRole('${u.id}',this.value)">${ALL_ROLES.map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${ROLE_LBL[r]}</option>`).join('')}</select>` : esc(ROLE_LBL[u.role] || u.role || '')}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>${u.is_active === false ? '⏳ بانتظار الموافقة / معطّل' : 'نشط'}</td>`
-      + `<td style="white-space:nowrap">${mgr ? `<button class="sm sec" onclick="openMemberEmail('${u.id}')" ${em ? '' : 'disabled title="املأ بريد العضو أولاً"'}>✉️ إرسال للعضو</button> ` : ''}${state.role === 'manager' ? `<button class="sm ${u.is_active === false ? 'ok' : 'bad'}" onclick="toggleUser('${u.id}', ${u.is_active === false})">${u.is_active === false ? 'تفعيل' : 'تعطيل'}</button> <button class="sm ghost" onclick="pickAvatarForUser('${u.user_id}')" title="تغيير صورة المستخدم">📷 صورة</button>` : ''}</td></tr>`;
+      + `<td style="white-space:nowrap">${mgr && !state.viewAs ? `<button class="sm" onclick="enterViewAs('${u.id}')" title="معاينة الواجهة والصلاحيات كما يراها هذا العضو">👁️ شوفها زي ما هو شايفها</button> <button class="sm sec" onclick="openMemberControl('${u.id}')">🎛️ تحكم كامل</button> ` : ''}${mgr ? `<button class="sm sec" onclick="openMemberEmail('${u.id}')" ${em ? '' : 'disabled title="املأ بريد العضو أولاً"'}>✉️ إرسال للعضو</button> ` : ''}${state.role === 'manager' ? `<button class="sm ${u.is_active === false ? 'ok' : 'bad'}" onclick="toggleUser('${u.id}', ${u.is_active === false})">${u.is_active === false ? 'تفعيل' : 'تعطيل'}</button> <button class="sm ghost" onclick="pickAvatarForUser('${u.user_id}')" title="تغيير صورة المستخدم">📷 صورة</button>` : ''}</td></tr>`;
   }).join('') || '<tr><td colspan="5" class="muted">لا يوجد مستخدمون.</td></tr>';
   if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); /* v5.43: نفس مصدر state.users */
 }
 async function addUser() {
+  if (state.viewAs) { toast('👁️ معاينة فقط.'); return; }
   if (state.role !== 'manager') { toast('إضافة المستخدمين للمدير فقط.'); return; }
   const email = $('usEmail').value.trim(), password = $('usPass').value, role = $('usRole').value;
   if (!isAllowedRole(role)) { setMsg('الدور المختار غير مسموح به — اختر دوراً من القائمة.'); return; }
@@ -3767,7 +3855,7 @@ async function addUser() {
   await loadUsers();
 }
 async function toggleUser(id, activate) {
-  if (state.role !== 'manager') return;
+  if (state.viewAs) { toast('👁️ معاينة فقط — اخرج من المعاينة للتحكم.'); return; } if (state.role !== 'manager') return;
   if (!confirm(activate ? 'تفعيل هذا المستخدم؟' : 'تعطيل هذا المستخدم؟ لن يستطيع الدخول بعد التعطيل.')) return;
   if (state.demo) { const u = state.users.find(x => x.id === id); if (u) u.is_active = activate; toast(activate ? 'تم التفعيل (تجريبي)' : 'تم التعطيل (تجريبي)'); renderUsersTable(); renderPendingUsers(); return; }
   const { error } = await db.from('org_members').update({ is_active: activate }).eq('id', id);
@@ -3813,7 +3901,7 @@ async function loadAudit() {
 /* ============ التبويبات ============ */
 function switchTab(name, opts) {
   if (name === 'users') { const ok = switchTab('control', opts); switchAdminSection('users'); return ok; } /* v5.13: المستخدمون داخل لوحة الأدمن */
-  if (state.roleReady && !state.demo && !canView(name)) { toast('هذه الشاشة غير متاحة لدورك — راجع المدير.'); if (opts && opts.fromPop) navRestoreCurrent(); return false; } /* v5.37: صلاحية الرجوع كالنقر */
+  if (state.roleReady && (!state.demo || state.viewAs) && !canView(name)) /* v5.47 */ { toast('هذه الشاشة غير متاحة لدورك — راجع المدير.'); if (opts && opts.fromPop) navRestoreCurrent(); return false; } /* v5.37: صلاحية الرجوع كالنقر */
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
   document.querySelectorAll('.ubar-item').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
   document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
@@ -8596,7 +8684,7 @@ async function registerMember() {
   if (state.notifs) pushNotif('member-pending-' + user.id, 'عضو جديد بانتظار الموافقة', name + ' (' + (ROLE_LBL[role] || role) + ') سجّل وينتظر التفعيل.');
 }
 async function changeUserRole(id, role) {
-  if (state.role !== 'manager') return;
+  if (state.viewAs) { toast('👁️ معاينة فقط — اخرج من المعاينة للتحكم.'); return; } if (state.role !== 'manager') return;
   if (!isAllowedRole(role)) { toast('الدور المختار غير مسموح به — اختر دوراً من القائمة.'); await loadUsers(); return; }
   if (state.demo) { const u = state.users.find(x => x.id === id); if (u) u.role = role; toast('تم تغيير الدور (تجريبي — لن يُحفظ)'); renderUsersTable(); return; }
   const { error } = await db.from('org_members').update({ role }).eq('id', id);
@@ -8643,8 +8731,8 @@ function permFor(role, screen) {
   if (role === 'viewer') return { view: ['dash', 'lctrack', 'stock', 'moves', 'items'].includes(screen), write: false, del: false, exp: false };
   return PERM_DEFAULTS[role] || PERM_DEFAULTS.viewer;
 }
-function canView(screen) { if (state.demo) return true; return permFor(state.role, screen).view; }
-function canExport(screen) { if (state.demo) return true; if (!state.roleReady) return false; return permFor(state.role, screen).exp; }
+function canView(screen) { if (state.viewAs) return permFor(state.viewAs.role, screen).view; /* v5.47 */ if (state.demo) return true; return permFor(state.role, screen).view; }
+function canExport(screen) { if (state.viewAs) return permFor(state.viewAs.role, screen).exp; if (state.demo) return true; if (!state.roleReady) return false; return permFor(state.role, screen).exp; }
 async function loadPagePerms() {
   state.pagePerms = {}; state.pagePermsLoaded = false;
   if (state.demo || !state.org) return;
@@ -8656,7 +8744,12 @@ async function loadPagePerms() {
   } catch (e) { /* fallback to defaults */ }
 }
 function applyPagePerms() {
-  if (!state.roleReady || state.demo) return;
+  if (state.demo && !state.viewAs) { /* v5.47: خروج من المعاينة في التجريبي يعيد كل التبويبات */
+    document.querySelectorAll('.tab,.ubar-item').forEach(t => { t.style.display = ''; });
+    if (typeof ubarSyncLayout === 'function') ubarSyncLayout();
+    return;
+  }
+  if (!state.roleReady) return;
   document.querySelectorAll('.tab').forEach(t => {
     const ok = canView(t.dataset.tab);
     t.style.display = ok ? '' : 'none';
@@ -8671,7 +8764,7 @@ function applyPagePerms() {
   }
 }
 async function savePerm(role, screen, field, value) {
-  if (state.role !== 'manager') return;
+  if (state.viewAs) { toast('👁️ معاينة فقط — اخرج من المعاينة للتحكم.'); return; } if (state.role !== 'manager') return;
   const rec = { org_id: state.org, role, screen, can_view: permFor(role, screen).view, can_write: permFor(role, screen).write, can_delete: permFor(role, screen).del, can_export: permFor(role, screen).exp };
   rec[field] = value;
   if (state.demo) { state.pagePerms[role + '|' + screen] = rec; toast('تم حفظ الصلاحية (تجريبي — لن تُحفظ)'); return; }
@@ -17449,6 +17542,7 @@ function companyWorkHours() {
   return { ...WH_DEFAULT };
 }
 function myWorkSchedule() {
+  if (state.viewAs) return whEffective(companyWorkHours(), state.viewAs.work_hours); /* v5.47: مواعيد العضو */
   const me = (state.users || []).find(u => String(u.user_id) === String(state.myId));
   const mine = state._myWorkHours !== undefined ? state._myWorkHours : (me ? me.work_hours : null);
   return whEffective(companyWorkHours(), mine);
@@ -17492,7 +17586,7 @@ function whMarkFired(dateKey, threshold) {
   lsSet(WH_ALERTS_KEY, JSON.stringify({ [dateKey]: list }));
 }
 function checkWorkAlerts(now) {
-  if (!workAlertsOn() || (!state.demo && !state.myId)) return null;
+  if (state.viewAs || !workAlertsOn() || (!state.demo && !state.myId)) return null; /* v5.47: لا تنبيهات في المعاينة */
   const st = myWorkStatus(now);
   const due = whAlertDue(st, whFiredToday(st.parts.dateKey));
   if (!due) return null;
@@ -17540,7 +17634,7 @@ function renderWorkDash(now) {
     + '<div class="muted">' + esc(stateLbl[st.state]) + ' — مواعيدك: ' + esc(whScheduleLabel(st.schedule))
     + (whNormalize(state._myWorkHours) ? ' (مواعيد خاصة بك)' : ' (مواعيد الشركة العامة)')
     + ' · تنبيه قبل الانتهاء بساعة وبنصف ساعة داخل التطبيق أثناء فتحه.</div>';
-  if (state.role === 'manager' || state.demo) {
+  if (!state.viewAs && (state.role === 'manager' || state.demo)) { /* v5.47: قائمة الفريق لا تظهر في المعاينة */
     const parts = whNowParts(now || new Date(), whTimeZone());
     const rows = (state.users || []).filter(u => u.is_active !== false).map(u => {
       const sch = whEffective(companyWorkHours(), u.work_hours);
@@ -17725,11 +17819,386 @@ function initWorkHours() {
   setInterval(() => renderWorkDash(), 60000);
 }
 
+
+/* ============ v5.46: دخول بالباركود + فرورد سريع ============
+   مولّد QR مضمّن في الملف (byte mode, ECC M) — يشتغل بلا نت وبلا مكتبة خارجية.
+   الدوال هنا خارج init عمداً (درس v5.44) عشان توصلها أزرار onclick. */
+const QR_APP_URL = 'https://emet3b13-ui.github.io/sigma-lc/';
+const QR_REGISTER_URL = 'https://emet3b13-ui.github.io/sigma-lc/?register=1';
+/* QR encoder (byte mode, ECC M, versions 1-6) — embedded, works offline */
+function qrEncode(text) {
+  const bytes = Array.from(new TextEncoder().encode(text));
+  const ECC = {1:[10,1],2:[16,1],3:[26,1],4:[18,2],5:[24,2],6:[16,4]}; // [ecc per block, blocks] level M
+  const ALIGN = {1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34]};
+  const REM = {1:0,2:7,3:7,4:7,5:7,6:7};
+  const rawModules = v => { let r=(16*v+128)*v+64; if(v>=2){const na=Math.floor(v/7)+2; r-=(25*na-10)*na-55; if(v>=7)r-=36;} return r; };
+  const dataCw = v => Math.floor(rawModules(v)/8) - ECC[v][0]*ECC[v][1];
+  let ver = 0;
+  for (let v=1; v<=6; v++) { if (4+8+bytes.length*8 <= dataCw(v)*8) { ver=v; break; } }
+  if (!ver) throw new Error('qr too long');
+  // bitstream
+  const bits = [];
+  const push = (val,len) => { for(let i=len-1;i>=0;i--) bits.push((val>>>i)&1); };
+  push(0x4,4); push(bytes.length,8); bytes.forEach(b=>push(b,8));
+  const cap = dataCw(ver)*8;
+  push(0, Math.min(4, cap-bits.length));
+  while (bits.length%8) bits.push(0);
+  for (let pad=0xEC; bits.length<cap; pad^=0xEC^0x11) push(pad,8);
+  const data = [];
+  for (let i=0;i<bits.length;i+=8) data.push(bits.slice(i,i+8).reduce((a,b)=>(a<<1)|b,0));
+  // reed-solomon
+  const EXP=new Array(512), LOG=new Array(256);
+  for(let i=0,x=1;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&0x100)x^=0x11D;}
+  for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+  const mul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+  const rsDivisor = deg => { const r=new Array(deg).fill(0); r[deg-1]=1; let root=1;
+    for(let i=0;i<deg;i++){ for(let j=0;j<r.length;j++){ r[j]=mul(r[j],root); if(j+1<r.length)r[j]^=r[j+1]; } root=mul(root,0x02);} return r; };
+  const rsRem = (d,div) => { const r=new Array(div.length).fill(0);
+    for(const b of d){ const f=b^r.shift(); r.push(0); div.forEach((c,i)=>{r[i]^=mul(c,f);}); } return r; };
+  const [ecLen,nBlocks]=ECC[ver];
+  const shortLen=Math.floor(data.length/nBlocks), longCount=data.length%nBlocks;
+  const blocks=[]; let k=0;
+  const div=rsDivisor(ecLen);
+  for(let i=0;i<nBlocks;i++){ const len=shortLen+(i>=nBlocks-longCount?1:0);
+    const blk=data.slice(k,k+len); k+=len; blocks.push({data:blk, ecc:rsRem(blk,div)}); }
+  const out=[];
+  const maxLen=Math.max(...blocks.map(b=>b.data.length));
+  for(let i=0;i<maxLen;i++) blocks.forEach(b=>{ if(i<b.data.length)out.push(b.data[i]); });
+  for(let i=0;i<ecLen;i++) blocks.forEach(b=>out.push(b.ecc[i]));
+  const outBits=[]; out.forEach(b=>push2(outBits,b)); function push2(a,b){for(let i=7;i>=0;i--)a.push((b>>>i)&1);}
+  for(let i=0;i<REM[ver];i++) outBits.push(0);
+  // matrix
+  const size=ver*4+17;
+  const mod=Array.from({length:size},()=>new Array(size).fill(null));
+  const set=(x,y,v)=>{ if(x>=0&&x<size&&y>=0&&y<size) mod[y][x]=v; };
+  for(let i=0;i<size;i++){ set(6,i,i%2===0); set(i,6,i%2===0); }
+  const finder=(cx,cy)=>{ for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+    const d=Math.max(Math.abs(dx),Math.abs(dy));
+    if(cx+dx>=0&&cx+dx<size&&cy+dy>=0&&cy+dy<size) mod[cy+dy][cx+dx]=(d!==2&&d!==4); } };
+  finder(3,3); finder(size-4,3); finder(3,size-4);
+  const al=ALIGN[ver];
+  for(const cy of al) for(const cx of al){
+    if(mod[cy][cx]!==null) continue;
+    for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)
+      mod[cy+dy][cx+dx]=Math.max(Math.abs(dx),Math.abs(dy))!==1;
+  }
+  // reserve format areas
+  for(let i=0;i<9;i++){ if(mod[8][i]===null)mod[8][i]=false; if(mod[i][8]===null)mod[i][8]=false; }
+  for(let i=0;i<8;i++){ if(mod[8][size-1-i]===null)mod[8][size-1-i]=false; if(mod[size-1-i][8]===null)mod[size-1-i][8]=false; }
+  mod[size-8][8]=true; // dark module
+  const MASKS=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,
+    (x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>{const p=x*y;return p%2+p%3===0;},
+    (x,y)=>{const p=x*y;return (p%2+p%3)%2===0;},(x,y)=>((x+y)%2+(x*y)%3)%2===0];
+  const build = mask => {
+    const m=mod.map(r=>r.slice());
+    let i=0;
+    for(let right=size-1;right>=1;right-=2){
+      if(right===6)right=5;
+      for(let vert=0;vert<size;vert++){
+        for(let j=0;j<2;j++){
+          const x=right-j, upward=((right+1)&2)===0, y=upward?size-1-vert:vert;
+          if(m[y][x]===null){
+            let bit=i<outBits.length?outBits[i++]:0;
+            if(MASKS[mask](x,y))bit^=1;
+            m[y][x]=bit===1;
+          }
+        }
+      }
+    }
+    // format bits, ECC M format indicator = 0
+    const fdata=(0<<3)|mask;
+    let rem=fdata; for(let n=0;n<10;n++) rem=(rem<<1)^(((rem>>>9)&1)*0x537);
+    const fbits=((fdata<<10)|rem)^0x5412;
+    const fb=i=>((fbits>>>(14-i))&1)===1;
+    for(let n=0;n<=5;n++)m[8][n]=fb(n);
+    m[8][7]=fb(6); m[8][8]=fb(7); m[7][8]=fb(8);
+    for(let n=9;n<15;n++)m[14-n][8]=fb(n);
+    for(let n=0;n<8;n++)m[8][size-1-n]=fb(n);
+    for(let n=8;n<15;n++)m[size-15+n][8]=fb(n);
+    m[size-8][8]=true;
+    return m;
+  };
+  const penalty = m => {
+    let p=0;
+    const runs=line=>{let s=0,run=1;for(let i=1;i<=line.length;i++){if(i<line.length&&line[i]===line[i-1])run++;else{if(run>=5)s+=run-2;run=1;}}return s;};
+    for(let y=0;y<size;y++){ p+=runs(m[y]); p+=runs(m.map(r=>r[y])); }
+    for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++)
+      if(m[y][x]===m[y][x+1]&&m[y][x]===m[y+1][x]&&m[y][x]===m[y+1][x+1])p+=3;
+    const pat=[true,false,true,true,true,false,true,false,false,false,false];
+    const patR=pat.slice().reverse();
+    const hasPat=line=>{let s=0;for(let i=0;i+11<=line.length;i++){const w=line.slice(i,i+11);
+      if(w.every((v,j)=>v===pat[j])||w.every((v,j)=>v===patR[j]))s+=40;}return s;};
+    for(let y=0;y<size;y++){ p+=hasPat(m[y]); p+=hasPat(m.map(r=>r[y])); }
+    let dark=0; m.forEach(r=>r.forEach(v=>{if(v)dark++;}));
+    const ratio=dark*100/(size*size);
+    p+=Math.floor(Math.abs(ratio-50)/5)*10;
+    return p;
+  };
+  let best=null,bestP=Infinity,bestMask=0;
+  for(let mask=0;mask<8;mask++){ const m=build(mask),p=penalty(m);
+    if(p<bestP){bestP=p;best=m;bestMask=mask;} }
+  return {modules:best,size,version:ver,mask:bestMask};
+}
+
+function qrUrl(kind) { return kind === 'register' ? QR_REGISTER_URL : QR_APP_URL; }
+function qrSvg(text) {
+  const q = qrEncode(text), n = q.size, b = 2; /* quiet zone */
+  let d = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++)
+    if (q.modules[y][x]) d += 'M' + (x + b) + ' ' + (y + b) + 'h1v1h-1z';
+  return '<svg viewBox="0 0 ' + (n + 2 * b) + ' ' + (n + 2 * b) + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR">'
+    + '<rect width="100%" height="100%" fill="#ffffff"/><path d="' + d + '" fill="#0f172a"/></svg>';
+}
+function qrCompanyName() {
+  return (typeof bkCompanyName === 'function' && bkCompanyName()) || 'سيجما للهندسة المتطورة';
+}
+function renderQrCards() {
+  document.querySelectorAll('.qr-slot[data-qr]').forEach(el => {
+    try { el.innerHTML = qrSvg(qrUrl(el.getAttribute('data-qr'))); }
+    catch (e) { el.innerHTML = '<div class="muted" style="font-size:12px;padding:8px">' + qrUrl(el.getAttribute('data-qr')) + '</div>'; }
+  });
+  document.querySelectorAll('.qr-company-name').forEach(el => { el.textContent = qrCompanyName(); });
+}
+function qrShareText(kind) {
+  return kind === 'register'
+    ? '📝 تسجيل عضو جديد في SigmaFlow — ' + qrCompanyName() + '\nنظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء\nسجّل من هنا: ' + QR_REGISTER_URL
+    : '🔳 ادخل على SigmaFlow — ' + qrCompanyName() + '\nنظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء\nافتح التطبيق من هنا: ' + QR_APP_URL;
+}
+async function qrCopy(kind) {
+  const url = qrUrl(kind);
+  try { await navigator.clipboard.writeText(url); toast('نُسخ اللينك ✅ — الصقه في أي مكان.'); }
+  catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = url; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('نُسخ اللينك ✅'); }
+    catch (x) { toast('تعذّر النسخ التلقائي — اللينك: ' + url, 6000); }
+    ta.remove();
+  }
+}
+async function qrShare(kind) {
+  const text = qrShareText(kind), url = qrUrl(kind);
+  if (navigator.share) {
+    try { await navigator.share({ title: 'SigmaFlow — ' + qrCompanyName(), text, url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  await qrCopy(kind); /* fallback: نسخ اللينك */
+}
+function qrWhatsApp(kind) {
+  window.open('https://wa.me/?text=' + encodeURIComponent(qrShareText(kind)), '_blank');
+  toast('فُتح واتساب بالنص جاهزاً — اختر الشخص واضغط إرسال بنفسك. لم يُرسل شيء تلقائياً.');
+}
+function qrCardHtml() {
+  const box = (kind, cap, url) => '<div style="text-align:center;border:1px solid #cbd5e1;border-radius:14px;padding:16px;width:250px">'
+    + '<div style="width:220px;height:220px;margin:0 auto">' + qrSvg(qrUrl(kind)) + '</div>'
+    + '<div style="font-weight:bold;color:#0f3560;margin-top:8px;font-size:17px">' + cap + '</div>'
+    + '<div style="font-size:11px;color:#64748b;direction:ltr">' + url + '</div></div>';
+  return '<div style="font-family:Tahoma,Arial,sans-serif;text-align:center;color:#0f172a">'
+    + '<div style="font-size:26px;font-weight:bold"><span style="color:#0a305e">Sigma</span><span style="color:#1e9bd7">Flow</span></div>'
+    + '<div style="font-size:18px;font-weight:bold;color:#0f3560;margin-top:2px">' + esc(qrCompanyName()) + '</div>'
+    + '<div style="font-size:13px;color:#475569;margin:4px 0 14px">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء</div>'
+    + '<div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">'
+    + box('app', '📱 امسح للدخول على التطبيق', 'emet3b13-ui.github.io/sigma-lc')
+    + box('register', '📝 امسح لتسجيل عضو جديد', 'emet3b13-ui.github.io/sigma-lc/?register=1')
+    + '</div>'
+    + '<div style="font-size:12px;color:#64748b;margin-top:14px">وجّه كاميرا الموبايل للباركود وهيفتح التطبيق على طول</div></div>';
+}
+function qrPrintCard() {
+  const w = window.open('', '_blank');
+  if (!w) { toast('المتصفح منع نافذة الطباعة — اسمح بالنوافذ المنبثقة وحاول تاني.', 5000); return; }
+  w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>كارت دخول SigmaFlow</title>'
+    + '<style>@page{size:A6 landscape;margin:8mm}body{margin:0;padding:10mm}svg{width:100%;height:100%}</style></head><body>'
+    + qrCardHtml() + '<script>window.onload=function(){window.print()}<\/script></body></html>');
+  w.document.close();
+}
+function qrDownloadPng() {
+  try {
+    const W = 1240, H = 760, cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#0f3560'; ctx.fillRect(0, 0, W, 14);
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 54px Tahoma, Arial';
+    ctx.fillStyle = '#0a305e'; ctx.fillText('SigmaFlow', W / 2, 92);
+    ctx.font = 'bold 40px Tahoma, Arial'; ctx.fillStyle = '#0f3560';
+    ctx.fillText(qrCompanyName(), W / 2, 148);
+    ctx.font = '26px Tahoma, Arial'; ctx.fillStyle = '#475569';
+    ctx.fillText('نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء', W / 2, 192);
+    const drawQr = (kind, cx, cap) => {
+      const q = qrEncode(qrUrl(kind)), n = q.size, px = 400, cell = px / (n + 4);
+      const x0 = cx - px / 2, y0 = 225;
+      ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+      ctx.strokeRect(x0 - 16, y0 - 16, px + 32, px + 92);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(x0, y0, px, px);
+      ctx.fillStyle = '#0f172a';
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++)
+        if (q.modules[y][x]) ctx.fillRect(x0 + (x + 2) * cell, y0 + (y + 2) * cell, Math.ceil(cell), Math.ceil(cell));
+      ctx.font = 'bold 30px Tahoma, Arial'; ctx.fillStyle = '#0f3560';
+      ctx.fillText(cap, cx, y0 + px + 48);
+    };
+    drawQr('app', W * 0.72, 'امسح للدخول على التطبيق');
+    drawQr('register', W * 0.28, 'امسح لتسجيل عضو جديد');
+    ctx.font = '22px Tahoma, Arial'; ctx.fillStyle = '#64748b';
+    ctx.fillText('emet3b13-ui.github.io/sigma-lc', W / 2, H - 26);
+    const a = document.createElement('a');
+    a.download = 'sigmaflow-qr-card.png';
+    a.href = cv.toDataURL('image/png');
+    a.click();
+    toast('نُزّلت صورة الكارت ✅ — ابعتها فرورد أو اطبعها.');
+  } catch (e) { toast('تعذّر إنشاء الصورة — جرّب «طباعة كارت» واحفظها PDF.', 5000); }
+}
+function initQrCards() {
+  renderQrCards();
+  /* ?register=1 يفتح فورم التسجيل مباشرة — الفورم نفسه بلا أي تعديل */
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get('register') === '1') {
+      const box = document.getElementById('signupBox');
+      if (box) { box.classList.remove('hide'); setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'center' }), 350); }
+    }
+  } catch (e) {}
+}
+
+
+/* ============ v5.47: «شوفها زي ما هو شايفها» + 🎛️ تحكم كامل بالعضو ============
+   طلب محمود: «من الادمن اقدر اشوف كل واحد شايف اي بظبط و اتحكم تحكم كامل».
+   معاينة واجهة وصلاحيات فقط — لا انتحال على الخادم: جلسة المشرف كما هي،
+   لكن الدور المطبق على الواجهة دور العضو (مصفوفة الشاشات + نطاق القطاع/النوع
+   + مسؤولية الموردين + مواعيد عمله)، والبيانات المعروضة من جلسة المشرف
+   مفلترة بقطاع/نوع العضو. كل الكتابة متوقفة في المعاينة. الدوال عالمية
+   خارج init عمداً (درس v5.44). */
+function vaMemberName(u) { return (u && (u.display_name || u.email)) || String((u && u.user_id) || '').slice(0, 8); }
+function enterViewAs(memberId) {
+  if (state.viewAs) { toast('أنت في معاينة بالفعل — اخرج منها أولاً.'); return false; }
+  if (!(state.demo || state.role === 'manager')) { toast('المعاينة كعضو للمشرف فقط.'); return false; }
+  const u = (state.users || []).find(x => String(x.id) === String(memberId));
+  if (!u) { toast('العضو غير موجود في القائمة — حدّث قسم المستخدمين.'); return false; }
+  if (!isAllowedRole(u.role)) { toast('دور العضو غير معروف: ' + (u.role || '—')); return false; }
+  const curTab = (document.querySelector('.tab.active') || {}).dataset;
+  state.viewAs = { memberId: u.id, userId: u.user_id, name: vaMemberName(u), role: u.role,
+    work_hours: u.work_hours || null, prevRole: state.role, prevTab: curTab ? curTab.tab : 'control' };
+  state.role = u.role; /* الواجهة كلها تطبق دور العضو: canView/القطاع/النوع/المسؤولية */
+  document.body.classList.add('view-as');
+  const b = $('viewAsBanner'), t = $('viewAsTxt');
+  if (t) t.innerHTML = 'أنت تشاهد كـ <b>' + esc(state.viewAs.name) + ' — ' + esc(ROLE_LBL[u.role] || u.role) + '</b> (معاينة فقط) — معاينة واجهة وصلاحيات، البيانات المعروضة من جلسة المشرف مفلترة بقطاع/نوع العضو، ولا تُحفظ أي تعديلات.';
+  if (b) b.classList.remove('hide');
+  closeV5Modal('memberControlModal');
+  renderRoleUI(); /* يطبق مصفوفة الشاشات + شارة الدور */
+  if (typeof renderWorkChip === 'function') renderWorkChip();
+  const first = SCREENS.map(x => x[0]).find(k => canView(k));
+  if (first) switchTab(first);
+  toast('👁️ معاينة كـ ' + state.viewAs.name + ' — ' + (ROLE_LBL[u.role] || u.role));
+  return true;
+}
+function exitViewAs() {
+  if (!state.viewAs) return false;
+  const prevRole = state.viewAs.prevRole, prevTab = state.viewAs.prevTab;
+  state.viewAs = null;
+  state.role = prevRole || 'manager';
+  document.body.classList.remove('view-as');
+  const b = $('viewAsBanner'); if (b) b.classList.add('hide');
+  renderRoleUI();
+  if (typeof renderWorkChip === 'function') renderWorkChip();
+  switchTab(prevTab && canView(prevTab) ? prevTab : 'control');
+  if ((prevTab || 'control') === 'control') switchAdminSection('users');
+  renderUsersTable();
+  toast('رجعت كمشرف ✅');
+  return true;
+}
+/* حارس الكتابة في المعاينة: نقرات الأزرار/الإرسال/تغيير الخانات تُمنع ما عدا
+   التنقل بين الشاشات والإغلاق والبحث/الفلترة والتصدير/الطباعة */
+function vaClickAllowed(el) {
+  if (!el || !el.closest) return true;
+  if (el.closest('#viewAsBanner') || el.closest('.tab') || el.closest('.ubar-item')) return true;
+  if (el.closest('[data-va-allow]') || el.closest('.x-close') || el.closest('#adminNav')) return true;
+  const oc = (el.closest('button,a') || {}).getAttribute ? (el.closest('button,a').getAttribute('onclick') || '') : '';
+  if (/switchTab|closeV5Modal|closeModal|export|print|download|render|toggle.*[Vv]iew|exitViewAs/i.test(oc)) return true;
+  return false;
+}
+document.addEventListener('click', function (e) {
+  if (!state.viewAs) return;
+  const btn = e.target.closest ? e.target.closest('button,a,input[type=submit],input[type=file]') : null;
+  if (!btn || vaClickAllowed(e.target)) return;
+  e.preventDefault(); e.stopPropagation();
+  toast('👁️ معاينة فقط — لا تُحفظ أي تعديلات أثناء المشاهدة كعضو.');
+}, true);
+document.addEventListener('change', function (e) {
+  if (!state.viewAs) return;
+  const el = e.target;
+  if (!el || !/INPUT|SELECT|TEXTAREA/.test(el.tagName || '')) return;
+  if (/search|filter|query/i.test((el.id || '') + ' ' + (el.className || '')) || el.type === 'search') return; /* بحث/فلترة للعرض */
+  e.preventDefault(); e.stopPropagation();
+  toast('👁️ معاينة فقط — التعديل متوقف أثناء المشاهدة كعضو.');
+  if (typeof renderAll === 'function') renderAll();
+}, true);
+document.addEventListener('submit', function (e) {
+  if (!state.viewAs) return;
+  e.preventDefault(); e.stopPropagation();
+  toast('👁️ معاينة فقط — لا تُحفظ أي تعديلات.');
+}, true);
+
+/* 🎛️ تحكم كامل: كل أدوات العضو في مكان واحد — إعادة استخدام الدوال القائمة */
+function openMemberControl(memberId) {
+  if (!(state.demo || state.role === 'manager') || state.viewAs) { toast('التحكم الكامل للمشرف فقط.'); return false; }
+  const u = (state.users || []).find(x => String(x.id) === String(memberId));
+  const body = $('memberControlBody'); if (!u || !body) return false;
+  const em = (typeof memberEmail === 'function') ? memberEmail(u) : (u.email || '');
+  const slice = roleSupplierSlice(u.role);
+  const resp = (state.suppliers || []).filter(x => supplierRespId(x) === String(u.id));
+  const screens = SCREENS.filter(([k]) => permFor(u.role, k).view).map(([, l]) => l);
+  const wh = (typeof whScheduleLabel === 'function') ? whScheduleLabel((typeof whEffective === 'function') ? whEffective(companyWorkHours(), u.work_hours) : u.work_hours) : '—';
+  body.innerHTML =
+    '<div style="font-size:17px"><b>' + esc(vaMemberName(u)) + '</b> — ' + esc(ROLE_LBL[u.role] || u.role || '')
+    + ' · ' + (u.is_active === false ? '⏳ بانتظار الموافقة / معطّل' : '✅ نشط') + '</div>'
+    + '<div class="muted" dir="ltr" style="text-align:right">' + esc(em || 'لا بريد مسجل') + '</div>'
+    + '<div class="row" style="margin-top:12px"><button class="ok" onclick="enterViewAs(\'' + u.id + '\')">👁️ شوفها زي ما هو شايفها</button></div>'
+    + '<h3 style="margin:16px 0 6px;font-size:14px">الدور والحالة</h3>'
+    + '<div class="row"><label>الدور<br /><select id="mcRole" onchange="changeUserRole(\'' + u.id + '\',this.value)">'
+    + ALL_ROLES.map(r => '<option value="' + r + '"' + (u.role === r ? ' selected' : '') + '>' + ROLE_LBL[r] + '</option>').join('') + '</select></label>'
+    + '<button class="sm ' + (u.is_active === false ? 'ok' : 'bad') + '" onclick="toggleUser(\'' + u.id + '\',' + (u.is_active === false) + ')">' + (u.is_active === false ? '✅ تفعيل العضو' : '⛔ تعطيل العضو') + '</button>'
+    + '<button class="sm ghost" onclick="pickAvatarForUser(\'' + u.user_id + '\')">📷 صورة العضو</button></div>'
+    + '<h3 style="margin:16px 0 6px;font-size:14px">نطاقه وشاشاته</h3>'
+    + '<div class="muted">شريحة الموردين: <b>' + esc(slice ? SUP_SLICE_LBL[slice] : 'كل الشرائح المصنّفة') + '</b>'
+    + (roleSector(u.role) ? ' · القطاع: <b>' + esc(SECTOR_LBL[roleSector(u.role)]) + '</b>' : '')
+    + ' · موردون مسؤول عنهم: <b>' + resp.length + '</b>' + (resp.length ? ' (' + esc(resp.slice(0, 5).map(x => x.name).join('، ')) + (resp.length > 5 ? '…' : '') + ')' : '') + '</div>'
+    + '<div class="muted" style="margin-top:4px">الشاشات الظاهرة له (' + screens.length + '): ' + esc(screens.join(' · ') || 'لا شاشات') + '</div>'
+    + '<div class="row" style="margin-top:8px"><button class="sm sec" onclick="closeV5Modal(\'memberControlModal\');switchTab(\'control\');switchAdminSection(\'perms\')">🧩 مصفوفة صلاحيات الشاشات</button>'
+    + '<button class="sm sec" onclick="closeV5Modal(\'memberControlModal\');switchTab(\'partners\')">🏭 الموردون ومسؤولياتهم</button></div>'
+    + '<h3 style="margin:16px 0 6px;font-size:14px">مواعيد عمله</h3>'
+    + '<div class="muted">' + esc(wh) + (u.work_hours ? ' (مواعيد خاصة)' : ' (مواعيد الشركة العامة)') + '</div>'
+    + '<div class="row" style="margin-top:8px"><button class="sm sec" onclick="mcWorkHours(\'' + u.id + '\')">⏰ تعديل مواعيده الخاصة</button></div>'
+    + '<h3 style="margin:16px 0 6px;font-size:14px">تواصل وحساب</h3>'
+    + '<div class="row"><button class="sm sec" onclick="openMemberEmail(\'' + u.id + '\')" ' + (em ? '' : 'disabled title="املأ بريد العضو أولاً"') + '>✉️ إرسال بريد للعضو</button>'
+    + '<button class="sm sec" onclick="mcResetPassword(\'' + u.id + '\')" ' + (em ? '' : 'disabled title="لا بريد مسجل"') + '>🔑 إرسال رابط إعادة تعيين كلمة المرور</button>'
+    + '<button class="sm sec" onclick="closeV5Modal(\'memberControlModal\');switchTab(\'control\');switchAdminSection(\'usage\')">📊 إحصائيات استخدامه</button></div>'
+    + '<div class="muted" style="margin-top:10px">رابط إعادة التعيين يصل لبريد العضو نفسه وهو من يختار كلمة المرور الجديدة — لا تُعرض كلمات مرور هنا.</div>';
+  openV5Modal('memberControlModal');
+  return true;
+}
+function mcWorkHours(memberId) {
+  closeV5Modal('memberControlModal');
+  switchTab('control'); switchAdminSection('users');
+  const sel = $('mwMember');
+  if (sel) { sel.value = String(memberId); if (typeof fillMemberWorkForm === 'function') fillMemberWorkForm();
+    const card = $('memberWorkCard'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+}
+async function mcResetPassword(memberId) {
+  if (state.viewAs || !(state.demo || state.role === 'manager')) return;
+  const u = (state.users || []).find(x => String(x.id) === String(memberId));
+  const em = u && typeof memberEmail === 'function' ? memberEmail(u) : (u && u.email);
+  if (!em) { toast('لا بريد مسجل لهذا العضو.'); return; }
+  if (state.demo) { toast('🔑 (تجريبي) كان سيُرسل رابط إعادة التعيين إلى ' + em); return; }
+  if (!confirm('إرسال رابط إعادة تعيين كلمة المرور إلى ' + em + '؟')) return;
+  const { error } = await db.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname });
+  toast(error ? 'تعذّر إرسال الرابط — تأكد من الاتصال وحاول مجدداً.' : 'أُرسل رابط إعادة التعيين إلى بريد العضو ✅', 5000);
+  if (error) logErr('mcResetPassword', error);
+}
+
 /* v5.44: كتلة مواعيد العمل أعلاه خارج init عمداً — دوالها تُستدعى من onclick
    ومن enterDemo/loadUsers/switchAdminSection، فلو كانت داخل init لصارت غير
    مرئية عالمياً (typeof === 'undefined') وبقيت قائمة الموظفين فارغة بصمت. */
 (async function init() {
-  applyTheme(); initHeaderScene(); initHeaderClock(); if (typeof initWorkHours === 'function') initWorkHours(); initWeather(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); initBackNav(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
+  applyTheme(); initHeaderScene(); initHeaderClock(); if (typeof initWorkHours === 'function') initWorkHours(); initWeather(); initQrCards(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); initBackNav(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
   document.addEventListener('pointerdown', () => { state.soundOn = true; }, { once: true });
   document.addEventListener('click', (e) => { const p = $('notifPanel'); if (p && p.classList.contains('show') && !p.contains(e.target) && e.target.id !== 'notifBtn') p.classList.remove('show'); const pm = $('profileMenu'); if (pm && !pm.classList.contains('hide') && !pm.contains(e.target) && !(e.target.closest && e.target.closest('#userChip'))) pm.classList.add('hide'); });
   // v5.6: Escape يغلق أي نافذة/لوحة مفتوحة (النوافذ أولاً ثم الشات والإشعارات والملف الشخصي)
