@@ -1967,7 +1967,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.42</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.43</span></footer>
 </div>
 </div>
 
@@ -2422,7 +2422,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.42'; /* v5.42: إصلاح حفظ مواعيد الشركة + يوم الإجازة ظاهر */
+const APP_VERSION = 'v5.43'; /* v5.43: قائمة موظف مواعيد العمل تتزامن مع جدول المستخدمين */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
@@ -3719,7 +3719,7 @@ function forgotPassword() {
 /* ============ المستخدمون (المدير فقط — الإنشاء عبر Edge Function) ============ */
 async function loadUsers() {
   const tb = $('usBody'); if (!tb) return;
-  if (state.demo) { renderUsersTable(); renderPendingUsers(); return; }
+  if (state.demo) { renderUsersTable(); renderPendingUsers(); if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); if (typeof renderWorkDash === 'function') renderWorkDash(); return; } /* v5.43 */
   let { data, error } = await db.from('org_members').select('id,user_id,role,created_at,is_active,display_name,avatar_url,email,work_hours').eq('org_id', state.org).order('created_at');
   if (error && /email|work_hours|column/i.test(error.message || '')) {
     /* قبل ترحيل v5.27: لا عمود بريد بعد — الدليل يعمل والبريد يظهر بعد الترحيل */
@@ -3748,6 +3748,7 @@ function renderUsersTable() {
       + `</td><td>${state.role === 'manager' ? `<select onchange="changeUserRole('${u.id}',this.value)">${ALL_ROLES.map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${ROLE_LBL[r]}</option>`).join('')}</select>` : esc(ROLE_LBL[u.role] || u.role || '')}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>${u.is_active === false ? '⏳ بانتظار الموافقة / معطّل' : 'نشط'}</td>`
       + `<td style="white-space:nowrap">${mgr ? `<button class="sm sec" onclick="openMemberEmail('${u.id}')" ${em ? '' : 'disabled title="املأ بريد العضو أولاً"'}>✉️ إرسال للعضو</button> ` : ''}${state.role === 'manager' ? `<button class="sm ${u.is_active === false ? 'ok' : 'bad'}" onclick="toggleUser('${u.id}', ${u.is_active === false})">${u.is_active === false ? 'تفعيل' : 'تعطيل'}</button> <button class="sm ghost" onclick="pickAvatarForUser('${u.user_id}')" title="تغيير صورة المستخدم">📷 صورة</button>` : ''}</td></tr>`;
   }).join('') || '<tr><td colspan="5" class="muted">لا يوجد مستخدمون.</td></tr>';
+  if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); /* v5.43: نفس مصدر state.users */
 }
 async function addUser() {
   if (state.role !== 'manager') { toast('إضافة المستخدمين للمدير فقط.'); return; }
@@ -8527,6 +8528,7 @@ function enterDemo() {
   state.serverTotals = null; state.totalsEstimated = false; /* v5.28: الديمو بأرقام الديمو — لا شريط تقديري */
   state.users = DEMO_DATA.users.map(x => ({ ...x }));
   state.memberNames = {}; state.users.forEach(u => { state.memberNames[u.user_id] = u.display_name; });
+  if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); /* v5.43 */
   state._demoChat = {}; state.chatWith = null; state.chatMsgs = [];
   state.notifs = [
     { key: 'db-demo-1', dbId: 'demo-1', kind: 'admin', senderName: 'أحمد المحاسب', title: '📣 إشعار تجريبي من الإدارة', body: 'هذا مثال على إشعار داخلي يصل إلى الجرس داخل التطبيق.', ts: new Date(Date.now() - 3600e3).toISOString(), read: false },
@@ -8701,7 +8703,7 @@ function switchAdminSection(sec, silent) {
   lsSet('sigma_admin_section', sec);
   ADMIN_SECTIONS.forEach(k => { const el = $('adminSec-' + k); if (el) el.classList.toggle('hide', k !== sec); });
   document.querySelectorAll('#adminNav .admin-chip').forEach(c => c.classList.toggle('on', c.dataset.adminSec === sec));
-  if (sec === 'users') loadUsers().catch(() => {});
+  if (sec === 'users') { if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); loadUsers().catch(() => {}); } /* v5.43 */
   if (sec === 'settings') { /* v5.42: أعد تحميل المواعيد المحفوظة والأعضاء عند فتح الإعدادات */
     if (!state.demo && state.org) loadOrgInfo().catch(() => {});
     if (typeof renderWorkSettings === 'function') renderWorkSettings();
@@ -17647,6 +17649,7 @@ function renderMemberWorkCard() {
     state._mwUsersLoading = true;
     loadUsers().catch(() => {}).finally(() => { state._mwUsersLoading = false; });
   }
+  if (state.demo && !(state.users || []).length && typeof DEMO_DATA !== 'undefined' && DEMO_DATA.users) state.users = DEMO_DATA.users.map(x => ({ ...x })); /* v5.43 */
   const users = (state.users || []).filter(u => u.is_active !== false);
   const cur = sel.value;
   sel.innerHTML = users.map(u => '<option value="' + esc(u.id) + '">' + esc(u.display_name || String(u.user_id || '').slice(0, 8)) + ' — ' + esc(ROLE_LBL[u.role] || u.role || '') + (whNormalize(u.work_hours) ? ' (مواعيد خاصة)' : '') + '</option>').join('')
