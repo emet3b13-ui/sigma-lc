@@ -404,6 +404,20 @@
   body.nav-right #chatPanel{bottom:20px}
   @media print{body.nav-right .shell-main{padding-right:0}}
 
+  /* v5.62: الحزمة الإبداعية */
+  .creative-dash{border:2px solid #0e7490}
+  .creative-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px}
+  .creative-panel{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+  .creative-panel h3{margin:0 0 8px;font-size:16px}
+  .creative-chip{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:bold;background:#dcfce7;color:#166534;vertical-align:middle}
+  .creative-chip.bad{background:#fee2e2;color:#991b1b}
+  .morning-text{line-height:1.9;margin:0 0 10px}
+  .ship-map-wrap{overflow-x:auto}
+  .ship-map{width:100%;min-width:320px;height:auto;display:block;color:#e2e8f0}
+  .ship-pin{cursor:pointer}
+  .ship-pin:hover circle,.ship-pin:focus circle{stroke:#19D9A6;stroke-width:3.5}
+  @media print{.creative-dash .no-print{display:none!important}}
+
   .dept-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 18px;color:#fff}
   .dept-head h2{margin:0;font-size:17px;flex:1;min-width:140px}
   .dept-head .dept-sub{font-size:12px;opacity:.88;width:100%}
@@ -413,6 +427,14 @@
   .dept-wh .dept-head{background:linear-gradient(120deg,#4c1d95,#7c3aed)}
   .dept-cust .dept-head{background:linear-gradient(120deg,#9a3412,#ea580c)}
   .dept-act .dept-head{background:linear-gradient(120deg,#334155,#64748b)}
+  .dept-bank .dept-head{background:linear-gradient(120deg,#7c2d12,#b45309)} /* v5.61 */
+  .dept-fin .dept-head{background:linear-gradient(120deg,#134e4a,#0f766e)}
+  .dept-team .dept-head{background:linear-gradient(120deg,#581c87,#9333ea)}
+  .role-dash-head{border:2px solid var(--acc,#17569F)}
+  .role-dash-head h2{margin:0 0 4px;font-size:19px}
+  .role-dash-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+  .role-dash-chip{background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:bold}
+  .role-mgr-badge{background:#7c3aed;color:#fff;border-radius:99px;padding:2px 10px;font-size:11px;font-weight:bold;vertical-align:middle}
   .dept-body{padding:16px 18px 6px}
   .dept-body .kpis{grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));margin-bottom:12px}
   .dept-body .kpi{padding:12px 14px}
@@ -1197,6 +1219,8 @@
     <!-- ========== لوحة المراقبة ========== -->
     <div id="p-dash" class="panel active">
       <div id="homeTop" class="home-top"></div>
+      <div class="card role-dash-head" id="roleDashHead"><div class="muted">🧭 جاري تجهيز داشبورد دورك…</div></div> <!-- v5.61 -->
+      <div class="card creative-dash" id="creativeDash"><div class="muted">✨ جاري تجهيز مساعدك اليومي…</div></div> <!-- v5.62 -->
       <div id="totalsNotice" class="msg hide" style="background:#3a2f10;color:#fde68a;border-color:#78350f">الإجماليات تقديرية — تعذّر حسابها من السيرفر</div>
       <!-- v5.16: شريط علوي — عملات ودولار جمركي وأهم التنبيهات -->
       <div class="dash-top" id="dashTopStrip"></div>
@@ -1280,7 +1304,22 @@
         <div class="dept-head"><h2>💸 قسم التحويلات الخارجية</h2><button class="sm no-print" onclick="switchTab('transfers')">عرض الكل ←</button><div class="dept-sub">من التحويل للمورد ونموذج ٤ حتى الإفراج</div></div>
         <div class="dept-body"><div class="kpis" id="dashTrKpis"></div><div id="dashTrBody"></div></div>
       </div>
-      <div class="card slide-card">
+      <!-- v5.61: قسم البنوك في الداشبورد -->
+      <div class="card dept-sec dept-bank" id="dashSecBanks">
+        <div class="dept-head"><h2>🏦 قسم البنوك</h2><button class="sm no-print" onclick="switchTab('bankrec')">عرض الكل ←</button><div class="dept-sub">الحسابات والكشوف والشيكات غير المدفوعة</div></div>
+        <div class="dept-body"><div class="kpis" id="dashBankKpis"></div><div id="dashBankBody"></div></div>
+      </div>
+      <!-- v5.61: الملخص المالي للمديرين -->
+      <div class="card dept-sec dept-fin" id="dashSecFinance">
+        <div class="dept-head"><h2>💼 الملخص المالي</h2><button class="sm no-print" onclick="switchTab('finstmt')">القوائم المالية ←</button><div class="dept-sub">مستحقات وموردون وتكلفة اعتمادات وتوقع تدفق نقدي 30/60/90 — للمديرين والأدوار المالية</div></div>
+        <div class="dept-body"><div class="kpis" id="dashFinKpis"></div><div id="dashFinBody"></div></div>
+      </div>
+      <!-- v5.61: الفريق والاعتمادات المعلّقة للمشرف -->
+      <div class="card dept-sec dept-team" id="dashSecTeam">
+        <div class="dept-head"><h2>👑 الفريق والموافقات</h2><button class="sm no-print" onclick="switchTab('control')">لوحة الأدمن ←</button><div class="dept-sub">استخدام الفريق والأعضاء بانتظار التفعيل وتسجيلات الاهتمام — للمشرف</div></div>
+        <div class="dept-body"><div class="kpis" id="dashTeamKpis"></div><div id="dashTeamBody"></div></div>
+      </div>
+      <div class="card slide-card" id="dashSlideCard">
         <h2>📸 من عالم الاعتمادات والجمارك</h2>
         <img id="slideImg" src="images/slide-1.webp" alt="شرائح الحسابات والجمارك" onerror="this.style.display='none'" />
         <div class="slide-cap" id="slideCap">ميناء الحاويات — بداية رحلة كل اعتماد مستندي</div>
@@ -2419,7 +2458,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.60</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.62</span></footer>
 </div>
 </div>
 
@@ -2908,7 +2947,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.60'; /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.62'; /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/شذوذ/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -4746,6 +4785,7 @@ async function afterLogin(explicitLogin) {
     await loadOrgInfo();
     setMsg('تم تحميل البيانات.');
     usageOnLogin(!!explicitLogin); /* v5.24: فتح/دخول + بدء النبضات */
+    if (typeof maybeAutoMorning === 'function') maybeAutoMorning(); /* v5.62 */
     hideSplash();
     initNotifs(); initChat(); loadChatUsers(); loadSlides();
     saveFxSnapshot();
@@ -5020,14 +5060,656 @@ function exportRoleAnalytics() {
     'المعلّق': p.pending.map(x => x.label + ' (' + x.count + ')').join('؛ ') }));
   downloadXlsx(rows, 'أداء الأدوار والأشخاص', 'role-person-analytics-' + a.periodDays + 'd.xlsx');
 }
+
+/* ============ v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر ============
+   طلب محمود: «كل رول ليها داشبورد خاصة بشغلها والمديرين بيشوفو حاجات
+   اكتر». كل دور له أقسام مرتبة حسب شغله (ROLE_DASH_SECTIONS)، وقسم لا
+   يظهر إلا إن كان في قائمة الدور وشاشته مفتوحة له في المصفوفة — فتعديل
+   المشرف للشاشات ينعكس فوراً. المديرون (مشرف/مدير حسابات/مدير مالي/
+   قطاع مالي) مجموعة فوقية: ملخص مالي + أداء أدوار، والمشرف وحده الفريق
+   والموافقات. الدور المخصص تُشتق أقسامه من شاشاته المفتوحة. كارت
+   «النهاردة» والعملات والتنبيهات كما هي مقيدة بالدور، والدوس على أي
+   بطاقة للتحليل (v5.59) يعمل في الأقسام الجديدة أيضاً. «ادخل كدور»
+   يبدّل الداشبورد كلها لأن state.role يصبح الدور المعايَن. */
+const DASH_SEC_META = {
+  lc:        { id: 'dashSecLc',        gate: 'lctrack',   title: '📑 الاعتمادات' },
+  lccost:    { id: 'dashSecLcCost',    gate: 'lctrack',   title: '📊 تكاليف الاعتمادات' },
+  sup:       { id: 'dashSecSup',       gate: 'partners',  title: '🤝 الموردون' },
+  roles:     { id: 'dashSecRoles',     gate: 'dash',      title: '🧭 أداء الأدوار والأشخاص' },
+  wh:        { id: 'dashSecWh',        gate: 'stock',     title: '📦 المخازن' },
+  cust:      { id: 'dashSecCust',      gate: 'customers', title: '👥 العملاء' },
+  transfers: { id: 'dashSecTransfers', gate: 'transfers', title: '💸 التحويلات الخارجية' },
+  banks:     { id: 'dashSecBanks',     gate: 'bankrec',   title: '🏦 البنوك' },
+  finance:   { id: 'dashSecFinance',   gate: 'finstmt',   title: '💼 الملخص المالي' },
+  team:      { id: 'dashSecTeam',      gate: 'control',   title: '👑 الفريق والموافقات' },
+  act:       { id: 'dashSecAct',       gate: 'moves',     title: '📅 النشاط والتقويم' }
+};
+const ROLE_DASH_FOCUS = {
+  manager: 'كل الأقسام: فريق وموافقات، ملخص مالي، اعتمادات وتكاليفها، عملاء وموردون وتحويلات وبنوك ومخازن وأداء الأدوار.',
+  accounts_manager: 'المالية كلها وشرائح الفريق: ملخص مالي، عملاء، موردون بكل الشرائح، اعتمادات وتكاليفها، تحويلات وبنوك وأداء الأدوار.',
+  cfo: 'الصورة المالية الكاملة: ملخص مالي وتوقع نقدي، تكاليف الاعتمادات، عملاء وبنوك وأداء الأدوار.',
+  finance_manager: 'القطاع المالي: ملخص مالي وتوقع نقدي، تكاليف الاعتمادات، تحويلات وبنوك وعملاء.',
+  accountant: 'شغل الحسابات اليومي: اعتمادات وبنوك وتحويلات وعملاء وموردون وتكاليف الاعتمادات.',
+  cust_accountant: 'عملاؤك أولاً: مستحقات ومتأخرات وأعمار ديون وفواتير وACH وضمانات، ثم البنوك والاعتمادات للمرجع.',
+  ext_sup_eng: 'قطاعك الهندسي فقط: اعتماداته وموردوك الخارجيون الهندسيون وشريحتك والمستحق قريباً.',
+  ext_sup_ind: 'قطاعك الصناعي فقط: اعتماداته وموردوك الخارجيون الصناعيون وشريحتك والمستحق قريباً.',
+  local_sup_accountant: 'موردوك المحليون وميزانهم، والمخازن للمرجع — لا يظهر مورد قبل تصنيفه محلياً.',
+  logistics: 'الشحنات والتحويلات بمراحلها ومستنداتها ومواعيد وصولها، ثم الاعتمادات والمخازن.',
+  viewer: 'ملخص قراءة فقط: اعتمادات ومخازن ونشاط — بلا أرقام مالية تفصيلية.'
+};
+const ROLE_DASH_SECTIONS = {
+  manager:          ['team', 'finance', 'lc', 'lccost', 'cust', 'sup', 'transfers', 'banks', 'wh', 'roles', 'act'],
+  accounts_manager: ['finance', 'cust', 'sup', 'lc', 'lccost', 'transfers', 'banks', 'roles', 'wh', 'act'],
+  cfo:              ['finance', 'lccost', 'lc', 'cust', 'transfers', 'banks', 'roles', 'wh', 'act'],
+  finance_manager:  ['finance', 'lccost', 'transfers', 'banks', 'cust', 'lc', 'roles', 'wh', 'act'],
+  accountant:       ['lc', 'banks', 'transfers', 'cust', 'sup', 'lccost', 'wh', 'act'],
+  cust_accountant:  ['cust', 'banks', 'lc'] /* النشاط/الحركات خارج شاشاته */,
+  ext_sup_eng:      ['lc', 'sup'],
+  ext_sup_ind:      ['lc', 'sup'],
+  local_sup_accountant: ['sup', 'wh'],
+  logistics:        ['transfers', 'lc', 'wh', 'act'],
+  viewer:           ['lc', 'wh', 'act']
+};
+const DASH_MANAGER_ROLES = ['manager', 'accounts_manager', 'cfo', 'finance_manager'];
+function effectiveDashRole() { return (state.viewAs && state.viewAs.role) || state.role || 'viewer'; }
+function customRoleDashSections(role) {
+  /* الدور المخصص: أقسامه من شاشاته المفتوحة فعلاً، بترتيب الشاشات */
+  const map = { customers: 'cust', lctrack: 'lc', partners: 'sup', stock: 'wh', moves: 'wh',
+    items: 'wh', transfers: 'transfers', bankrec: 'banks', finstmt: 'finance',
+    control: 'team', audit: 'act' };
+  const out = [];
+  SCREENS.forEach(([k]) => {
+    if (!permFor(role, k).view) return;
+    const sec = map[k];
+    if (sec && !out.includes(sec)) out.push(sec);
+    if (k === 'lctrack' && (permFor(role, 'finstmt').view || permFor(role, 'analysis').view)) out.push('lccost');
+    if (k === 'control') out.push('roles');
+  });
+  return out.length ? out : ['act'];
+}
+function roleDashSections(role) {
+  role = role || effectiveDashRole();
+  if (customRoleByKey(role)) return customRoleDashSections(role);
+  return (ROLE_DASH_SECTIONS[role] || ROLE_DASH_SECTIONS.viewer).slice();
+}
+function roleDashVisibleSections(role) {
+  return roleDashSections(role).filter(k => DASH_SEC_META[k] && canView(DASH_SEC_META[k].gate));
+}
+function applyRoleDashLayout() {
+  const panel = $('p-dash'); if (!panel) return [];
+  const role = effectiveDashRole();
+  const visible = roleDashVisibleSections(role);
+  /* إظهار/إخفاء كل قسم معروف: في قائمة الدور وشاشته مفتوحة فقط */
+  Object.keys(DASH_SEC_META).forEach(k => {
+    const el = $(DASH_SEC_META[k].id);
+    if (el) el.style.display = visible.includes(k) ? '' : 'none';
+  });
+  /* الترتيب: أقسام الدور أولاً بترتيبها، ثم السلايد، ثم النشاط إن لم يكن ضمنها */
+  visible.forEach(k => { const el = $(DASH_SEC_META[k].id); if (el) panel.appendChild(el); });
+  const slide = $('dashSlideCard');
+  if (slide) { slide.style.display = ''; panel.appendChild(slide); }
+  if (!visible.includes('act')) { const a = $('dashSecAct'); if (a) panel.appendChild(a); }
+  panel.dataset.dashRole = role;
+  renderRoleDashHead(role, visible);
+  return visible;
+}
+function roleDashKpi(label, value, sub, bad) {
+  return '<div class="kpi' + (bad ? ' bad' : '') + '"><div class="l">' + esc(label) + '</div><div class="v">' + esc(value)
+    + '</div>' + (sub ? '<div class="sub">' + esc(sub) + '</div>' : '') + '</div>';
+}
+function custAgingBuckets() {
+  const td = today();
+  const b = { current: 0, d30: 0, d60: 0, d90: 0, over90: 0 };
+  (state.customerInvoices || []).forEach(inv => {
+    let rem = 0;
+    try { rem = invRemaining(inv, state.paymentAllocations || []); } catch (e) { rem = num(inv.amount); }
+    if (rem <= 0.005) return;
+    const due = inv.due_date || inv.invoice_date || td;
+    const days = Math.floor((new Date(td) - new Date(due)) / 86400000);
+    if (days <= 0) b.current += rem;
+    else if (days <= 30) b.d30 += rem;
+    else if (days <= 60) b.d60 += rem;
+    else if (days <= 90) b.d90 += rem;
+    else b.over90 += rem;
+  });
+  return b;
+}
+function roleDashHeadKpis(role) {
+  /* أرقام شغل الدور نفسه — من البيانات المحمّلة، والفراغ يُقال صراحة */
+  try {
+    if (role === 'cust_accountant') {
+      const t = custTotals(false), g = soGuaranteeDashKpis(), ag = custAgingBuckets();
+      return roleDashKpi('👥 مستحقات العملاء (ج.م)', fmt(t.receivables, 0), fmt(t.rows.length, 0) + ' عميل')
+        + roleDashKpi('⚠️ متأخر (ج.م)', fmt(t.overdue, 0), fmt(t.overdueCust, 0) + ' عميل متأخر', t.overdue > 0)
+        + roleDashKpi('🕰️ أعمار: أكثر من 90 يوم (ج.م)', fmt(ag.over90, 0), 'جارٍ ' + fmt(ag.current, 0) + ' · 1–30: ' + fmt(ag.d30, 0) + ' · 31–60: ' + fmt(ag.d60, 0) + ' · 61–90: ' + fmt(ag.d90, 0), ag.over90 > 0)
+        + roleDashKpi('🏦 ACH بانتظار المراجعة', fmt(g.achPending, 0), fmt(g.achPendingAmount, 0) + ' ج.م', g.achPending > 0)
+        + roleDashKpi('🛡️ ضمانات تنتهي خلال 30 يوم', fmt(g.expiring30, 0), 'أوامر بيع مفتوحة ' + fmt(g.openOrders, 0), g.expiring30 > 0);
+    }
+    if (role === 'ext_sup_eng' || role === 'ext_sup_ind' || role === 'local_sup_accountant') {
+      const sups = visibleSuppliers(), coded = sups.filter(isCodedSupplier);
+      const net = coded.reduce((a, x) => a + num(x.balance_credit) - num(x.balance_debit), 0);
+      const lcs = visibleLcs();
+      const due7 = (typeof homeTodayData === 'function') ? homeTodayData().lcDue : 0;
+      const slice = roleSupplierSlice(role);
+      return roleDashKpi('🤝 موردو شريحتي' + (slice ? ' — ' + SUP_SLICE_LBL[slice] : ''), fmt(sups.length, 0),
+          sups.length ? 'متكود ' + fmt(coded.length, 0) + ' / غير متكود ' + fmt(sups.length - coded.length, 0)
+            : (role === 'local_sup_accountant' ? 'لا مورد محلي مصنّف بعد — صنّفهم من الموردين' : 'لا موردون في شريحتك بعد'))
+        + roleDashKpi('⚖️ صافي شريحتي (متكودون)', fmt(net, 0) + ' ج.م', net >= 0 ? 'صافي دائن' : 'صافي مدين')
+        + roleDashKpi('📑 اعتمادات في نطاقي', fmt(new Set(lcs.map(r => r.lc_number)).size, 0), fmt(lcs.length, 0) + ' فاتورة')
+        + roleDashKpi('⏳ مستحق خلال 7 أيام', fmt(due7, 0), 'من التحويلات المرتبطة وميعاد وصولها', due7 > 0);
+    }
+    if (role === 'logistics') {
+      const all = state.transfers || [], open = all.filter(t => t.stage !== 'closed');
+      const stuck = open.filter(t => { try { return !!trStuckReason(t); } catch (e) { return false; } });
+      const eta7 = open.filter(t => t.eta && t.eta >= today() && t.eta <= new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10));
+      const lateEta = open.filter(t => t.eta && t.eta < today());
+      const missingDocs = open.filter(t => (typeof TR_DOCS !== 'undefined' ? TR_DOCS : [])
+        .some(([type]) => !trDocPresent(t.id, type))).length;
+      return roleDashKpi('🚢 تحويلات/شحنات مفتوحة', fmt(open.length, 0), open.length ? 'بمراحلها تحت' : 'لا شحنات مفتوحة بعد')
+        + roleDashKpi('⚠️ متعثرة', fmt(stuck.length, 0), 'عند البنك/انتظار شحن/فات وصولها', stuck.length > 0)
+        + roleDashKpi('📅 وصول خلال 7 أيام (ETA)', fmt(eta7.length, 0), lateEta.length ? 'فات وصولها: ' + fmt(lateEta.length, 0) : 'لا وصول فائت', lateEta.length > 0)
+        + roleDashKpi('📁 مستندات ناقصة', fmt(missingDocs, 0), 'تحويلات مفتوحة ينقصها مستند من القائمة', missingDocs > 0);
+    }
+    if (DASH_MANAGER_ROLES.includes(role) || role === 'accountant') {
+      const d = dashNumbers(), t = canView('customers') ? custTotals(false) : null;
+      const pend = (state.users || []).filter(u => u.is_active === false).length;
+      return roleDashKpi('📑 اعتمادات', fmt(d.lcCount, 0), 'تكلفة ' + fmt(d.totCost, 0) + ' ج.م')
+        + (t ? roleDashKpi('👥 مستحقات عملاء (ج.م)', fmt(t.receivables, 0), 'متأخر ' + fmt(t.overdue, 0), t.overdue > 0) : '')
+        + roleDashKpi('📦 قيمة المخزون (ج.م)', fmt(d.stockVal, 0), fmt(d.lowCnt, 0) + ' تحت حد الطلب', d.lowCnt > 0)
+        + (role === 'manager' ? roleDashKpi('👑 بانتظار موافقتك', fmt(pend, 0), 'أعضاء مسجلون لم يُفعَّلوا', pend > 0) : '');
+    }
+    if (role === 'viewer') {
+      const d = dashNumbers();
+      return roleDashKpi('📑 اعتمادات', fmt(d.lcCount, 0), 'قراءة فقط')
+        + roleDashKpi('📦 قيمة المخزون (ج.م)', fmt(d.stockVal, 0), fmt(d.lowCnt, 0) + ' تحت حد الطلب', d.lowCnt > 0);
+    }
+    /* مخصص: أرقام من شاشاته */
+    const secs = roleDashVisibleSections(role);
+    const d = dashNumbers();
+    let h = '';
+    if (secs.includes('lc')) h += roleDashKpi('📑 اعتمادات', fmt(d.lcCount, 0), '');
+    if (secs.includes('cust')) { const t = custTotals(false); h += roleDashKpi('👥 مستحقات (ج.م)', fmt(t.receivables, 0), 'متأخر ' + fmt(t.overdue, 0), t.overdue > 0); }
+    if (secs.includes('sup')) h += roleDashKpi('🤝 موردون في نطاقك', fmt(visibleSuppliers().length, 0), '');
+    if (secs.includes('wh')) h += roleDashKpi('📦 قيمة المخزون (ج.م)', fmt(d.stockVal, 0), fmt(d.lowCnt, 0) + ' تحت حد الطلب', d.lowCnt > 0);
+    if (secs.includes('transfers')) h += roleDashKpi('💸 تحويلات مفتوحة', fmt((state.transfers || []).filter(t => t.stage !== 'closed').length, 0), '');
+    return h || '<div class="muted">لا أقسام مفتوحة لهذا الدور بعد — افتح له شاشات من مصفوفة الصلاحيات.</div>';
+  } catch (e) { logErr('roleDashHeadKpis', e); return '<div class="muted">أرقام الدور غير متاحة الآن.</div>'; }
+}
+function renderRoleDashHead(role, visible) {
+  const el = $('roleDashHead'); if (!el) return;
+  role = role || effectiveDashRole();
+  visible = visible || roleDashVisibleSections(role);
+  const isMgr = DASH_MANAGER_ROLES.includes(role);
+  const focus = ROLE_DASH_FOCUS[role]
+    || ('داشبورد مبنية من شاشات هذا الدور المخصص المفتوحة (' + visible.length + ' قسم) — افتح أو اقفل شاشة من المصفوفة فيتغير ترتيبها ومحتواها.');
+  el.innerHTML = '<h2>🧭 داشبورد ' + esc(roleLabel(role))
+    + (isMgr ? ' <span class="role-mgr-badge">مدير — ترى أقساماً إضافية</span>' : '')
+    + (state.viewAs ? ' <span class="role-mgr-badge" style="background:#7c3aed">معاينة كدور</span>' : '') + '</h2>'
+    + '<div class="muted">' + esc(focus) + '</div>'
+    + '<div class="role-dash-chips">' + (visible.length
+        ? visible.map((k, i) => '<span class="role-dash-chip">' + (i + 1) + '. ' + esc(DASH_SEC_META[k].title) + '</span>').join('')
+        : '<span class="muted">لا أقسام ظاهرة — شاشات هذا الدور مقفولة في المصفوفة.</span>') + '</div>'
+    + '<div class="kpis" style="margin-bottom:0">' + roleDashHeadKpis(role) + '</div>';
+  return true;
+}
+function renderDashBanks() {
+  const sec = $('dashSecBanks'); if (!sec) return;
+  if (sec.style.display === 'none') return;
+  const banks = state.banks || [], accts = state.bankAccounts || [], stmts = state.bankStatements || [];
+  const unpaid = (state.bankCheques || []).filter(c => c.status === 'unpaid');
+  const k = $('dashBankKpis'), b = $('dashBankBody');
+  if (k) k.innerHTML =
+    '<div class="kpi clickable" onclick="switchTab(\'bankrec\')"><div class="l">🏦 بنوك</div><div class="v">' + fmt(banks.length, 0) + '</div><div class="sub">' + fmt(accts.length, 0) + ' حساب</div></div>'
+    + '<div class="kpi"><div class="l">📄 كشوف محفوظة</div><div class="v">' + fmt(stmts.length, 0) + '</div></div>'
+    + '<div class="kpi ' + (unpaid.length ? 'bad' : 'ok') + '"><div class="l">🧾 شيكات غير مدفوعة</div><div class="v">' + fmt(unpaid.length, 0) + '</div><div class="sub">' + fmt(unpaid.reduce((s, c) => s + num(c.amount), 0), 0) + ' ج.م</div></div>'
+    + ((typeof emailUnreadImportant === 'function' && canView('emailinbox'))
+      ? '<div class="kpi clickable" onclick="switchTab(\'emailinbox\')"><div class="l">📥 بريد بنوك مهم غير مقروء</div><div class="v">' + fmt(emailUnreadImportant(), 0) + '</div></div>' : '');
+  if (b) b.innerHTML = banks.length
+    ? dashMiniRows(banks.slice(0, 5).map(x => ({ label: x.name || 'بنك',
+        value: accts.filter(a => String(a.bank_id) === String(x.id)).length,
+        text: fmt(accts.filter(a => String(a.bank_id) === String(x.id)).length, 0) + ' حساب' })))
+    : '<div class="muted">لا بنوك بعد — علّم البرنامج صيغة كشف بنك أو ارفع كشوف اليوم من «التسوية البنكية».</div>';
+}
+function renderDashFinance() {
+  const sec = $('dashSecFinance'); if (!sec) return;
+  if (sec.style.display === 'none') return;
+  const k = $('dashFinKpis'), b = $('dashFinBody');
+  const d = dashNumbers();
+  const t = canView('customers') ? custTotals(false) : { receivables: 0, overdue: 0 };
+  const agg = supplierAggNow();
+  const overhead = d.totEgp > 0 ? (d.totCost - d.totEgp) / d.totEgp * 100 : 0;
+  if (k) k.innerHTML =
+    '<div class="kpi clickable" onclick="switchTab(\'customers\')"><div class="l">👥 مستحقات العملاء (ج.م)</div><div class="v">' + fmt(t.receivables, 0) + '</div><div class="sub">متأخر ' + fmt(t.overdue, 0) + '</div></div>'
+    + '<div class="kpi clickable" onclick="switchTab(\'partners\')"><div class="l">🤝 صافي الموردين الشامل (متكودون)</div><div class="v">' + fmt(agg.credit - agg.debit, 0) + '</div><div class="sub">مدين ' + fmt(agg.debit, 0) + ' / دائن ' + fmt(agg.credit, 0) + (agg.balanced ? ' — متوازن ✅' : ' — فرق ⚠️') + '</div></div>'
+    + '<div class="kpi"><div class="l">📑 تكلفة الاعتمادات (ج.م)</div><div class="v">' + fmt(d.totCost, 0) + '</div><div class="sub">تحميل ' + fmt(overhead, 1) + '% فوق البضاعة</div></div>'
+    + '<div class="kpi"><div class="l">📦 قيمة المخزون (ج.م)</div><div class="v">' + fmt(d.stockVal, 0) + '</div><div class="sub">' + fmt(d.lowCnt, 0) + ' تحت حد الطلب</div></div>';
+  if (!b) return;
+  try {
+    const built = buildForecastItems();
+    const fc = forecastFromItems(built.items, today());
+    b.innerHTML = '<h3 style="margin:8px 0 4px">🌊 توقع التدفق النقدي — صافي كل فترة (ج.م)</h3>'
+      + dashMiniRows(fc.buckets.map(x => ({ label: x.label, sub: 'داخل ' + fmt(x.inflow, 0) + ' / خارج ' + fmt(x.outflow, 0),
+          value: x.net, text: (x.net >= 0 ? '+' : '') + fmt(x.net, 0) + ' · تراكمي ' + fmt(x.cumulative, 0) })))
+      + '<div class="muted" style="font-size:12px">توقع تقريبي بافتراضات معلنة في «تحليل وتوصيات» — تحويلات مفتوحة وتكاليف اعتمادات متوقعة ومستحقات عملاء وشيكات غير مدفوعة'
+      + (built.skippedFx ? '، واستُبعد ' + fmt(built.skippedFx, 0) + ' بند بلا سعر صرف' : '') + '.</div>';
+  } catch (e) {
+    logErr('dashFinanceForecast', e);
+    b.innerHTML = '<div class="muted">توقع التدفق النقدي غير متاح الآن — افتح «تحليل وتوصيات».</div>';
+  }
+}
+function renderDashTeam() {
+  const sec = $('dashSecTeam'); if (!sec) return;
+  if (sec.style.display === 'none') return;
+  const k = $('dashTeamKpis'), b = $('dashTeamBody');
+  const users = state.users || [];
+  const pend = users.filter(u => u.is_active === false);
+  const leadsLoaded = Array.isArray(state.leads);
+  const leadsNew = leadsLoaded ? state.leads.filter(l => l.status === 'new').length : null;
+  const usage = state.usageAgg || null;
+  if (k) k.innerHTML =
+    '<div class="kpi clickable" onclick="switchTab(\'control\')"><div class="l">👥 أعضاء الفريق</div><div class="v">' + fmt(users.length, 0) + '</div><div class="sub">مفعّلون ' + fmt(users.length - pend.length, 0) + '</div></div>'
+    + '<div class="kpi ' + (pend.length ? 'bad' : 'ok') + ' clickable" onclick="switchTab(\'control\')"><div class="l">⏳ بانتظار التفعيل</div><div class="v">' + fmt(pend.length, 0) + '</div><div class="sub">فعّلهم من الأدمن ← المستخدمون</div></div>'
+    + '<div class="kpi ' + (leadsNew ? 'bad' : 'ok') + ' clickable" onclick="switchTab(\'control\')"><div class="l">📝 تسجيلات اهتمام جديدة</div><div class="v">' + (leadsNew === null ? '—' : fmt(leadsNew, 0)) + '</div><div class="sub">' + (leadsNew === null ? 'تُحمَّل من الأدمن ← تسجيلات جديدة' : 'من نموذج «سجّل بياناتك»') + '</div></div>'
+    + '<div class="kpi clickable" onclick="switchTab(\'control\')"><div class="l">📊 اعتماد الفريق على التطبيق</div><div class="v">' + (usage ? fmt(usage.adoptionPct, 0) + '%' : '—') + '</div><div class="sub">' + (usage ? 'نشطون آخر 7 أيام ' + fmt(usage.active7, 0) + ' من ' + fmt(usage.totalMembers, 0) : 'افتح إحصائيات الاستخدام في الأدمن') + '</div></div>';
+  if (b) b.innerHTML = pend.length
+    ? '<h3 style="margin:8px 0 4px">⏳ بانتظار موافقتك</h3><div class="mini-list">'
+      + pend.slice(0, 5).map(u => '<div class="mini-row"><span>' + esc(u.display_name || u.email || 'عضو') + ' — ' + esc(roleLabel(effectiveMemberRole(u))) + '</span><b>⏳</b></div>').join('')
+      + '</div>'
+    : '<div class="muted">✅ لا أعضاء بانتظار التفعيل. أداء كل دور وشخص في قسم «🧭 أداء الأدوار والأشخاص» تحت.</div>';
+}
+
+
+/* ============ v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/شذوذ/خلصت يومي ============
+   طلب محمود «ضيف كله»: 1) مساعد صباح ينطق ملخص ~30 ثانية، 2) خريطة
+   شحنات مرسومة بمراحل التحويلات (ليست GPS — الموضع من المرحلة ونص
+   المكان المسجل)، 3) توقع سيولة 30/60/90 بنفس محرك v5.27 وافتراضاته
+   مع تنبيه عجز، 4) كشف شذوذ تكلفة/مصاريف الاعتمادات مقابل الوسيط،
+   5) «خلصت يومي» ملخص نشاط تلقائي + ملحوظة، وتقرير فريق للمشرف
+   (جدول daily_reports في schema-fix-v562.sql — قبل تشغيله حفظ محلي
+   صريح، والتجريبي محلي). كل قسم مقيد بدور صاحبه وشاشاته. */
+state.dailyReports = state.dailyReports || [];
+state.dailyReportsReady = false;
+const CREATIVE_FIN_ROLES = ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager'];
+function creativeRole() { return (typeof effectiveDashRole === 'function') ? effectiveDashRole() : (state.role || 'viewer'); }
+function creativeCanFinance() {
+  const role = creativeRole();
+  if (CREATIVE_FIN_ROLES.includes(role)) return canView('analysis') || canView('finstmt') || state.demo;
+  return !!(customRoleByKey(role) && (canView('finstmt') || canView('analysis')));
+}
+function creativeIsManager() { return creativeRole() === 'manager'; }
+function creativeCanAnomaly() {
+  /* شذوذ التكلفة لمن له قسم تكاليف الاعتمادات في داشبورده (مالية/محاسب) */
+  try { return roleDashVisibleSections(creativeRole()).includes('lccost'); } catch (e) { return false; }
+}
+
+/* ---------- 1) مساعد الصباح الصوتي ---------- */
+function morningAutoOn() { return lsGet('sigma_morning_auto') === '1'; }
+function toggleMorningAuto() {
+  lsSet('sigma_morning_auto', morningAutoOn() ? '0' : '1');
+  toast(morningAutoOn() ? '🌅 مساعد الصباح سيتكلم تلقائياً بعد الدخول (مرة في اليوم)' : '🔕 توقف الكلام التلقائي — الزر اليدوي يعمل دائماً');
+  renderCreativeDash();
+}
+function morningSummaryText() {
+  const parts = [];
+  const h = new Date().getHours();
+  const greet = h < 12 ? 'صباح الخير' : h < 18 ? 'نهارك سعيد' : 'مساء الخير';
+  const name = (state.memberNames && state.myId && state.memberNames[state.myId]) || state._userName || '';
+  parts.push(greet + (name && name !== 'ضيف' ? ' يا ' + name : '') + '. ده ملخص ' + roleLabel(creativeRole()) + ' النهاردة.');
+  let d = null;
+  try { d = homeTodayData(); } catch (e) { logErr('morningToday', e); }
+  if (d) {
+    if (d.canLc) parts.push('اعتمادات مستحقة خلال سبعة أيام: ' + d.lcDue + '.');
+    parts.push('بنود متأخرة: ' + d.overdueCount + (d.canStock ? '، وأصناف تحت حد الطلب: ' + d.low : '') + '.');
+    if (d.nearestDue) parts.push('أقرب حاجة: ' + d.nearestDue.type + ' ' + d.nearestDue.number + ' بتاريخ ' + d.nearestDue.due + '.');
+    if (d.high) parts.push('تنبيهات عالية الأولوية: ' + d.high + '. أهمها: ' + String((d.uni.find(a => a.pri === 'high') || {}).title || '') + '.');
+    if (d.empty && !d.high) parts.push('مفيش حاجة مستعجلة محتاجاك النهاردة.');
+  }
+  if (canView('transfers')) {
+    const open = (state.transfers || []).filter(t => t.stage !== 'closed');
+    const late = open.filter(t => t.eta && t.eta < today()).length;
+    if (open.length) parts.push('شحنات وتحويلات مفتوحة: ' + open.length + (late ? '، منها ' + late + ' فات وصولها المتوقع' : '') + '.');
+  }
+  if (creativeCanAnomaly()) {
+    try { const an = lcAnomalies(); if (an.flags.length) parts.push('اعتمادات شاذة التكلفة تحتاج مراجعة: ' + an.flags.length + '.'); } catch (e) {}
+  }
+  if (creativeCanFinance()) {
+    try {
+      const liq = liquidityForecast();
+      const b30 = liq.buckets[0];
+      parts.push('سيولة الثلاثين يوم الجايين صافيها ' + fmt(b30.net, 0) + ' جنيه' + (liq.deficit ? '، وفيه عجز متوقع لازم انتباهك' : '') + '.');
+    } catch (e) {}
+  }
+  parts.push('يوم موفق إن شاء الله.');
+  return parts.join(' ');
+}
+function speakMorning() {
+  const text = morningSummaryText();
+  const el = $('morningText'); if (el) el.textContent = text;
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    toast('🔇 النطق غير متاح في هذا المتصفح — الملخص مكتوب أمامك.');
+    return false;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ar-EG'; u.rate = 0.95;
+    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+    const ar = voices.find(v => /^ar/i.test(v.lang || ''));
+    if (ar) u.voice = ar;
+    window.speechSynthesis.speak(u);
+    state._morningSpoken = text;
+    return true;
+  } catch (e) { logErr('speakMorning', e); toast('تعذّر النطق — الملخص مكتوب أمامك.'); return false; }
+}
+function stopMorning() {
+  try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+}
+function maybeAutoMorning() {
+  if (!morningAutoOn() || state.pending || state.viewAs) return false;
+  const key = 'sigma_morning_done_' + today();
+  if (lsGet(key) === '1' || state._morningAutoDone) return false;
+  state._morningAutoDone = true;
+  lsSet(key, '1');
+  /* المتصفح قد يمنع الصوت قبل أول لمسة — النص ظاهر دائماً والزر اليدوي بديل */
+  return speakMorning();
+}
+
+/* ---------- 2) خريطة الشحنات (مرسومة بالمراحل — ليست GPS) ---------- */
+const SHIP_MAP_POS = {
+  new: [8, 72], wait_ship: [20, 58], in_transit: [38, 40], form4_prep: [55, 55],
+  at_bank: [66, 38], form4_issued: [76, 52], at_broker: [86, 36], epay: [93, 55], closed: [97, 30]
+};
+function shipmentLocationText(t) {
+  return t.location_text || t.current_location || t.port || t.destination ||
+    (t.stage === 'at_broker' ? (t.broker_name || '') : '') ||
+    (t.stage === 'at_bank' || t.stage === 'form4_prep' || t.stage === 'form4_issued' ? (t.bank_name || '') : '') ||
+    t.supplier_name || '';
+}
+function shipmentMapData() {
+  return (state.transfers || []).filter(t => t.stage !== 'closed').map((t, i) => {
+    const base = SHIP_MAP_POS[t.stage] || [50, 50];
+    const jitter = ((i % 5) - 2) * 2.2;
+    return { t, x: Math.max(3, Math.min(97, base[0] + jitter)), y: Math.max(10, Math.min(88, base[1] + ((i % 3) - 1) * 7)),
+      overdue: !!(t.eta && t.eta < today()), stuck: (typeof trStuckReason === 'function') ? trStuckReason(t) : '',
+      location: shipmentLocationText(t) };
+  });
+}
+function renderShipmentMap() {
+  const rows = shipmentMapData();
+  const stages = (typeof TR_STAGES !== 'undefined' ? TR_STAGES : []).filter(s => s[0] !== 'closed');
+  const route = stages.map(s => { const p = SHIP_MAP_POS[s[0]]; return (p[0] * 6) + ',' + (p[1] * 2.6); }).join(' ');
+  const pins = rows.map(r =>
+    '<g class="ship-pin' + (r.overdue ? ' overdue' : '') + '" data-ship-id="' + esc(r.t.id) + '" tabindex="0" role="button"'
+    + ' aria-label="' + esc((r.t.supplier_name || 'شحنة') + ' — ' + (TR_STAGE_LBL[r.t.stage] || r.t.stage)) + '"'
+    + ' onclick="openShipmentMapDetail(\'' + esc(r.t.id) + '\')" onkeydown="if(event.key===\'Enter\')openShipmentMapDetail(\'' + esc(r.t.id) + '\')">'
+    + '<circle cx="' + (r.x * 6) + '" cy="' + (r.y * 2.6) + '" r="13" fill="' + (r.overdue ? '#dc2626' : '#17569F') + '" stroke="#fff" stroke-width="2.5"/>'
+    + '<text x="' + (r.x * 6) + '" y="' + (r.y * 2.6 + 5) + '" text-anchor="middle" font-size="13">' + (r.overdue ? '⚠️' : '🚢') + '</text>'
+    + '<text x="' + (r.x * 6) + '" y="' + (r.y * 2.6 + 27) + '" text-anchor="middle" font-size="10.5" font-weight="bold" fill="currentColor">'
+    + esc(String(r.t.lc_number || r.t.invoice_no || r.t.supplier_name || '').slice(0, 16)) + '</text></g>').join('');
+  const labels = stages.map(s => { const p = SHIP_MAP_POS[s[0]];
+    return '<text x="' + (p[0] * 6) + '" y="252" text-anchor="middle" font-size="10" fill="currentColor" opacity=".75">' + esc(s[2] + ' ' + s[1]) + '</text>'; }).join('');
+  return '<div class="ship-map-wrap"><svg class="ship-map" viewBox="0 0 600 262" role="img" aria-label="خريطة شحنات مرسومة بمراحل التحويلات">'
+    + '<rect width="600" height="262" rx="14" fill="#0b3b5e"/><path d="M0 190 Q150 150 300 185 T600 175 V262 H0Z" fill="#0e5a86" opacity=".8"/>'
+    + '<path d="M0 70 Q180 30 360 65 T600 55 V0 H0Z" fill="#123f63" opacity=".9"/>'
+    + '<polyline points="' + route + '" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="7 6" opacity=".85"/>'
+    + pins + labels + '</svg></div>'
+    + '<div class="muted" style="font-size:12px">🗺️ خريطة مرسومة بمرحلة كل تحويل ونص مكانه المسجل — ليست تتبع GPS حياً. الأحمر ⚠️ فات وصوله المتوقع. اضغط أي شحنة لتفاصيلها.</div>'
+    + (rows.length
+      ? '<div class="mini-list">' + rows.slice(0, 8).map(r =>
+          '<div class="mini-row clickable" onclick="openShipmentMapDetail(\'' + esc(r.t.id) + '\')"><span>'
+          + (r.overdue ? '🔴 ' : '🚢 ') + esc(r.t.supplier_name || 'شحنة') + ' — ' + esc(TR_STAGE_LBL[r.t.stage] || r.t.stage)
+          + (r.location ? ' <span class="muted">📍 ' + esc(r.location) + '</span>' : '')
+          + (r.stuck ? ' <span class="low">' + esc(r.stuck) + '</span>' : '') + '</span><b>'
+          + (r.t.eta ? 'وصول ' + esc(r.t.eta) : 'بلا ETA') + '</b></div>').join('') + '</div>'
+      : '<div class="muted">لا شحنات/تحويلات مفتوحة بعد — تظهر هنا بمراحلها عند إنشائها من «التحويلات الخارجية».</div>');
+}
+function openShipmentMapDetail(id) {
+  if (!canView('transfers')) { toast('التحويلات غير متاحة لدورك.'); return false; }
+  switchTab('transfers');
+  if (typeof openTransferDetail === 'function') openTransferDetail(id);
+  return true;
+}
+
+/* ---------- 3) توقع السيولة 30/60/90 + تنبيه عجز ---------- */
+function liquidityForecast() {
+  const built = buildForecastItems();
+  const fc = forecastFromItems(built.items, today());
+  const deficitBucket = fc.buckets.find(b => b.cumulative < 0) || null;
+  return { buckets: fc.buckets, beyond: fc.beyond, beyondCount: fc.beyondCount,
+    skippedFx: built.skippedFx, medOver: built.medOver,
+    deficit: !!deficitBucket, deficitBucket };
+}
+function renderLiquidityCard() {
+  const liq = liquidityForecast();
+  const max = Math.max(1, ...liq.buckets.map(b => Math.abs(b.cumulative)));
+  return (liq.deficit
+      ? '<div class="msg liquidity-deficit" style="background:#fef2f2;border-color:#fecaca;color:#991b1b">🚨 <b>تنبيه عجز سيولة متوقع:</b> التراكمي يصبح سالباً في فترة '
+        + esc(liq.deficitBucket.label) + ' (' + fmt(liq.deficitBucket.cumulative, 0) + ' ج.م) بافتراضات التوقع المعلنة — راجع التحصيل والتحويلات قبلها.</div>'
+      : '<div class="msg" style="background:#f0fdf4;border-color:#bbf7d0">✅ لا عجز تراكمي متوقع في 90 يوماً بافتراضات التوقع المعلنة.</div>')
+    + '<div class="kpis">' + liq.buckets.map(b =>
+        '<div class="kpi ' + (b.cumulative < 0 ? 'bad' : 'ok') + '"><div class="l">💧 سيولة ' + esc(b.label) + '</div>'
+        + '<div class="v">' + (b.cumulative >= 0 ? '+' : '') + fmt(b.cumulative, 0) + ' ج.م</div>'
+        + '<div class="sub">صافي الفترة ' + (b.net >= 0 ? '+' : '') + fmt(b.net, 0) + ' · داخل ' + fmt(b.inflow, 0) + ' / خارج ' + fmt(b.outflow, 0) + '</div>'
+        + '<div class="mini-bar"><i style="width:' + Math.max(2, Math.abs(b.cumulative) / max * 100) + '%'
+        + (b.cumulative < 0 ? ';background:#dc2626' : '') + '"></i></div></div>').join('') + '</div>'
+    + '<div class="muted" style="font-size:12px">نفس محرك توقع التدفق في «تحليل وتوصيات» وبافتراضاته: تحويلات مفتوحة خارجٌ بمواعيد مراحلها، تكاليف اعتمادات بوسيط التحميل '
+    + fmt(liq.medOver * 100, 1) + '٪، مستحقات عملاء باستحقاقها، شيكات غير مدفوعة فوراً'
+    + (liq.skippedFx ? '، واستُبعد ' + fmt(liq.skippedFx, 0) + ' بند بلا سعر صرف' : '')
+    + '. تراكمي تقريبي للتخطيط — لا يشمل رصيد بنك افتتاحي ولا التزاماً.</div>';
+}
+
+/* ---------- 4) كشف شذوذ تكلفة الاعتمادات مقابل الوسيط ---------- */
+function lcAnomalies(rows) {
+  const groups = groupByLC(rows || visibleLcs()).filter(g => num(g.amount_egp) > 0 && num(g.total_cost) > 0);
+  if (groups.length < 3) return { flags: [], medianOverhead: 0, count: groups.length, enough: false };
+  const overheadOf = g => (num(g.total_cost) - num(g.amount_egp)) / num(g.amount_egp) * 100;
+  const med = medianOf(groups.map(overheadOf));
+  const partKeys = [
+    ['import_duty', 'جمارك ورسوم'], ['freight_cost', 'شحن'], ['insurance_cost', 'تأمين'],
+    ['admin_bank_fees', 'مصاريف بنكية'], ['clearance_cost', 'تخليص'], ['misc_cost', 'متنوعة']];
+  const partMedian = {};
+  partKeys.forEach(([k]) => {
+    partMedian[k] = medianOf(groups.map(g => g.rows.reduce((s, r) => s + num(r[k]), 0) / num(g.amount_egp) * 100));
+  });
+  const flags = [];
+  groups.forEach(g => {
+    const oh = overheadOf(g);
+    const reasons = [];
+    if (med > 0 && oh > med * 1.5 && oh - med >= 5)
+      reasons.push('تحميل ' + fmt(oh, 1) + '٪ مقابل وسيط ' + fmt(med, 1) + '٪');
+    partKeys.forEach(([k, label]) => {
+      const pct = g.rows.reduce((s, r) => s + num(r[k]), 0) / num(g.amount_egp) * 100;
+      if (partMedian[k] > 0.2 && pct > partMedian[k] * 2 && pct - partMedian[k] >= 3)
+        reasons.push(label + ' ' + fmt(pct, 1) + '٪ من البضاعة مقابل وسيط ' + fmt(partMedian[k], 1) + '٪');
+    });
+    if (reasons.length) flags.push({ lc_number: g.lc_number, supplier: g.supplier || '—',
+      goods: num(g.amount_egp), total: num(g.total_cost), overhead: oh, reasons });
+  });
+  flags.sort((a, b) => b.overhead - a.overhead);
+  return { flags, medianOverhead: med, count: groups.length, enough: true };
+}
+function renderLcAnomalies() {
+  const an = lcAnomalies();
+  if (!an.enough) return '<div class="muted">كشف الشذوذ يحتاج 3 اعتمادات بتكلفة مسجلة على الأقل في نطاقك (الموجود ' + fmt(an.count, 0) + ').</div>';
+  if (!an.flags.length) return '<div class="muted">✅ لا اعتمادات شاذة — التحميل وبنود المصاريف حول الوسيط (' + fmt(an.medianOverhead, 1) + '٪).</div>';
+  return '<div class="mini-list">' + an.flags.slice(0, 8).map(f =>
+      '<div class="mini-row clickable" onclick="openLogAlert(\'' + esc(f.lc_number) + '\')"><span>⚠️ <b>' + esc(f.lc_number) + '</b> — '
+      + esc(f.supplier) + '<div class="muted" style="font-size:12px">' + esc(f.reasons.join('؛ ')) + '</div></span>'
+      + '<b class="low">' + fmt(f.overhead, 1) + '٪ تحميل</b></div>').join('') + '</div>'
+    + '<div class="muted" style="font-size:12px">قاعدة ثابتة: تحميل أعلى من 1.5× الوسيط وبفارق 5 نقاط على الأقل، أو بند مصاريف أعلى من ضعف وسيطه وبفارق 3 نقاط — إشارة مراجعة لا حكم خطأ.</div>';
+}
+
+/* ---------- 5) «خلصت يومي» + تقرير الفريق للمشرف ---------- */
+const DAILY_LOCAL_KEY = 'sigma_daily_reports_v562';
+function dailyLocalReports() {
+  try { return JSON.parse(lsGet(DAILY_LOCAL_KEY) || '[]'); } catch (e) { return []; }
+}
+function dailySaveLocal(rep) {
+  const all = dailyLocalReports().filter(r => !(String(r.user_id) === String(rep.user_id) && r.report_date === rep.report_date));
+  all.unshift(rep);
+  lsSet(DAILY_LOCAL_KEY, JSON.stringify(all.slice(0, 120)));
+}
+function dailySeedDemo() {
+  if (!state.demo || state._dailySeeded) return;
+  state._dailySeeded = true;
+  const td = today();
+  state.dailyReports = [
+    { id: 'd-dr-1', user_id: 'd-user-acc', member_name: 'أحمد المحاسب', role: 'accountant', report_date: td,
+      summary: 'أحداث تحويلات: 1 · تحصيلات عملاء اليوم: 0 · فواتير اليوم: 0', note: 'راجعت نموذج ٤ وبانتظار رد البنك.', created_at: new Date().toISOString() },
+    { id: 'd-dr-2', user_id: 'd-user-log', member_name: 'منى اللوجستيكس', role: 'logistics', report_date: td,
+      summary: 'أحداث تحويلات: 1 · حركات مخزن اليوم: 2', note: 'بوليصة الشحنة وصلت.', created_at: new Date().toISOString() }
+  ];
+}
+async function loadDailyReports(force) {
+  dailySeedDemo();
+  if (state.demo || !state.org) return state.dailyReports;
+  if (!force && state._dailyLoadedFor === state.org) return state.dailyReports;
+  if (state._dailyLoading) return state.dailyReports;
+  state._dailyLoading = true;
+  try {
+    const { data, error } = await db.from('daily_reports').select('*')
+      .eq('org_id', state.org).order('report_date', { ascending: false }).limit(120);
+    if (error) throw error;
+    state.dailyReports = data || [];
+    state.dailyReportsReady = true;
+  } catch (e) {
+    state.dailyReportsReady = false; /* قبل SQL v5.62: المحلي على الجهاز */
+    state.dailyReports = dailyLocalReports();
+    if (!MISSING_TABLE(e)) logErr('loadDailyReports', e);
+  } finally {
+    state._dailyLoading = false;
+    state._dailyLoadedFor = state.org;
+  }
+  if ($('creativeDash')) renderCreativeDash();
+  return state.dailyReports;
+}
+function dailyActivitySummary() {
+  const td = today(), items = [];
+  const myName = bkMyName();
+  const evs = (state.transferEvents || []).filter(e => String(e.created_at || '').slice(0, 10) === td
+    && (String(e.created_by || '') === String(state.myId || '') || e.created_by_name === myName));
+  if (canView('transfers')) items.push('أحداث تحويلات سجلتها: ' + evs.length);
+  if (canView('customers')) {
+    items.push('تحصيلات عملاء اليوم: ' + (state.customerPayments || []).filter(p => p.payment_date === td).length);
+    items.push('فواتير عملاء اليوم: ' + (state.customerInvoices || []).filter(i => i.invoice_date === td).length);
+    items.push('ACH بانتظار المراجعة: ' + (state.achEntries || []).filter(a => a.status === 'pending').length);
+  }
+  if (canView('stock')) items.push('حركات مخزن اليوم في نطاقك: ' + (state.moves || []).filter(m => m.movement_date === td).length);
+  if (canView('lctrack')) items.push('اعتمادات في نطاقك: ' + new Set(visibleLcs().map(r => r.lc_number)).size);
+  if (canView('emailinbox')) items.push('بريد شغل مهم غير مقروء: ' + ((typeof emailUnreadImportant === 'function') ? emailUnreadImportant() : 0));
+  try { const d = homeTodayData(); items.push('متأخرات مفتوحة: ' + d.overdueCount + ' · تنبيهات عالية: ' + d.high); } catch (e) {}
+  return items.join(' · ');
+}
+async function submitDailyReport() {
+  if (state.viewAs) { toast('المعاينة فقط — لا يُرسل تقرير يوم باسم دور آخر.'); return false; }
+  if (state.pending) { toast('حسابك بانتظار التفعيل.'); return false; }
+  const noteEl = $('dailyNote');
+  const rep = {
+    org_id: state.demo ? 'demo' : state.org,
+    user_id: state.myId, member_id: myMemberId(),
+    member_name: bkMyName(), role: creativeRole(),
+    report_date: today(), summary: dailyActivitySummary(),
+    note: noteEl ? noteEl.value.trim() : '', created_at: new Date().toISOString()
+  };
+  if (state.demo) {
+    state.dailyReports = (state.dailyReports || []).filter(r => !(String(r.user_id) === String(rep.user_id) && r.report_date === rep.report_date));
+    state.dailyReports.unshift({ id: 'd-dr-' + Date.now(), ...rep });
+    toast('✅ اتسجل «خلصت يومي» (تجريبي — محلي فقط)');
+    renderCreativeDash();
+    return true;
+  }
+  try {
+    const { data, error } = await db.from('daily_reports')
+      .upsert(rep, { onConflict: 'org_id,user_id,report_date' }).select('*').single();
+    if (error) throw error;
+    state.dailyReportsReady = true;
+    state.dailyReports = (state.dailyReports || []).filter(r => !(String(r.user_id) === String(rep.user_id) && r.report_date === rep.report_date));
+    state.dailyReports.unshift(data);
+    toast('✅ اتسجل «خلصت يومي» ووصل تقرير الفريق');
+  } catch (e) {
+    dailySaveLocal(rep);
+    state.dailyReports = dailyLocalReports();
+    toast(MISSING_TABLE(e)
+      ? '💾 اتحفظ على جهازك — يصل الفريق بعد تشغيل SQL v5.62 (جدول daily_reports)'
+      : '💾 اتحفظ على جهازك — تعذّر الإرسال للخادم، حاول لاحقاً', 5000);
+    if (!MISSING_TABLE(e)) logErr('submitDailyReport', e);
+  }
+  renderCreativeDash();
+  return true;
+}
+function renderDailyTeamReport() {
+  if (!creativeIsManager()) return '';
+  const td = today();
+  const todays = (state.dailyReports || []).filter(r => r.report_date === td);
+  const doneIds = new Set(todays.map(r => String(r.user_id)));
+  const missing = (state.users || []).filter(u => u.is_active !== false && !doneIds.has(String(u.user_id)));
+  return '<h3 style="margin:12px 0 6px">👑 تقرير الفريق — النهاردة (' + fmt(todays.length, 0) + ' سلّموا)</h3>'
+    + (todays.length
+      ? '<div class="mini-list">' + todays.map(r =>
+          '<div class="mini-row"><span><b>' + esc(r.member_name || 'عضو') + '</b> (' + esc(roleLabel(r.role)) + ')'
+          + '<div class="muted" style="font-size:12px">' + esc(r.summary || '') + (r.note ? '<br>📝 ' + esc(r.note) : '') + '</div></span><b>✅</b></div>').join('') + '</div>'
+      : '<div class="muted">لا تقارير «خلصت يومي» وصلت النهاردة بعد.</div>')
+    + (missing.length
+      ? '<div class="muted" style="font-size:12px">⏳ لم يسلّموا بعد: ' + missing.map(u => esc(u.display_name || u.email || 'عضو')).join('، ') + '</div>' : '');
+}
+
+/* ---------- تجميع الحزمة في الداشبورد حسب الدور ---------- */
+function creativePanel(title, sub, body, extra) {
+  return '<section class="creative-panel"><h3>' + title + (extra || '') + '</h3>'
+    + (sub ? '<div class="muted" style="font-size:12px;margin-bottom:8px">' + sub + '</div>' : '') + body + '</section>';
+}
+function renderCreativeDash() {
+  const el = $('creativeDash'); if (!el) return;
+  dailySeedDemo();
+  if (!state.demo && state.org && state._dailyLoadedFor !== state.org && !state._dailyLoading)
+    loadDailyReports();
+  const role = creativeRole();
+  let an = null;
+  if (creativeCanAnomaly()) { try { an = lcAnomalies(); } catch (e) { logErr('creativeAnomaly', e); } }
+  const anomalyChip = an && an.flags.length
+    ? ' <span class="creative-chip bad">⚠️ شذوذ تكلفة: ' + fmt(an.flags.length, 0) + '</span>' : '';
+  let html = '<h2>✨ مساعدك اليومي — ' + esc(roleLabel(role)) + anomalyChip + '</h2>'
+    + '<div class="creative-grid">';
+  /* صباح صوتي — لكل دور بملخص نطاقه */
+  html += creativePanel('🌅 مساعد الصباح', 'ملخص منطوق في حدود 30 ثانية من أرقام نطاقك — النص ظاهر دائماً.',
+    '<p id="morningText" class="morning-text">' + esc(morningSummaryText()) + '</p>'
+    + '<div class="row no-print"><button class="ok sm" onclick="speakMorning()">🔊 اسمع ملخص الصباح</button>'
+    + '<button class="ghost sm" onclick="stopMorning()">⏹️ إيقاف</button>'
+    + '<label class="muted" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="morningAutoToggle"'
+    + (morningAutoOn() ? ' checked' : '') + ' onchange="toggleMorningAuto()" /> يتكلم تلقائياً بعد الدخول</label></div>');
+  /* خريطة الشحنات — لمن يرى التحويلات */
+  if (canView('transfers'))
+    html += creativePanel('🗺️ خريطة الشحنات', '', renderShipmentMap());
+  /* سيولة — للأدوار المالية */
+  if (creativeCanFinance())
+    html += creativePanel('💧 توقع السيولة 30/60/90', '', renderLiquidityCard());
+  /* شذوذ — لمن يرى الاعتمادات */
+  if (creativeCanAnomaly())
+    html += creativePanel('🔎 كشف شذوذ تكلفة الاعتمادات', 'مقارنة بوسيط اعتمادات نطاقك.', renderLcAnomalies());
+  /* خلصت يومي — لكل موظف، وتقرير الفريق للمشرف */
+  const myToday = (state.dailyReports || []).find(r => String(r.user_id) === String(state.myId) && r.report_date === today());
+  html += creativePanel('🏁 خلصت يومي', 'ملخص نشاطك النهاردة يتولّد تلقائياً من بيانات نطاقك — زوّد ملحوظة وسلّم.',
+    '<div class="msg" style="margin-bottom:8px">📋 ' + esc(dailyActivitySummary()) + '</div>'
+    + (myToday ? '<div class="muted" style="margin-bottom:8px">✅ سلّمت النهاردة' + (myToday.note ? ' — ملحوظتك: ' + esc(myToday.note) : '') + ' (إعادة التسليم تحدّث تقريرك)</div>' : '')
+    + '<textarea id="dailyNote" rows="2" style="width:100%;box-sizing:border-box" placeholder="ملحوظة اليوم (اختياري): أنجزت إيه؟ وإيه مستني بكرة؟">'
+    + esc(myToday ? (myToday.note || '') : '') + '</textarea>'
+    + '<div class="row no-print" style="margin-top:8px"><button class="ok sm" onclick="submitDailyReport()"'
+    + (state.viewAs ? ' disabled title="المعاينة فقط"' : '') + '>🏁 خلصت يومي — سلّم التقرير</button>'
+    + (!state.demo && !state.dailyReportsReady ? '<span class="muted" style="font-size:12px">قبل SQL v5.62 الحفظ على جهازك فقط</span>' : '')
+    + '</div>' + renderDailyTeamReport());
+  html += '</div>';
+  el.innerHTML = html;
+  return true;
+}
+
 function renderDash() {
   const d = dashNumbers();
   const lcs = visibleLcs();
   const bal = d.bal;
   const tn = $('totalsNotice');
   if (tn) tn.classList.toggle('hide', state.demo || !state.totalsEstimated); /* v5.28: يظهر فقط عند فشل حساب السيرفر فعلياً، لا في الديمو */
-  const show = (id, screen) => { const el = $(id); if (el) el.style.display = canView(screen) ? '' : 'none'; };
-  show('dashSecLc', 'lctrack'); show('dashSecLcCost', 'lctrack'); /* v5.58 */ show('dashSecSup', 'partners'); show('dashSecWh', 'stock'); show('dashSecCust', 'customers');
+  applyRoleDashLayout(); /* v5.61: أقسام وترتيب داشبورد الدور الحالي (أو المعايَن) */
+  if (typeof renderCreativeDash === 'function') renderCreativeDash(); /* v5.62 */
   renderDashStrip();
   if (typeof renderHomeTop === 'function') renderHomeTop(); /* v5.50 */
   if (typeof renderWorkDash === 'function') renderWorkDash(); /* v5.40 */
@@ -5167,6 +5849,7 @@ function renderDash() {
   }
 
   renderDashTransfers();
+  renderDashBanks(); renderDashFinance(); renderDashTeam(); /* v5.61 */
   renderCalendar(); renderActivity(); renderHistTab(state._histTab || 'hist');
   if (typeof updateDeptSummaries === 'function') updateDeptSummaries(); /* v5.48: ملخص KPI في هيدر القسم المطوي */
 }
@@ -9388,6 +10071,7 @@ function enterDemo() {
   state.orgInfo = { name: 'اعتمادات 2026 (تجريبي)', name_en: 'Sigma Demo Co.', currency: 'ج.م', main_address: 'القاهرة — المنطقة الصناعية', tax_registration_no: '123-456-789', commercial_register_no: '98765', import_card_no: '555001', phone: '01000000000', email: 'demo@sigma.example', authorized_person: 'مدير تجريبي', authorized_title: 'رئيس مجلس الإدارة' };
   state.news = [{ id: 'd-news-1', title: 'خبر تجريبي: تأخير متوقع في ميناء الإسكندرية بسبب ازدحام الحاويات — راجع مواعيد الشحنات القادمة.', created_at: '2026-12-06', is_active: true }];
   renderOrgInfo(); renderTicker(); renderUserChip(); hideSplash(); renderNotifs();
+  if (typeof maybeAutoMorning === 'function') maybeAutoMorning(); /* v5.62 */
   setMsg('أنت في الوضع التجريبي — بيانات للعرض فقط، ولا يُحفظ أي تعديل.');
 }
 function exitDemo() { location.reload(); }
@@ -9483,7 +10167,7 @@ function permFor(role, screen) {
   if (role === 'logistics') { const ok = ['dash', 'lctrack', 'moves', 'stock', 'partners', 'analysis'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
   if (role === 'cust_accountant') { const ok = ['dash', 'lctrack', 'finstmt', 'bankrec', 'archive', 'customers'].includes(screen); return { view: ok, write: screen === 'customers', del: false, exp: ['finstmt', 'bankrec', 'archive', 'customers'].includes(screen) }; }
   if (role === 'accounts_manager') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'partners', 'analysis', 'finstmt', 'bankrec', 'audit', 'archive'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
-  if (role === 'ext_sup_eng' || role === 'ext_sup_ind') { const ok = ['lctrack', 'partners'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
+  if (role === 'ext_sup_eng' || role === 'ext_sup_ind') { const ok = ['dash', 'lctrack', 'partners'].includes(screen); /* v5.61: داشبورد قطاعه */ return { view: ok, write: false, del: false, exp: ok }; }
   if (role === 'local_sup_accountant') { const ok = ['dash', 'partners', 'stock'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; } /* v5.30: افتراضي قراءة+تصدير: مراقبة/موردون/أرصدة — الكتابة من المصفوفة */
   if (role === 'viewer') return { view: ['dash', 'lctrack', 'stock', 'moves', 'items'].includes(screen), write: false, del: false, exp: false };
   if (isCustomRoleKey(role)) return { view: false, write: false, del: false, exp: false }; /* v5.54: المخصص بلا صف صلاحية = لا شيء */
@@ -20359,7 +21043,9 @@ function analysisAreaOf(el) {
   if (el.closest('#dashSecSup,#p-partners')) return 'suppliers';
   if (el.closest('#dashSecWh,#p-stock,#p-moves,#p-items')) return 'warehouses';
   if (el.closest('#dashSecTransfers,#p-transfers')) return 'transfers';
-  if (el.closest('#p-bankrec')) return 'banks';
+  if (el.closest('#dashSecBanks,#p-bankrec')) return 'banks';
+  if (el.closest('#dashSecFinance')) return 'finstmt';
+  if (el.closest('#dashSecTeam,#roleDashHead')) return 'admin';
   if (el.closest('#dashSecLc,#p-lctrack')) return 'lc';
   if (el.closest('#p-emailinbox')) return 'email';
   if (el.closest('#p-control')) return 'admin';
