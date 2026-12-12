@@ -89,8 +89,11 @@
   .work-chip{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center;background:rgba(6,30,60,.48);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;backdrop-filter:blur(3px);max-width:100%;min-width:0;white-space:nowrap}
   .work-chip.soon{background:rgba(146,64,14,.72);border-color:#fbbf24}
   .work-chip.off{opacity:.85}
-  .clock-chip{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center;background:rgba(6,30,60,.48);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;backdrop-filter:blur(3px);max-width:100%;min-width:0}
-  .clock-time{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";font-weight:bold;font-size:16px;letter-spacing:.5px;white-space:nowrap}
+  /* v5.41: ساعة حائط تناظرية واضحة بدل الرقمية — وجه أبيض وعقارب كبيرة */
+  .clock-chip{display:inline-flex;flex-wrap:nowrap;gap:10px;align-items:center;background:rgba(6,30,60,.48);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:20px;padding:6px 14px 6px 8px;font-size:12.5px;backdrop-filter:blur(3px);max-width:100%;min-width:0}
+  .wall-clock{width:68px;height:68px;flex:0 0 68px;display:block;filter:drop-shadow(0 2px 5px rgba(3,20,45,.45))}
+  .clock-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .clock-place{font-weight:bold;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .clock-meta{font-size:11.5px;color:#e0f2fe;white-space:normal;overflow-wrap:anywhere}
   @media (prefers-reduced-motion:reduce){.hdr-cloud,.hdr-sea svg,.hdr-rain{animation:none!important}}
   .app-sub{font-size:11px;color:#bfdbfe;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -674,7 +677,7 @@
   <div class="hdr-scene" aria-hidden="true"><div class="hdr-sky"><span class="sky-dawn"></span><span class="sky-day"></span><span class="sky-sunset"></span><span class="sky-night"></span></div><div class="hdr-stars"></div><div class="hdr-orb"></div><div class="hdr-cloud c1"></div><div class="hdr-cloud c2"></div><div class="hdr-cloud c3"></div><div class="hdr-cloud c4 cloud-extra"></div><div class="hdr-cloud c5 cloud-extra"></div><div class="hdr-sea"><svg class="w1" viewBox="0 0 800 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 30 Q50 12 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 V60 H0 Z" fill="rgba(255,255,255,.20)"/></svg><svg class="w2" viewBox="0 0 800 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 30 Q50 12 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 V60 H0 Z" fill="rgba(255,255,255,.13)"/></svg></div><div class="hdr-reflect"></div><div class="hdr-rain"></div></div>
   <div class="hdr-ship" aria-hidden="true"><svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg"><path class="ship-body" d="M6 26h100l-7 8H13z"/><rect class="ship-box" x="20" y="14" width="18" height="11"/><rect class="ship-box" x="42" y="14" width="18" height="11"/><rect class="ship-box" x="64" y="11" width="18" height="14"/><rect class="ship-box" x="86" y="8" width="11" height="17"/><circle class="ship-light" cx="29" cy="19" r="1.9"/><circle class="ship-light" cx="51" cy="19" r="1.9"/><circle class="ship-light" cx="73" cy="17" r="1.9"/><circle class="ship-light" cx="91" cy="6" r="2.1"/><path d="M2 37q10-4 20 0t20 0 20 0 20 0 20 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
   <div class="hdr-top-row">
-    <span class="clock-chip" id="clockChip" role="timer" aria-label="الساعة الآن بتوقيت مكانك" title="الساعة الآن بتوقيت مكانك"><span aria-hidden="true">🕐</span><span class="clock-time" id="clockTime" dir="ltr">--:--:--</span><span class="clock-meta" id="clockMeta">جاري الوقت…</span></span>
+    <span class="clock-chip" id="clockChip" role="timer" aria-label="الساعة الآن بتوقيت مكانك" title="الساعة الآن بتوقيت مكانك"><svg class="wall-clock" id="wallClock" viewBox="0 0 100 100" role="img" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="#0A305E"/><circle cx="50" cy="50" r="44.5" fill="#ffffff"/><line x1="50.0" y1="10.0" x2="50.0" y2="4.0" stroke="#0A305E" stroke-width="3.2" stroke-linecap="round"/><line x1="71.2" y1="13.2" x2="73.0" y2="10.2" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><line x1="86.8" y1="28.7" x2="89.8" y2="27.0" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><line x1="90.0" y1="50.0" x2="96.0" y2="50.0" stroke="#0A305E" stroke-width="3.2" stroke-linecap="round"/><line x1="86.8" y1="71.2" x2="89.8" y2="73.0" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><line x1="71.2" y1="86.8" x2="73.0" y2="89.8" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><line x1="50.0" y1="90.0" x2="50.0" y2="96.0" stroke="#0A305E" stroke-width="3.2" stroke-linecap="round"/><line x1="28.7" y1="86.8" x2="27.0" y2="89.8" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><line x1="13.2" y1="71.3" x2="10.2" y2="73.0" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><line x1="10.0" y1="50.0" x2="4.0" y2="50.0" stroke="#0A305E" stroke-width="3.2" stroke-linecap="round"/><line x1="13.2" y1="28.7" x2="10.2" y2="27.0" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><line x1="28.7" y1="13.2" x2="27.0" y2="10.2" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><text x="50" y="17" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="#0A305E" font-family="Tahoma,Arial,sans-serif">12</text><text x="83" y="51" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="#0A305E" font-family="Tahoma,Arial,sans-serif">3</text><text x="50" y="84" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="#0A305E" font-family="Tahoma,Arial,sans-serif">6</text><text x="17" y="51" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="#0A305E" font-family="Tahoma,Arial,sans-serif">9</text><line id="clockHourHand" x1="50" y1="56" x2="50" y2="30" stroke="#0A305E" stroke-width="5.5" stroke-linecap="round"/><line id="clockMinuteHand" x1="50" y1="58" x2="50" y2="20" stroke="#17569F" stroke-width="3.8" stroke-linecap="round"/><line id="clockSecondHand" x1="50" y1="60" x2="50" y2="15" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="#0A305E"/><circle cx="50" cy="50" r="1.8" fill="#fff"/></svg><span class="clock-text"><span class="clock-place" id="clockPlace">مكانك</span><span class="clock-meta" id="clockMeta">جاري الوقت…</span></span></span>
     <button type="button" class="wx-chip" id="wxChip" onclick="wxChipTap()" title="الطقس — اضغط لاستخدام موقعك الحالي">🌡️ <span id="wxTxt">جاري الطقس…</span></button>
     <span class="work-chip hide" id="workChip" role="timer" aria-label="المتبقي على انتهاء العمل" title="مواعيد العمل"><span id="workChipTxt">⏰ مواعيد العمل…</span></span>
   </div>
@@ -1961,7 +1964,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.40</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.41</span></footer>
 </div>
 </div>
 
@@ -2416,7 +2419,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.40'; /* v5.40: مواعيد عمل الشركة والموظفين + عدّاد انتهاء العمل وتنبيهات */
+const APP_VERSION = 'v5.41'; /* v5.41: ساعة حائط تناظرية واضحة في الهيدر بدل الرقمية */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
@@ -6073,7 +6076,7 @@ function initHeaderScene() { /* فحص كل دقيقة: انتقال المرح�
 }
 
 
-/* v5.39: ساعة حية أعلى الهيدر بتوقيت مكان المستخدم — مدينة الطقس بعد إذن الموقع، وإلا منطقة جهاز التوقيت */
+/* v5.41: ساعة حائط تناظرية أعلى الهيدر بتوقيت مكان المستخدم — مدينة الطقس بعد إذن الموقع، وإلا منطقة جهاز التوقيت */
 function deviceTimeZone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } }
 function tzPlaceLabel(tz) {
   const known = { 'Africa/Cairo': 'القاهرة', 'Asia/Riyadh': 'الرياض', 'Asia/Dubai': 'دبي', 'Asia/Qatar': 'الدوحة', 'Asia/Kuwait': 'الكويت', 'Europe/London': 'لندن', 'Europe/Paris': 'باريس', 'America/New_York': 'نيويورك' };
@@ -6085,32 +6088,49 @@ function clockPlace(cache, deviceTz) {
   if (cache && !cache.isDefault && cache.city) return { label: cache.city, timeZone: cache.timezone || deviceTz || undefined };
   return { label: tzPlaceLabel(deviceTz), timeZone: deviceTz || undefined };
 }
-function clockParts(date, timeZone) { /* أرقام غربية واضحة HH:MM:SS + يوم وتاريخ بالعربي */
+function clockParts(date, timeZone) { /* v5.41: أجزاء رقمية لعقارب ساعة الحائط + يوم وتاريخ بالعربي */
   const d = date instanceof Date ? date : new Date(date);
   const opts = (extra) => Object.assign({ timeZone: timeZone || undefined }, extra);
   try {
-    const time = new Intl.DateTimeFormat('ar-EG-u-nu-latn', opts({ hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })).format(d);
+    const fmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn', opts({ hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }));
+    const time = fmt.format(d);
+    const p = {}; fmt.formatToParts(d).forEach(x => { p[x.type] = Number(x.value); });
     const dateLabel = new Intl.DateTimeFormat('ar-EG-u-nu-latn', opts({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })).format(d);
-    return { time, dateLabel };
+    return { time, dateLabel, hour: p.hour % 24, minute: p.minute, second: p.second, ms: d.getMilliseconds() };
   } catch (e) { /* منطقة توقيت غير صالحة: توقيت الجهاز */
     return clockParts(d, undefined);
   }
 }
+function clockHandAngles(hour, minute, second, ms, smooth) { /* درجات العقارب: 0 = 12 تماماً، باتجاه عقارب الساعة */
+  const sec = (Number(second) || 0) + (smooth ? (Number(ms) || 0) / 1000 : 0);
+  const min = (Number(minute) || 0) + sec / 60;
+  const hr = ((Number(hour) || 0) % 12) + min / 60;
+  return { hour: hr * 30, minute: min * 6, second: sec * 6 };
+}
+function clockReducedMotion() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
 function renderClock(now) {
-  const t = $('clockTime'), m = $('clockMeta'), chip = $('clockChip');
-  if (!t || !m) return;
+  const m = $('clockMeta'), chip = $('clockChip'), pl = $('clockPlace');
+  const hh = $('clockHourHand'), mh = $('clockMinuteHand'), sh = $('clockSecondHand');
+  if (!m || !hh || !mh || !sh) return;
   const cache = (typeof wxCacheRead === 'function') ? wxCacheRead() : null;
   const place = clockPlace(cache, deviceTimeZone());
   const parts = clockParts(now || new Date(), place.timeZone);
-  t.textContent = parts.time; /* tabular-nums: بلا قفز في العرض كل ثانية */
-  m.textContent = parts.dateLabel + ' · ' + place.label;
-  if (chip) chip.title = 'الساعة الآن في ' + place.label + (place.timeZone ? ' (' + place.timeZone + ')' : '');
+  const a = clockHandAngles(parts.hour, parts.minute, parts.second, parts.ms, !clockReducedMotion());
+  hh.setAttribute('transform', 'rotate(' + a.hour.toFixed(2) + ' 50 50)');
+  mh.setAttribute('transform', 'rotate(' + a.minute.toFixed(2) + ' 50 50)');
+  sh.setAttribute('transform', 'rotate(' + a.second.toFixed(2) + ' 50 50)');
+  if (pl) pl.textContent = place.label;
+  m.textContent = parts.dateLabel;
+  if (chip) { /* الوقت رقمياً لقارئ الشاشة والتلميح فقط — العرض ساعة حائط */
+    chip.title = 'الساعة الآن في ' + place.label + ': ' + parts.time + (place.timeZone ? ' (' + place.timeZone + ')' : '');
+    chip.setAttribute('aria-label', 'الساعة الآن في ' + place.label + ': ' + parts.time + '، ' + parts.dateLabel);
+  }
 }
 let clockTimer = null;
 function initHeaderClock() { /* تحديث كل ثانية — يعمل في الديمو وبعد الدخول (الهيدر دائماً) */
   renderClock();
   if (clockTimer) clearInterval(clockTimer);
-  clockTimer = setInterval(() => renderClock(), 1000);
+  clockTimer = setInterval(() => renderClock(), 200); /* عقرب ثوانٍ انسيابي؛ تقليل الحركة يخطو بالثانية */
 }
 
 /* v5.29: طقس الهيدر — Open-Meteo بلا مفتاح؛ الموقع الحقيقي عند ضغط الشريحة فقط، والافتراضي القاهرة */
