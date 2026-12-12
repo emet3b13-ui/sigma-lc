@@ -314,6 +314,18 @@
   .admin-chip:hover{border-color:var(--acc)}
   .admin-chip.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8;font-weight:bold}
   body.dark .admin-chip.on{background:#0f766e;border-color:#0f766e}
+  /* ===== v5.55: دوسة تبويبة الأدمن تنزّلك لقسمها مباشرة ===== */
+  .admin-chip{min-height:44px}
+  .admin-sec{scroll-margin-top:76px} /* هيدر 60px + مسافة، فالعنوان لا يختفي تحته */
+  .admin-sec.admin-flash>.card:first-child{animation:adminFlash 1.6s ease}
+  @keyframes adminFlash{0%,55%{box-shadow:0 0 0 3px #19D9A6,0 0 0 6px rgba(25,217,166,.25)}100%{box-shadow:0 0 0 0 rgba(25,217,166,0)}}
+  @media (prefers-reduced-motion:reduce){.admin-sec.admin-flash>.card:first-child{animation:none;outline:3px solid #19D9A6;outline-offset:2px}}
+  #adminChipViewAs{border:2px solid #7c3aed;color:#7c3aed;font-weight:bold} /* v5.55: شريحة المعاينة بارزة في صف التبويبات */
+  body.dark #adminChipViewAs{color:#c4b5fd}
+  #adminChipViewAs.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
+  #viewAsExplainCard{scroll-margin-top:76px}
+  .admin-flash-card{animation:adminFlash 1.6s ease}
+  @media (prefers-reduced-motion:reduce){.admin-flash-card{animation:none;outline:3px solid #19D9A6;outline-offset:2px}}
   .slide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
   .slide-thumb{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card2)}
   .slide-thumb img{width:100%;height:96px;object-fit:cover;display:block}
@@ -1694,13 +1706,14 @@
         <h2>🛡️ لوحة الأدمن <button class="sm ghost helpq" onclick="openHelp('control')" title="تعليمات هذا التبويب">؟</button></h2>
         <div class="muted">تحكم كامل من مكان واحد: المستخدمون وصلاحياتهم، إظهار/إخفاء الشاشات لكل دور، صور الإعلانات، إرسال إشعارات داخلية، وإعدادات الشركة. للمشرف فقط.</div>
         <div class="admin-nav" id="adminNav">
-          <button class="admin-chip" data-admin-sec="users" onclick="switchAdminSection('users')">👥 المستخدمون</button>
-          <button class="admin-chip" data-admin-sec="leads" onclick="switchAdminSection('leads')">📝 تسجيلات جديدة <span id="leadsBadge" class="sector-badge sector-ind hide">0</span></button>
-          <button class="admin-chip" data-admin-sec="usage" onclick="switchAdminSection('usage')">📊 إحصائيات الاستخدام</button>
-          <button class="admin-chip" data-admin-sec="perms" onclick="switchAdminSection('perms')">🔐 صلاحيات الشاشات</button>
-          <button class="admin-chip" data-admin-sec="slides" onclick="switchAdminSection('slides')">🖼️ صور الإعلانات</button>
-          <button class="admin-chip" data-admin-sec="notify" onclick="switchAdminSection('notify')">🔔 إرسال إشعار</button>
-          <button class="admin-chip" data-admin-sec="settings" onclick="switchAdminSection('settings')">⚙️ الإعدادات</button>
+          <button class="admin-chip" data-admin-sec="users" aria-controls="adminSec-users" aria-pressed="false" onclick="switchAdminSection('users')">👥 المستخدمون</button>
+          <button class="admin-chip" id="adminChipViewAs" data-admin-sec="viewas" aria-controls="viewAsExplainCard" aria-pressed="false" onclick="goViewAsSection()">👁️ شوفها زي ما هو شايفها</button>
+          <button class="admin-chip" data-admin-sec="leads" aria-controls="adminSec-leads" aria-pressed="false" onclick="switchAdminSection('leads')">📝 تسجيلات جديدة <span id="leadsBadge" class="sector-badge sector-ind hide">0</span></button>
+          <button class="admin-chip" data-admin-sec="usage" aria-controls="adminSec-usage" aria-pressed="false" onclick="switchAdminSection('usage')">📊 إحصائيات الاستخدام</button>
+          <button class="admin-chip" data-admin-sec="perms" aria-controls="adminSec-perms" aria-pressed="false" onclick="switchAdminSection('perms')">🔐 صلاحيات الشاشات</button>
+          <button class="admin-chip" data-admin-sec="slides" aria-controls="adminSec-slides" aria-pressed="false" onclick="switchAdminSection('slides')">🖼️ صور الإعلانات</button>
+          <button class="admin-chip" data-admin-sec="notify" aria-controls="adminSec-notify" aria-pressed="false" onclick="switchAdminSection('notify')">🔔 إرسال إشعار</button>
+          <button class="admin-chip" data-admin-sec="settings" aria-controls="adminSec-settings" aria-pressed="false" onclick="switchAdminSection('settings')">⚙️ الإعدادات</button>
         </div>
       </div>
       <div class="card" id="onboardCard"></div>
@@ -1708,6 +1721,7 @@
       <div class="card" id="viewAsExplainCard" style="border:2px solid #7c3aed">
         <h2>👁️ شوفها زي ما هو شايفها — كل واحد شايف إيه بالظبط؟</h2>
         <div class="muted">من جدول المستخدمين تحت، دوس الزرار البنفسجي الكبير <b>«👁️ شوفها زي ما هو شايفها»</b> جنب أي عضو، فتفتح التطبيق بواجهته وصلاحياته وشاشاته وقطاعه ومواعيده بالظبط كما تظهر له — معاينة فقط بلا حفظ أي تعديل، وشريط بنفسجي فوق يذكّرك وزر خروج يرجّعك مشرفاً. البيانات المعروضة من جلستك كمشرّف مفلترة بنطاق العضو.</div>
+        <div id="viewAsSoloHint" class="hide" style="margin-top:10px;padding:10px 12px;border:1px solid #f59e0b;border-radius:10px;background:rgba(245,158,11,.10)"></div>
       </div>
       <div class="card" id="customRolesCard">
         <h2>🏷️ أدوار مخصصة — اعمل رول باسمك وافتح له شاشات</h2>
@@ -2282,7 +2296,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.54</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.55</span></footer>
 </div>
 </div>
 
@@ -2764,7 +2778,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.54'; /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.55'; /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -4096,7 +4110,7 @@ async function loadUsers() {
   if (error) { logErr('loadUsers', error); tb.innerHTML = '<tr><td colspan="5" class="muted">تعذّر تحميل المستخدمين — تأكد من الاتصال بالإنترنت وحاول مجدداً.</td></tr>'; return; }
   state.users = data || [];
   state.users.forEach(u => { if (u.display_name) u._name = u.display_name; state.memberNames[u.user_id] = u.display_name || state.memberNames[u.user_id]; });
-  renderUsersTable(); renderPendingUsers(); renderMemberEmailCard(); if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); if (typeof renderWorkDash === 'function') renderWorkDash();
+  renderUsersTable(); renderPendingUsers(); renderMemberEmailCard(); if (typeof renderViewAsSoloHint === 'function') renderViewAsSoloHint(); /* v5.55 */ if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); if (typeof renderWorkDash === 'function') renderWorkDash();
 }
 function renderPendingUsers() {
   renderOnboarding();
@@ -9089,13 +9103,47 @@ function renderControl() {
 
 /* ================= v5.13: لوحة الأدمن — أقسام + صور إعلانات + إشعارات داخلية ================= */
 const ADMIN_SECTIONS = ['users', 'leads', 'usage', 'perms', 'slides', 'notify', 'settings']; /* v5.30: + تسجيلات جديدة */
+let adminFlashTimer = null; /* v5.55 */
+function scrollToAdminSection(sec) { /* v5.55: نزول مباشر لقسم الأدمن مع إبراز لحظي */
+  const el = $('adminSec-' + sec), panel = $('p-control');
+  if (!el || !panel || !panel.classList.contains('active')) return false;
+  el.classList.remove('hide', 'collapsed'); /* فكّ الطي إن كان القسم مطوياً */
+  const first = el.querySelector(':scope > .card'); if (first) first.classList.remove('collapsed');
+  document.querySelectorAll('.admin-sec.admin-flash').forEach(x => x.classList.remove('admin-flash'));
+  void el.offsetWidth; /* إعادة تشغيل حركة الإبراز عند تكرار الدوسة */
+  el.classList.add('admin-flash');
+  if (adminFlashTimer) clearTimeout(adminFlashTimer);
+  adminFlashTimer = setTimeout(() => el.classList.remove('admin-flash'), 1700);
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  setTimeout(() => { try { el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); } }, 40);
+  return true;
+}
+function renderViewAsSoloHint() { /* v5.55: لو المشرف وحده، اشرح ليه مفيش حد يعاينه */
+  const box = $('viewAsSoloHint'); if (!box) return;
+  const solo = !state.demo && (state.users || []).length === 1;
+  box.classList.toggle('hide', !solo);
+  if (solo) box.innerHTML = '⚠️ <b>انت العضو الوحيد حالياً</b>، فمش هتلاقي حد تعاين شاشته غير نفسك. أول ما حد من فريقك يسجّل وتفعّله من جدول «المستخدمون» تحت، هيظهر جنبه الزرار البنفسجي <b>«👁️ شوفها زي ما هو شايفها»</b> وتدوسه تشوف التطبيق بعينه. وعايز تجرّبها دلوقتي؟ ادخل <b>الوضع التجريبي</b> من شاشة الدخول (🧪 جرّب الوضع التجريبي) — فيه أعضاء جاهزين تعاين شاشة كل واحد فيهم.';
+}
+function goViewAsSection() { /* v5.55: شريحة المعاينة تنزّلك لكارتها في قسم المستخدمين مباشرة */
+  switchAdminSection('users', true); /* القسم ظاهر ومفتوح، والنزول للكارت نفسه تحت */
+  renderViewAsSoloHint();
+  document.querySelectorAll('#adminNav .admin-chip').forEach(c => { const on = c.id === 'adminChipViewAs'; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  const card = $('viewAsExplainCard'), panel = $('p-control');
+  if (!card || !panel || !panel.classList.contains('active')) return false;
+  card.classList.remove('hide', 'collapsed', 'admin-flash-card'); void card.offsetWidth; card.classList.add('admin-flash-card');
+  if (adminFlashTimer) clearTimeout(adminFlashTimer);
+  adminFlashTimer = setTimeout(() => card.classList.remove('admin-flash-card'), 1700);
+  const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  setTimeout(() => { try { card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' }); } catch (e) { card.scrollIntoView(); } }, 40);
+  return true;
+}
 function switchAdminSection(sec, silent) {
   if (!ADMIN_SECTIONS.includes(sec)) sec = 'users';
   state.adminSection = sec;
   lsSet('sigma_admin_section', sec);
   ADMIN_SECTIONS.forEach(k => { const el = $('adminSec-' + k); if (el) el.classList.toggle('hide', k !== sec); });
-  document.querySelectorAll('#adminNav .admin-chip').forEach(c => c.classList.toggle('on', c.dataset.adminSec === sec));
-  if (sec === 'users') { if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); loadUsers().catch(() => {}); } /* v5.43 */
+  document.querySelectorAll('#adminNav .admin-chip').forEach(c => { const on = c.dataset.adminSec === sec; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); }); /* v5.55: حالة نشطة واضحة */
+  if (sec === 'users') { if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); if (typeof renderViewAsSoloHint === 'function') renderViewAsSoloHint(); loadUsers().catch(() => {}); } /* v5.43 + v5.55 */
   if (sec === 'settings') { /* v5.42: أعد تحميل المواعيد المحفوظة والأعضاء عند فتح الإعدادات */
     if (!state.demo && state.org) loadOrgInfo().catch(() => {});
     if (typeof renderWorkSettings === 'function') renderWorkSettings();
@@ -9105,6 +9153,7 @@ function switchAdminSection(sec, silent) {
   if (sec === 'leads') loadLeads(); /* v5.30 */
   if (sec === 'slides') renderAdminSlides();
   if (sec === 'notify') renderNotifyAdmin();
+  if (!silent) scrollToAdminSection(sec); /* v5.55: الدوسة تنزّلك للقسم — والتحميل الصامت لا يحرّك الصفحة */
 }
 
 /* ---------- صور الإعلانات: حاوية slides مع رجوع للصور الثابتة ---------- */
