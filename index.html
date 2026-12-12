@@ -418,6 +418,25 @@
   .ship-pin:hover circle,.ship-pin:focus circle{stroke:#19D9A6;stroke-width:3.5}
   @media print{.creative-dash .no-print{display:none!important}}
 
+  /* v5.63: مراجعة مخزن تحت التشغيل */
+  .wip-asof{background:linear-gradient(120deg,#0F3560,#17569F);color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:12px;font-size:15px}
+  .wip-demo{background:#F0A93C;color:#0F3560;border-radius:99px;padding:2px 10px;font-weight:bold;font-size:12px}
+  .wip-table-wrap{overflow-x:auto}
+  .wip-table{border-collapse:collapse;width:100%;min-width:560px}
+  .wip-table th,.wip-table td{border:1px solid var(--line);padding:7px 9px;text-align:right}
+  .wip-table th{background:#0F3560;color:#fff}
+  .wip-open-row{background:var(--card2);font-weight:bold}
+  .wip-total-row{background:#dbeafe;color:#0F3560;font-weight:bold}
+  .wip-bar-row{display:flex;align-items:center;gap:10px;margin:6px 0;flex-wrap:wrap}
+  .wip-bar-lbl{min-width:170px;flex:0 1 260px}
+  .wip-bar-track{flex:1;min-width:110px;height:16px;background:var(--card2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+  .wip-bar-track i{display:block;height:100%;border-radius:99px}
+  .wip-eq-bar{display:flex;height:26px;border-radius:99px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+  .wip-eq-bar i{display:block;height:100%}
+  .wip-bridge{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;line-height:1.9}
+  .wip-p40{border:2px solid #F0A93C;border-radius:14px;padding:6px 16px;margin-top:14px;line-height:1.9}
+  .wip-recs{line-height:2}
+  .dept-wip .dept-head{background:linear-gradient(120deg,#7c2d12,#17569F)}
   .dept-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 18px;color:#fff}
   .dept-head h2{margin:0;font-size:17px;flex:1;min-width:140px}
   .dept-head .dept-sub{font-size:12px;opacity:.88;width:100%}
@@ -1078,6 +1097,7 @@
     <button class="ubar-item" data-tab="finstmt" onclick="switchTab('finstmt')"><span class="ic">📈</span>القوائم المالية</button>
     <button class="ubar-item" data-tab="bankrec" onclick="switchTab('bankrec')"><span class="ic">🏦</span>التسوية البنكية</button>
     <button class="ubar-item" data-tab="emailinbox" onclick="switchTab('emailinbox')"><span class="ic">📥</span>بريد البنوك</button>
+    <button class="ubar-item" data-tab="wipreview" onclick="switchTab('wipreview')"><span class="ic">🏭</span>تحت التشغيل</button>
   </div>
   <button class="ubar-sound" id="ubarSoundBtn" title="صوت تمرير الشريط — تشغيل/كتم" aria-label="كتم أو تشغيل صوت تمرير الشريط" onclick="toggleUbarSound()">🔊</button>
 </nav>
@@ -1214,6 +1234,7 @@
       <div class="tab" data-tab="finstmt">📈 تحليل القوائم المالية</div>
       <div class="tab" data-tab="bankrec">🏦 التسوية البنكية</div>
       <div class="tab" data-tab="emailinbox">📥 بريد الاعتمادات والبنوك</div>
+      <div class="tab" data-tab="wipreview">🏭 مراجعة مخزن تحت التشغيل</div>
     </div>
 
     <!-- ========== لوحة المراقبة ========== -->
@@ -1313,6 +1334,11 @@
       <div class="card dept-sec dept-fin" id="dashSecFinance">
         <div class="dept-head"><h2>💼 الملخص المالي</h2><button class="sm no-print" onclick="switchTab('finstmt')">القوائم المالية ←</button><div class="dept-sub">مستحقات وموردون وتكلفة اعتمادات وتوقع تدفق نقدي 30/60/90 — للمديرين والأدوار المالية</div></div>
         <div class="dept-body"><div class="kpis" id="dashFinKpis"></div><div id="dashFinBody"></div></div>
+      </div>
+      <!-- v5.63: مراجعة مخزن تحت التشغيل للأدوار المالية -->
+      <div class="card dept-sec dept-wip" id="dashSecWip">
+        <div class="dept-head"><h2>🏭 مخزن تحت التشغيل</h2><button class="sm no-print" onclick="switchTab('wipreview')">المراجعة الكاملة ←</button><div class="dept-sub">حساب أستاذ 10201001011 — خامات دخلت الإنتاج مقابل أجهزة طلعت، معادلة التسوية والخطط الـ16</div></div>
+        <div class="dept-body"><div class="kpis" id="dashWipKpis"></div><div id="dashWipBody"></div></div>
       </div>
       <!-- v5.61: الفريق والاعتمادات المعلّقة للمشرف -->
       <div class="card dept-sec dept-team" id="dashSecTeam">
@@ -2455,10 +2481,15 @@
         <div class="muted">تقنياً: ملف <code dir="ltr">edge-function-email-inbound.ts</code> جاهز كقالب (لم يُنشر) يستقبل الإيميل الوارد بسرّ ويب هوك محفوظ في أسرار Supabase فقط ويدخله في جدول <code dir="ltr">email_inbox</code>؛ وملف <code dir="ltr">schema-fix-v549.sql</code> يُشغَّل قبل النشر. حتى اكتمال الإعداد، الإضافة اليدوية أعلاه هي الطريق الشغال اليوم.</div>
       </div>
     </div>
+
+    <!-- v5.63: مراجعة مخزن تحت التشغيل -->
+    <div id="p-wipreview" class="panel">
+      <div id="wipRoot"><div class="card"><div class="muted">🏭 جاري تجهيز مراجعة مخزن تحت التشغيل…</div></div></div>
+    </div>
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.62</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.63</span></footer>
 </div>
 </div>
 
@@ -2947,7 +2978,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.62'; /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/شذوذ/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.63'; /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/شذوذ/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -4382,6 +4413,7 @@ function switchTab(name, opts) {
   if (name === 'archive') loadArchive();
   if (name === 'customers') { renderCustomers(); if (!state.demo && canView('customers')) loadCustomers().then(renderCustomers); }
   if (name === 'transfers') { renderTransfers(); if (!state.demo && canView('transfers')) loadTransfers().then(renderTransfers); }
+  if (name === 'wipreview') renderWipReview(); /* v5.63 */
   if (name === 'emailinbox') { renderEmailInbox(); if (!state.demo && canView('emailinbox')) loadEmailInbox().then(renderEmailInbox); } /* v5.49 */
   centerUbarItem(name);
   scrollActiveUbarIntoView(name); /* v5.28: التبويب النشط يزحلق لنفسه حتى عند الفتح المباشر */
@@ -5081,6 +5113,7 @@ const DASH_SEC_META = {
   transfers: { id: 'dashSecTransfers', gate: 'transfers', title: '💸 التحويلات الخارجية' },
   banks:     { id: 'dashSecBanks',     gate: 'bankrec',   title: '🏦 البنوك' },
   finance:   { id: 'dashSecFinance',   gate: 'finstmt',   title: '💼 الملخص المالي' },
+  wip:       { id: 'dashSecWip',       gate: 'wipreview', title: '🏭 مخزن تحت التشغيل' }, /* v5.63 */
   team:      { id: 'dashSecTeam',      gate: 'control',   title: '👑 الفريق والموافقات' },
   act:       { id: 'dashSecAct',       gate: 'moves',     title: '📅 النشاط والتقويم' }
 };
@@ -5098,11 +5131,11 @@ const ROLE_DASH_FOCUS = {
   viewer: 'ملخص قراءة فقط: اعتمادات ومخازن ونشاط — بلا أرقام مالية تفصيلية.'
 };
 const ROLE_DASH_SECTIONS = {
-  manager:          ['team', 'finance', 'lc', 'lccost', 'cust', 'sup', 'transfers', 'banks', 'wh', 'roles', 'act'],
-  accounts_manager: ['finance', 'cust', 'sup', 'lc', 'lccost', 'transfers', 'banks', 'roles', 'wh', 'act'],
-  cfo:              ['finance', 'lccost', 'lc', 'cust', 'transfers', 'banks', 'roles', 'wh', 'act'],
-  finance_manager:  ['finance', 'lccost', 'transfers', 'banks', 'cust', 'lc', 'roles', 'wh', 'act'],
-  accountant:       ['lc', 'banks', 'transfers', 'cust', 'sup', 'lccost', 'wh', 'act'],
+  manager:          ['team', 'finance', 'wip', 'lc', 'lccost', 'cust', 'sup', 'transfers', 'banks', 'wh', 'roles', 'act'],
+  accounts_manager: ['finance', 'wip', 'cust', 'sup', 'lc', 'lccost', 'transfers', 'banks', 'roles', 'wh', 'act'],
+  cfo:              ['finance', 'wip', 'lccost', 'lc', 'cust', 'transfers', 'banks', 'roles', 'wh', 'act'],
+  finance_manager:  ['finance', 'wip', 'lccost', 'transfers', 'banks', 'cust', 'lc', 'roles', 'wh', 'act'],
+  accountant:       ['lc', 'wip', 'banks', 'transfers', 'cust', 'sup', 'lccost', 'wh', 'act'],
   cust_accountant:  ['cust', 'banks', 'lc'] /* النشاط/الحركات خارج شاشاته */,
   ext_sup_eng:      ['lc', 'sup'],
   ext_sup_ind:      ['lc', 'sup'],
@@ -5116,7 +5149,7 @@ function customRoleDashSections(role) {
   /* الدور المخصص: أقسامه من شاشاته المفتوحة فعلاً، بترتيب الشاشات */
   const map = { customers: 'cust', lctrack: 'lc', partners: 'sup', stock: 'wh', moves: 'wh',
     items: 'wh', transfers: 'transfers', bankrec: 'banks', finstmt: 'finance',
-    control: 'team', audit: 'act' };
+    control: 'team', audit: 'act', wipreview: 'wip' }; /* v5.63 */
   const out = [];
   SCREENS.forEach(([k]) => {
     if (!permFor(role, k).view) return;
@@ -5349,34 +5382,130 @@ function toggleMorningAuto() {
   toast(morningAutoOn() ? '🌅 مساعد الصباح سيتكلم تلقائياً بعد الدخول (مرة في اليوم)' : '🔕 توقف الكلام التلقائي — الزر اليدوي يعمل دائماً');
   renderCreativeDash();
 }
+
+/* v5.63: صوت عربي رجالي مصري لمساعد الصباح — الاختيار من أصوات الجهاز
+   نفسه (لا صوت مضمّن): نفضّل ar-EG ثم أسماء الأصوات الرجالية المعروفة،
+   ونبعد عن النسائية، والمستخدم يقدر يختار بنفسه من القائمة ويجرّب.
+   الجودة والتوفر حسب الجهاز والمتصفح — بصراحة في الواجهة. */
+const MORNING_MALE_VOICES = ['hamed', 'shakir', 'majed', 'tarik', 'tarek', 'omar', 'khalid', 'khaled',
+  'ahmed', 'mohamed', 'mohammed', 'youssef', 'yousef', 'amr', 'bassem', 'naayf', 'nayf', 'hamza',
+  'karim', 'sami', 'rami', 'waleed', 'hassan', 'ibrahim', 'mostafa', 'mustafa', 'حامد', 'شاكر', 'ماجد', 'طارق'];
+const MORNING_FEMALE_VOICES = ['salma', 'amina', 'laila', 'layla', 'hoda', 'fatima', 'maryam', 'mariam',
+  'noura', 'nora', 'sara', 'sarah', 'hager', 'dina', 'rana', 'منى', 'سلمى', 'ليلى', 'هدى'];
+function morningArabicVoices(voices) {
+  const list = voices || ((window.speechSynthesis && window.speechSynthesis.getVoices)
+    ? window.speechSynthesis.getVoices() : []);
+  return (list || []).filter(v => /^ar/i.test(v.lang || ''));
+}
+function morningVoiceScore(v) {
+  const name = String(v.name || '').toLowerCase(), lang = String(v.lang || '').toLowerCase();
+  let s = 0;
+  if (lang === 'ar-eg') s += 50; else if (lang.indexOf('ar') === 0) s += 20;
+  if (MORNING_MALE_VOICES.some(n => name.includes(n))) s += 30;
+  if (MORNING_FEMALE_VOICES.some(n => name.includes(n))) s -= 30;
+  if (v.localService) s += 5;
+  if (v.default) s += 2;
+  return s;
+}
+function pickMorningVoice(voices, savedName) {
+  const ar = morningArabicVoices(voices);
+  if (!ar.length) return null;
+  if (savedName) { const saved = ar.find(v => v.name === savedName); if (saved) return saved; }
+  return ar.slice().sort((a, b) => morningVoiceScore(b) - morningVoiceScore(a))[0];
+}
+function morningSavedVoice() { try { return lsGet('sigma_morning_voice') || ''; } catch (e) { return ''; } }
+function setMorningVoice(name) {
+  try { lsSet('sigma_morning_voice', name || ''); } catch (e) {}
+  toast(name ? '🎙️ صوت الصباح: ' + name : '🎙️ صوت الصباح: اختيار تلقائي (رجالي مصري إن وُجد)');
+}
+function testMorningVoice() {
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    toast('🔇 النطق غير متاح في هذا المتصفح.'); return false;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance('صباح الخير يا محمود... ده اختبار صوت مساعد الصباح، وإن شاء الله يومك يبقى تمام.');
+    const v = pickMorningVoice(null, morningSavedVoice());
+    u.lang = v ? v.lang : 'ar-EG'; if (v) u.voice = v;
+    u.pitch = 0.9; u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+    return true;
+  } catch (e) { logErr('testMorningVoice', e); return false; }
+}
+function morningVoicePickerHtml() {
+  const ar = morningArabicVoices();
+  const saved = morningSavedVoice();
+  const auto = pickMorningVoice();
+  if (!ar.length) return '<div class="muted" style="margin-top:8px">🎙️ لا يوجد صوت عربي على هذا الجهاز حالياً — '
+    + 'النطق سيستخدم صوت النظام الافتراضي، والجودة حسب الجهاز والمتصفح. جرّب تثبيت صوت عربي (مصري) من إعدادات الجهاز.</div>';
+  return '<div class="row no-print" style="margin-top:8px;flex-wrap:wrap;align-items:center">'
+    + '<label class="muted">🎙️ صوت الصباح <select id="morningVoiceSel" onchange="setMorningVoice(this.value)">'
+    + '<option value=""' + (!saved ? ' selected' : '') + '>تلقائي — رجالي مصري إن وُجد'
+    + (auto ? ' (' + esc(auto.name) + ')' : '') + '</option>'
+    + ar.map(v => '<option value="' + esc(v.name) + '"' + (saved === v.name ? ' selected' : '') + '>'
+      + esc(v.name) + ' — ' + esc(v.lang) + '</option>').join('')
+    + '</select></label>'
+    + '<button class="ghost sm" onclick="testMorningVoice()">▶️ اختبار الصوت</button>'
+    + '<span class="muted">الأصوات المتاحة حسب جهازك ومتصفحك.</span></div>';
+}
+/* أرقام بالحروف بصياغة مصرية طبيعية للنطق */
+function arabicNumberWords(n) {
+  n = Math.round(Math.abs(num(n)));
+  if (n === 0) return 'صفر';
+  const ones = ['', 'واحد', 'اتنين', 'تلاتة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'تمانية', 'تسعة',
+    'عشرة', 'حداشر', 'اتناشر', 'تلتاشر', 'أربعتاشر', 'خمستاشر', 'ستاشر', 'سبعتاشر', 'تمنتاشر', 'تسعتاشر'];
+  const tens = ['', '', 'عشرين', 'تلاتين', 'أربعين', 'خمسين', 'ستين', 'سبعين', 'تمانين', 'تسعين'];
+  const hundreds = ['', 'مية', 'ميتين', 'تلتمية', 'ربعمية', 'خمسمية', 'ستمية', 'سبعمية', 'تمنمية', 'تسعمية'];
+  const under1000 = x => {
+    const parts = [];
+    if (x >= 100) parts.push(hundreds[Math.floor(x / 100)]);
+    const r = x % 100;
+    if (r >= 20) { if (r % 10) parts.push(ones[r % 10]); parts.push(tens[Math.floor(r / 10)]); }
+    else if (r > 0) parts.push(ones[r]);
+    return parts.join(' و');
+  };
+  const scale = (x, one, two, few, many) => {
+    if (x === 1) return one;
+    if (x === 2) return two;
+    if (x >= 3 && x <= 10) return under1000(x) + ' ' + few;
+    return under1000(x) + ' ' + many;
+  };
+  const parts = [];
+  const millions = Math.floor(n / 1000000), thousands = Math.floor(n % 1000000 / 1000), rest = n % 1000;
+  if (millions) parts.push(scale(millions, 'مليون', 'مليونين', 'ملايين', 'مليون'));
+  if (thousands) parts.push(scale(thousands, 'ألف', 'ألفين', 'آلاف', 'ألف'));
+  if (rest) parts.push(under1000(rest));
+  return parts.join(' و');
+}
+
 function morningSummaryText() {
   const parts = [];
   const h = new Date().getHours();
   const greet = h < 12 ? 'صباح الخير' : h < 18 ? 'نهارك سعيد' : 'مساء الخير';
   const name = (state.memberNames && state.myId && state.memberNames[state.myId]) || state._userName || '';
-  parts.push(greet + (name && name !== 'ضيف' ? ' يا ' + name : '') + '. ده ملخص ' + roleLabel(creativeRole()) + ' النهاردة.');
+  parts.push(greet + (name && name !== 'ضيف' ? ' يا ' + name : '') + '... ده ملخص ' + roleLabel(creativeRole()) + ' النهاردة، على السريع.');
   let d = null;
   try { d = homeTodayData(); } catch (e) { logErr('morningToday', e); }
   if (d) {
-    if (d.canLc) parts.push('اعتمادات مستحقة خلال سبعة أيام: ' + d.lcDue + '.');
-    parts.push('بنود متأخرة: ' + d.overdueCount + (d.canStock ? '، وأصناف تحت حد الطلب: ' + d.low : '') + '.');
+    if (d.canLc) parts.push(d.lcDue ? 'عندك اعتمادات مستحقة خلال سبعة أيام، عددها ' + arabicNumberWords(d.lcDue) + '.' : 'مفيش اعتمادات مستحقة خلال سبعة أيام.');
+    parts.push('البنود المتأخرة ' + arabicNumberWords(d.overdueCount) + (d.canStock ? '، والأصناف اللي تحت حد الطلب ' + arabicNumberWords(d.low) : '') + '.');
     if (d.nearestDue) parts.push('أقرب حاجة: ' + d.nearestDue.type + ' ' + d.nearestDue.number + ' بتاريخ ' + d.nearestDue.due + '.');
-    if (d.high) parts.push('تنبيهات عالية الأولوية: ' + d.high + '. أهمها: ' + String((d.uni.find(a => a.pri === 'high') || {}).title || '') + '.');
+    if (d.high) parts.push('وخلي بالك، فيه تنبيهات عالية الأولوية عددها ' + arabicNumberWords(d.high) + '... أهمها: ' + String((d.uni.find(a => a.pri === 'high') || {}).title || '') + '.');
     if (d.empty && !d.high) parts.push('مفيش حاجة مستعجلة محتاجاك النهاردة.');
   }
   if (canView('transfers')) {
     const open = (state.transfers || []).filter(t => t.stage !== 'closed');
     const late = open.filter(t => t.eta && t.eta < today()).length;
-    if (open.length) parts.push('شحنات وتحويلات مفتوحة: ' + open.length + (late ? '، منها ' + late + ' فات وصولها المتوقع' : '') + '.');
+    if (open.length) parts.push('الشحنات والتحويلات المفتوحة ' + arabicNumberWords(open.length) + (late ? '، منها ' + arabicNumberWords(late) + ' فات وصولها المتوقع' : '') + '.');
   }
   if (creativeCanAnomaly()) {
-    try { const an = lcAnomalies(); if (an.flags.length) parts.push('اعتمادات شاذة التكلفة تحتاج مراجعة: ' + an.flags.length + '.'); } catch (e) {}
+    try { const an = lcAnomalies(); if (an.flags.length) parts.push('وفيه اعتمادات شاذة التكلفة محتاجة مراجعة، عددها ' + arabicNumberWords(an.flags.length) + '.'); } catch (e) {}
   }
   if (creativeCanFinance()) {
     try {
       const liq = liquidityForecast();
       const b30 = liq.buckets[0];
-      parts.push('سيولة الثلاثين يوم الجايين صافيها ' + fmt(b30.net, 0) + ' جنيه' + (liq.deficit ? '، وفيه عجز متوقع لازم انتباهك' : '') + '.');
+      parts.push('سيولة التلاتين يوم الجايين، صافيها ' + (b30.net < 0 ? 'بالسالب ' : '') + arabicNumberWords(b30.net) + ' جنيه' + (liq.deficit ? '... وفيه عجز متوقع، لازم انتباهك' : '') + '.');
     } catch (e) {}
   }
   parts.push('يوم موفق إن شاء الله.');
@@ -5392,10 +5521,9 @@ function speakMorning() {
   try {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ar-EG'; u.rate = 0.95;
-    const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-    const ar = voices.find(v => /^ar/i.test(v.lang || ''));
-    if (ar) u.voice = ar;
+    const v = pickMorningVoice(null, morningSavedVoice()); /* v5.63: رجالي مصري مفضّل */
+    u.lang = v ? v.lang : 'ar-EG'; if (v) u.voice = v;
+    u.pitch = 0.9; u.rate = 0.95;
     window.speechSynthesis.speak(u);
     state._morningSpoken = text;
     return true;
@@ -5676,7 +5804,8 @@ function renderCreativeDash() {
     + '<div class="row no-print"><button class="ok sm" onclick="speakMorning()">🔊 اسمع ملخص الصباح</button>'
     + '<button class="ghost sm" onclick="stopMorning()">⏹️ إيقاف</button>'
     + '<label class="muted" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="morningAutoToggle"'
-    + (morningAutoOn() ? ' checked' : '') + ' onchange="toggleMorningAuto()" /> يتكلم تلقائياً بعد الدخول</label></div>');
+    + (morningAutoOn() ? ' checked' : '') + ' onchange="toggleMorningAuto()" /> يتكلم تلقائياً بعد الدخول</label></div>'
+    + morningVoicePickerHtml()); /* v5.63 */
   /* خريطة الشحنات — لمن يرى التحويلات */
   if (canView('transfers'))
     html += creativePanel('🗺️ خريطة الشحنات', '', renderShipmentMap());
@@ -5702,6 +5831,385 @@ function renderCreativeDash() {
   return true;
 }
 
+/* ============ v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 ============
+   طلب محمود (شات WIP): التحليل الكامل كحساب أستاذ بالفلوس — خامات دخلت
+   صالة الإنتاج (مدين) مقابل أجهزة طلعت (دائن). كل رقم من مذكرة
+   «تصحيح-الأرقام-وجسر-الرصيد-2026» (7 ديسمبر 2026) المعتمدة وملف
+   32.xlsx أساس التقييم الوحيد — لا أرقام مخترعة. رفع شيت تراكمي شهري
+   (نفس صيغة كشف الحساب) يحدّث أرقام الدفتر حتى تاريخه؛ معادلة التسوية
+   والخطط تظل بلقطة 31 أكتوبر حتى يصل شيت تسوية جديد. */
+const WIP_BASE = {
+  account: '10201001011', asOf: '2026-12-03', asOfLbl: '3 ديسمبر 2026', lines: 6376,
+  opening: 285919.05, debitTotal: 18952233.65, creditTotal: 14433243.87, closing: 4804908.83,
+  /* دفتر الأستاذ مجمّعاً ببنود الجسر — مدين/دائن/رصيد جارٍ (مذكرة §4) */
+  ledger: [
+    ['رصيد أول السنة (1 يناير 2026)', 285919.05, 0, 'افتتاحي'],
+    ['صرف خامات على خطط إنتاج — خامات دخلت صالة الإنتاج', 13971200.57, 0, 'تشغيلي'],
+    ['صرف خامات الإنتاج', 753016.28, 0, 'تشغيلي'],
+    ['صرف خامات أبحاث وتطوير R&D', 792065.76, 0, 'تشغيلي'],
+    ['صرف خامات صيانة', 20818.25, 0, 'تشغيلي'],
+    ['تسويات جردية — صرف (بدون TruOne)', 735736.62, 0, 'غير تشغيلي'],
+    ['غسيل TruOne — الجانب المدين (25 يناير، مستند 26/00007)', 1737888.90, 0, 'غير تشغيلي — صافي صفر'],
+    ['استلام من مورد (14 سبتمبر، sip10-2026)', 113553.38, 0, 'غير تشغيلي'],
+    ['قيود مدينة 1 نوفمبر: رد جهاز 803,423.59 + إعادة إدراج جهاز 24,530.30', 827953.89, 0, 'غير تشغيلي'],
+    ['استلام منتجات تامة حتى 31 أكتوبر — أجهزة طلعت من الإنتاج', 0, 7714261.01, 'تشغيلي'],
+    ['استلام منتجات تامة نوفمبر–ديسمبر (نوفمبر 2,342,782.20 + ديسمبر 237,387.00)', 0, 2580169.20, 'تشغيلي'],
+    ['تسويات جردية — استلام (بدون TruOne)', 0, 633470.90, 'غير تشغيلي'],
+    ['غسيل TruOne — الجانب الدائن (26 يناير، مستند 26/00008)', 0, 1737888.90, 'غير تشغيلي — صافي صفر'],
+    ['مرتجعات مواد', 0, 109836.54, 'غير تشغيلي'],
+    ['قيود دائنة: قيد تسوية 31 أكتوبر 1,544,063.94 + إثبات تكلفة فاتورة 113,553.38', 0, 1657617.32, 'غير تشغيلي']
+  ],
+  finishedTotal: 10294430.21, settlement: 1544063.94, nov1: 827953.89,
+  operating: 5242670.65, nonOperating: -723680.87, withoutSettlement: 6348972.77,
+  /* معادلة تسوية 31 أكتوبر المصححة (مذكرة §2) */
+  eq: { preBalance: 4049496.79, plans: 3196599.75, plansPct: 78.9, rd: 779745.73, rdPct: 19.3,
+    diff: 73151.31, diffPct: 1.8, afterBalance: 2505432.85, shortfall: 691166.90 },
+  diffBreakdown: [
+    ['صافي أرصدة الخطط غير المدرجة (افتتاحي خطط + صرف إنتاج منسوب لها — لا يُفصل من الدفتر)', -708884.97],
+    ['صافي التسويات الجردية (معظمه من مارس)', 291267.16],
+    ['صرف خامات الإنتاج (كل الأنواع)', 646556.46],
+    ['الرصيد الافتتاحي 1 يناير', 285919.05],
+    ['صرف خامات الصيانة', 18755.80],
+    ['استلامات بلا كود خطة (UPS + P32-B2 + R&D + أمر بيع)', -375155.95],
+    ['مرتجعات مواد', -85306.24]
+  ],
+  /* الخطط الـ16 المصححة 31 أكتوبر (مذكرة §2) — [خطة، رصيد، حصة%، حالة] */
+  plans: [
+    ['P40-2026', 803423.59, 25.1, 'مفتوحة — كانت غائبة من القائمة، أُضيفت إجبارياً'],
+    ['P91-2026', 608772.84, 19.0, 'مفتوحة'],
+    ['P89-2026', 513647.38, 16.1, 'مفتوحة — استلامات زائدة تحتاج قراراً قبل الإقفال'],
+    ['P90-2026', 491600.16, 15.4, 'مفتوحة'],
+    ['P73-2026', 236784.21, 7.4, '⚠️ غير مؤكدة — تأكيد ERP مطلوب'],
+    ['P77-2026', 112690.27, 3.5, 'مفتوحة'],
+    ['P92-2026', 112256.69, 3.5, 'مرة واحدة — التكرار خطأ نسخ/لصق يُحذف'],
+    ['P82-2026', 95978.40, 3.0, 'مفتوحة'],
+    ['P93-2026', 64803.20, 2.0, 'مفتوحة — استلامات زائدة تحتاج قراراً قبل الإقفال'],
+    ['P80-2026', 52156.39, 1.6, '⚠️ غير مؤكدة — تأكيد ERP مطلوب'],
+    ['P87-2026', 51812.18, 1.6, '⚠️ غير مؤكدة — تأكيد ERP مطلوب'],
+    ['P84-2026', 27768.67, 0.9, 'مفتوحة'],
+    ['P58-2026', 23705.41, 0.7, '⚠️ غير مؤكدة — تأكيد ERP مطلوب (قفزة +530% في القائمة الأقدم)'],
+    ['P94-2026', 4967.33, 0.2, 'مفتوحة'],
+    ['P95-2026', 4876.94, 0.2, 'مفتوحة'],
+    ['P83-2026', -8643.91, -0.3, 'رصيد سالب — استلامات فاقت الصرف']
+  ],
+  nineOpen: 1570653.86, nineOpenPct: 49.1, p91p90: 1100373.00, p91p90Pct: 34.4,
+  /* أرصدة آخر الشهر من 32.xlsx — [شهر، تاريخ آخر حركة، رصيد] */
+  monthly: [
+    ['يناير', '2026-01-29', 1161646.29], ['فبراير', '2026-02-26', 646761.52],
+    ['مارس', '2026-03-31', 996965.82], ['أبريل', '2026-04-30', 833915.93],
+    ['مايو', '2026-05-25', 1036290.68], ['يونيو', '2026-06-30', 2091051.56],
+    ['يوليو', '2026-07-30', 2273156.97], ['أغسطس', '2026-08-31', 2601658.23],
+    ['سبتمبر', '2026-09-30', 4033435.25], ['أكتوبر', '2026-10-31', 2626970.20],
+    ['نوفمبر', '2026-11-30', 5042202.05], ['ديسمبر (حتى 3)', '2026-12-03', 4804908.83]
+  ],
+  /* 9 مجموعات مستندات — [نوع، سطور، مدين، دائن] من 32.xlsx */
+  docTypes: [
+    ['صرف خامات على خطط إنتاج (Plan Material Issue)', 4367, 13971200.57, 0],
+    ['صرف خامات أبحاث وتطوير', 992, 792065.76, 0],
+    ['صرف خامات الإنتاج', 612, 753016.28, 0],
+    ['استلام منتجات تامة من الإنتاج', 186, 0, 10294430.21],
+    ['تسويات جردية (صرف + استلام)', 135, 2473625.52, 2371359.80],
+    ['صرف خامات صيانة', 40, 20818.25, 0],
+    ['مرتجعات مواد (Material Return)', 39, 0, 109836.54],
+    ['قيود محاسبية (تسوية أكتوبر + 1 نوفمبر + إثبات فاتورة)', 4, 827953.89, 1657617.32],
+    ['استلام من مورد', 1, 113553.38, 0]
+  ],
+  valuation: { diff: 121537.35, missingLine: 45021.00, revalNet: 76516.35, changedLines: 764, churn: 1981328.65 },
+  recommendations: [
+    'تأكيد أرقام P58 وP80 وP87 وP73 من الـ ERP قبل الإقفال — الدفتر لا يحسمها (صفر استلامات ولا إسناد سطري).',
+    'حسم تكرار P92 (يُحذف — خطأ نسخ/لصق) واستلامات P93 وP89 الزائدة بقرار قبل إقفال السنة.',
+    'تأكيد كتابي أن قيد 1 نوفمبر (رد جهاز 803,423.59) يخص جهاز P40 — عليه يتوقف رصيدها: 0.59 مقفولة أو 803,424.18 مفتوحة.',
+    'اعتماد ملف 32.xlsx (التصدير الأحدث) أساساً وحيداً لتقييم الصرف بقرار موثّق من المدير المالي، وفرق 121,537.35 يبقى داخل رصيد التشغيل.',
+    'طلب تصدير من الـ ERP يُبقي عمود مركز التكلفة معبأً — التصدير الأحدث أسقطه بالكامل فاستحال إسناد الصرف للخطط.',
+    'مطابقة أي تصدير لاحق سطراً بسطر مع سابقه قبل اعتماده، وأي فرق تقييم فوق 10,000 جنيه في مستند واحد يُرفق به تفسير.',
+    'متابعة الخطط التسع المفتوحة بلا استلامات (49.1% من الخطط) وتركّز P91+P90 (34.4%) — أكبر خطر تراكم قبل الإقفال.',
+    'رفع الشيت التراكمي شهرياً هنا لتحديث الأرقام حتى تاريخه، وشيت تسوية جديد عند كل تسوية لتحديث معادلة الخطط.'
+  ]
+};
+function wipData() {
+  const up = state.wipUpload || null;
+  if (!up) return WIP_BASE;
+  return Object.assign({}, WIP_BASE, up, { uploaded: true });
+}
+function wipMoney(v) { return fmt(v, 2); }
+function wipLedgerRows(d) {
+  let run = 0;
+  return d.ledger.map(([label, debit, credit, kind], i) => {
+    run = Math.round((run + debit - credit) * 100) / 100;
+    return { label, debit, credit, kind, balance: run, opening: i === 0 };
+  });
+}
+function wipBar(label, value, max, color, sub) {
+  const pct = max > 0 ? Math.max(1.5, Math.abs(value) / max * 100) : 0;
+  return '<div class="wip-bar-row"><span class="wip-bar-lbl">' + esc(label) + '</span>'
+    + '<span class="wip-bar-track"><i style="width:' + pct.toFixed(1) + '%;background:' + color + '"></i></span>'
+    + '<b dir="ltr">' + wipMoney(value) + '</b>' + (sub ? '<span class="muted">' + esc(sub) + '</span>' : '') + '</div>';
+}
+function renderWipReview() {
+  const root = $('wipRoot'); if (!root) return;
+  const d = wipData();
+  const rows = wipLedgerRows(d);
+  const canWrite = permFor(effectiveDashRole(), 'wipreview').write || state.demo;
+  const maxLedger = Math.max.apply(null, rows.map(r => Math.abs(r.debit - r.credit)));
+  const maxPlan = Math.max.apply(null, d.plans.map(p => Math.abs(p[1])));
+  const maxMonth = Math.max.apply(null, d.monthly.map(m => m[2]));
+  let prevM = d.opening;
+  const monthRows = d.monthly.map(([name, date, bal]) => {
+    const chg = Math.round((bal - prevM) * 100) / 100; prevM = bal;
+    return { name, date, bal, chg };
+  });
+  root.innerHTML =
+    '<div class="wip-asof">📅 الأرقام حتى تاريخ: <b>' + esc(d.asOfLbl) + '</b>'
+    + (d.uploaded ? ' — محدّثة من شيت تراكمي مرفوع (' + fmt(d.lines, 0) + ' سطراً)'
+      : ' — من مذكرة تصحيح الأرقام المعتمدة وملف 32.xlsx (' + fmt(d.lines, 0) + ' سطراً)')
+    + (state.demo ? ' <span class="wip-demo">🧪 وضع تجريبي — نفس التحليل المعتمد للعرض</span>' : '')
+    + '</div>'
+    + '<div class="card"><h2>🏭 مراجعة مخزن تحت التشغيل — حساب أستاذ ' + d.account + '</h2>'
+    + '<div class="muted">الحساب كله بالفلوس: خامات دخلت صالة الإنتاج <b>مدين</b>، وأجهزة تامة طلعت <b>دائن</b>. '
+    + 'الافتتاحي + المدين − الدائن = الختامي بالقرش. أساس التقييم الوحيد المعتمد: ملف <b>32.xlsx</b> (التصدير الأحدث).</div>'
+    + '<div class="kpis" style="margin-top:10px">'
+    + '<div class="kpi"><div class="l">رصيد أول السنة</div><div class="v" dir="ltr">' + wipMoney(d.opening) + '</div></div>'
+    + '<div class="kpi"><div class="l">إجمالي المدين (دخل الإنتاج)</div><div class="v" dir="ltr">' + wipMoney(d.debitTotal) + '</div></div>'
+    + '<div class="kpi"><div class="l">إجمالي الدائن (طلع أجهزة وتسويات)</div><div class="v" dir="ltr">' + wipMoney(d.creditTotal) + '</div></div>'
+    + '<div class="kpi"><div class="l">الرصيد الختامي ' + esc(d.asOfLbl) + '</div><div class="v" dir="ltr">' + wipMoney(d.closing) + '</div>'
+    + '<div class="sub">' + fmt(d.closing / d.opening, 1) + ' ضعف الافتتاحي</div></div></div>'
+    + '<div class="row no-print" style="margin-top:10px;flex-wrap:wrap">'
+    + (canWrite ? '<label class="sm sec" style="cursor:pointer;padding:6px 12px;border-radius:6px">📥 رفع شيت تراكمي شهري (Excel)<input id="wipUploadFile" type="file" accept=".xlsx,.xls" class="hide" onchange="wipUploadSheet(this)" /></label>' : '')
+    + '<button class="sm sec" onclick="wipExportExcel()">⬇️ تصدير Excel</button>'
+    + '<button class="sm sec" onclick="wipExportPdf()">🖨️ طباعة / PDF</button>'
+    + (d.uploaded ? '<button class="sm ghost" onclick="wipResetUpload()">↩️ الرجوع لأرقام المذكرة المعتمدة</button>' : '')
+    + '<span class="muted" id="wipMsg"></span></div></div>'
+
+    + '<div class="card"><h2>📒 دفتر الأستاذ — مدين / دائن / رصيد جارٍ</h2>'
+    + '<div class="wip-table-wrap"><table class="wip-table"><thead><tr><th>البند</th><th>مدين (دخل)</th><th>دائن (طلع)</th><th>الرصيد الجاري</th><th>طبيعة البند</th></tr></thead><tbody>'
+    + rows.map(r => '<tr' + (r.opening ? ' class="wip-open-row"' : '') + '><td>' + esc(r.label) + '</td>'
+      + '<td dir="ltr">' + (r.debit ? wipMoney(r.debit) : '—') + '</td>'
+      + '<td dir="ltr">' + (r.credit ? wipMoney(r.credit) : '—') + '</td>'
+      + '<td dir="ltr"><b>' + wipMoney(r.balance) + '</b></td><td>' + esc(r.kind) + '</td></tr>').join('')
+    + '<tr class="wip-total-row"><td>الإجمالي والرصيد الختامي</td><td dir="ltr">' + wipMoney(d.debitTotal) + '</td>'
+    + '<td dir="ltr">' + wipMoney(d.creditTotal) + '</td><td dir="ltr">' + wipMoney(d.closing) + '</td><td></td></tr>'
+    + '</tbody></table></div>'
+    + '<h3>🌊 جسر الرصيد (شلال) — من الافتتاحي للختامي</h3>'
+    + rows.slice(1).map(r => wipBar(r.label.split('—')[0].trim(), r.debit - r.credit, maxLedger,
+        (r.debit - r.credit) >= 0 ? '#17569F' : '#0d9488')).join('')
+    + '<div class="wip-bridge">التراكم التشغيلي الصافي (صرف − استلام أجهزة ' + wipMoney(d.finishedTotal) + '): <b dir="ltr">+'
+    + wipMoney(d.operating) + '</b> · البنود غير التشغيلية صافيها <b dir="ltr">' + wipMoney(d.nonOperating) + '</b>'
+    + ' (أهمها قيد تسوية أكتوبر −' + wipMoney(d.settlement) + ' يعوّضه جزئياً قيدا 1 نوفمبر +' + wipMoney(d.nov1) + '). '
+    + 'لولا قيد التسوية لكان الرصيد <b dir="ltr">' + wipMoney(d.withoutSettlement) + '</b> أي 22.2 ضعف الافتتاحي — '
+    + 'التسوية هي ما خفّض المضاعف لا الإنتاج. وغسيل TruOne (1,737,888.90 في الاتجاهين) صافيُه صفر.</div></div>'
+
+    + '<div class="card"><h2>⚖️ معادلة تسوية 31 أكتوبر 2026 (المصححة)</h2>'
+    + '<div class="muted">رصيد ما قبل التسوية <b dir="ltr">' + wipMoney(d.eq.preBalance) + '</b> يتوزع:</div>'
+    + '<div class="wip-eq-bar" role="img" aria-label="توزيع رصيد ما قبل التسوية">'
+    + '<i style="width:' + d.eq.plansPct + '%;background:#17569F"></i>'
+    + '<i style="width:' + d.eq.rdPct + '%;background:#0d9488"></i>'
+    + '<i style="width:' + d.eq.diffPct + '%;background:#F0A93C"></i></div>'
+    + wipBar('خطط تحت التشغيل', d.eq.plans, d.eq.preBalance, '#17569F', d.eq.plansPct + '%')
+    + wipBar('أبحاث وتطوير R&D', d.eq.rd, d.eq.preBalance, '#0d9488', d.eq.rdPct + '%')
+    + wipBar('الفرق المتبقي', d.eq.diff, d.eq.preBalance, '#F0A93C', d.eq.diffPct + '%')
+    + '<div class="muted">قيد التسوية ' + wipMoney(d.settlement) + ' (38.1%) بلا تغيير في مبلغه — الذي تغيّر تفسير مكوّناته. '
+    + 'الرصيد بعد التسوية ' + wipMoney(d.eq.afterBalance) + ' يغطي 78.4% فقط من الخطط المصححة، بعجز '
+    + wipMoney(d.eq.shortfall) + ' استُدرك بقيد 1 نوفمبر.</div>'
+    + '<h3>تفكيك الفرق المتبقي ' + wipMoney(d.eq.diff) + '</h3>'
+    + '<div class="wip-table-wrap"><table class="wip-table"><tbody>'
+    + d.diffBreakdown.map(([label, v]) => '<tr><td>' + esc(label) + '</td><td dir="ltr">' + wipMoney(v) + '</td></tr>').join('')
+    + '<tr class="wip-total-row"><td>الإجمالي</td><td dir="ltr">' + wipMoney(d.eq.diff) + '</td></tr>'
+    + '</tbody></table></div></div>'
+
+    + '<div class="card"><h2>🗂️ الخطط الـ16 المفتوحة — 31 أكتوبر 2026</h2>'
+    + '<div class="muted">الإجمالي المصحح <b dir="ltr">' + wipMoney(d.eq.plans) + '</b> بعد حذف تكرار P92 وإضافة P40 الغائبة. '
+    + 'الخطط التسع المفتوحة بلا استلامات ' + wipMoney(d.nineOpen) + ' = <b>' + d.nineOpenPct + '%</b> من الخطط، '
+    + 'وP91+P90 معاً ' + wipMoney(d.p91p90) + ' = <b>' + d.p91p90Pct + '%</b>.</div>'
+    + '<div class="wip-table-wrap"><table class="wip-table"><thead><tr><th>الخطة</th><th>الرصيد</th><th>الحصة</th><th>الحالة</th></tr></thead><tbody>'
+    + d.plans.map(([code, bal, pct, status]) => '<tr><td><b>' + esc(code) + '</b></td><td dir="ltr">' + wipMoney(bal)
+      + '</td><td>' + pct + '%</td><td>' + esc(status) + '</td></tr>').join('')
+    + '<tr class="wip-total-row"><td>الإجمالي المصحح</td><td dir="ltr">' + wipMoney(d.eq.plans) + '</td><td>100%</td><td></td></tr>'
+    + '</tbody></table></div>'
+    + d.plans.slice(0, 8).map(([code, bal]) => wipBar(code, bal, maxPlan, '#17569F')).join('')
+    + '<div class="wip-p40"><h3>🔎 قصة P40 — الجهاز المنسي</h3>'
+    + '<p>P40 أكبر خطة مفتوحة في أكتوبر (25.1%) وكانت <b>غائبة من قائمة التسوية أصلاً</b> فسُوّيت بالخطأ ضمن الفرق: '
+    + '101 سطر بمركز التكلفة P40-2026 (26 أبريل – 5 يوليو): صرف خامات على الخطة 774,750.71 + صرف خامات إنتاج 28,672.88 = '
+    + '<b dir="ltr">803,423.59</b>، وصفر استلامات حتى 31 أكتوبر، وإعادة التقييم لم تمسّها إطلاقاً (مطابقة في الملفين).</p>'
+    + '<p>في 1 نوفمبر قيد «رد جهاز إلى مخزن تحت التشغيل لصرفه على خطة» بنفس المبلغ حتى القرش <b dir="ltr">+803,423.59</b>، '
+    + 'ثم استلام منتج تام في 22 نوفمبر بـ <b dir="ltr">803,423.00</b>. القراءة المعتمدة: الجهاز نفسه أُعيد للتشغيل، '
+    + 'فرصيد P40 في 3 ديسمبر <b dir="ltr">0.59</b> والخطة مقفولة — <b>بشرط تأكيد محمود كتابةً</b>؛ '
+    + 'وإلا فالرصيد <b dir="ltr">803,424.18</b> والخطة ما زالت مفتوحة.</p></div></div>'
+
+    + '<div class="card"><h2>📅 أرصدة آخر الشهر 2026</h2>'
+    + monthRows.map(m => wipBar(m.name + ' (' + m.date + ')', m.bal, maxMonth, '#0F3560',
+        (m.chg >= 0 ? '+' : '') + wipMoney(m.chg))).join('')
+    + '<div class="muted">نوفمبر أكبر شهر (+2,415,231.85 — صرف خطط 4,029,600.93 وحده)، وأكتوبر سالب بسبب قيد التسوية فقط '
+    + '(بدونه كان موجباً +137,598.89)، وديسمبر غير مكتمل حتى 3 ديسمبر.</div></div>'
+
+    + '<div class="card"><h2>🧾 أنواع المستندات التسعة</h2>'
+    + '<div class="wip-table-wrap"><table class="wip-table"><thead><tr><th>نوع المستند</th><th>سطور</th><th>مدين</th><th>دائن</th></tr></thead><tbody>'
+    + d.docTypes.map(([label, n, debit, credit]) => '<tr><td>' + esc(label) + '</td><td>' + fmt(n, 0)
+      + '</td><td dir="ltr">' + (debit ? wipMoney(debit) : '—') + '</td><td dir="ltr">' + (credit ? wipMoney(credit) : '—') + '</td></tr>').join('')
+    + '</tbody></table></div>'
+    + '<div class="wip-bridge">نسخة التقييم: فرق ' + wipMoney(d.valuation.diff) + ' بين التصديرين = سطر مفقود واحد '
+    + wipMoney(d.valuation.missingLine) + ' (مستند 26/10/001566، 20 أكتوبر) + صافي إعادة تقييم '
+    + wipMoney(d.valuation.revalNet) + ' على ' + fmt(d.valuation.changedLines, 0) + ' سطراً، بإجمالي حركة '
+    + wipMoney(d.valuation.churn) + ' — معظمها إعادة توزيع داخل المستندات نفسها. الاستلامات متطابقة 100% بين النسختين. '
+    + 'القرار: <b>32.xlsx أساس التقييم الوحيد المعتمد</b>.</div></div>'
+
+    + '<div class="card"><h2>✅ التوصيات</h2><ol class="wip-recs">'
+    + d.recommendations.map(r => '<li>' + esc(r) + '</li>').join('') + '</ol></div>';
+}
+function renderDashWip() {
+  const k = $('dashWipKpis'), b = $('dashWipBody'); if (!k || !b) return;
+  const d = wipData();
+  k.innerHTML =
+    '<div class="kpi clickable" onclick="switchTab(\'wipreview\')"><div class="l">🏭 رصيد تحت التشغيل</div><div class="v" dir="ltr">'
+    + wipMoney(d.closing) + '</div><div class="sub">حتى ' + esc(d.asOfLbl) + '</div></div>'
+    + '<div class="kpi"><div class="l">خطط مفتوحة (31 أكتوبر)</div><div class="v" dir="ltr">' + wipMoney(d.eq.plans)
+    + '</div><div class="sub">' + d.eq.plansPct + '% من رصيد ما قبل التسوية</div></div>'
+    + '<div class="kpi"><div class="l">تراكم تشغيلي صافي</div><div class="v" dir="ltr">+' + wipMoney(d.operating) + '</div></div>';
+  b.innerHTML = '<button class="sm sec no-print" onclick="switchTab(\'wipreview\')">🏭 فتح مراجعة مخزن تحت التشغيل ←</button>'
+    + ' <span class="muted">دفتر أستاذ ' + d.account + ' — مدين/دائن/رصيد جارٍ، معادلة التسوية، الخطط الـ16 وقصة P40.</span>';
+}
+/* رفع شيت تراكمي بنفس صيغة كشف الحساب (32.xlsx): صف هيدر فيه «التاريخ»
+   و«نوع المستند»، وأعمدة العملة المحلية مدين/دائن والرصيد الموقّع. */
+function wipParseSheetAoa(aoa) {
+  const headIdx = aoa.findIndex(r => r && r.some(c => String(c || '').includes('نوع المستند'))
+    && r.some(c => String(c || '').trim() === 'التاريخ'));
+  if (headIdx < 0) throw new Error('لم أجد هيدر كشف الحساب (التاريخ / نوع المستند) — ارفع الشيت بنفس صيغة 32.xlsx');
+  const head = aoa[headIdx].map(c => String(c || '').trim());
+  const col = (name, fallback) => { const i = head.findIndex(h => h.includes(name)); return i >= 0 ? i : fallback; };
+  const cDate = col('التاريخ', 0), cType = col('نوع المستند', 1);
+  /* أعمدة العملة المحلية والرصيد: آخر مدين/دائن في صف الهيدر الثاني */
+  const sub = (aoa[headIdx + 1] || []).map(c => String(c || '').trim());
+  const debitCols = sub.map((s, i) => s === 'مدين' ? i : -1).filter(i => i >= 0);
+  const creditCols = sub.map((s, i) => s === 'دائن' ? i : -1).filter(i => i >= 0);
+  const cDebit = debitCols.length > 1 ? debitCols[1] : 11;
+  const cCredit = creditCols.length > 1 ? creditCols[1] : 12;
+  const cBal = col('arial', 15);
+  const num2 = v => { const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return isNaN(n) ? 0 : n; };
+  let opening = null, debitTotal = 0, creditTotal = 0, closing = null, asOf = '', lines = 0;
+  const monthlyMap = {}, typeMap = {};
+  const monthNames = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  for (let i = headIdx + 1; i < aoa.length; i++) {
+    const r = aoa[i]; if (!r) continue;
+    if (String(r[cDate] || '').includes('الرصيد المرحل')) { opening = num2(r[cBal]); continue; }
+    const dm = String(r[cDate] || '').match(/(\d{4})-(\d{2})-(\d{2})/);
+    if (!dm) continue;
+    const date = dm[0], debit = num2(r[cDebit]), credit = num2(r[cCredit]), bal = num2(r[cBal]);
+    lines++; debitTotal += debit; creditTotal += credit; closing = bal; asOf = date;
+    monthlyMap[dm[2]] = [monthNames[parseInt(dm[2], 10) - 1], date, bal];
+    const t = String(r[cType] || 'أخرى').trim() || 'أخرى';
+    if (!typeMap[t]) typeMap[t] = [t, 0, 0, 0];
+    typeMap[t][1]++; typeMap[t][2] += debit; typeMap[t][3] += credit;
+  }
+  if (!lines || closing === null) throw new Error('الشيت بلا سطور حركات مقروءة');
+  const r2 = v => Math.round(v * 100) / 100;
+  const byType = Object.values(typeMap);
+  const sumType = re => byType.filter(t => re.test(t[0])).reduce((s, t) => [s[0] + t[2], s[1] + t[3]], [0, 0]);
+  const plan = sumType(/Plan Material Issue|خطط/);
+  const prod = sumType(/خامات الانتاج|خامات الإنتاج/);
+  const rd = sumType(/ابحاث|أبحاث/);
+  const maint = sumType(/صيانة/);
+  const inv = sumType(/Physical Inventory/);
+  const supplier = sumType(/مورد/);
+  const journal = sumType(/قيد/);
+  const finished = sumType(/منتجات/);
+  const returns = sumType(/Return|مرتجع/);
+  const ledger = [
+    ['رصيد أول السنة (الرصيد المرحل)', opening == null ? WIP_BASE.opening : opening, 0, 'افتتاحي'],
+    ['صرف خامات على خطط إنتاج — خامات دخلت صالة الإنتاج', r2(plan[0]), 0, 'تشغيلي'],
+    ['صرف خامات الإنتاج', r2(prod[0]), 0, 'تشغيلي'],
+    ['صرف خامات أبحاث وتطوير R&D', r2(rd[0]), 0, 'تشغيلي'],
+    ['صرف خامات صيانة', r2(maint[0]), 0, 'تشغيلي'],
+    ['تسويات جردية — صرف', r2(inv[0]), 0, 'غير تشغيلي'],
+    ['استلام من مورد', r2(supplier[0]), 0, 'غير تشغيلي'],
+    ['قيود محاسبية مدينة', r2(journal[0]), 0, 'غير تشغيلي'],
+    ['استلام منتجات تامة — أجهزة طلعت من الإنتاج', 0, r2(finished[1]), 'تشغيلي'],
+    ['تسويات جردية — استلام', 0, r2(inv[1]), 'غير تشغيلي'],
+    ['مرتجعات مواد', 0, r2(returns[1]), 'غير تشغيلي'],
+    ['قيود محاسبية دائنة (ضمنها قيد التسوية)', 0, r2(journal[1]), 'غير تشغيلي']
+  ].filter((row, i) => i === 0 || row[1] || row[2]);
+  const spend = plan[0] + prod[0] + rd[0] + maint[0];
+  return {
+    asOf, asOfLbl: asOf, lines, opening: opening == null ? WIP_BASE.opening : opening,
+    debitTotal: r2(debitTotal), creditTotal: r2(creditTotal), closing: r2(closing),
+    ledger, finishedTotal: r2(finished[1]),
+    operating: r2(spend - finished[1]),
+    nonOperating: r2(closing - (opening == null ? WIP_BASE.opening : opening) - (spend - finished[1])),
+    monthly: Object.keys(monthlyMap).sort().map(k => monthlyMap[k]),
+    docTypes: byType.sort((a, b) => b[1] - a[1]).map(t => [t[0], t[1], r2(t[2]), r2(t[3])])
+  };
+}
+async function wipUploadSheet(input) {
+  const f = input && input.files && input.files[0]; if (!f) return;
+  const msg = $('wipMsg');
+  try {
+    if (typeof XLSX === 'undefined' || !XLSX.read) throw new Error('مكتبة Excel لم تُحمَّل بعد — حدّث الصفحة وحاول مجدداً');
+    const buf = await f.arrayBuffer();
+    const wb = XLSX.read(buf, { type: 'array' });
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true });
+    const parsed = wipParseSheetAoa(aoa);
+    state.wipUpload = parsed;
+    try { localStorage.setItem('sigma-wip-upload', JSON.stringify(parsed)); } catch (e) {}
+    renderWipReview(); renderDashWip();
+    toast('اتحدّثت أرقام تحت التشغيل حتى ' + parsed.asOf + ' ✅');
+  } catch (e) {
+    if (msg) msg.textContent = '⚠️ ' + (e && e.message ? e.message : 'تعذّر قراءة الشيت');
+    toast('تعذّر قراءة الشيت — لم تتغير الأرقام');
+  } finally { if (input) input.value = ''; }
+}
+function wipResetUpload() {
+  state.wipUpload = null;
+  try { localStorage.removeItem('sigma-wip-upload'); } catch (e) {}
+  renderWipReview(); renderDashWip();
+  toast('رجعنا لأرقام المذكرة المعتمدة (3 ديسمبر 2026)');
+}
+function wipExportRows() {
+  const d = wipData(); const rows = wipLedgerRows(d);
+  return {
+    ledger: [['مراجعة مخزن تحت التشغيل — حساب أستاذ ' + d.account + ' — الأرقام حتى ' + d.asOfLbl],
+      ['البند', 'مدين', 'دائن', 'الرصيد الجاري', 'طبيعة البند']]
+      .concat(rows.map(r => [r.label, r.debit || '', r.credit || '', r.balance, r.kind]))
+      .concat([['الإجمالي', d.debitTotal, d.creditTotal, d.closing, '']]),
+    plans: [['الخطط الـ16 المفتوحة — 31 أكتوبر 2026'], ['الخطة', 'الرصيد', 'الحصة %', 'الحالة']]
+      .concat(d.plans.map(p => [p[0], p[1], p[2], p[3]]))
+      .concat([['الإجمالي المصحح', d.eq.plans, 100, '']]),
+    monthly: [['أرصدة آخر الشهر 2026'], ['الشهر', 'تاريخ آخر حركة', 'الرصيد']]
+      .concat(d.monthly.map(m => [m[0], m[1], m[2]]))
+  };
+}
+function wipExportExcel() {
+  if (typeof XLSX === 'undefined' || !XLSX.utils) { toast('مكتبة Excel لم تُحمَّل بعد'); return false; }
+  const wb = XLSX.utils.book_new(); const x = wipExportRows();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(x.ledger), 'دفتر الأستاذ');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(x.plans), 'الخطط');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(x.monthly), 'أرصدة الشهر');
+  XLSX.writeFile(wb, 'مراجعة-مخزن-تحت-التشغيل-' + wipData().asOf + '.xlsx');
+  return true;
+}
+function wipExportPdf() {
+  const d = wipData(); const rows = wipLedgerRows(d);
+  const w = window.open('', '_blank');
+  if (!w) { toast('المتصفح منع النافذة — اسمح بالنوافذ المنبثقة للطباعة'); return false; }
+  w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'
+    + '<title>مراجعة مخزن تحت التشغيل ' + d.account + '</title>'
+    + '<style>body{font-family:Tahoma,Arial,sans-serif;margin:24px;color:#0F3560}table{border-collapse:collapse;width:100%;margin:12px 0}'
+    + 'th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:right}th{background:#0F3560;color:#fff}</style></head><body>'
+    + '<h1>🏭 مراجعة مخزن تحت التشغيل — حساب أستاذ ' + d.account + '</h1>'
+    + '<p>الأرقام حتى تاريخ: ' + esc(d.asOfLbl) + ' · أساس التقييم الوحيد: 32.xlsx</p>'
+    + '<table><tr><th>البند</th><th>مدين</th><th>دائن</th><th>الرصيد الجاري</th></tr>'
+    + rows.map(r => '<tr><td>' + esc(r.label) + '</td><td>' + (r.debit ? wipMoney(r.debit) : '—') + '</td><td>'
+      + (r.credit ? wipMoney(r.credit) : '—') + '</td><td>' + wipMoney(r.balance) + '</td></tr>').join('')
+    + '<tr><td><b>الإجمالي والختامي</b></td><td>' + wipMoney(d.debitTotal) + '</td><td>' + wipMoney(d.creditTotal)
+    + '</td><td>' + wipMoney(d.closing) + '</td></tr></table>'
+    + '<p>معادلة 31 أكتوبر: خطط ' + wipMoney(d.eq.plans) + ' (' + d.eq.plansPct + '%) + R&D ' + wipMoney(d.eq.rd)
+    + ' (' + d.eq.rdPct + '%) + فرق ' + wipMoney(d.eq.diff) + ' (' + d.eq.diffPct + '%) = ' + wipMoney(d.eq.preBalance) + '</p>'
+    + '<table><tr><th>الخطة</th><th>الرصيد</th><th>الحصة</th><th>الحالة</th></tr>'
+    + d.plans.map(p => '<tr><td>' + esc(p[0]) + '</td><td>' + wipMoney(p[1]) + '</td><td>' + p[2] + '%</td><td>' + esc(p[3]) + '</td></tr>').join('')
+    + '</table><script>window.onload=function(){window.print()}<\/script></body></html>');
+  w.document.close();
+  return true;
+}
+try { const _wipSaved = localStorage.getItem('sigma-wip-upload'); if (_wipSaved) state.wipUpload = JSON.parse(_wipSaved); } catch (e) {}
+
 function renderDash() {
   const d = dashNumbers();
   const lcs = visibleLcs();
@@ -5710,6 +6218,7 @@ function renderDash() {
   if (tn) tn.classList.toggle('hide', state.demo || !state.totalsEstimated); /* v5.28: يظهر فقط عند فشل حساب السيرفر فعلياً، لا في الديمو */
   applyRoleDashLayout(); /* v5.61: أقسام وترتيب داشبورد الدور الحالي (أو المعايَن) */
   if (typeof renderCreativeDash === 'function') renderCreativeDash(); /* v5.62 */
+  renderDashWip(); /* v5.63 */
   renderDashStrip();
   if (typeof renderHomeTop === 'function') renderHomeTop(); /* v5.50 */
   if (typeof renderWorkDash === 'function') renderWorkDash(); /* v5.40 */
@@ -10135,7 +10644,8 @@ const SCREENS = [
   ['moves', 'حركة الأصناف'], ['items', 'دليل الأصناف'], ['partners', 'الموردين والمخازن'], ['customers', '👥 العملاء'],
   ['transfers', '💸 التحويلات الخارجية'], ['import', 'استيراد من Excel'], ['audit', 'سجل التعديلات'], ['archive', '🗄️ أرشيف النسخ الاحتياطية'],
   ['control', '🛡️ لوحة الأدمن'],
-  ['analysis', 'تحليل وتوصيات'], ['finstmt', 'تحليل القوائم المالية'], ['bankrec', 'التسوية البنكية'], ['emailinbox', '📥 بريد الاعتمادات والبنوك']
+  ['analysis', 'تحليل وتوصيات'], ['finstmt', 'تحليل القوائم المالية'], ['bankrec', 'التسوية البنكية'], ['emailinbox', '📥 بريد الاعتمادات والبنوك'],
+  ['wipreview', '🏭 مراجعة مخزن تحت التشغيل']
 ];
 const PERM_DEFAULTS = {
   manager: { view: true, write: true, del: true, exp: true },
@@ -10148,6 +10658,10 @@ const PERM_DEFAULTS = {
 function permFor(role, screen) {
   const p = (state.pagePerms || {})[role + '|' + screen];
   if (p) return { view: !!p.can_view, write: !!p.can_write, del: !!p.can_delete, exp: !!p.can_export };
+  if (screen === 'wipreview') { /* v5.63: تحت التشغيل — مالية فقط، محاسبو الموردين الخارجيون أبداً */
+    const view = ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager'].includes(role);
+    return { view, write: ['manager', 'accountant', 'accounts_manager'].includes(role), del: role === 'manager', exp: view };
+  }
   if (screen === 'customers') { /* v5.16: العملاء — عرض وتصدير للمالية ومحاسب العملاء، كتابة للمشرف/المحاسب/محاسب العملاء، حذف للمشرف فقط */
     const view = ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'cust_accountant'].includes(role);
     return { view, write: ['manager', 'accountant', 'cust_accountant'].includes(role), del: role === 'manager', exp: view };
@@ -11653,7 +12167,7 @@ function openCompanyModal() {
 }
 
 /* ================= v5 (g): الطباعة ================= */
-const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' , archive: 'أرشيف النسخ الاحتياطية', customers: 'العملاء — الأرصدة والفواتير', transfers: 'التحويلات الخارجية', emailinbox: 'بريد الاعتمادات والبنوك', partners: 'الموردين — ميزان مراجعة المتكودين' };
+const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' , archive: 'أرشيف النسخ الاحتياطية', customers: 'العملاء — الأرصدة والفواتير', transfers: 'التحويلات الخارجية', emailinbox: 'بريد الاعتمادات والبنوك', partners: 'الموردين — ميزان مراجعة المتكودين', wipreview: 'مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011' };
 function printReport(tab) {
   const t = $('printTitle'); if (t) t.textContent = PRINT_TITLES[tab] || 'تقرير';
   const f = [];
