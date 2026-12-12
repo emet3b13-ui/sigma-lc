@@ -89,6 +89,7 @@
   .work-chip{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center;background:rgba(6,30,60,.48);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;backdrop-filter:blur(3px);max-width:100%;min-width:0;white-space:nowrap}
   .work-chip.soon{background:rgba(146,64,14,.72);border-color:#fbbf24}
   .work-chip.off{opacity:.85}
+  .work-chip.holiday{background:rgba(21,101,52,.78);border-color:#4ade80;font-weight:bold} /* v5.42: اليوم إجازة ظاهر */
   /* v5.41: ساعة حائط تناظرية واضحة بدل الرقمية — وجه أبيض وعقارب كبيرة */
   .clock-chip{display:inline-flex;flex-wrap:nowrap;gap:10px;align-items:center;background:rgba(6,30,60,.48);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:20px;padding:6px 14px 6px 8px;font-size:12.5px;backdrop-filter:blur(3px);max-width:100%;min-width:0}
   .wall-clock{width:68px;height:68px;flex:0 0 68px;display:block;filter:drop-shadow(0 2px 5px rgba(3,20,45,.45))}
@@ -1523,7 +1524,8 @@
           <label>من<br /><input id="mwBreakStart" type="time" value="13:00" /></label>
           <label>إلى<br /><input id="mwBreakEnd" type="time" value="14:00" /></label>
         </div>
-        <div class="row" style="margin-top:6px"><span class="muted">أيام عمله:</span><label class="sm"><input type="checkbox" class="mwDay" value="6" /> السبت</label><label class="sm"><input type="checkbox" class="mwDay" value="0" /> الأحد</label><label class="sm"><input type="checkbox" class="mwDay" value="1" /> الاثنين</label><label class="sm"><input type="checkbox" class="mwDay" value="2" /> الثلاثاء</label><label class="sm"><input type="checkbox" class="mwDay" value="3" /> الأربعاء</label><label class="sm"><input type="checkbox" class="mwDay" value="4" /> الخميس</label><label class="sm"><input type="checkbox" class="mwDay" value="5" /> الجمعة</label></div>
+        <div class="row" style="margin-top:6px"><span class="muted">أيام عمله:</span><label class="sm"><input type="checkbox" class="mwDay" onchange="whDayLabels('mw')" value="6" /> السبت</label><label class="sm"><input type="checkbox" class="mwDay" onchange="whDayLabels('mw')" value="0" /> الأحد</label><label class="sm"><input type="checkbox" class="mwDay" onchange="whDayLabels('mw')" value="1" /> الاثنين</label><label class="sm"><input type="checkbox" class="mwDay" onchange="whDayLabels('mw')" value="2" /> الثلاثاء</label><label class="sm"><input type="checkbox" class="mwDay" onchange="whDayLabels('mw')" value="3" /> الأربعاء</label><label class="sm"><input type="checkbox" class="mwDay" onchange="whDayLabels('mw')" value="4" /> الخميس</label><label class="sm"><input type="checkbox" class="mwDay" onchange="whDayLabels('mw')" value="5" /> الجمعة</label></div>
+        <div class="muted" id="mwDaysNote" style="margin-top:4px"></div>
         <div class="row" style="margin-top:10px"><button class="ok" onclick="saveMemberWorkHours()">💾 حفظ مواعيده الخاصة</button><button class="ghost" onclick="clearMemberWorkHours()">↩️ رجوع لمواعيد الشركة</button><span class="muted" id="mwSaveMsg"></span></div>
         <div id="mwOverridesList" style="margin-top:8px"></div>
       </div>
@@ -1692,7 +1694,8 @@
           <label>من<br /><input id="whBreakStart" type="time" value="13:00" /></label>
           <label>إلى<br /><input id="whBreakEnd" type="time" value="14:00" /></label>
         </div>
-        <div class="row" style="margin-top:6px"><span class="muted">أيام العمل:</span><label class="sm"><input type="checkbox" class="whDay" value="6" /> السبت</label><label class="sm"><input type="checkbox" class="whDay" value="0" /> الأحد</label><label class="sm"><input type="checkbox" class="whDay" value="1" /> الاثنين</label><label class="sm"><input type="checkbox" class="whDay" value="2" /> الثلاثاء</label><label class="sm"><input type="checkbox" class="whDay" value="3" /> الأربعاء</label><label class="sm"><input type="checkbox" class="whDay" value="4" /> الخميس</label><label class="sm"><input type="checkbox" class="whDay" value="5" /> الجمعة</label></div>
+        <div class="row" style="margin-top:6px"><span class="muted">أيام العمل:</span><label class="sm"><input type="checkbox" class="whDay" onchange="whDayLabels('wh')" value="6" /> السبت</label><label class="sm"><input type="checkbox" class="whDay" onchange="whDayLabels('wh')" value="0" /> الأحد</label><label class="sm"><input type="checkbox" class="whDay" onchange="whDayLabels('wh')" value="1" /> الاثنين</label><label class="sm"><input type="checkbox" class="whDay" onchange="whDayLabels('wh')" value="2" /> الثلاثاء</label><label class="sm"><input type="checkbox" class="whDay" onchange="whDayLabels('wh')" value="3" /> الأربعاء</label><label class="sm"><input type="checkbox" class="whDay" onchange="whDayLabels('wh')" value="4" /> الخميس</label><label class="sm"><input type="checkbox" class="whDay" onchange="whDayLabels('wh')" value="5" /> الجمعة</label></div>
+        <div class="muted" id="whDaysNote" style="margin-top:4px"></div>
         <div class="row" style="margin-top:10px"><button class="ok" onclick="saveCompanyWorkHours()">💾 حفظ مواعيد الشركة</button><span class="muted" id="whSaveMsg"></span></div>
       </div>
       <div class="card" id="welcomeCard">
@@ -1964,7 +1967,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.41</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.42</span></footer>
 </div>
 </div>
 
@@ -2419,7 +2422,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.41'; /* v5.41: ساعة حائط تناظرية واضحة في الهيدر بدل الرقمية */
+const APP_VERSION = 'v5.42'; /* v5.42: إصلاح حفظ مواعيد الشركة + يوم الإجازة ظاهر */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
@@ -8699,6 +8702,11 @@ function switchAdminSection(sec, silent) {
   ADMIN_SECTIONS.forEach(k => { const el = $('adminSec-' + k); if (el) el.classList.toggle('hide', k !== sec); });
   document.querySelectorAll('#adminNav .admin-chip').forEach(c => c.classList.toggle('on', c.dataset.adminSec === sec));
   if (sec === 'users') loadUsers().catch(() => {});
+  if (sec === 'settings') { /* v5.42: أعد تحميل المواعيد المحفوظة والأعضاء عند فتح الإعدادات */
+    if (!state.demo && state.org) loadOrgInfo().catch(() => {});
+    if (typeof renderWorkSettings === 'function') renderWorkSettings();
+    if (!state.demo && !(state.users || []).length) loadUsers().catch(() => {});
+  }
   if (sec === 'usage') loadUsageStats(); /* v5.24 */
   if (sec === 'leads') loadLeads(); /* v5.30 */
   if (sec === 'slides') renderAdminSlides();
@@ -17411,7 +17419,7 @@ function whCountdownText(st) {
   if (st.state === 'break') return '☕ استراحة — فاضل ' + whFmtDuration(st.minsLeft) + ' على انتهاء العمل';
   if (st.state === 'before') return '⏰ العمل يبدأ بعد ' + whFmtDuration(st.minsToStart) + ' (' + st.schedule.start + ')';
   if (st.state === 'ended') return '✅ انتهى العمل اليوم (' + st.schedule.end + ')';
-  return '🌴 يوم إجازة — العمل القادم ' + WH_DAY_LBL[st.nextWorkDay] + ' ' + st.schedule.start;
+  return '🌴 اليوم إجازة — العمل القادم ' + WH_DAY_LBL[st.nextWorkDay] + ' ' + st.schedule.start;
 }
 function whAlertDue(st, fired) { /* عتبة 60 ثم 30، مرة واحدة — الأقرب عند فتح متأخر */
   if (!st || (st.state !== 'working' && st.state !== 'break')) return null;
@@ -17508,6 +17516,7 @@ function renderWorkChip(now) {
   txt.textContent = whCountdownText(st);
   chip.classList.toggle('soon', (st.state === 'working' || st.state === 'break') && st.minsLeft <= 60);
   chip.classList.toggle('off', st.state === 'off' || st.state === 'ended');
+  chip.classList.toggle('holiday', st.state === 'off'); /* v5.42 */
   const secsLeft = st.minsLeft === null ? null : Math.max(0, st.minsLeft * 60 - st.parts.seconds);
   chip.title = 'مواعيد عملك: ' + st.schedule.start + ' – ' + st.schedule.end
     + ' · ' + st.schedule.days.map(d => WH_DAY_LBL[d]).join('، ')
@@ -17524,8 +17533,9 @@ function renderWorkDash(now) {
   const el = $('dashWorkCard'); if (!el) return;
   if (!state.demo && !state.myId) { el.innerHTML = ''; return; }
   const st = myWorkStatus(now);
-  const stateLbl = { working: '🟢 أثناء العمل', break: '☕ استراحة', before: '🕘 قبل بدء العمل', ended: '✅ انتهى العمل', off: '🌴 يوم إجازة' };
+  const stateLbl = { working: '🟢 أثناء العمل', break: '☕ استراحة', before: '🕘 قبل بدء العمل', ended: '✅ انتهى العمل', off: '🌴 اليوم إجازة' };
   let html = '<h2>⏰ مواعيد العمل</h2>'
+    + (st.state === 'off' ? '<div style="background:#dcfce7;border:1px solid #4ade80;border-radius:10px;padding:10px 14px;font-size:18px;font-weight:bold;margin:6px 0">🌴 اليوم إجازة — لا عمل اليوم، العمل القادم ' + esc(WH_DAY_LBL[st.nextWorkDay]) + ' ' + esc(st.schedule.start) + '</div>' : '')
     + '<div style="font-size:20px;font-weight:bold;margin:6px 0">' + esc(whCountdownText(st)) + '</div>'
     + '<div class="muted">' + esc(stateLbl[st.state]) + ' — مواعيدك: ' + esc(whScheduleLabel(st.schedule))
     + (whNormalize(state._myWorkHours) ? ' (مواعيد خاصة بك)' : ' (مواعيد الشركة العامة)')
@@ -17550,6 +17560,16 @@ function renderWorkDash(now) {
   }
   el.innerHTML = html;
 }
+function whOffDays(sch) { const s2 = whNormalize(sch) || { ...WH_DEFAULT }; return [6,0,1,2,3,4,5].filter(d => !s2.days.includes(d)); }
+function whDayLabels(prefix) { /* v5.42: اليوم غير المعلّم يظهر «(إجازة)» + ملخص تحت الأيام */
+  const boxes = [...document.querySelectorAll('.' + prefix + 'Day')];
+  boxes.forEach(c => { const lbl = c.closest('label'); if (!lbl) return;
+    if (!lbl.dataset.dayName) lbl.dataset.dayName = WH_DAY_LBL[Number(c.value)];
+    lbl.lastChild.textContent = ' ' + lbl.dataset.dayName + (c.checked ? '' : ' (إجازة)'); });
+  const note = $(prefix + 'DaysNote');
+  if (note) { const off = boxes.filter(c => !c.checked).map(c => WH_DAY_LBL[Number(c.value)]);
+    note.textContent = off.length ? '🌴 أيام الإجازة: ' + off.join('، ') : 'لا أيام إجازة — العمل كل أيام الأسبوع.'; }
+}
 function whFillForm(prefix, sch) {
   const s = whNormalize(sch) || { ...WH_DEFAULT };
   if ($(prefix + 'Start')) $(prefix + 'Start').value = s.start;
@@ -17558,6 +17578,7 @@ function whFillForm(prefix, sch) {
   if ($(prefix + 'BreakStart')) $(prefix + 'BreakStart').value = s.breakStart || '13:00';
   if ($(prefix + 'BreakEnd')) $(prefix + 'BreakEnd').value = s.breakEnd || '14:00';
   document.querySelectorAll('.' + prefix + 'Day').forEach(c => { c.checked = s.days.includes(Number(c.value)); });
+  whDayLabels(prefix);
 }
 function whReadForm(prefix) {
   const days = [...document.querySelectorAll('.' + prefix + 'Day')].filter(c => c.checked).map(c => Number(c.value));
@@ -17573,38 +17594,63 @@ function whReadForm(prefix) {
 function whSourceNoteText() {
   if (state.demo) return 'الوضع التجريبي: المواعيد للعرض فقط ولا تُحفظ على الخادم.';
   if (state._workHoursShared) return '✅ مواعيد مشتركة على الخادم — يراها ويطبقها كل الموظفين.';
-  return '⚠️ المواعيد محفوظة على هذا المتصفح فقط حتى تشغيل ملف ترحيل v5.40 على قاعدة البيانات — بعدها اضغط «حفظ مواعيد الشركة» مرة واحدة فتصبح مشتركة لكل الفريق.';
+  return '⚠️ لا توجد مواعيد محفوظة على الخادم بعد — الظاهر الآن افتراضي/محلي. عدّل واضغط «حفظ مواعيد الشركة» فتُحفظ على الخادم ويراها كل الفريق.';
 }
 function renderWorkSettings() {
   whFillForm('wh', companyWorkHours());
   const n = $('whSourceNote'); if (n) n.textContent = whSourceNoteText();
   renderMemberWorkCard();
 }
+function whSameSchedule(a, b) { const x = whNormalize(a), y = whNormalize(b);
+  return !!x && !!y && x.start === y.start && x.end === y.end
+    && x.days.slice().sort().join() === y.days.slice().sort().join()
+    && x.breakStart === y.breakStart && x.breakEnd === y.breakEnd; }
 async function saveCompanyWorkHours() {
   if (state.role !== 'manager' && !state.demo) { toast('مواعيد عمل الشركة للمشرف فقط.'); return; }
   const r = whReadForm('wh');
   if (r.error) { toast(r.error); return; }
-  state._companyWorkHours = r.schedule;
-  lsSet(WH_COMPANY_KEY, JSON.stringify(r.schedule));
-  let shared = false;
-  if (!state.demo) {
-    try {
-      const { error } = await db.from('organizations').update({ work_hours: r.schedule }).eq('id', state.org);
-      if (error) throw error;
-      shared = true; state._workHoursShared = true;
-    } catch (e) { logErr('saveCompanyWorkHours', e); }
-  }
   const msg = $('whSaveMsg');
-  if (msg) msg.textContent = state.demo ? 'حُفظت (تجريبي) ✅' : shared ? 'حُفظت على الخادم لكل الفريق ✅' : 'حُفظت على هذا المتصفح — شغّل ترحيل v5.40 ثم احفظ مرة أخرى لتعميمها ⚠️';
-  toast('⏰ حُفظت مواعيد عمل الشركة: ' + whScheduleLabel(r.schedule));
+  if (state.demo) {
+    state._companyWorkHours = r.schedule; lsSet(WH_COMPANY_KEY, JSON.stringify(r.schedule));
+    if (msg) msg.textContent = 'حُفظت (تجريبي) ✅';
+    toast('⏰ حُفظت مواعيد عمل الشركة: ' + whScheduleLabel(r.schedule));
+    renderWorkSettings(); renderWorkChip(); renderWorkDash(); return;
+  }
+  if (!state.org) { const t = 'تعذّر الحفظ: لم تُحمَّل بيانات الشركة بعد — حدّث الصفحة وحاول مجدداً.';
+    if (msg) msg.textContent = t + ' ⚠️'; toast(t); return; }
+  /* v5.42: لا نجاح صامت — نطلب الصف الراجع ونتحقق منه؛ RLS قد يمنع التحديث فيرجع صفر صفوف بلا خطأ */
+  let data = null, error = null;
+  try {
+    ({ data, error } = await db.from('organizations').update({ work_hours: r.schedule })
+      .eq('id', state.org).select('id,work_hours').maybeSingle());
+  } catch (e) { error = e; }
+  if (error || !data || !whSameSchedule(data.work_hours, r.schedule)) {
+    logErr('saveCompanyWorkHours', error || new Error('update returned no row'));
+    const why = error ? ('سبب الخادم: ' + (error.message || error))
+      : 'الخادم لم يُرجع الصف المحدّث — غالباً صلاحية المشرف على هذه الشركة غير مفعّلة لحسابك.';
+    const t = '❌ لم تُحفظ مواعيد الشركة على الخادم. ' + why + ' تعديلك كما هو في الخانات — لم يُحفظ محلياً بدلاً منه.';
+    if (msg) msg.textContent = t;
+    toast('❌ لم تُحفظ مواعيد الشركة — ' + why, 9000);
+    return;
+  }
+  state._companyWorkHours = whNormalize(data.work_hours); state._workHoursShared = true;
+  lsSet(WH_COMPANY_KEY, JSON.stringify(state._companyWorkHours));
+  if (state.orgInfo) state.orgInfo.work_hours = state._companyWorkHours;
+  if (msg) msg.textContent = 'حُفظت على الخادم لكل الفريق ✅';
+  toast('⏰ حُفظت مواعيد عمل الشركة على الخادم: ' + whScheduleLabel(r.schedule));
   renderWorkSettings(); renderWorkChip(); renderWorkDash();
 }
 function renderMemberWorkCard() {
   const sel = $('mwMember'); if (!sel) return;
+  /* v5.42: حمّل الأعضاء تلقائياً عند فتح البطاقة — لا انتظار لفتح قسم المستخدمين */
+  if (!state.demo && state.org && !(state.users || []).length && !state._mwUsersLoading) {
+    state._mwUsersLoading = true;
+    loadUsers().catch(() => {}).finally(() => { state._mwUsersLoading = false; });
+  }
   const users = (state.users || []).filter(u => u.is_active !== false);
   const cur = sel.value;
   sel.innerHTML = users.map(u => '<option value="' + esc(u.id) + '">' + esc(u.display_name || String(u.user_id || '').slice(0, 8)) + ' — ' + esc(ROLE_LBL[u.role] || u.role || '') + (whNormalize(u.work_hours) ? ' (مواعيد خاصة)' : '') + '</option>').join('')
-    || '<option value="">لا أعضاء محمّلين بعد</option>';
+    || '<option value="">' + (state._mwUsersLoading ? 'جاري تحميل الأعضاء…' : 'لا أعضاء — حدّث الصفحة') + '</option>';
   if (cur && users.some(u => String(u.id) === cur)) sel.value = cur;
   fillMemberWorkForm();
   const list = $('mwOverridesList');
@@ -17638,15 +17684,17 @@ async function saveMemberWorkHours(clear) {
     renderMemberWorkCard(); renderWorkChip(); renderWorkDash(); return;
   }
   try {
-    const { error } = await db.from('org_members').update({ work_hours: sch }).eq('id', u.id).eq('org_id', state.org);
+    const { data, error } = await db.from('org_members').update({ work_hours: sch }).eq('id', u.id).eq('org_id', state.org).select('id,work_hours').maybeSingle();
     if (error) throw error;
+    if (!data || (sch ? !whSameSchedule(data.work_hours, sch) : data.work_hours !== null))
+      throw new Error('الخادم لم يُرجع الصف المحدّث — تحقق من صلاحية المشرف.');
     u.work_hours = sch;
     if (String(u.user_id) === String(state.myId)) state._myWorkHours = sch;
     const msg = $('mwSaveMsg'); if (msg) msg.textContent = clear ? 'رجع لمواعيد الشركة ✅' : 'حُفظت مواعيده الخاصة ✅';
     toast(clear ? '↩️ ' + (u.display_name || 'الموظف') + ' رجع لمواعيد الشركة' : '⏰ مواعيد خاصة لـ' + (u.display_name || 'الموظف') + ': ' + whScheduleLabel(sch));
   } catch (e) {
     logErr('saveMemberWorkHours', e);
-    toast('تعذّر الحفظ على الخادم — شغّل ملف ترحيل v5.40 أولاً ثم حاول مجدداً.');
+    toast('❌ تعذّر حفظ مواعيد الموظف على الخادم — ' + (e.message || e), 9000);
     return;
   }
   renderMemberWorkCard(); renderWorkChip(); renderWorkDash();
@@ -17655,7 +17703,7 @@ function clearMemberWorkHours() { saveMemberWorkHours(true); }
 function applyServerWorkHours(orgRow) {
   if (!orgRow) return;
   const sch = whNormalize(orgRow.work_hours);
-  if (sch) { state._companyWorkHours = sch; state._workHoursShared = true; }
+  if (sch) { state._companyWorkHours = sch; state._workHoursShared = true; lsSet(WH_COMPANY_KEY, JSON.stringify(sch)); }
   else if (orgRow.work_hours !== undefined) state._workHoursShared = false;
   renderWorkSettings(); renderWorkChip(); renderWorkDash();
 }
