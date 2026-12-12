@@ -474,6 +474,9 @@
   .org-name{font-size:12px;color:#dbeafe;font-weight:bold}
   .org-line{font-size:11px;color:#bfdbfe}
   .avatar-init{flex:none}
+  /* v5.37: الصورة الشخصية كاملة بلا قصّ (رأس محمود كان يتاكل من فوق مع cover)
+     — contain داخل الإطار الدائري بخلفية متناسقة، بلا تشويه أبعاد */
+  .avatar-img{object-fit:contain!important;object-position:center;background:var(--card2,#eef4fb);flex:none}
   .ac-wrap{position:relative}
   .ac-list{position:absolute;top:100%;right:0;left:0;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:60;max-height:240px;overflow:auto}
   .ac-item{padding:8px 12px;cursor:pointer;font-size:13px}
@@ -500,7 +503,7 @@
   @keyframes introLetter{to{opacity:1;transform:translateY(0)}}
   .splash-sub{color:#bcd9f2;font-size:13.5px;margin-top:-8px;opacity:0;animation:introLetter .5s 1.15s ease forwards}
   .splash-bar{width:min(220px,60vw);height:5px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
-  .splash-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1E9BD7,#7fd0f5);border-radius:99px;animation:introBar 2s linear forwards}
+  .splash-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1E9BD7,#7fd0f5);border-radius:99px;animation:introBar 4s linear forwards} /* v5.37: الشريط يكمل عبر الحركة+ثانيتي القراءة */
   @keyframes introBar{to{width:100%}}
   .splash-skip{color:rgba(188,217,242,.75);font-size:11.5px}
   @media(prefers-reduced-motion:reduce){
@@ -667,7 +670,7 @@
     <button class="ghost sm" id="notifBtn" onclick="toggleNotifPanel(event)" title="الإشعارات">🔔<span id="notifBadge" class="hide">0</span></button>
     <span id="roleBadge" class="rolechip hide"></span>
     <span id="userChip" class="clickable" onclick="toggleProfileMenu(event)" title="الملف الشخصي" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer">
-      <img id="userAvatar" class="hide" alt="صورتك" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.6)" />
+      <img id="userAvatar" class="hide avatar-img" alt="صورتك" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.6)" />
       <span id="userAvatarInit" class="avatar-init" style="width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.25);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold">؟</span>
       <span id="userBadge" class="muted" style="color:#cbd5e1">غير مسجّل</span>
     </span>
@@ -691,7 +694,7 @@
   <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="document.getElementById('profileMenu').classList.add('hide')">✕</button>
   <b>👤 الملف الشخصي</b>
   <div style="text-align:center;margin:10px 0">
-    <img id="profilePhoto" class="hide" alt="صورتك" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:2px solid var(--line)" />
+    <img id="profilePhoto" class="hide avatar-img" alt="صورتك" style="width:84px;height:84px;border-radius:50%;border:2px solid var(--line)" />
     <span id="profilePhotoInit" class="avatar-init" style="width:84px;height:84px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:32px">؟</span>
     <div id="profileName" class="muted" style="margin-top:6px"></div>
   </div>
@@ -1887,7 +1890,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.36</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.37</span></footer>
 </div>
 </div>
 
@@ -2240,6 +2243,22 @@
     <div class="muted">التعديل يُسجَّل تلقائياً في سجل التعديلات.</div>
   </div>
 </div>
+<div class="modal" id="exitConfirmModal" data-no-nav="1" onclick="if(event.target===this)cancelExitApp()">
+  <div class="box" style="max-width:380px;text-align:center">
+    <div style="font-size:40px">🚢</div>
+    <h2 style="margin:8px 0">هل أنت متأكد من إغلاق التطبيق؟</h2>
+    <div class="row" style="justify-content:center;margin-top:16px">
+      <button class="bad" onclick="confirmExitApp()">نعم، إغلاق</button>
+      <button class="ok" onclick="cancelExitApp()">إلغاء</button>
+    </div>
+  </div>
+</div>
+<div id="goodbyeScreen" class="hide" style="position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(120% 90% at 50% 0%,#17569F 0%,#0F3560 55%,#0a2547 100%);color:#fff">
+  <div style="font-size:44px">👋</div>
+  <div style="font-size:22px;font-weight:800">تم إغلاق التطبيق</div>
+  <div style="color:#bcd9f2">افتحه من الأيقونة على شاشتك الرئيسية</div>
+  <button class="ok" onclick="reopenApp()">↩ إعادة فتح التطبيق</button>
+</div>
 <div id="supportDock"><button id="floatMsgBtn" title="الدعم والرسائل" aria-label="الدعم والرسائل">💬</button><button id="supportMinBtn" title="تصغير زر الدعم" aria-label="تصغير زر الدعم">−</button></div>
 <!-- v5.2: حبة التنقل العائمة أُلغيت — الشريط الموحّد #unifiedBar هو التنقل الوحيد -->
 <div id="chatPanel">
@@ -2326,7 +2345,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.36'; /* v5.36: EG-ACH Payment Advice PDF */
+const APP_VERSION = 'v5.37'; /* v5.37: انترو يُقرأ + زر رجوع داخل التطبيق */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
@@ -3645,7 +3664,7 @@ function renderUsersTable() {
   tb.innerHTML = state.users.map(u => {
     const em = memberEmail(u);
     const mgr = state.role === 'manager' || state.demo;
-    return `<tr><td><label title="تحديد للبريد"><input type="checkbox" ${state._emailSelected[u.id] ? 'checked' : ''} onchange="toggleEmailSelect('${u.id}',this.checked)" /></label> <span style="display:inline-flex;align-items:center;gap:6px">${u.avatar_url ? `<img src="${esc(u.avatar_url)}" alt="" style="width:28px;height:28px;border-radius:50%;object-fit:cover" />` : `<span class="avatar-init" style="width:28px;height:28px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold">${esc((u.display_name || u.user_id || '?').trim().charAt(0))}</span>`}<span>${esc(u.display_name || String(u.user_id || '').slice(0, 8) + '…')}</span></span>`
+    return `<tr><td><label title="تحديد للبريد"><input type="checkbox" ${state._emailSelected[u.id] ? 'checked' : ''} onchange="toggleEmailSelect('${u.id}',this.checked)" /></label> <span style="display:inline-flex;align-items:center;gap:6px">${u.avatar_url ? `<img class="avatar-img" src="${esc(u.avatar_url)}" alt="" style="width:28px;height:28px;border-radius:50%" />` : `<span class="avatar-init" style="width:28px;height:28px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold">${esc((u.display_name || u.user_id || '?').trim().charAt(0))}</span>`}<span>${esc(u.display_name || String(u.user_id || '').slice(0, 8) + '…')}</span></span>`
       + (mgr
         ? `<div style="margin-top:4px"><input type="email" dir="ltr" value="${esc(em)}" placeholder="بريد العضو — member@email.com" style="min-width:210px" onchange="saveMemberEmail('${u.id}',this.value)" title="بريد العضو — يُحفظ عند الخروج من الخانة" /></div>`
         : (em ? `<div class="muted" dir="ltr" style="font-size:12px">${esc(em)}</div>` : '<div class="muted" style="font-size:12px">لا بريد مسجل</div>'))
@@ -3714,9 +3733,9 @@ async function loadAudit() {
 }
 
 /* ============ التبويبات ============ */
-function switchTab(name) {
-  if (name === 'users') { switchTab('control'); switchAdminSection('users'); return; } /* v5.13: المستخدمون داخل لوحة الأدمن */
-  if (state.roleReady && !state.demo && !canView(name)) { toast('هذه الشاشة غير متاحة لدورك — راجع المدير.'); return; }
+function switchTab(name, opts) {
+  if (name === 'users') { const ok = switchTab('control', opts); switchAdminSection('users'); return ok; } /* v5.13: المستخدمون داخل لوحة الأدمن */
+  if (state.roleReady && !state.demo && !canView(name)) { toast('هذه الشاشة غير متاحة لدورك — راجع المدير.'); if (opts && opts.fromPop) navRestoreCurrent(); return false; } /* v5.37: صلاحية الرجوع كالنقر */
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
   document.querySelectorAll('.ubar-item').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
   document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
@@ -3734,8 +3753,122 @@ function switchTab(name) {
   if (name === 'transfers') { renderTransfers(); if (!state.demo && canView('transfers')) loadTransfers().then(renderTransfers); }
   centerUbarItem(name);
   scrollActiveUbarIntoView(name); /* v5.28: التبويب النشط يزحلق لنفسه حتى عند الفتح المباشر */
+  navRecordTab(name, opts); /* v5.37: سجل تاريخ للرجوع */
+  return true;
 }
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
+
+
+/* ================= v5.37: زر الرجوع داخل التطبيق =================
+   طلب محمود: الرجوع من أي قسم (الأرصدة/الحركات...) لا يخرج من التطبيق —
+   يرجع للقسم السابق، والنافذة المفتوحة تُغلق أولاً، والداشبورد هو الجذر.
+   والرجوع وهو «برة خالص» (جذر/دخول) يعرض «هل أنت متأكد من إغلاق
+   التطبيق؟» نعم/إلغاء — إلغاء يبقى، ونعم يحاول الخروج فعلياً، وإن منع
+   المتصفح الإغلاق تظهر شاشة وداع بزر إعادة فتح. لا حبس أبداً:
+   Escape/الضغط خارج الحوار = إلغاء. يعمل تجريبياً ومسجلاً. */
+let _nav = { ready: false, tab: 'dash', depth: 0, suppress: 0, modalStack: [] };
+function navState(kind, tab, modalId, depth) { return { sf: 1, kind: kind, tab: tab || _nav.tab, modal: modalId || null, depth: depth }; }
+function navPush(kind, tab, modalId) {
+  _nav.depth++;
+  try { history.pushState(navState(kind, tab, modalId, _nav.depth), '', '#' + (tab || _nav.tab)); } catch (e) {}
+}
+function navRecordTab(name, opts) {
+  if (opts && opts.fromPop) { _nav.tab = name; if (opts.depth != null) _nav.depth = opts.depth; return; }
+  if (!_nav.ready) { _nav.tab = name; return; }
+  if (name === _nav.tab) return; /* إعادة نقر نفس القسم لا تكدّس تاريخاً */
+  _nav.tab = name; navPush('tab', name);
+}
+function navRestoreCurrent() { if (_nav.ready) navPush('tab', _nav.tab); }
+function navModalOpened(id) {
+  if (!_nav.ready || id === 'exitConfirmModal' || _nav.modalStack.includes(id)) return;
+  _nav.modalStack.push(id); navPush('modal', _nav.tab, id);
+}
+function navModalClosed(id) {
+  const i = _nav.modalStack.indexOf(id); if (i >= 0) _nav.modalStack.splice(i, 1);
+  if (!_nav.ready || id === 'exitConfirmModal') return;
+  const cur = history.state;
+  if (cur && cur.sf && cur.kind === 'modal' && cur.modal === id) {
+    /* أُغلقت من الواجهة: استهلك إدخالها في التاريخ بصمت */
+    _nav.suppress++;
+    try { history.back(); } catch (e) { _nav.suppress--; }
+  }
+  /* وإلا فإدخالها أسفل القمة — عند الوصول إليه بالرجوع يُتخطى (نافذة مغلقة) */
+}
+function topOpenModal() {
+  const open = [...document.querySelectorAll('.modal.show')].filter(m => m.id !== 'exitConfirmModal');
+  return open.length ? open[open.length - 1].id : null;
+}
+function closeModalForBack(id) {
+  /* إغلاقات خاصة لها تنظيفها — وإلا إزالة show فقط */
+  try {
+    if (id === 'firstOpenModal' && typeof snoozeFirstOpen === 'function') return snoozeFirstOpen();
+    if (id === 'bkDiffModal' && typeof bkCancel === 'function') return bkCancel();
+    if (id === 'detailModal' && typeof closeModal === 'function') return closeModal();
+    if (id === 'brPdfModal' && typeof brPdfClose === 'function') return brPdfClose();
+    if (id === 'lcEditModal' && typeof closeLcEdit === 'function') return closeLcEdit();
+  } catch (e) {}
+  const m = $(id); if (m) m.classList.remove('show');
+}
+function showExitConfirm() {
+  _nav.depth = 0; /* نحن على إدخال الجذر */
+  navPush('tab', _nav.tab); /* إدخال بقاء: إلغاء يخفي الحوار فقط */
+  const m = $('exitConfirmModal'); if (m) m.classList.add('show');
+}
+function cancelExitApp() { const m = $('exitConfirmModal'); if (m) m.classList.remove('show'); }
+function confirmExitApp() {
+  cancelExitApp();
+  const steps = _nav.depth + 1; /* تجاوز إدخال البقاء والجذر إلى ما قبل التطبيق */
+  try { window.close(); } catch (e) {}
+  try { history.go(-steps); } catch (e) {}
+  setTimeout(() => { const g = $('goodbyeScreen'); if (g) g.classList.remove('hide'); }, 400);
+  /* إن نجح الخروج مات المؤقّت مع الصفحة؛ وإن منع المتصفح الإغلاق
+     (لا تاريخ قبل التطبيق) ظهرت شاشة الوداع بزر إعادة فتح — لا حبس */
+}
+function reopenApp() {
+  const g = $('goodbyeScreen'); if (g) g.classList.add('hide');
+  switchTab(_nav.tab || 'dash');
+}
+function navOnPop(e) {
+  const st = e && e.state;
+  if (_nav.suppress > 0) { _nav.suppress--; if (st && st.sf) _nav.depth = st.depth; return; }
+  if (!st || !st.sf) { showExitConfirm(); return; } /* إدخال غريب/قبل التطبيق = جذر */
+  const forward = st.depth > _nav.depth;
+  _nav.depth = st.depth;
+  if (st.kind === 'root') { showExitConfirm(); return; }
+  if (st.kind === 'modal') {
+    const m = document.getElementById(st.modal);
+    if (!forward && m && m.classList.contains('show')) { closeModalForBack(st.modal); return; }
+    if (!forward) { try { history.back(); } catch (err) {} return; } /* إدخال نافذة مغلقة: تخطَّه */
+    switchTab(st.tab || 'dash', { fromPop: true, depth: st.depth }); return;
+  }
+  const open = topOpenModal();
+  if (open && !forward) { /* النافذة تُغلق أولاً قبل تغيير القسم */
+    closeModalForBack(open);
+    if (st.tab && st.tab !== _nav.tab) switchTab(st.tab, { fromPop: true, depth: st.depth });
+    return;
+  }
+  switchTab(st.tab || 'dash', { fromPop: true, depth: st.depth });
+}
+function initBackNav() {
+  if (_nav.ready) return;
+  let startTab = 'dash';
+  try { const h = (location.hash || '').replace('#', ''); if (SCREENS.some(x => x[0] === h)) startTab = h; } catch (e) {}
+  try {
+    history.replaceState(navState('root', startTab, null, 0), '', '#' + startTab);
+    _nav.depth = 0; navPush('tab', startTab);
+  } catch (e) {}
+  _nav.ready = true;
+  window.addEventListener('popstate', navOnPop);
+  document.querySelectorAll('.modal').forEach(m => {
+    if (!m.id || m.id === 'exitConfirmModal') return;
+    new MutationObserver(() => {
+      const open = m.classList.contains('show'), tracked = _nav.modalStack.includes(m.id);
+      if (open && !tracked) navModalOpened(m.id);
+      else if (!open && tracked) navModalClosed(m.id);
+    }).observe(m, { attributes: true, attributeFilter: ['class'] });
+  });
+  if (startTab !== 'dash') switchTab(startTab, { fromPop: true, depth: _nav.depth }); /* رابط مباشر #قسم */
+}
 
 /* ============ v5.2 — الشريط الموحّد أسفل الشاشة + صوت تكتكة عند تمريره ============ */
 /* قرار تصميمي (بطلب محمود 2026-12-07): شريط واحد ثابت أسفل الشاشة لكل التبويبات بدل حبة v5.1 العائمة والشريط الجانبي؛ أُلغي ظهور/اختفاء الشريط عند السكرول وسحبه لأي مكان والمقبض ⋮⋮ وزر إعادة الموضع. */
@@ -8779,7 +8912,7 @@ async function loadChatUsers() {
   }
   const { data: { user } } = await db.auth.getUser().catch(() => ({ data: {} }));
   state.chatUsers = (data || []).filter(u => user && u.user_id !== user.id);
-  el.innerHTML = state.chatUsers.length ? state.chatUsers.map(u => `<div class="cu ${state.chatWith === u.user_id ? 'on' : ''}" onclick="selectChatUser('${u.user_id}')">${u.avatar_url ? `<img src="${esc(u.avatar_url)}" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle" />` : `<span class="avatar-init" style="width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:11px;vertical-align:middle">${esc((u.display_name || u.user_id || '?').trim().charAt(0))}</span>`} ${esc(u.display_name || String(u.user_id || '').slice(0, 8))}<div class="muted">${esc(ROLE_LBL[u.role] || u.role || '')}${u.is_active === false ? ' — معطّل' : ''}</div></div>`).join('') : '<div class="muted" style="padding:10px">لا يوجد مستخدمون آخرون بعد.</div>';
+  el.innerHTML = state.chatUsers.length ? state.chatUsers.map(u => `<div class="cu ${state.chatWith === u.user_id ? 'on' : ''}" onclick="selectChatUser('${u.user_id}')">${u.avatar_url ? `<img class="avatar-img" src="${esc(u.avatar_url)}" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle" />` : `<span class="avatar-init" style="width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:11px;vertical-align:middle">${esc((u.display_name || u.user_id || '?').trim().charAt(0))}</span>`} ${esc(u.display_name || String(u.user_id || '').slice(0, 8))}<div class="muted">${esc(ROLE_LBL[u.role] || u.role || '')}${u.is_active === false ? ' — معطّل' : ''}</div></div>`).join('') : '<div class="muted" style="padding:10px">لا يوجد مستخدمون آخرون بعد.</div>';
 }
 async function selectChatUser(userId) {
   state.chatWith = userId; loadChatUsers(); await loadChatMessages();
@@ -9182,11 +9315,15 @@ async function loadFxHistory() {
 
 /* ================= v5: أدوات عامة ================= */
 /* v5.23: انترو اللوجو ثانيتان مرة واحدة في الجلسة — قابل للتخطي بالضغط،
-   ويحترم تقليل الحركة. hideSplash تنتظر اكتمال الانترو قبل الإخفاء. */
-const INTRO_MS = 2000, INTRO_REDUCED_MS = 350;
+   ويحترم تقليل الحركة. hideSplash تنتظر اكتمال الانترو قبل الإخفاء.
+   v5.37 (طلب محمود): بعد انتهاء الحركة والصوت (~ثانيتين) تثبت الشاشة
+   ثانيتين إضافيتين للقراءة والتطلع — الإجمالي 4 ثوانٍ؛ التخطي بالضغط
+   يعمل في أي لحظة، وتقليل الحركة يبقى قصيراً كما هو. إن حُجب الصوت
+   أو لم يبدأ فالتثبيت محسوب من نهاية الحركة + ثانيتين. */
+const INTRO_MS = 2000, INTRO_HOLD_MS = 2000, INTRO_REDUCED_MS = 350;
 let _introStart = Date.now(), _introDone = false, _introTimer = null, _introHTML = '';
 function introReduced() { try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
-function introTargetMs() { return introReduced() ? INTRO_REDUCED_MS : INTRO_MS; }
+function introTargetMs() { return introReduced() ? INTRO_REDUCED_MS : INTRO_MS + INTRO_HOLD_MS; } /* v5.37: حركة/صوت + قراءة */
 function finishIntro() {
   if (_introDone) return; _introDone = true;
   if (_introTimer) { clearTimeout(_introTimer); _introTimer = null; }
@@ -13912,7 +14049,9 @@ function introSoundOffsetSec(nowMs) {
   try {
     if (introReduced() || _introDone) return 0;
     const elapsed = ((nowMs || Date.now()) - _introStart) / 1000;
-    return (elapsed > 0 && elapsed < WELCOME_TOTAL_SEC) ? elapsed : 0;
+    if (elapsed > 0 && elapsed < WELCOME_TOTAL_SEC) return elapsed;
+    if (elapsed >= WELCOME_TOTAL_SEC) return WELCOME_TOTAL_SEC; /* v5.37: لمسة أثناء ثانيتي القراءة — الصوت انتهى فلا يُعاد */
+    return 0;
   } catch (e) { return 0; }
 }
 function welcomeEnabled() { try { return localStorage.getItem(WELCOME_KEY) !== '0'; } catch (e) { return true; } }
@@ -14047,7 +14186,7 @@ function previewWelcomeSound() {
     document.body.appendChild(d);
     const close = () => { d.classList.add('fade'); setTimeout(() => { if (d.parentNode) d.parentNode.removeChild(d); }, 450); };
     d.addEventListener('pointerdown', close);
-    setTimeout(close, introReduced() ? INTRO_REDUCED_MS + 100 : INTRO_MS + 100);
+    setTimeout(close, introReduced() ? INTRO_REDUCED_MS + 100 : INTRO_MS + INTRO_HOLD_MS + 100); /* v5.37: المعاينة كالانترو — وقت للقراءة */
   } catch (e) {}
 }
 function welcomeOnFirstInteraction(e) {
@@ -17033,7 +17172,7 @@ async function saveEmailDirectConfigured(checked) {
 /* ============ بدء التشغيل ============ */
 /* v5.1: سحب زر الدعم نُقل إلى initSupportDock() أعلاه — مع حفظ الموضع في localStorage وزر تصغير وتمييز الضغطة عن السحب. */
 (async function init() {
-  applyTheme(); initHeaderScene(); initWeather(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, 2600);
+  applyTheme(); initHeaderScene(); initWeather(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); initBackNav(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
   document.addEventListener('pointerdown', () => { state.soundOn = true; }, { once: true });
   document.addEventListener('click', (e) => { const p = $('notifPanel'); if (p && p.classList.contains('show') && !p.contains(e.target) && e.target.id !== 'notifBtn') p.classList.remove('show'); const pm = $('profileMenu'); if (pm && !pm.classList.contains('hide') && !pm.contains(e.target) && !(e.target.closest && e.target.closest('#userChip'))) pm.classList.add('hide'); });
   // v5.6: Escape يغلق أي نافذة/لوحة مفتوحة (النوافذ أولاً ثم الشات والإشعارات والملف الشخصي)
