@@ -822,6 +822,7 @@
     <button class="ubar-item" data-tab="analysis" onclick="switchTab('analysis')"><span class="ic">💡</span>تحليل وتوصيات</button>
     <button class="ubar-item" data-tab="finstmt" onclick="switchTab('finstmt')"><span class="ic">📈</span>القوائم المالية</button>
     <button class="ubar-item" data-tab="bankrec" onclick="switchTab('bankrec')"><span class="ic">🏦</span>التسوية البنكية</button>
+    <button class="ubar-item" data-tab="emailinbox" onclick="switchTab('emailinbox')"><span class="ic">📥</span>بريد البنوك</button>
   </div>
   <button class="ubar-sound" id="ubarSoundBtn" title="صوت تمرير الشريط — تشغيل/كتم" aria-label="كتم أو تشغيل صوت تمرير الشريط" onclick="toggleUbarSound()">🔊</button>
 </nav>
@@ -949,6 +950,7 @@
       <div class="tab" data-tab="analysis">💡 تحليل وتوصيات</div>
       <div class="tab" data-tab="finstmt">📈 تحليل القوائم المالية</div>
       <div class="tab" data-tab="bankrec">🏦 التسوية البنكية</div>
+      <div class="tab" data-tab="emailinbox">📥 بريد الاعتمادات والبنوك</div>
     </div>
 
     <!-- ========== لوحة المراقبة ========== -->
@@ -2062,10 +2064,47 @@
         </div>
       </div>
     </div>
+
+    <!-- ========== v5.49: بريد الاعتمادات والبنوك ========== -->
+    <div id="p-emailinbox" class="panel">
+      <div class="card">
+        <h2>📥 بريد الاعتمادات والبنوك</h2>
+        <div class="muted">إيميلات الاعتمادات والتحويلات وكشوف حساب البنك ومستندات الشحن في مكان واحد: تُصنَّف تلقائياً بقواعد عربية/إنجليزية ثابتة (ليست ذكاءً اصطناعياً)، ويُستخرج منها المبلغ والعملة والتواريخ وأرقام الاعتماد والبنك المرسل، مع ملخص عربي و«المطلوب» مقترح وربط مقترح بالاعتماد أو التحويل المطابق — الربط لا يتم إلا بضغطك.</div>
+        <div id="eiMsg" style="margin-top:8px"></div>
+        <div class="kpis" id="eiKpis" style="margin-top:10px"></div>
+        <div class="row no-print" style="margin-top:10px">
+          <input id="eiSearch" placeholder="بحث في المرسل أو العنوان أو النص أو رقم الاعتماد" oninput="renderEmailInbox()" style="min-width:260px" />
+          <select id="eiCatFilter" onchange="renderEmailInbox()"><option value="">كل التصنيفات</option><option value="lc">📑 اعتماد</option><option value="transfer">💸 تحويل</option><option value="statement">🏦 كشف حساب</option><option value="shipping">🚢 مستندات شحن</option><option value="other">📩 أخرى</option></select>
+          <select id="eiStatusFilter" onchange="renderEmailInbox()"><option value="">كل الحالات</option><option value="new">جديد</option><option value="read">مقروء</option><option value="actioned">تم الإجراء</option></select>
+          <button class="sec sm" onclick="loadEmailInbox().then(renderEmailInbox)">🔄 تحديث</button>
+        </div>
+        <div id="eiList" style="margin-top:12px"></div>
+      </div>
+      <div class="card no-print">
+        <h2>✍️ إضافة إيميل يدوياً — شغالة من دلوقتي</h2>
+        <div class="muted">الصق نص الإيميل كاملاً (أو بهيدرات From/Subject/Date إن وُجدت) أو ارفع ملف <b>.eml</b> أو <b>.txt</b> — يُقرأ المرسل والعنوان والتاريخ وأسماء المرفقات، ثم نفس التصنيف والتلخيص والربط المقترح. لا يُرفع الملف نفسه؛ يُحفظ النص المستخرج فقط.</div>
+        <div class="row" style="margin-top:10px">
+          <label class="muted">المرسل (اختياري) <input id="eiManFrom" placeholder="مثال: trade@bank.example" style="width:220px" /></label>
+          <label class="muted">العنوان (اختياري) <input id="eiManSubject" placeholder="عنوان الإيميل" style="width:260px" /></label>
+          <label class="sm sec" style="cursor:pointer;padding:6px 12px;border-radius:6px">📎 رفع .eml / .txt<input id="eiManFile" type="file" accept=".eml,.txt,message/rfc822,text/plain" class="hide" onchange="eiUploadFile(this)" /></label>
+        </div>
+        <textarea id="eiManText" rows="7" style="width:100%;margin-top:8px" placeholder="الصق نص الإيميل هنا…"></textarea>
+        <div class="row" style="margin-top:8px"><button class="ok" onclick="eiAddManual()">📥 تحليل وإضافة للبريد</button><span class="muted" id="eiManMsg"></span></div>
+      </div>
+      <div class="card no-print" id="eiSetupCard">
+        <h2>🔗 ربط الإيميل — خطوات صريحة</h2>
+        <div class="muted"><b>الوضع الحالي بصراحة:</b> الشاشة والتصنيف والتلخيص والإضافة اليدوية جاهزة، لكن وصول الإيميلات تلقائياً من صندوق بريدك <b>لم يُفعَّل بعد</b> — يحتاج خطوة إعداد واحدة من الطريقين:</div>
+        <ol style="line-height:1.9">
+          <li><b>التحويل التلقائي (الأسلم، بلا كلمة سر):</b> خدمة بريد وارد تعطي عنواناً خاصاً بالتطبيق (Placeholder حالياً: <code dir="ltr">inbox@your-domain</code> — يُستبدل بالعنوان الحقيقي عند إعداد الخدمة)، ثم في Gmail: الإعدادات ← الفلاتر ← فلتر بكلمات البنوك/الاعتمادات (مثل: اعتماد، كشف حساب، SWIFT، statement) ← تحويل إلى عنوان التطبيق. كل إيميل محوَّل يصل هنا مصنّفاً وملخّصاً.</li>
+          <li><b>ربط Gmail بصلاحية قراءة فقط:</b> موافقة OAuth منك بصلاحية <code dir="ltr">gmail.readonly</code> على الإيميلات المطابقة لبحث محدد فقط — يحتاج إعداد مشروع Google وموافقتك، ولا يُطلب منك أي كلمة سر أبداً.</li>
+        </ol>
+        <div class="muted">تقنياً: ملف <code dir="ltr">edge-function-email-inbound.ts</code> جاهز كقالب (لم يُنشر) يستقبل الإيميل الوارد بسرّ ويب هوك محفوظ في أسرار Supabase فقط ويدخله في جدول <code dir="ltr">email_inbox</code>؛ وملف <code dir="ltr">schema-fix-v549.sql</code> يُشغَّل قبل النشر. حتى اكتمال الإعداد، الإضافة اليدوية أعلاه هي الطريق الشغال اليوم.</div>
+      </div>
+    </div>
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.48</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.49</span></footer>
 </div>
 </div>
 
@@ -2520,7 +2559,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.48'; /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.49'; /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
@@ -3931,6 +3970,7 @@ function switchTab(name, opts) {
   if (name === 'archive') loadArchive();
   if (name === 'customers') { renderCustomers(); if (!state.demo && canView('customers')) loadCustomers().then(renderCustomers); }
   if (name === 'transfers') { renderTransfers(); if (!state.demo && canView('transfers')) loadTransfers().then(renderTransfers); }
+  if (name === 'emailinbox') { renderEmailInbox(); if (!state.demo && canView('emailinbox')) loadEmailInbox().then(renderEmailInbox); } /* v5.49 */
   centerUbarItem(name);
   scrollActiveUbarIntoView(name); /* v5.28: التبويب النشط يزحلق لنفسه حتى عند الفتح المباشر */
   navRecordTab(name, opts); /* v5.37: سجل تاريخ للرجوع */
@@ -4417,7 +4457,7 @@ async function fetchServerTotals() {
 }
 async function loadAll() {
   state.stockReady = true;
-  await Promise.all([loadLCs(), loadItems(), loadMoves(), loadPartners(), loadCustoms(), loadCustomers(), loadTransfers()]);
+  await Promise.all([loadLCs(), loadItems(), loadMoves(), loadPartners(), loadCustoms(), loadCustomers(), loadTransfers(), (typeof loadEmailInbox === 'function' ? loadEmailInbox() : Promise.resolve())]); /* v5.49 */
   await loadSupplierAggregate(); /* v5.32: الموقف الشامل */
   loadNews(); loadOrgInfo();
   await fetchServerTotals();
@@ -4425,7 +4465,7 @@ async function loadAll() {
   if (!state.stockReady) setMsg('البيانات غير متاحة حالياً، تواصل مع المدير');
   renderAll();
 }
-function renderAll() { renderSupplierAggBoxes(); renderDash(); renderLC(); renderLcStatus(); renderLcAlerts(); renderStock(); renderMoves(); renderItems(); renderPartners(); renderCustomers(); renderTransfers(); refreshLists(); renderTicker(); if ($('p-lctrack') && $('p-lctrack').classList.contains('active')) renderLcCosts(); }
+function renderAll() { renderSupplierAggBoxes(); renderDash(); renderLC(); renderLcStatus(); renderLcAlerts(); renderStock(); renderMoves(); renderItems(); renderPartners(); renderCustomers(); renderTransfers(); if (typeof renderEmailInbox === 'function') renderEmailInbox(); refreshLists(); renderTicker(); if ($('p-lctrack') && $('p-lctrack').classList.contains('active')) renderLcCosts(); }
 
 /* ============ حسابات المخزون ============ */
 function computeBalances(wh) {
@@ -4514,6 +4554,12 @@ function renderDashStrip() {
     + (overdueCust ? ' — ' + fmt(overdueCust, 0) + ' عميل متأخر' : '')
     + (canView('analysis') ? ' <button class="sm ghost no-print" onclick="switchTab(\'analysis\')">عرض التحليل ←</button>' : '')
     + '</span>');
+  /* v5.49: بريد الاعتمادات والبنوك — غير المقروء المهم */
+  if (typeof emailUnreadImportant === 'function' && canView('emailinbox')) {
+    const un = emailUnreadImportant();
+    chips.push('<span class="dash-chip' + (un ? ' dash-chip-alert' : '') + '">📥 بريد البنوك: <b>' + fmt(un, 0) + '</b> مهم غير مقروء'
+      + ' <button class="sm ghost no-print" onclick="switchTab(\'emailinbox\')">فتح البريد ←</button></span>');
+  }
   el.innerHTML = chips.join('');
 }
 /* v5.32: تحليلات أداء كل رول وشخص في الداشبورد */
@@ -8627,6 +8673,7 @@ function enterDemo() {
   ];
   state.periodsReady = true;
   seedDemoTransfers(dOff); /* v5.17: تحويلات تجريبية عبر المراحل */
+  if (typeof seedDemoEmailInbox === 'function') seedDemoEmailInbox(dOff); /* v5.49: بريد تجريبي */
   state.lcTotal = state.lcs.length; state.movesTotal = state.moves.length;
   state.serverTotals = null; state.totalsEstimated = false; /* v5.28: الديمو بأرقام الديمو — لا شريط تقديري */
   state.users = DEMO_DATA.users.map(x => ({ ...x }));
@@ -8713,7 +8760,7 @@ const SCREENS = [
   ['moves', 'حركة الأصناف'], ['items', 'دليل الأصناف'], ['partners', 'الموردين والمخازن'], ['customers', '👥 العملاء'],
   ['transfers', '💸 التحويلات الخارجية'], ['import', 'استيراد من Excel'], ['audit', 'سجل التعديلات'], ['archive', '🗄️ أرشيف النسخ الاحتياطية'],
   ['control', '🛡️ لوحة الأدمن'],
-  ['analysis', 'تحليل وتوصيات'], ['finstmt', 'تحليل القوائم المالية'], ['bankrec', 'التسوية البنكية']
+  ['analysis', 'تحليل وتوصيات'], ['finstmt', 'تحليل القوائم المالية'], ['bankrec', 'التسوية البنكية'], ['emailinbox', '📥 بريد الاعتمادات والبنوك']
 ];
 const PERM_DEFAULTS = {
   manager: { view: true, write: true, del: true, exp: true },
@@ -8729,6 +8776,10 @@ function permFor(role, screen) {
   if (screen === 'customers') { /* v5.16: العملاء — عرض وتصدير للمالية ومحاسب العملاء، كتابة للمشرف/المحاسب/محاسب العملاء، حذف للمشرف فقط */
     const view = ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'cust_accountant'].includes(role);
     return { view, write: ['manager', 'accountant', 'cust_accountant'].includes(role), del: role === 'manager', exp: view };
+  }
+  if (screen === 'emailinbox') { /* v5.49: بريد الاعتمادات والبنوك — عرض للأدوار المالية الخمسة، كتابة (قراءة/إجراء/يدوي) للمشرف والمحاسب ومدير الحسابات، حذف للمشرف فقط */
+    const view = ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager'].includes(role);
+    return { view, write: ['manager', 'accountant', 'accounts_manager'].includes(role), del: role === 'manager', exp: view };
   }
   if (screen === 'transfers') { /* v5.17: التحويلات الخارجية — عرض للمالية واللوجستيكس، كتابة للمشرف/المحاسب/اللوجستيكس، حذف للمشرف فقط */
     const view = ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'logistics'].includes(role);
@@ -10145,7 +10196,7 @@ function openCompanyModal() {
 }
 
 /* ================= v5 (g): الطباعة ================= */
-const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' , archive: 'أرشيف النسخ الاحتياطية', customers: 'العملاء — الأرصدة والفواتير', transfers: 'التحويلات الخارجية', partners: 'الموردين — ميزان مراجعة المتكودين' };
+const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' , archive: 'أرشيف النسخ الاحتياطية', customers: 'العملاء — الأرصدة والفواتير', transfers: 'التحويلات الخارجية', emailinbox: 'بريد الاعتمادات والبنوك', partners: 'الموردين — ميزان مراجعة المتكودين' };
 function printReport(tab) {
   const t = $('printTitle'); if (t) t.textContent = PRINT_TITLES[tab] || 'تقرير';
   const f = [];
@@ -18298,6 +18349,407 @@ function initDashCollapse() {
 window.addEventListener('beforeprint', () => { dashSections().forEach(sec => applyDashCollapse(sec, false, false)); });
 window.addEventListener('afterprint', () => { const st = dashCollapseState(); dashSections().forEach(sec => applyDashCollapse(sec, !!st[sec.id], false)); });
 initDashCollapse();
+
+/* ============ v5.49: بريد الاعتمادات والبنوك ============
+   طلب محمود: ربط الإيميل الشخصي ليصل إيميل الاعتمادات والتحويلات
+   وكشوف حساب البنك داخل التطبيق مع قراءة المحتوى وتحليله وتلخيصه.
+   التصنيف والاستخراج والتلخيص بقواعد عربية/إنجليزية ثابتة (ليس
+   ذكاءً اصطناعياً). الإضافة اليدوية (لصق/.eml/.txt) شغالة اليوم؛
+   الوصول التلقائي يحتاج إعداد التحويل أو Gmail readonly (بطاقة
+   «ربط الإيميل» في الشاشة). الدوال عالمية خارج init (درس v5.44). */
+state.emailInbox = []; state.emailInboxReady = true;
+const EI_CAT_LBL = { lc: '📑 اعتماد', transfer: '💸 تحويل', statement: '🏦 كشف حساب', shipping: '🚢 مستندات شحن', other: '📩 أخرى' };
+const EI_STATUS_LBL = { new: '🆕 جديد', read: '👁️ مقروء', actioned: '✅ تم الإجراء' };
+const EI_BANKS = [
+  ['بنك مصر', ['بنك مصر', 'banque misr', 'banquemisr']],
+  ['البنك الأهلي المصري', ['البنك الأهلي', 'الاهلي المصري', 'national bank of egypt', 'nbe']],
+  ['كريدي أجريكول', ['كريدي أجريكول', 'credit agricole', 'crédit agricole', 'cae bank']],
+  ['البنك التجاري الدولي CIB', ['التجاري الدولي', 'commercial international bank', 'cib']],
+  ['QNB', ['qnb', 'قطر الوطني']],
+  ['بنك القاهرة', ['بنك القاهرة', 'banque du caire']],
+  ['بنك الإسكندرية', ['بنك الإسكندرية', 'bank of alexandria']],
+  ['HSBC', ['hsbc']], ['بنك وفا التجاري', ['attijariwafa', 'وفا بنك', 'wafa bank']],
+  ['البنك العربي الأفريقي', ['العربي الأفريقي', 'arab african']],
+  ['بنك فيصل الإسلامي', ['بنك فيصل', 'faisal islamic']],
+  ['مصرف أبوظبي الإسلامي', ['أبوظبي الإسلامي', 'adib']],
+  ['بنك البركة', ['بنك البركة', 'al baraka']], ['بنك قناة السويس', ['قناة السويس', 'suez canal bank']]
+];
+function eiNorm(t) {
+  return String(t || '').toLowerCase()
+    .replace(/[ً-ٰٟ]/g, '').replace(/[إأآا]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+    .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+}
+const EI_KEYWORDS = {
+  lc: ['اعتماد مستندي', 'خطاب اعتماد', 'letter of credit', 'documentary credit', 'mt700', 'mt 700', 'فتح اعتماد', 'تعديل اعتماد', 'اعتماد رقم', 'l/c no', 'lc no', 'lc number', 'اعتماد'],
+  transfer: ['تحويل خارجي', 'wire transfer', 'mt103', 'mt 103', 'swift transfer', 'remittance', 'payment order', 'نموذج 4', 'نموذج ٤', 'form 4', 'حواله', 'تحويل', 'swift'],
+  statement: ['كشف حساب', 'account statement', 'bank statement', 'statement of account', 'كشف بنكي', 'رصيد الحساب', 'statement'],
+  shipping: ['بوليصه شحن', 'بوليصه', 'bill of lading', 'مستندات الشحن', 'shipping documents', 'packing list', 'قائمه التعبئه', 'شهاده منشا', 'certificate of origin', 'b/l']
+};
+function eiClassify(subject, body, attachments) {
+  const subj = eiNorm(subject), bod = eiNorm(body), att = eiNorm((attachments || []).map(a => a.name || a).join(' '));
+  const scores = {};
+  Object.keys(EI_KEYWORDS).forEach(cat => {
+    let sc = 0;
+    EI_KEYWORDS[cat].forEach(kw => {
+      const k = eiNorm(kw), w = k.length > 6 ? 2 : 1;
+      if (subj.includes(k)) sc += 3 * w;
+      if (att.includes(k)) sc += 2 * w;
+      if (bod.includes(k)) sc += w;
+    });
+    scores[cat] = sc;
+  });
+  let best = 'other', bestScore = 0;
+  ['lc', 'transfer', 'statement', 'shipping'].forEach(cat => { if (scores[cat] > bestScore) { best = cat; bestScore = scores[cat]; } });
+  return { category: bestScore > 0 ? best : 'other', scores };
+}
+const EI_CCY = { USD: 'USD', EUR: 'EUR', GBP: 'GBP', EGP: 'EGP', SAR: 'SAR', AED: 'AED', 'دولار': 'USD', 'يورو': 'EUR', 'جنيه': 'EGP', 'ج.م': 'EGP', '$': 'USD', '€': 'EUR', '£': 'GBP' };
+function eiExtract(subject, body) {
+  const text = String(subject || '') + '\n' + String(body || '');
+  const amounts = [], seenAmt = new Set();
+  const pushAmt = (v, ccy) => {
+    const n = num(String(v).replace(/,/g, ''));
+    if (!(n > 0)) return;
+    const key = n + '|' + ccy;
+    if (!seenAmt.has(key)) { seenAmt.add(key); amounts.push({ amount: n, currency: ccy }); }
+  };
+  let m;
+  const reAfter = /([\d][\d,]*\.?\d*)\s*(USD|EUR|GBP|EGP|SAR|AED|دولار|يورو|جنيه|ج\.م|\$|€|£)/gi;
+  while ((m = reAfter.exec(text)) && amounts.length < 8) pushAmt(m[1], EI_CCY[m[2].toUpperCase()] || EI_CCY[m[2]]);
+  const reBefore = /(USD|EUR|GBP|EGP|SAR|AED|\$|€|£)\s*([\d][\d,]*\.?\d*)/gi;
+  while ((m = reBefore.exec(text)) && amounts.length < 8) pushAmt(m[2], EI_CCY[m[1].toUpperCase()] || EI_CCY[m[1]]);
+  /* المبلغ الرئيسي: المذكور قرب «مبلغ/قيمة/amount» وإلا الأكبر */
+  let primary = null;
+  const lab = text.match(/(?:المبلغ|القيمه|القيمة|amount|value)[^\d]{0,24}([\d][\d,]*\.?\d*)\s*(USD|EUR|GBP|EGP|SAR|AED|دولار|يورو|جنيه|ج\.م)?/i);
+  if (lab) primary = amounts.find(a => a.amount === num(lab[1].replace(/,/g, ''))) || { amount: num(lab[1].replace(/,/g, '')), currency: lab[2] ? (EI_CCY[lab[2].toUpperCase()] || EI_CCY[lab[2]]) : (amounts[0] || {}).currency || '' };
+  if (!primary && amounts.length) primary = amounts.slice().sort((a, b) => b.amount - a.amount)[0];
+  const dates = [], seenD = new Set();
+  const pushDate = (y, mo, d) => {
+    const iso = y + '-' + String(mo).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    if (!seenD.has(iso) && +mo >= 1 && +mo <= 12 && +d >= 1 && +d <= 31) { seenD.add(iso); dates.push(iso); }
+  };
+  const reIso = /\b(20\d{2})-(\d{1,2})-(\d{1,2})\b/g;
+  while ((m = reIso.exec(text)) && dates.length < 6) pushDate(m[1], m[2], m[3]);
+  const reDmy = /\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](20\d{2})\b/g;
+  while ((m = reDmy.exec(text)) && dates.length < 6) pushDate(m[3], m[2], m[1]);
+  const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  const reMon = /\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(20\d{2})\b/gi;
+  while ((m = reMon.exec(text)) && dates.length < 6) pushDate(m[3], MONTHS[m[2].toLowerCase()], m[1]);
+  const lcNumbers = [];
+  const reLc = /\bLC[-\s]?(\d{2,4}[-\s]?\d{1,6})\b/gi;
+  while ((m = reLc.exec(text)) && lcNumbers.length < 5) { const v = 'LC-' + m[1].replace(/\s/g, '-'); if (!lcNumbers.includes(v)) lcNumbers.push(v); }
+  const reLcAr = /اعتماد\s*(?:رقم|no\.?|#)?\s*[:\-]?\s*([A-Z0-9][A-Z0-9\-\/]{3,})/gi;
+  while ((m = reLcAr.exec(text)) && lcNumbers.length < 5) { if (!lcNumbers.includes(m[1])) lcNumbers.push(m[1]); }
+  const ibans = [];
+  const reIban = /\b([A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}(?:\s?[A-Z0-9]{1,3})?)\b/g;
+  while ((m = reIban.exec(text)) && ibans.length < 4) {
+    const clean = m[1].replace(/\s/g, '');
+    if (clean.length >= 15) ibans.push(clean.slice(0, 4) + '••••' + clean.slice(-4)); /* مقنّع دائماً — لا يُحفظ كاملاً في الملخص */
+  }
+  const refs = [];
+  [['SWIFT', /\bMT\s?(700|103|202|940|950)\b/i], ['بوليصة', /(?:B\/L|بوليصه|بوليصة)\s*(?:no\.?|رقم)?\s*[:\-]?\s*([A-Z0-9][A-Z0-9\-]{3,})/i],
+   ['فاتورة', /(?:invoice|فاتوره|فاتورة)\s*(?:no\.?|رقم)?\s*[:\-]?\s*([A-Z0-9][A-Z0-9\-]{2,})/i]].forEach(([lbl, re]) => {
+    const mm = text.match(re); if (mm) refs.push(lbl + ' ' + (lbl === 'SWIFT' ? 'MT' + mm[1] : mm[1]));
+  });
+  return { amounts, primary, dates, lcNumbers, ibans, refs };
+}
+function eiBankDetect(from, subject, body) {
+  const hay = eiNorm(String(from || '') + ' ' + String(subject || '') + ' ' + String(body || '').slice(0, 2000));
+  for (const [name, keys] of EI_BANKS) if (keys.some(k => hay.includes(eiNorm(k)))) return name;
+  return '';
+}
+function eiAnalyze(email) {
+  const attachments = email.attachments || [];
+  const { category, scores } = eiClassify(email.subject, email.body_text, attachments);
+  const ex = eiExtract(email.subject, email.body_text);
+  const bank = eiBankDetect(email.from_addr || email.from, email.subject, email.body_text);
+  const norm = eiNorm((email.subject || '') + ' ' + (email.body_text || ''));
+  const urgent = /عاجل|urgent|immediate|فوري/.test(norm);
+  const problem = /رفض|rejected|discrepanc|مخالفه|ناقص|missing|انتهاء|expir|overdue|متاخر/.test(norm);
+  const important = category !== 'other' || urgent || problem;
+  const amtTxt = ex.primary ? fmt(ex.primary.amount) + (ex.primary.currency ? ' ' + ex.primary.currency : '') : '';
+  const parts = [];
+  parts.push(EI_CAT_LBL[category] + (bank ? ' من ' + bank : (email.from_addr ? ' من ' + email.from_addr : '')));
+  if (amtTxt) parts.push('بمبلغ ' + amtTxt);
+  if (ex.lcNumbers.length) parts.push('اعتماد ' + ex.lcNumbers.join('، '));
+  if (ex.dates.length) parts.push('تاريخ مذكور ' + ex.dates[0]);
+  if (attachments.length) parts.push(attachments.length + ' مرفق (' + attachments.map(a => a.name || a).join('، ') + ')');
+  if (urgent) parts.push('⚠️ معلّم عاجل');
+  if (problem) parts.push('⚠️ فيه رفض/نقص/انتهاء يحتاج مراجعة');
+  const ACTION = {
+    lc: 'راجع شروط الاعتماد وقارنها بالفاتورة والبوليصة، واربطه بالاعتماد المسجل أو سجّله إن كان جديداً.',
+    transfer: 'طابق التحويل مع التحويل الخارجي المسجل ومرحلته، وتأكد من ظهوره في كشف الحساب.',
+    statement: 'ارفع الكشف المرفق في «التسوية البنكية» أو «كشوف اليوم» للمطابقة والدمج بلا حذف.',
+    shipping: 'راجع المستندات ضد شروط الاعتماد (فاتورة/بوليصة/تعبئة/منشأ) واربطها بالاعتماد أو التحويل.',
+    other: 'اقرأ النص وحدّد إن كان يخص اعتماداً أو تحويلاً، ثم علّمه «تم الإجراء».'
+  };
+  return { category, scores, bank, amounts: ex.amounts, primary: ex.primary, dates: ex.dates,
+    lcNumbers: ex.lcNumbers, ibans: ex.ibans, refs: ex.refs, urgent, problem, important,
+    summary: parts.join(' — ') + '.', action: ACTION[category] };
+}
+function eiLinkSuggestion(email) {
+  const sum = email.summary || eiAnalyze(email);
+  const reasons = [];
+  let lc = null, tr = null;
+  const normNo = (v) => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const wanted = (sum.lcNumbers || []).map(normNo);
+  if (wanted.length) {
+    lc = (state.lcs || []).find(r => wanted.includes(normNo(r.lc_number)) || wanted.includes(normNo(r.release_cert_no))) || null;
+    if (lc) reasons.push('رقم اعتماد مطابق ' + lc.lc_number);
+    tr = (state.transfers || []).find(t => wanted.includes(normNo(t.lc_number))) || null;
+    if (tr) reasons.push('تحويل برقم الاعتماد نفسه');
+  }
+  const refText = eiNorm((email.subject || '') + ' ' + (email.body_text || '')).toUpperCase();
+  if (!tr) {
+    tr = (state.transfers || []).find(t => [t.bl_no, t.invoice_no, t.form4_no].some(v => v && refText.includes(String(v).toUpperCase()))) || null;
+    if (tr) reasons.push('رقم بوليصة/فاتورة/نموذج ٤ مطابق في التحويل');
+  }
+  if (sum.primary && sum.primary.amount > 0) {
+    if (!lc) {
+      lc = (state.lcs || []).find(r => Math.abs(num(r.foreign_amount) - sum.primary.amount) < 0.01
+        && (!sum.primary.currency || eiNorm(r.currency).includes(eiNorm(sum.primary.currency)) || (sum.primary.currency === 'USD' && /dollar/i.test(r.currency || '')))) || null;
+      if (lc) reasons.push('مبلغ مطابق لقيمة الاعتماد ' + lc.lc_number);
+    }
+    if (!tr) {
+      tr = (state.transfers || []).find(t => Math.abs(num(t.amount) - sum.primary.amount) < 0.01
+        && (!sum.primary.currency || String(t.currency || '').toUpperCase() === sum.primary.currency)) || null;
+      if (tr) reasons.push('مبلغ مطابق للتحويل ' + (tr.supplier_name || ''));
+    }
+  }
+  if (!lc && !tr) return null;
+  return { lcId: lc ? lc.id : null, lcNumber: lc ? lc.lc_number : '', transferId: tr ? tr.id : null,
+    transferLabel: tr ? ((tr.supplier_name || '') + (tr.lc_number ? ' — ' + tr.lc_number : '')) : '', reasons };
+}
+function eiDecodeWord(w) {
+  return String(w || '').replace(/=\?([^?]+)\?([BQ])\?([^?]*)\?=/gi, (all, cs, enc, data) => {
+    try {
+      if (enc.toUpperCase() === 'B') return decodeURIComponent(escape(atob(data)));
+      return decodeURIComponent(escape(data.replace(/_/g, ' ').replace(/=([0-9A-F]{2})/gi, (x, h) => String.fromCharCode(parseInt(h, 16)))));
+    } catch (e) { return data; }
+  });
+}
+function eiDecodeBody(body, encoding) {
+  const enc = String(encoding || '').toLowerCase();
+  try {
+    if (enc.includes('base64')) return decodeURIComponent(escape(atob(String(body).replace(/\s/g, ''))));
+    if (enc.includes('quoted-printable')) return decodeURIComponent(escape(String(body).replace(/=\r?\n/g, '').replace(/=([0-9A-F]{2})/gi, (x, h) => String.fromCharCode(parseInt(h, 16)))));
+  } catch (e) { /* يرجع الخام */ }
+  return String(body || '');
+}
+function eiParseEml(raw) {
+  const text = String(raw || '').replace(/\r\n/g, '\n');
+  const splitAt = text.indexOf('\n\n');
+  const headRaw = splitAt >= 0 ? text.slice(0, splitAt) : '';
+  let body = splitAt >= 0 ? text.slice(splitAt + 2) : text;
+  const headers = {};
+  headRaw.replace(/\n[ \t]+/g, ' ').split('\n').forEach(line => {
+    const i = line.indexOf(':');
+    if (i > 0) headers[line.slice(0, i).trim().toLowerCase()] = line.slice(i + 1).trim();
+  });
+  const attachments = [];
+  const ct = headers['content-type'] || '';
+  const boundary = (ct.match(/boundary="?([^";]+)"?/i) || [])[1];
+  if (boundary) {
+    const parts = body.split('--' + boundary);
+    let plain = '', html = '';
+    parts.forEach(part => {
+      const pSplit = part.indexOf('\n\n');
+      if (pSplit < 0) return;
+      const pHead = part.slice(0, pSplit), pBody = part.slice(pSplit + 2).replace(/\n--\s*$/, '');
+      const fn = (pHead.match(/filename\*?=(?:UTF-8''|")?([^";\n]+)/i) || [])[1];
+      const enc = (pHead.match(/content-transfer-encoding:\s*([^\n]+)/i) || [])[1] || '';
+      if (fn) { attachments.push({ name: eiDecodeWord(decodeURIComponent(fn.trim().replace(/"$/, ''))) }); return; }
+      if (/text\/plain/i.test(pHead)) plain += eiDecodeBody(pBody, enc) + '\n';
+      else if (/text\/html/i.test(pHead)) html += eiDecodeBody(pBody, enc);
+    });
+    body = plain.trim() || html.replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() || body;
+  } else {
+    body = eiDecodeBody(body, headers['content-transfer-encoding']);
+    if (/text\/html/i.test(ct)) body = body.replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  let received = '';
+  if (headers.date) { const d = new Date(headers.date); if (!isNaN(d)) received = d.toISOString(); }
+  return { from_addr: eiDecodeWord(headers.from || ''), subject: eiDecodeWord(headers.subject || ''),
+    body_text: body.trim(), received_at: received, attachments };
+}
+function eiGuardWrite() {
+  if (state.viewAs) { toast('👁️ معاينة فقط — لا تُحفظ أي تعديلات أثناء المشاهدة كعضو.'); return false; }
+  if (state.demo) return true; /* تجريبي: تعديل محلي فقط */
+  if (permFor(state.role, 'emailinbox').write) return true;
+  toast('صلاحيتك في بريد البنوك للعرض فقط — الكتابة للمشرف والمحاسب ومدير الحسابات.'); return false;
+}
+async function loadEmailInbox() {
+  if (state.demo || !state.org || !canView('emailinbox')) return;
+  try {
+    const { data, error } = await db.from('email_inbox').select('*').eq('org_id', state.org)
+      .order('received_at', { ascending: false }).limit(300);
+    if (error) { state.emailInboxReady = false; return; }
+    state.emailInbox = (data || []).map(e => { /* وارد الـWebhook يصل بلا تصنيف — يُصنَّف هنا بنفس القواعد */
+      if (!e.summary || !e.summary.summary) { const a = eiAnalyze(e); e.summary = a; e.category = a.category; }
+      return e;
+    });
+    state.emailInboxReady = true;
+  } catch (e) { state.emailInboxReady = false; }
+}
+function emailUnreadImportant() {
+  return (state.emailInbox || []).filter(e => e.status === 'new' && (e.summary || eiAnalyze(e)).important).length;
+}
+function eiWhen(v) {
+  if (!v) return '—';
+  try { return new Date(v).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return String(v); }
+}
+function renderEmailInbox() {
+  const list = $('eiList'); if (!list) return;
+  const all = state.emailInbox || [];
+  const unreadImp = emailUnreadImportant();
+  const k = $('eiKpis');
+  if (k) k.innerHTML =
+    '<div class="kpi ' + (unreadImp ? 'bad' : 'ok') + '"><div class="l">📥 مهم غير مقروء</div><div class="v">' + fmt(unreadImp, 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">جديد</div><div class="v">' + fmt(all.filter(e => e.status === 'new').length, 0) + '</div></div>'
+    + ['lc', 'transfer', 'statement', 'shipping'].map(c => '<div class="kpi"><div class="l">' + EI_CAT_LBL[c] + '</div><div class="v">' + fmt(all.filter(e => e.category === c).length, 0) + '</div></div>').join('');
+  const msg = $('eiMsg');
+  if (msg) msg.innerHTML = (!state.emailInboxReady && !state.demo)
+    ? '<div class="msg" style="background:#fffbeb">⚠️ جدول البريد غير مفعّل بعد على قاعدة البيانات — يُفعَّل بملف ترحيل v5.49 عند النشر، والإضافة اليدوية لن تُحفظ على الخادم قبلها.</div>' : '';
+  const q = eiNorm(($('eiSearch') || {}).value || '');
+  const cat = ($('eiCatFilter') || {}).value || '', st = ($('eiStatusFilter') || {}).value || '';
+  const rows = all.filter(e => (!cat || e.category === cat) && (!st || e.status === st)
+    && (!q || eiNorm((e.from_addr || '') + ' ' + (e.subject || '') + ' ' + (e.body_text || '')).includes(q)));
+  if (!rows.length) { list.innerHTML = '<div class="muted">' + (all.length ? 'لا إيميلات مطابقة — غيّر البحث أو الفلاتر.' : 'لا إيميلات بعد — الصق إيميلاً يدوياً بالأسفل، أو فعّل ربط الإيميل ليصل تلقائياً.') + '</div>'; return; }
+  list.innerHTML = rows.map(e => {
+    const sum = e.summary || eiAnalyze(e);
+    const sug = (!e.linked_lc_id && !e.linked_transfer_id) ? eiLinkSuggestion(e) : null;
+    const chips = []
+      .concat(sum.primary ? ['💰 ' + fmt(sum.primary.amount) + ' ' + esc(sum.primary.currency || '')] : [])
+      .concat((sum.lcNumbers || []).map(n => '📑 ' + esc(n)))
+      .concat((sum.dates || []).slice(0, 2).map(d => '📅 ' + esc(d)))
+      .concat((sum.refs || []).map(r => '🔖 ' + esc(r)))
+      .concat((sum.ibans || []).map(i => '🏦 IBAN ' + esc(i)))
+      .concat((e.attachments || []).map(a => '📎 ' + esc(a.name || a)));
+    return '<div class="card" style="margin:0 0 10px;' + (e.status === 'new' && sum.important ? 'border-inline-start:4px solid #dc2626' : '') + '">'
+      + '<div class="row" style="justify-content:space-between"><b>' + esc(e.subject || '(بلا عنوان)') + '</b>'
+      + '<span>' + EI_CAT_LBL[e.category] + ' · ' + EI_STATUS_LBL[e.status] + '</span></div>'
+      + '<div class="muted">من: ' + esc(e.from_addr || '—') + (sum.bank ? ' · ' + esc(sum.bank) : '') + ' · ' + esc(eiWhen(e.received_at || e.created_at))
+      + ' · المصدر: ' + esc({ forward: 'تحويل تلقائي', gmail: 'Gmail', manual: 'يدوي' }[e.source] || e.source || 'يدوي') + '</div>'
+      + '<div style="margin-top:8px"><b>الملخص:</b> ' + esc(sum.summary || '') + '</div>'
+      + '<div style="margin-top:4px"><b>المطلوب:</b> ' + esc(sum.action || '') + '</div>'
+      + (chips.length ? '<div class="row" style="margin-top:8px">' + chips.map(c => '<span style="display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:4px 10px">' + c + '</span>').join('') + '</div>' : '')
+      + (e.linked_lc_id || e.linked_transfer_id ? '<div class="muted" style="margin-top:6px">🔗 مربوط' + (e.linked_lc_id ? ' باعتماد' : '') + (e.linked_transfer_id ? ' بتحويل خارجي' : '') + '</div>' : '')
+      + (sug ? '<div class="msg" style="background:#eff6ff;margin-top:8px">💡 ربط مقترح: ' + esc([sug.lcNumber ? 'اعتماد ' + sug.lcNumber : '', sug.transferLabel ? 'تحويل ' + sug.transferLabel : ''].filter(Boolean).join(' + '))
+        + ' <span class="muted">(' + esc(sug.reasons.join('؛ ')) + ')</span> '
+        + '<button class="sm ok" onclick="eiApplyLink(\'' + esc(e.id) + '\')">🔗 اربط</button></div>' : '')
+      + '<div class="row no-print" style="margin-top:8px">'
+      + (e.status === 'new' ? '<button class="sm sec" onclick="eiSetStatus(\'' + esc(e.id) + '\',\'read\')">👁️ تعليم كمقروء</button>' : '')
+      + (e.status !== 'actioned' ? '<button class="sm ok" onclick="eiSetStatus(\'' + esc(e.id) + '\',\'actioned\')">✅ تم الإجراء</button>' : '')
+      + (e.category === 'statement' ? '<button class="sm ghost" onclick="switchTab(\'bankrec\')">🏦 افتح التسوية البنكية</button>' : '')
+      + '<button class="sm ghost" onclick="eiToggleBody(\'' + esc(e.id) + '\')">📄 نص الإيميل</button>'
+      + '<button class="sm bad" onclick="eiDelete(\'' + esc(e.id) + '\')">🗑️ حذف</button></div>'
+      + '<pre id="eiBody-' + esc(e.id) + '" class="hide" style="white-space:pre-wrap;margin-top:8px;font-family:inherit">' + esc(e.body_text || '') + '</pre>'
+      + '</div>';
+  }).join('');
+}
+function eiToggleBody(id) { const el = $('eiBody-' + id); if (el) el.classList.toggle('hide'); }
+async function eiPersist(email, patch) {
+  if (state.demo) { Object.assign(email, patch); return true; }
+  const { data, error } = await db.from('email_inbox').update(patch).eq('id', email.id).select('id').maybeSingle();
+  if (error || !data) { toast('تعذّر الحفظ على الخادم — ' + (error ? error.message : 'لا صف محدّث (صلاحية؟)'), 5000); return false; }
+  Object.assign(email, patch); return true;
+}
+async function eiSetStatus(id, status) {
+  if (!eiGuardWrite()) return;
+  const e = (state.emailInbox || []).find(x => String(x.id) === String(id)); if (!e) return;
+  if (await eiPersist(e, { status })) { renderEmailInbox(); renderDashStrip(); toast(EI_STATUS_LBL[status] + (state.demo ? ' (تجريبي)' : '')); }
+}
+async function eiApplyLink(id) {
+  if (!eiGuardWrite()) return;
+  const e = (state.emailInbox || []).find(x => String(x.id) === String(id)); if (!e) return;
+  const sug = eiLinkSuggestion(e); if (!sug) { toast('لا ربط مقترح لهذا الإيميل.'); return; }
+  const patch = {};
+  if (sug.lcId && !String(sug.lcId).startsWith('d-')) patch.linked_lc_id = sug.lcId;
+  if (sug.transferId && !String(sug.transferId).startsWith('d-')) patch.linked_transfer_id = sug.transferId;
+  if (state.demo) { patch.linked_lc_id = sug.lcId; patch.linked_transfer_id = sug.transferId; }
+  if (await eiPersist(e, patch)) { renderEmailInbox(); toast('🔗 تم الربط' + (state.demo ? ' (تجريبي)' : '')); }
+}
+async function eiDelete(id) {
+  if (state.viewAs) { toast('👁️ معاينة فقط — الحذف متوقف أثناء المشاهدة كعضو.'); return; }
+  if (!state.demo && state.role !== 'manager') { toast('حذف الإيميل للمشرف فقط.'); return; }
+  if (!confirm('حذف هذا الإيميل من بريد الاعتمادات والبنوك؟')) return;
+  if (!state.demo) {
+    const { error } = await db.from('email_inbox').delete().eq('id', id);
+    if (error) { toast('تعذّر الحذف — ' + error.message, 5000); return; }
+  }
+  state.emailInbox = (state.emailInbox || []).filter(x => String(x.id) !== String(id));
+  renderEmailInbox(); renderDashStrip(); toast('🗑️ حُذف الإيميل' + (state.demo ? ' (تجريبي)' : ''));
+}
+async function eiAddEmail(parsed, source) {
+  const analysis = eiAnalyze(parsed);
+  const rec = { org_id: state.org, from_addr: parsed.from_addr || '', subject: parsed.subject || '',
+    body_text: parsed.body_text || '', received_at: parsed.received_at || new Date().toISOString(),
+    category: analysis.category, summary: analysis, attachments: parsed.attachments || [],
+    status: 'new', source: source || 'manual' };
+  if (state.demo) {
+    const local = { id: 'd-em-' + Date.now(), created_at: new Date().toISOString(), ...rec };
+    state.emailInbox.unshift(local); return local;
+  }
+  const { data, error } = await db.from('email_inbox').insert(rec).select('*').single();
+  if (error) throw error;
+  state.emailInbox.unshift(data); return data;
+}
+async function eiAddManual() {
+  if (!eiGuardWrite()) return;
+  const raw = ($('eiManText') || {}).value || '';
+  const msg = $('eiManMsg');
+  if (!raw.trim()) { if (msg) msg.textContent = 'الصق نص الإيميل أولاً.'; return; }
+  let parsed = /^(from|subject|date|content-type):/im.test(raw) ? eiParseEml(raw)
+    : { from_addr: '', subject: '', body_text: raw.trim(), received_at: '', attachments: [] };
+  if (!parsed.from_addr) parsed.from_addr = ($('eiManFrom') || {}).value || '';
+  if (!parsed.subject) parsed.subject = ($('eiManSubject') || {}).value || raw.trim().split('\n')[0].slice(0, 120);
+  try {
+    const saved = await eiAddEmail(parsed, 'manual');
+    $('eiManText').value = '';
+    if (msg) msg.textContent = 'أُضيف وصُنّف: ' + EI_CAT_LBL[saved.category] + ' — ' + (saved.summary || {}).summary;
+    renderEmailInbox(); renderDashStrip();
+  } catch (e) {
+    if (msg) msg.textContent = 'تعذّر الحفظ على الخادم — ' + (e.message || e) + ' (هل شُغّل ترحيل v5.49؟)';
+  }
+}
+async function eiUploadFile(input) {
+  if (!eiGuardWrite()) { input.value = ''; return; }
+  const f = input.files && input.files[0]; input.value = '';
+  if (!f) return;
+  const msg = $('eiManMsg');
+  try {
+    const raw = await f.text();
+    const parsed = /\.eml$/i.test(f.name) || /^(from|subject|date|content-type):/im.test(raw) ? eiParseEml(raw)
+      : { from_addr: '', subject: f.name.replace(/\.txt$/i, ''), body_text: raw.trim(), received_at: '', attachments: [] };
+    const saved = await eiAddEmail(parsed, 'manual');
+    if (msg) msg.textContent = 'قُرئ الملف وأُضيف: ' + EI_CAT_LBL[saved.category] + ' — ' + (saved.summary || {}).summary;
+    renderEmailInbox(); renderDashStrip();
+  } catch (e) {
+    if (msg) msg.textContent = 'تعذّرت قراءة/حفظ الملف — ' + (e.message || e);
+  }
+}
+function seedDemoEmailInbox(dOff) {
+  const mk = (id, daysAgo, from, subject, body, attachments) => {
+    const e = { id, org_id: 'demo', from_addr: from, subject, body_text: body,
+      received_at: dOff(-daysAgo) + 'T09:00:00', attachments: attachments || [], status: 'new', source: 'forward',
+      linked_lc_id: null, linked_transfer_id: null, created_at: dOff(-daysAgo) + 'T09:00:00' };
+    const a = eiAnalyze(e); e.category = a.category; e.summary = a; return e;
+  };
+  state.emailInbox = [
+    mk('d-em-1', 0, 'trade@banquemisr.example', 'فتح اعتماد مستندي LC-2026-001 — MT700',
+      'نفيدكم بفتح اعتماد مستندي رقم LC-2026-001 بقيمة 50,000 USD لصالح المورد التجريبي. آخر موعد للشحن 2026-02-15 وانتهاء الاعتماد 2026-03-01. برجاء مراجعة الشروط والمستندات المطلوبة.',
+      [{ name: 'LC-2026-001-terms.pdf' }]),
+    mk('d-em-2', 1, 'swift@ahli.example', 'SWIFT MT103 — تحويل خارجي بقيمة 32,000 EUR',
+      'تم تنفيذ تحويل خارجي عبر SWIFT MT103 بمبلغ 32000 EUR بتاريخ ' + dOff(-1) + ' عن فاتورة INV-DE-77. IBAN المستفيد EG380019000500000000263180002.',
+      [{ name: 'MT103-advice.pdf' }]),
+    mk('d-em-3', 2, 'statements@cae.example', 'كشف حساب بنكي شهري — Bank Statement',
+      'مرفق كشف حساب الفترة المنتهية ' + dOff(-2) + '. رصيد الحساب الختامي 1,250,000 جنيه. برجاء المطابقة مع الدفاتر.',
+      [{ name: 'statement-demo.xlsx' }]),
+    mk('d-em-4', 3, 'docs@shipping.example', 'مستندات الشحن — Bill of Lading BL-99120',
+      'مرفق مستندات الشحن للاعتماد LC-2026-001: بوليصة شحن BL-99120 وقائمة التعبئة Packing List وشهادة منشأ Certificate of Origin. الشحنة في الطريق والوصول المتوقع ' + dOff(6) + '.',
+      [{ name: 'BL-99120.pdf' }, { name: 'packing-list.pdf' }])
+  ];
+  state.emailInboxReady = true;
+}
 
 /* v5.44: كتلة مواعيد العمل أعلاه خارج init عمداً — دوالها تُستدعى من onclick
    ومن enterDemo/loadUsers/switchAdminSection، فلو كانت داخل init لصارت غير
