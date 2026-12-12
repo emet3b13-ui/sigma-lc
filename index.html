@@ -861,6 +861,20 @@
         <div class="dept-head"><h2>🤝 قسم الموردين</h2><button class="sm no-print" onclick="switchTab('partners')">عرض الكل ←</button><div class="dept-sub">تصنيف القطاعات وأكبر الموردين وتركّز الشراء</div></div>
         <div class="dept-body"><div class="kpis" id="dashSupKpis"></div><div id="dashSupBody"></div></div>
       </div>
+      <!-- v5.32: تحليلات أداء كل رول وشخص -->
+      <div class="card dept-sec" id="dashSecRoles">
+        <div class="dept-head"><h2>🧭 أداء الأدوار والأشخاص</h2><div class="dept-sub">ملخص كل رول وموقف كل شخص ومسؤولياته — المشرف ومدير الحسابات والمدير المالي يرون الكل، وكل شخص يرى نفسه</div></div>
+        <div class="dept-body">
+          <div class="row no-print">
+            <select id="raPeriod" onchange="state.raPeriod=Number(this.value);loadRoleAnalytics()" title="الفترة"><option value="7">آخر 7 أيام</option><option value="30" selected>آخر 30 يوماً</option><option value="90">آخر 90 يوماً</option></select>
+            <button class="sec sm" onclick="loadRoleAnalytics()">🔄 تحديث</button>
+            <button class="ok sm" onclick="exportRoleAnalytics()">تصدير Excel</button>
+            <button class="ghost sm" onclick="printReport('dash')">🖨️ طباعة / PDF</button>
+            <span id="raMsg" class="muted"></span>
+          </div>
+          <div id="raBody"><div class="muted">اضغط «تحديث» لتحميل تحليلات الأدوار والأشخاص.</div></div>
+        </div>
+      </div>
       <!-- v5.16: قسم المخازن -->
       <div class="card dept-sec dept-wh" id="dashSecWh">
         <div class="dept-head"><h2>📦 قسم المخازن</h2><button class="sm no-print" onclick="switchTab('stock')">عرض الكل ←</button><div class="dept-sub">قيمة المخزون والنواقص والراكد وحركة الشهر</div></div>
@@ -1144,8 +1158,25 @@
     <!-- ========== الموردين والمخازن ========== -->
     <div id="p-partners" class="panel">
       <div class="row"><input id="ptSearch" placeholder="بحث في المخازن والموردين" oninput="renderPartners()" style="min-width:260px" />
-        <select id="spKindFilter" onchange="renderPartners()" title="نوع المورد"><option value="">كل الموردين</option><option value="local">محليون فقط</option><option value="foreign">خارجيون فقط</option></select></div>
-      <div class="muted hide" id="localSupNote" style="margin:6px 0">🏠 أنت محاسب موردين محليين — تظهر لك الموردون المحليون فقط.</div>
+        <select id="spKindFilter" onchange="renderPartners()" title="نوع المورد"><option value="">كل الموردين</option><option value="local">محليون فقط</option><option value="foreign">خارجيون فقط</option></select>
+        <select id="spRespFilter" onchange="renderPartners()" title="المسؤول عن المورد"><option value="">كل المسؤولين</option><option value="__mine">مورديني أنا</option></select>
+        <select id="spCodeFilter" onchange="renderPartners()" title="كود الحساب"><option value="">متكود وغير متكود</option><option value="coded">متكودون فقط</option><option value="uncoded">غير متكودين فقط</option></select></div>
+      <div class="muted hide" id="localSupNote" style="margin:6px 0">🏠 أنت محاسب موردين محليين — «بياناتي» هي المحليون فقط (وموردوك المسؤول عنهم)، والموقف الشامل يظهر إجماليات فقط في القوائم والتحليلات.</div>
+      <div class="card no-print" id="supUploadCard" style="margin:10px 0">
+        <h2>📥 رفع ميزان مراجعة الموردين الشامل</h2>
+        <p class="muted">ارفع <b>آخر موقف شامل</b> لميزان مراجعة الموردين كلهم (محلي وخارجي، هندسي وصناعي) من Excel/CSV — يُحفظ الموقف الشامل بتاريخه، وكل محاسب يرى في «بياناتي» شريحته فقط: محاسب المحليين المحليين، ومحاسب الخارجيين قطاعه. الصفوف <b>لا تُسند إليك</b> كمسؤول (أنت مصدر الرفع فقط، والمسؤول من عمود «المسؤول» في الملف أو بطاقة التصنيف)، والصف بلا نوع/قطاع يقع في «غير مصنّف» عند المشرف ومدير الحسابات حتى يُصنَّف. الدمج بكود الحساب، وإلا بالاسم+النوع: الموجود يُحدَّث في مكانه، والغائب من الملف يبقى كما هو — لا يُحذف شيء. قبل التطبيق يُحفظ باكب النسخة السابقة في الأرشيف وتظهر الفروق. <b>المورد بلا كود حساب لا يسمع في الميزان ولا في الموقف الشامل.</b></p>
+        <div class="row">
+          <label class="muted">تاريخ الموقف <input type="date" id="supTbDate" /></label>
+          <button class="sec" onclick="downloadSuppliersTemplate()">⬇ تحميل قالب الميزان الشامل</button>
+          <label class="muted">ملف الميزان <input type="file" id="supUploadFile" accept=".xlsx,.xls,.csv" onchange="importSupplierStatement(event)" /></label>
+        </div>
+        <div id="supUploadMsg" class="muted"></div>
+      </div>
+      <div class="card hide" id="supClassifyCard" style="margin:10px 0">
+        <h2>🏷️ تصنيف الموردين غير المصنّفين</h2>
+        <p class="muted">هؤلاء لا يظهرون لأي محاسب موردين بعد — حدّد النوع والقطاع والمسؤول لكل مورد، فيظهر فوراً في «بياناتي» عند المحاسب المختص. (للمشرف ومدير الحسابات فقط)</p>
+        <div id="supClassifyBody"></div>
+      </div>
       <div class="grid2">
         <div class="card">
           <h2>🏭 المخازن <button class="sm ghost helpq" onclick="openHelp('partners')" title="تعليمات هذا التبويب">؟</button></h2>
@@ -1168,8 +1199,20 @@
             <select id="sSector" style="width:120px" title="قطاع المورد"><option value="">القطاع: —</option><option value="eng">هندسي</option><option value="ind">صناعي</option></select>
             <button class="ok sm" onclick="addPartner('suppliers')">إضافة</button>
           </div>
-          <div class="tblwrap"><table><thead><tr><th>الكود</th><th>المورد</th><th>الدولة</th><th>الهاتف</th><th>النوع</th><th>القطاع</th><th></th></tr></thead><tbody id="spBody"></tbody></table></div>
+          <div class="tblwrap"><table><thead><tr><th>الكود</th><th>المورد</th><th>كود الحساب</th><th>المسؤول</th><th>الهاتف</th><th>النوع</th><th>القطاع</th><th>الرصيد</th><th></th></tr></thead><tbody id="spBody"></tbody></table></div>
         </div>
+      </div>
+      <div class="card" id="supTrialCard" style="margin-top:12px">
+        <h2>⚖️ ميزان مراجعة الموردين — بياناتي</h2>
+        <p class="muted">هذا ميزان <b>«بياناتي»</b>: شريحتك أنت فقط (محلي / خارجي هندسي / خارجي صناعي) ومن <b>المتكودين فقط</b> — غير المتكودين لا تسمع أرصدتهم وتظهر قائمتهم أسفل الميزان لإضافة الكود. أما <b>«الموقف الشامل»</b> بكل الشرائح فيظهر مجمّعاً في القوائم المالية والتحليلات والداشبورد.</p>
+        <div id="supAggBox" style="margin:8px 0"></div>
+        <div class="row no-print">
+          <select id="tbKindFilter" onchange="renderTrialBalance()" title="النوع"><option value="">محلي وخارجي</option><option value="local">محليون فقط</option><option value="foreign">خارجيون فقط</option></select>
+          <select id="tbRespFilter" onchange="renderTrialBalance()" title="المسؤول"><option value="">كل المسؤولين</option><option value="__mine">مورديني أنا</option></select>
+          <button class="ok sm" onclick="exportTrialBalance()">تصدير الميزان Excel</button>
+          <button class="ghost sm" onclick="printReport('partners')">🖨️ طباعة / PDF</button>
+        </div>
+        <div id="supTrialBody"></div>
       </div>
     </div>
 
@@ -1226,6 +1269,39 @@
           <label class="muted">الفواتير <input type="file" accept=".xlsx,.xls,.csv" onchange="importCustomerInvoicesXlsx(event)" /></label>
         </div>
         <div class="muted">لرفع حساب خاص في شيت لوحده: اختر وجهته أولاً ثم ارفع شيت العملاء/الفواتير — كل صفوف الشيت تُسجَّل تحت ذلك الحساب الخاص وتُعلَّم بشارته في كل التقارير. <b>كشف حساب ERP</b> (ترويسة + رصيد مرحل + حركات) يُقرأ تلقائياً من أي مدخل: وجهته تُختار من اسم الحساب الرئيسى (دفعات مقدمة/تأمينات/وهمي) ويمكنك تغييرها قبل الرفع، وصفوف الأرصدة فقط بلا تفاصيل تُحسب في الإجماليات ولا تُنسب لشريك.</div>
+      </div>
+      <!-- v5.33: فواتير فترة محفوظة + سجل + مطابقة دفعات -->
+      <div class="card" id="custInvRegCard">
+        <h2>🧾 فواتير الفترة وسجل الفواتير ومطابقة الدفعات</h2>
+        <p class="muted">استخلصت فواتير فترة من برنامجك؟ ارفعها هنا فتُحفظ بياناتها (رقم/تاريخ/عميل/قيمة/عملة/ضريبة/صافي/استحقاق) في سجل الفواتير — الموجودة بنفس العميل والرقم تُحدَّث في مكانها، والغائبة تبقى، وعميل غير مسجل يُنشأ كحساب مؤقت معلّم ⚠️. ولما ترفع حساب العملاء والدفعات يقارن النظام ويقترح مطابقة كل دفعة بفاتورة بنفس المبلغ (<b>مطابقة تامة</b>) أو قريبة منه (<b>قريبة</b> بالفرق ظاهر) أو بمجموع فواتير — ولا يُطبَّق شيء إلا بتأكيدك، والتخصيص الجزئي متاح.</p>
+        <div class="row no-print">
+          <label class="muted">فترة الفواتير من <input type="date" id="invPerFrom" /></label>
+          <label class="muted">إلى <input type="date" id="invPerTo" /></label>
+          <button class="sec" onclick="downloadPeriodInvoicesTemplate()">⬇ قالب فواتير الفترة</button>
+          <label class="muted">📥 رفع فواتير فترة <input type="file" accept=".xlsx,.xls,.csv" onchange="importPeriodInvoicesXlsx(event)" /></label>
+          <span class="muted">إن تركت التاريخين فارغين تُستنتج الفترة من تواريخ الفواتير.</span>
+        </div>
+        <div id="regReadyMsg"></div>
+        <h3 style="margin:14px 0 6px">📒 سجل الفواتير</h3>
+        <div class="row no-print">
+          <label class="muted">من <input type="date" id="regFrom" onchange="renderCustInvoiceRegister();renderCustMatching()" /></label>
+          <label class="muted">إلى <input type="date" id="regTo" onchange="renderCustInvoiceRegister();renderCustMatching()" /></label>
+          <label class="muted">العميل <select id="regCust" onchange="renderCustInvoiceRegister()"></select></label>
+          <label class="muted">الحالة <select id="regStatus" onchange="renderCustInvoiceRegister()">
+            <option value="">الكل</option><option value="open">مفتوحة</option><option value="partial">مسددة جزئياً</option><option value="paid">مسددة</option>
+          </select></label>
+          <button class="ok sm" onclick="exportCustInvoiceRegister()">تصدير السجل Excel</button>
+          <button class="ghost sm" onclick="printReport('customers')">🖨️ طباعة / PDF</button>
+        </div>
+        <div class="kpis" id="regTotals" style="margin-top:10px"></div>
+        <div class="tblwrap"><table><thead><tr><th>رقم الفاتورة</th><th>التاريخ</th><th>العميل</th><th>القيمة</th><th>ضريبة</th><th>صافي</th><th>الاستحقاق</th><th>المسدد</th><th>المتبقي</th><th>الحالة</th><th>فترة المصدر</th></tr></thead>
+        <tbody id="regBody"></tbody></table></div>
+        <div class="row no-print" style="margin-top:14px">
+          <b>🎯 حد القرب للمطابقة:</b>
+          <label class="muted">± <input type="number" id="matchTolPct" value="1" min="0" step="0.1" style="width:70px" onchange="renderCustMatching()" /> %</label>
+          <label class="muted">أو ± <input type="number" id="matchTolAbs" value="100" min="0" step="10" style="width:90px" onchange="renderCustMatching()" /> ج.م (الأكبر منهما)</label>
+        </div>
+        <div id="matchBody"></div>
       </div>
       <div class="card" id="custPeriodCard">
         <h2>🗂️ شيتات الفترات — مقارنة وتحليل تفصيلي</h2>
@@ -1555,6 +1631,7 @@
           <button class="ok" onclick="renderAnalysis()">🔄 تحديث التحليل</button>
           <button class="ghost" onclick="printReport('analysis')">🖨️ طباعة / PDF</button>
         </div>
+        <div id="anSupplierAgg" style="margin-top:10px"></div>
         <div id="anSummary" style="margin-top:10px"></div>
         <div id="anList" style="margin-top:10px"></div>
         <div class="row no-print" style="margin-top:10px"><b>📤 ملخص كل التنبيهات:</b><span id="alertDigestShare"></span></div>
@@ -1576,6 +1653,7 @@
           <label class="muted">الفترة السابقة (اختياري للمقارنة) <input type="file" id="fsFilePrev" accept=".xlsx,.xls,.pdf" onchange="parseFsFile(event,'prev')" /></label>
           <button class="ghost" onclick="printReport('finstmt')">🖨️ طباعة / PDF — تصدير التحليل</button>
         </div>
+        <div id="fsSupplierAgg" style="margin-top:10px"></div>
         <div id="fsStatus" class="muted" style="margin-top:6px">لم تُرفع قائمة بعد.</div>
         <div id="fsTypeLine" style="margin-top:6px"></div>
         <div id="fsTableWrap" style="margin-top:10px"></div>
@@ -1762,7 +1840,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.30</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.33</span></footer>
 </div>
 </div>
 
@@ -1966,12 +2044,12 @@
       <div class="help-sec" id="help-stock"><h3>📦 أرصدة المخازن</h3><ol><li>اختر مخزناً من الفلتر لعرض أرصدته فقط، أو اتركه «كل المخازن».</li><li>فعّل «الأصناف تحت حد الطلب فقط» لعرض النواقص.</li><li>الرصيد الافتتاحي يُسجَّل كنوع «افتتاحي» منفصل عن الوارد — لا يضخّم الوارد.</li><li>زر «كارت الصنف» يعرض حركات الصنف، والضغط على الصف يعرض تفاصيله.</li></ol></div>
       <div class="help-sec" id="help-moves"><h3>🔁 حركة الأصناف</h3><ol><li>لتسجيل حركة: اختر الصنف والنوع (وارد/منصرف/تسوية/افتتاحي) والكمية وتكلفة الوحدة والمخزن ثم «حفظ الحركة».</li><li>في التسوية أدخل كمية موجبة للزيادة أو سالبة للعجز.</li><li>فلتر السجل بالصنف أو النوع أو رقم الاعتماد أو التاريخ. عند اختيار صنف معين يظهر شريط ملخص برصيده وقيمته ومتوسط تكلفته.</li></ol></div>
       <div class="help-sec" id="help-items"><h3>🏷️ دليل الأصناف</h3><ol><li>أضف صنفاً بالكود والاسم والوحدة والتصنيف وحد الطلب، أو عدّل صنفاً موجوداً بزر «تعديل».</li><li>رتّب القائمة من القائمة المنسدلة: الاسم (أ-ي/ي-أ) أو الأحدث/الأقدم أولاً.</li><li>لا يمكن حذف صنف له حركات.</li></ol></div>
-      <div class="help-sec" id="help-partners"><h3>🤝 الموردين والمخازن</h3><ol><li>أضف مخزناً أو مورداً بالكود والاسم (والموقع/الدولة/الهاتف)، والحذف للمدير فقط.</li><li>ابحث في القائمتين من خانة البحث أعلى الشاشة. الضغط على صف يعرض تفاصيل المخزن أو المورد.</li></ol></div>
-      <div class="help-sec" id="help-customers"><h3>👥 العملاء</h3><ol><li>رصيد كل عميل = الرصيد الافتتاحي + الفواتير − التحصيلات. «مدين» مستحق لنا عنده و«دائن» له رصيد عندنا، والمتأخر هو الجزء غير المسدد من فواتير فات استحقاقها بعد توزيع التحصيلات على الأقدم أولاً.</li><li>اضغط على أي عميل لفتح كشف حسابه (فواتير وتحصيلات بالترتيب مع الرصيد الجاري) وطباعته أو تصديره.</li><li>«➕ عميل جديد» للإضافة، ومن كشف الحساب: «➕ فاتورة» و«💵 تحصيل». التعديل للمشرف والمحاسب ومحاسب العملاء، وحذف العميل للمشرف فقط ولا يتم إن له فواتير أو تحصيلات.</li><li>الاستيراد من Excel أسفل الشاشة: شيت العملاء (بالأرصدة الافتتاحية) ثم شيت الفواتير — قبل التطبيق يُحفظ باكب في الأرشيف وتظهر الفروق.</li><li><b>الحسابات الخاصة:</b> دفعات مقدمة وتأمينات نقدية وحساب وهمي داخل رصيد العملاء — تُنشأ من «إنشاء الحسابات الخاصة» (المشرف) أو من نموذج العميل، وكل حساب يُرفع في شيت لوحده باختيار «وجهة الشيت» قبل الرفع. تظهر في مجموعة منفصلة معلّمة بشارة، ولا تدخل إجماليات العملاء إلا بتفعيل «إظهار الحسابات الخاصة»، والحساب الوهمي معلّم ⚠️ دائماً في كل تقرير وكشف وتصدير.</li><li><b>شيتات الفترات:</b> ارفع شيت فترة (أول الفترة/مدين/دائن/آخر الفترة) ثم «مقارنة فترات» بين فترتين (التغير قيمة ونسبة، أكبر زيادات ونقص، عملاء جدد واتصفّوا) أو «تحليل تفصيلي» (أعمار الديون، التركّز، نسبة التحصيل، الراكد) — للفترة أو للأرصدة الحية.</li></ol></div>
+      <div class="help-sec" id="help-partners"><h3>🤝 الموردين والمخازن</h3><ol><li>أضف مخزناً أو مورداً بالكود والاسم (والموقع/الدولة/الهاتف)، والحذف للمدير فقط.</li><li>ابحث في القائمتين من خانة البحث أعلى الشاشة. الضغط على صف يعرض تفاصيل المخزن أو المورد.</li><li>📥 «رفع ميزان مراجعة الموردين الشامل»: ارفع آخر موقف بكل الموردين (محلي وخارجي) بتاريخه — كل محاسب يرى في «بياناتي» شريحته فقط، والصفوف لا تُسند للرافع، وبلا نوع/قطاع = غير مصنّف عند المشرف ومدير الحسابات حتى يُصنَّف من بطاقة التصنيف فيظهر للمحاسب المختص. الدمج بكود الحساب وإلا بالاسم+النوع، والغائب يبقى، وقبل التطبيق باكب وفروق.</li><li>⚖️ «ميزان مراجعة الموردين — بياناتي» من متكودي شريحتك فقط؛ و«الموقف الشامل» بكل الشرائح يظهر مجمّعاً (إجماليات فقط) في القوائم المالية والتحليلات والداشبورد. بلا كود حساب لا يسمع الرصيد في أيٍّ منهما.</li></ol></div>
+      <div class="help-sec" id="help-customers"><h3>👥 العملاء</h3><ol><li>رصيد كل عميل = الرصيد الافتتاحي + الفواتير − التحصيلات. «مدين» مستحق لنا عنده و«دائن» له رصيد عندنا، والمتأخر هو الجزء غير المسدد من فواتير فات استحقاقها بعد توزيع التحصيلات على الأقدم أولاً.</li><li>اضغط على أي عميل لفتح كشف حسابه (فواتير وتحصيلات بالترتيب مع الرصيد الجاري) وطباعته أو تصديره.</li><li>«➕ عميل جديد» للإضافة، ومن كشف الحساب: «➕ فاتورة» و«💵 تحصيل». التعديل للمشرف والمحاسب ومحاسب العملاء، وحذف العميل للمشرف فقط ولا يتم إن له فواتير أو تحصيلات.</li><li>الاستيراد من Excel أسفل الشاشة: شيت العملاء (بالأرصدة الافتتاحية) ثم شيت الفواتير — قبل التطبيق يُحفظ باكب في الأرشيف وتظهر الفروق.</li><li><b>الحسابات الخاصة:</b> دفعات مقدمة وتأمينات نقدية وحساب وهمي داخل رصيد العملاء — تُنشأ من «إنشاء الحسابات الخاصة» (المشرف) أو من نموذج العميل، وكل حساب يُرفع في شيت لوحده باختيار «وجهة الشيت» قبل الرفع. تظهر في مجموعة منفصلة معلّمة بشارة، ولا تدخل إجماليات العملاء إلا بتفعيل «إظهار الحسابات الخاصة»، والحساب الوهمي معلّم ⚠️ دائماً في كل تقرير وكشف وتصدير.</li><li><b>شيتات الفترات:</b> ارفع شيت فترة (أول الفترة/مدين/دائن/آخر الفترة) ثم «مقارنة فترات» بين فترتين (التغير قيمة ونسبة، أكبر زيادات ونقص، عملاء جدد واتصفّوا) أو «تحليل تفصيلي» (أعمار الديون، التركّز، نسبة التحصيل، الراكد) — للفترة أو للأرصدة الحية.</li><li><b>فواتير الفترة والمطابقة:</b> «📥 رفع فواتير فترة» يحفظ فواتير مستخلصة من برنامجك في سجل الفواتير (تحديث في المكان، عميل غير مسجل = حساب مؤقت معلّم ⚠️، فلترة فترة/عميل/حالة وأعمار متبقي وتصدير). عند رفع حساب العملاء والدفعات أو تسجيل تحصيل يقترح النظام مطابقة الدفعة بفاتورة بنفس المبلغ (مطابقة تامة) أو قريبة منه ضمن حد قرب قابل للضبط (±1٪ أو ±100 ج.م) أو بمجموع فاتورتين/ثلاث لنفس العميل — الفرق ظاهر، والتطبيق بتأكيدك فقط مع إمكانية التخصيص الجزئي، والمقارنة تعرض فواتير/دفعات كل عميل والمفتوح وغير المخصص.</li></ol></div>
       <div class="help-sec" id="help-transfers"><h3>💸 التحويلات الخارجية</h3><ol><li>شاشة واحدة لمتابعة التحويل الخارجي للمورد: تحويل جديد ← بانتظار الشحن ← الشحنة في الطريق ← تجهيز نموذج ٤ ← عند البنك ← نموذج ٤ صدر ← عند المستخلص ← مدفوعة الدفع الإلكتروني ← تم الإفراج. بدّل بين «خط المراحل» و«قائمة»، وفلتر بالمرحلة والبنك والمورد أو المتعثرة فقط.</li><li>اضغط أي تحويل لفتح تفاصيله: تقدّم/رجوع مرحلة بتأكيد (يُسجَّل في سجل المتابعة بالتاريخ واسمك)، قائمة مستندات (طلب التحويل، الفاتورة، الباكنج ليست، البوليصة، نموذج ٤، إيصال الدفع الإلكتروني) تعليماً أو إرفاقاً، وسجل متابعة لاتصالاتك وردود البنك. الانتقال إلى «عند البنك» بلا باكنج ليست وفاتورة وبوليصة ينبّهك ويمكن التجاوز بتأكيد.</li><li>المتعثر يُعلَّم تلقائياً: عند البنك أكثر من 5 أيام، بانتظار الشحن أكثر من 14 يوماً، فات موعد الوصول المتوقع، أو مدفوعة دفع إلكتروني لم تظهر في كشف الحساب — وعلّم ظهورها من تفاصيل التحويل بعد مراجعة الكشف.</li><li><b>نماذج البنك:</b> من تفاصيل التحويل «تعبئة» نموذج ٤ أو طلب تحويل — بيانات الشركة من الإعدادات وبيانات التحويل تُملأ تلقائياً والمبلغ بالحروف يُكتب وحده، وأنت تدخل الأرقام المتغيرة فقط. «مراجعة قبل الإرسال» تفحص الخانات الإلزامية وعلامات الصح والمبلغ أرقاماً وحروفاً والمستندات وخانات مراجعة البنك؛ الطباعة/PDF والإرسال بعد إصلاح الملاحظات أو تأكيد التجاوز. النماذج الحالية عامة حتى تُبنى قوالب مطابقة لنماذج بنكك.</li><li><b>أرشيف ملاحظات البنوك:</b> أي رد من البنك احفظه من سجل المتابعة بزر «حفظ كملاحظة بنك» — تظهر الملاحظة كخانة مراجعة إلزامية في كل نموذج تالٍ لنفس البنك حتى لا يتكرر الرفض.</li><li><b>قوالب من ملفاتك:</b> «إضافة قالب من ملف Excel أو PDF» — اختر ملفاً أو أكثر؛ Excel تُكتشف خاناته من العناوين والخلايا الفارغة المجاورة وتراجعها قبل الحفظ، وPDF تُقرأ خاناته الجاهزة إن وُجدت، أو تُكتشف خاناته المتغيرة من مثال مملوء وتُبيَّض قيم المثال، أو تضع الخانات بنفسك بالنقر على صورة الصفحة وسحبها إن كان ممسوحاً بلا نص. شكل الصفحة والبيانات الثابتة المطبوعة تبقى كما هي وبيانات شركتك الثابتة تُربط وتظهر كل مرة. كل ملف مسودة مستقلة في قائمة مراجعة (عدا صفحتي Word المتسلسلتين)، وملف Word القديم ‎.doc يُرفض — احفظه ‎.docx أو PDF. التعبئة بعدها كالمعتاد مع المراجعة وملاحظات البنك، وقالب Excel يُنزَّل معبأً في خلاياه، وقالب PDF يُطبع بقيم فوق صورة النموذج (جرّب طباعة تجريبية لضبط المواضع). ملف PDF الممسوح ضوئياً بلا نص لا يُقرأ. وملف Word ‏(.docx) لنموذج ممسوح معبأ كمثال (ملفان = صفحتا قالب واحد): تُؤخذ صورة النموذج ومواضع مربعات النص وتُحذف قيم المثال نهائياً ولا يُرفع ملف Word الأصلي — راجع عنوان كل خانة وربطها فوق الصورة واسحبها للضبط، ثم جرّب طباعة تجريبية وقارنها بالأصل قبل الإرسال للبنك.</li><li><b>رفع جماعي لحركات البنوك:</b> اختر شيتات Excel/CSV/PDF لعدة بنوك مرة واحدة أو ZIP فيه الشيتات (RAR غير مدعوم) — يُقترح البنك لكل ملف، تراجع الصفوف وتصحح ربط الأعمدة إن لزم، والدمج مع الموجود: الجديد يُضاف والمعدّل يُحدَّث في مكانه والمكررة بلا تغيير مستبعدة، وما ليس في الجديد يبقى كما هو بلا حذف. كل ملف يمر بالباكب والفروق قبل التطبيق ثم يظهر تقرير.</li><li><b>صوت الترحيب:</b> صوت مميز متزامن مع رسم اللوجو في الانترو (مسح مع Σ، موج وصفارة سفينة، رنين مع الحروف، ختام دافئ). إن منع المتصفح الصوت قبل التفاعل يبدأ مع أول لمسة من نفس لحظة الانترو لا من الصفر — تشغيله وكتمه وسماعه مع إعادة الانترو من الملف الشخصي أو إعدادات الأدمن.</li><li>الكتابة للمشرف والمحاسب ومسؤولة اللوجستيكس، والحذف للمشرف فقط، والشاشة مخفية عن المشاهد ومحاسب العملاء ومحاسبي المورّدين الخارجيين. الاستيراد من Excel يمر بالباكب والفروق والأرشيف كالمعتاد.</li></ol></div>
       <div class="help-sec" id="help-import"><h3>⬆️ استيراد Excel</h3><ol><li>حمّل القالب المناسب ثم املأه وارفعه — الصف الذي كوده موجود يُحدَّث والجديد يُضاف.</li><li>كشف الأرصدة: اكتب اسم المخزن وفترة الكشف، وعلّم «تضمين الرصيد الافتتاحي» عند أول رفع فقط.</li><li>الحركات التفصيلية لها قالب وملف خاص.</li></ol></div>
       <div class="help-sec" id="help-audit"><h3>🕘 سجل التعديلات</h3><ol><li>يعرض آخر 200 حركة: من عدّل، ومتى، وماذا تغيّر — من كل الجداول.</li><li>اضغط «تحديث» لإعادة تحميل السجل.</li></ol></div>
-      <div class="help-sec" id="help-control"><h3>🛡️ لوحة الأدمن (المشرف فقط)</h3><ol><li>لوحة واحدة بستة أقسام: 👥 المستخدمون، 📊 إحصائيات الاستخدام، 🔐 صلاحيات الشاشات، 🖼️ صور الإعلانات، 🔔 إرسال إشعار، ⚙️ الإعدادات — تنقّل بينها من الأزرار أعلى اللوحة.</li><li><b>إحصائيات الاستخدام:</b> مين فتح التطبيق وثبّته ودخل إمتى بالظبط وآخر ظهور لكل شخص، ونسبة الاعتماد على التطبيق (النشطون آخر 7 أيام من كل الأعضاء)، وأكثر الشاشات استخداماً وساعات الذروة — بفترة 7/30/90 يوماً وتصدير Excel وطباعة. التتبع يبدأ من v5.24.</li><li><b>المستخدمون:</b> أضف مستخدماً بالبريد وكلمة مرور أولية ودور — يُنشأ الحساب مباشرة. غيّر دور أي مستخدم من القائمة المنسدلة، وفعّل/عطّل حسابه بزر «تفعيل/تعطيل» (التعطيل يمنع الدخول فوراً)، وغيّر صورته بزر «📷 صورة». الأعضاء المسجلون ذاتياً يظهرون بانتظار الموافقة حتى تفعّلهم من هنا.</li><li><b>صلاحيات الشاشات:</b> مصفوفة «شاشات كل دور» — علّم/ألغِ العرض والكتابة والحذف والتصدير لكل دور في كل شاشة، وتُطبَّق فوراً. الأدوار العشرة: مشرف (كل شيء)، محاسب (كتابة بلا حذف وبلا لوحة أدمن)، مدير حسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب عملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط — هندسي/صناعي؛ المورد غير المصنّف يظهر للجميع حتى تُصنَّف البيانات)، مشاهد (عرض فقط).</li><li><b>صور الإعلانات:</b> ارفع صوراً تظهر في شريحة لوحة المراقبة بدل الصور الافتراضية (بترتيب الرفع، حتى 5 ميجا للصورة)، واحذف أي صورة بزر «حذف». إن لم توجد صور مرفوعة تظهر الافتراضية.</li><li><b>إرسال إشعار:</b> أرسل إشعاراً داخلياً لكل المستخدمين أو لدور معين أو لمستخدم معين — يصل إلى جرس الإشعارات داخل التطبيق، وتظهر قائمة بآخر ما أرسلته وعدد من قرأه.</li><li><b>الإعدادات:</b> اسم الشركة وبياناتها (التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) والشعار؛ عتبات التنبيهات المئوية (الشحن المرتفع، الشركة الأغلى، تركّز المورد، الرسوم المرتفعة، نسبة التحميل الحمراء) مشتركة على الخادم بعد ترحيل v5.27 وتُطبَّق فوراً على كل الفريق (قبل الترحيل على متصفح المشرف فقط وتُرحَّل عند أول حفظ)؛ وقائمة بدء بخطوات مكتشفة تلقائياً أعلى اللوحة؛ وبريد كل عضو في دليل المستخدمين مع «✉️ إرسال للعضو» وبث للمحددين/الكل من قسم الإشعارات (mailto فوري، وإرسال مباشر بعد إعداد Resend وEdge Function من الإعدادات — بلا حالة إرسال مزيفة، وسجل إرسال للمشرف)؛ وأخبار الشحن التي تظهر في الشريط المتحرك.</li></ol></div>
+      <div class="help-sec" id="help-control"><h3>🛡️ لوحة الأدمن (المشرف فقط)</h3><ol><li>لوحة واحدة بستة أقسام: 👥 المستخدمون، 📊 إحصائيات الاستخدام، 🔐 صلاحيات الشاشات، 🖼️ صور الإعلانات، 🔔 إرسال إشعار، ⚙️ الإعدادات — تنقّل بينها من الأزرار أعلى اللوحة.</li><li><b>إحصائيات الاستخدام:</b> مين فتح التطبيق وثبّته ودخل إمتى بالظبط وآخر ظهور لكل شخص، ونسبة الاعتماد على التطبيق (النشطون آخر 7 أيام من كل الأعضاء)، وأكثر الشاشات استخداماً وساعات الذروة — بفترة 7/30/90 يوماً وتصدير Excel وطباعة. التتبع يبدأ من v5.24.</li><li><b>المستخدمون:</b> أضف مستخدماً بالبريد وكلمة مرور أولية ودور — يُنشأ الحساب مباشرة. غيّر دور أي مستخدم من القائمة المنسدلة، وفعّل/عطّل حسابه بزر «تفعيل/تعطيل» (التعطيل يمنع الدخول فوراً)، وغيّر صورته بزر «📷 صورة». الأعضاء المسجلون ذاتياً يظهرون بانتظار الموافقة حتى تفعّلهم من هنا.</li><li><b>صلاحيات الشاشات:</b> مصفوفة «شاشات كل دور» — علّم/ألغِ العرض والكتابة والحذف والتصدير لكل دور في كل شاشة، وتُطبَّق فوراً. الأدوار العشرة: مشرف (كل شيء)، محاسب (كتابة بلا حذف وبلا لوحة أدمن)، مدير حسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب عملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين ومحاسب المحليين (كلٌّ يرى شريحته فقط في «بياناتي»؛ غير المصنّف عند المشرف ومدير الحسابات حتى يُصنَّف، والموقف الشامل مجمّع في القوائم والتحليلات)، مشاهد (عرض فقط).</li><li><b>صور الإعلانات:</b> ارفع صوراً تظهر في شريحة لوحة المراقبة بدل الصور الافتراضية (بترتيب الرفع، حتى 5 ميجا للصورة)، واحذف أي صورة بزر «حذف». إن لم توجد صور مرفوعة تظهر الافتراضية.</li><li><b>إرسال إشعار:</b> أرسل إشعاراً داخلياً لكل المستخدمين أو لدور معين أو لمستخدم معين — يصل إلى جرس الإشعارات داخل التطبيق، وتظهر قائمة بآخر ما أرسلته وعدد من قرأه.</li><li><b>الإعدادات:</b> اسم الشركة وبياناتها (التسجيل الضريبي، السجل التجاري، البطاقة الاستيرادية، العنوان) والشعار؛ عتبات التنبيهات المئوية (الشحن المرتفع، الشركة الأغلى، تركّز المورد، الرسوم المرتفعة، نسبة التحميل الحمراء) مشتركة على الخادم بعد ترحيل v5.27 وتُطبَّق فوراً على كل الفريق (قبل الترحيل على متصفح المشرف فقط وتُرحَّل عند أول حفظ)؛ وقائمة بدء بخطوات مكتشفة تلقائياً أعلى اللوحة؛ وبريد كل عضو في دليل المستخدمين مع «✉️ إرسال للعضو» وبث للمحددين/الكل من قسم الإشعارات (mailto فوري، وإرسال مباشر بعد إعداد Resend وEdge Function من الإعدادات — بلا حالة إرسال مزيفة، وسجل إرسال للمشرف)؛ وأخبار الشحن التي تظهر في الشريط المتحرك.</li></ol></div>
       <div class="help-sec" id="help-analysis"><h3>💡 تحليل وتوصيات</h3><ol><li>قواعد من بياناتك: أصناف راكدة وتحت حد الطلب ومخزون زائد — من مصدر تنبيهات واحد مع شريط اللوحة والشريط المتحرك بلا عدّ مزدوج، وملخص تنبيهات قابل للمشاركة واتساب/بريد/نسخ.</li><li>تحليلات مالية (للأدوار المالية): توقع تدفق نقدي 30/60/90 يوماً بافتراضات معلنة، انحراف تكلفة الاعتماد متوقع/فعلي، وترتيب تأخير الموردين بمتوسط مدد المراحل.</li><li>كل توصية فيها الأولوية والرقم الذي يثبتها والتوفير التقديري وزر يفتح الشاشة ذات الصلة.</li><li>فلتر بالنوع والأولوية، واضغط «تحديث التحليل» بعد أي تعديل في البيانات.</li></ol></div>
       <div class="help-sec" id="help-finstmt"><h3>📈 تحليل القوائم المالية</h3><ol><li>ارفع قائمة الدخل أو الميزانية Excel أو PDF — يُكتشف نوعها تلقائياً وتُطابق بنودها مع بنود معيارية.</li><li>راجع الصفوف غير المطابقة وصحّح ربطها يدوياً من القائمة المنسدلة لكل صف.</li><li>النسب والرأي والتوصيات تُحسب فقط من البنود المتوفرة، وإلا تظهر «لا توجد بيانات كافية».</li><li>من «فحص حساب معين» اختر أي بند لعرض تحليله المركّز. البيانات تُحفظ في الجلسة فقط.</li></ol></div>
       <div class="help-sec" id="help-bankrec"><h3>🏦 التسوية البنكية</h3><ol><li>ارفع كشف البنك وحركات دفتر الأستاذ (Excel أو CSV)، أو الصق سطوراً بصيغة: التاريخ | المرجع | البيان | المبلغ | وارد/صادر — أو أدخل سطراً يدوياً. كما يقبل كشف البنك ملف PDF: ملخص أرصدة (CAE Banki Business) يملأ رصيد الكشف بعد المعاينة، أو كشف حركات تفصيلي يُضاف للحركات بعد المعاينة — المعالجة داخل المتصفح فقط ولا يغادر الملف جهازك. إن كان الملف يستخدم عمودي «مدين/دائن» يُقرأان تلقائياً (في كشف البنك: مدين = صادر، دائن = وارد؛ وفي الدفتر: مدين = وارد، دائن = صادر).</li><li>اضغط «تشغيل المطابقة»: تامة = نفس المبلغ والاتجاه والمرجع والتاريخ ضمن فترة السماح؛ قوية = نفس المبلغ والاتجاه والتاريخ ضمن فترة السماح بلا مرجع مطابق؛ محتملة = نفس المبلغ بتاريخ خارج فترة السماح، أو نفس المرجع بمبلغ مختلف — وتُعتمد أو تُرفض بقرارك.</li><li>الحركات غير المطابقة تُصنَّف تلقائياً: إيداع بالطريق (في الدفتر فقط — وارد)، شيك قائم (في الدفتر فقط — صادر)، عمولة/فائدة غير مسجلة (في البنك فقط)، حركة مكررة، وفرق مبلغ أو تاريخ.</li><li>كشف التسوية: رصيد البنك + إيداعات بالطريق − شيكات قائمة = الرصيد المعدل؛ ويقابله رصيد الدفاتر بعد إضافة الفوائد وخصم العمولات وتصحيح فروق المبالغ — والفرق النهائي يجب أن يكون صفراً. البيانات تُحفظ في الجلسة فقط.</li><li><b>🏦 البنوك والحسابات (أعلى الشاشة):</b> «علّم البرنامج صيغة كشف بنك» وارفع مثال كشف — يكتشف البنك والحساب والأعمدة وصيغة التاريخ واتفاقية الإشارة، تراجع وتصحح وتحفظ فيقول «تمام، اتعلمت صيغة كشف حساب بنكك»، ويمكن رفع شعار البنك (بلا شعار تظهر حروفه الأولى). البنوك وحساباتها في شجرة: اضغط حساباً لعرض آخر كشف، أو استيراد كشف جديد بصيغته المتعلمة بلا أسئلة، أو فتحه في التسوية. «ابدأ استيراد ملفات» يستورد كشوف عدة بنوك مرة واحدة ويتعرف على صيغها المتعلمة، والملف المجهول يعرض تعليم صيغته بدل أن يفشل. <b>كشوف اليوم:</b> زر «رفع كشوف اليوم (ZIP)» يفك ملف اليوم المضغوط (Excel وPDF داخله — RAR غير مدعوم) ويعاين كل ملف بنتيجته قبل التطبيق. الكشوف تُدمج مع القديم دائماً: الحركة الجديدة تُضاف، والمعدّلة تُحدَّث في مكانها، والمكررة تُتخطى، والقديمة غير الموجودة في الجديد تبقى كما هي بلا حذف — وكل ملف يمر بالباكب والفروق والأرشيف.</li><li>صدّر كشف التسوية إلى Excel أو اطبعه — الطباعة تشمل التبويب المفتوح فقط.</li></ol></div>
@@ -2150,7 +2228,7 @@ const state = { org: '', lcs: [], items: [], moves: [], stockReady: true, sort: 
   /* v5.13 لوحة الأدمن */
   myId: null, adminSection: 'users', slides: null, dbNotifsReady: false, memberNames: {}, sentNotifs: [], _demoThresholds: null, _demoChat: {},
   /* v5.16 العملاء */
-  customers: [], customerInvoices: [], customerPayments: [], customersReady: true, custDetailId: null, custShowSpecial: false, periodSnapshots: [], periodRows: [], periodsReady: true, custReportExport: null,
+  customers: [], customerInvoices: [], customerPayments: [], paymentAllocations: [], allocReady: true, customersReady: true, custDetailId: null, custShowSpecial: false, periodSnapshots: [], periodRows: [], periodsReady: true, custReportExport: null,
   /* v5.24 إحصائيات الاستخدام */
   usagePeriod: 30, usageEvents: null, usageAgg: null };
 
@@ -2201,7 +2279,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.30'; /* v5.30: رقم الإصدار في الفوتر */
+const APP_VERSION = 'v5.33'; /* v5.33: رقم الإصدار في الفوتر */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
@@ -2218,6 +2296,496 @@ function supplierSector(s) { return (s && (s.sector === 'eng' || s.sector === 'i
 const KIND_LBL = { local: 'محلي', foreign: 'خارجي' };
 function supplierKind(s) { return (s && s.kind === 'local') ? 'local' : 'foreign'; }
 function isLocalSupRole(role) { return (role || state.role) === 'local_sup_accountant'; }
+/* v5.31 pure: مسؤولية الموردين + بيان المسؤول + ميزان المتكودين فقط */
+function isCodedSupplier(s) { return !!(s && String(s.account_code || '').trim()); }
+function supplierRespId(s) { return s && s.responsible_member_id ? String(s.responsible_member_id) : ''; }
+/* v5.32: شريحة المورد — بيانات كل محاسب هي شريحته فقط، والموقف الشامل إجماليات */
+const SUP_SLICE_LBL = { local: 'محليون', foreign_eng: 'خارجيون — هندسي', foreign_ind: 'خارجيون — صناعي', unclassified: 'غير مصنّف' };
+function supplierSlice(s) {
+  if (!s) return 'unclassified';
+  if (s.kind === 'local') return 'local';
+  if (s.kind === 'foreign' && supplierSector(s) === 'eng') return 'foreign_eng';
+  if (s.kind === 'foreign' && supplierSector(s) === 'ind') return 'foreign_ind';
+  return 'unclassified'; /* خارجي بلا قطاع أو بلا نوع — للمشرف ومدير الحسابات فقط حتى يُصنَّف */
+}
+function isUnclassifiedSupplier(s) { return supplierSlice(s) === 'unclassified'; }
+function roleSupplierSlice(role) {
+  if (role === 'local_sup_accountant') return 'local';
+  if (role === 'ext_sup_eng') return 'foreign_eng';
+  if (role === 'ext_sup_ind') return 'foreign_ind';
+  return null;
+}
+const SUP_FULL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cfo']; /* كل الشرائح المصنّفة */
+const SUP_CLASSIFY_ROLES = ['manager', 'accounts_manager']; /* غير المصنّف + بطاقة التصنيف */
+function supplierVisibleForRole(s, role, myMemberId) {
+  if (myMemberId && supplierRespId(s) === String(myMemberId)) return true; /* المسؤول يرى مورديه — هم بياناته */
+  const slice = supplierSlice(s);
+  if (slice === 'unclassified') return SUP_CLASSIFY_ROLES.includes(role);
+  const mine = roleSupplierSlice(role);
+  if (mine) return slice === mine; /* محاسب الموردين: شريحته فقط — لا غير المصنّف ولا شرائح غيره */
+  return true; /* المشرف/المحاسب/مدير الحسابات/المدير المالي وباقي الأدوار: المصنّف كله */
+}
+function parseSupplierKindVal(v, role) {
+  if (role === 'local_sup_accountant') return 'local'; /* بيان محاسب المحليين محلي دائماً */
+  const t = String(v ?? '').trim().toLowerCase();
+  if (['محلي', 'محليون', 'local', 'l'].includes(t)) return 'local';
+  if (['خارجي', 'خارجيون', 'foreign', 'f'].includes(t)) return 'foreign';
+  return role === 'local_sup_accountant' ? 'local' : null; /* بلا نوع في الملف: محاسب المحليين محلي، وغيره يُبقي الحالي/خارجي للجديد */
+}
+function parseSupplierSectorVal(v) {
+  const t = String(v ?? '').trim().toLowerCase();
+  if (['هندسي', 'eng', 'engineering'].includes(t)) return 'eng';
+  if (['صناعي', 'ind', 'industrial'].includes(t)) return 'ind';
+  return null;
+}
+const SUP_UPLOAD_FIELDS = {
+  account_code: ['كود الحساب', 'كود حساب المورد', 'account_code', 'account code', 'gl code'],
+  code: ['كود المورد', 'supplier code', 'vendor code'],
+  name: ['اسم المورد', 'المورد', 'الاسم', 'name', 'supplier', 'vendor'],
+  kind: ['محلي/خارجي', 'النوع', 'نوع المورد', 'kind', 'type'],
+  sector: ['قطاع', 'القطاع', 'sector'],
+  balance_debit: ['مدين', 'رصيد مدين', 'debit'],
+  balance_credit: ['دائن', 'رصيد دائن', 'credit'],
+  currency: ['عملة', 'العملة', 'currency'],
+  phone: ['تليفون', 'الهاتف', 'هاتف', 'phone', 'mobile'],
+  email: ['إيميل', 'ايميل', 'البريد', 'البريد الإلكتروني', 'email'],
+  tax_no: ['رقم ضريبي', 'الرقم الضريبي', 'tax_no', 'tax number'],
+  country: ['الدولة', 'country'],
+  responsible_name: ['المسؤول', 'مسؤول المورد', 'responsible', 'responsible_name'],
+  notes: ['ملاحظات', 'notes']
+};
+function normalizeSupplierRow(raw, keyOf, role) {
+  const present = Object.keys(SUP_UPLOAD_FIELDS).filter(f => keyOf[f]);
+  const get = (f) => keyOf[f] ? raw[keyOf[f]] : undefined;
+  const txt = (f) => { const v = get(f); return v === undefined || v === null ? '' : String(v).trim(); };
+  const rec = { _present: present, name: txt('name'), account_code: txt('account_code'), code: txt('code') };
+  if (present.includes('kind')) rec.kind = parseSupplierKindVal(get('kind'), role);
+  else if (role === 'local_sup_accountant') rec.kind = 'local';
+  if (present.includes('sector')) rec.sector = parseSupplierSectorVal(get('sector'));
+  if (present.includes('balance_debit')) rec.balance_debit = num(get('balance_debit'));
+  if (present.includes('balance_credit')) rec.balance_credit = num(get('balance_credit'));
+  ['currency', 'phone', 'email', 'tax_no', 'country', 'responsible_name', 'notes'].forEach(f => { if (present.includes(f)) rec[f] = txt(f); });
+  return rec;
+}
+function supplierMergeKey(rec) {
+  const ac = String(rec.account_code || '').trim();
+  if (ac) return 'acc:' + ac;
+  return 'name:' + String(rec.name || '').trim().toLowerCase() + '|' + (rec.kind || 'foreign');
+}
+/* خطة دمج بيان المسؤول: مطابقة بكود الحساب وإلا الاسم+النوع؛ تحديث في المكان؛ الغائب يبقى؛ إسناد للرافع */
+function planSupplierUpload(rows, current, opts) {
+  opts = opts || {}; current = current || [];
+  const byAcc = new Map(), byNameKind = new Map(), usedCodes = new Set();
+  current.forEach(c => {
+    if (isCodedSupplier(c)) byAcc.set(String(c.account_code).trim(), c);
+    byNameKind.set(String(c.name || '').trim().toLowerCase() + '|' + supplierKind(c), c);
+    if (c.code) usedCodes.add(String(c.code).trim());
+  });
+  const seen = new Map(); let skipped = 0;
+  (rows || []).forEach(r => {
+    if (!r || !String(r.name || '').trim()) { skipped++; return; }
+    const kind = r.kind || null;
+    let match = null;
+    if (String(r.account_code || '').trim()) match = byAcc.get(String(r.account_code).trim()) || null;
+    if (!match) match = byNameKind.get(String(r.name).trim().toLowerCase() + '|' + (kind || 'foreign')) || null;
+    if (!match && !kind) match = byNameKind.get(String(r.name).trim().toLowerCase() + '|local') || null;
+    const key = match ? 'id:' + match.id : supplierMergeKey({ ...r, kind: kind || 'foreign' });
+    seen.set(key, { row: r, match }); /* آخر صف مكرر في الملف يفوز */
+  });
+  const list = []; let seq = current.length;
+  seen.forEach(({ row, match }) => {
+    const present = row._present || [];
+    const payload = { name: String(row.name).trim() };
+    if (present.includes('account_code') || row.account_code) payload.account_code = String(row.account_code || '').trim() || null;
+    /* v5.32 full: ميزان شامل — لا تثبيت لشريحة الرافع ولا إسناد الصفوف إليه؛
+       بلا نوع/قطاع في الملف ولا تصنيف قائم = غير مصنّف (kind/sector فارغان) */
+    if (opts.full) {
+      payload.kind = row.kind || (match && (match.kind === 'local' || match.kind === 'foreign') ? match.kind : null);
+      payload.sector = present.includes('sector') ? (row.sector || null) : (match ? supplierSector(match) : null);
+      if (payload.kind === 'local') payload.sector = null;
+    } else {
+      payload.kind = row.kind || (match ? supplierKind(match) : 'foreign');
+      if (present.includes('sector')) payload.sector = (opts.role === 'ext_sup_eng' || opts.role === 'ext_sup_ind') ? roleSector(opts.role) : (row.sector || null);
+    }
+    if (present.includes('balance_debit')) payload.balance_debit = num(row.balance_debit);
+    if (present.includes('balance_credit')) payload.balance_credit = num(row.balance_credit);
+    ['currency', 'phone', 'email', 'tax_no', 'country', 'notes'].forEach(f => { if (present.includes(f)) payload[f] = row[f] || null; });
+    if (opts.full) {
+      /* المسؤول من عمود الملف فقط (مطابقة باسم العضو/بريده) — وإلا يبقى القائم أو فارغاً */
+      const respName = present.includes('responsible_name') ? String(row.responsible_name || '').trim() : '';
+      if (respName) {
+        const mem = (opts.members || []).find(m => String(m.display_name || '').trim() === respName || String(m.email || '').trim().toLowerCase() === respName.toLowerCase());
+        payload.responsible_name = mem ? (mem.display_name || respName) : respName;
+        payload.responsible_member_id = mem ? mem.id : null;
+      }
+      if (opts.snapshotDate) payload.tb_snapshot_date = opts.snapshotDate;
+      if (opts.uploaderId) payload.tb_uploaded_by = opts.uploaderId;
+      if (opts.uploaderName) payload.tb_source_name = opts.uploaderName;
+      payload.tb_uploaded_at = opts.uploadedAt || new Date().toISOString();
+    } else {
+      if (opts.myMemberId) payload.responsible_member_id = opts.myMemberId;
+      if (opts.myName) payload.responsible_name = opts.myName;
+    }
+    if (!match) {
+      let code = String(row.code || '').trim();
+      if (!code || usedCodes.has(code)) {
+        const base = payload.account_code ? 'ACC-' + payload.account_code : null;
+        code = base && !usedCodes.has(base) ? base : null;
+        while (!code) { seq++; const cand = 'SUP-' + String(seq).padStart(3, '0'); if (!usedCodes.has(cand)) code = cand; }
+      }
+      usedCodes.add(code); payload.code = code;
+      if (payload.balance_debit === undefined) payload.balance_debit = 0;
+      if (payload.balance_credit === undefined) payload.balance_credit = 0;
+      if (!payload.currency) payload.currency = 'EGP';
+    }
+    list.push({ payload, matchId: match ? match.id : null, isNew: !match, _key: match ? String(match.id) : supplierMergeKey({ ...row, kind: payload.kind }),
+      coded: !!(payload.account_code || (match && isCodedSupplier(match) && !present.includes('account_code'))) });
+  });
+  const sliceOf = (x) => supplierSlice({ kind: x.payload.kind, sector: x.payload.sector !== undefined ? x.payload.sector : null });
+  return { list, counts: { total: list.length, added: list.filter(x => x.isNew).length, updated: list.filter(x => !x.isNew).length,
+    uncoded: list.filter(x => !x.coded).length, skipped,
+    unclassified: list.filter(x => sliceOf(x) === 'unclassified').length,
+    slices: { local: list.filter(x => sliceOf(x) === 'local').length, foreign_eng: list.filter(x => sliceOf(x) === 'foreign_eng').length,
+      foreign_ind: list.filter(x => sliceOf(x) === 'foreign_ind').length, unclassified: list.filter(x => sliceOf(x) === 'unclassified').length } } };
+}
+/* ميزان مراجعة الموردين: المتكودون فقط في الإجماليات، وغير المتكودين منفصلون */
+function supplierTrialBalance(list, opts) {
+  opts = opts || {};
+  let rows = (list || []).slice();
+  if (opts.kind) rows = rows.filter(s => supplierKind(s) === opts.kind);
+  if (opts.responsible === '__mine') rows = rows.filter(s => opts.myMemberId && supplierRespId(s) === String(opts.myMemberId));
+  else if (opts.responsible) rows = rows.filter(s => supplierRespId(s) === String(opts.responsible) || String(s.responsible_name || '') === String(opts.responsible));
+  const coded = rows.filter(isCodedSupplier), uncoded = rows.filter(s => !isCodedSupplier(s));
+  const norm = (s) => ({ id: s.id, account_code: String(s.account_code).trim(), name: s.name || '', kind: supplierKind(s), slice: supplierSlice(s),
+    responsible_name: s.responsible_name || '', currency: s.currency || 'EGP',
+    debit: num(s.balance_debit), credit: num(s.balance_credit), net: num(s.balance_debit) - num(s.balance_credit) });
+  /* v5.32: التجميع بالشرائح — محلي / خارجي هندسي / خارجي صناعي / غير مصنّف */
+  const groups = ['local', 'foreign_eng', 'foreign_ind', 'unclassified'].map(slice => {
+    const gr = coded.filter(s => supplierSlice(s) === slice).map(norm).sort((a, b) => a.account_code.localeCompare(b.account_code, 'ar', { numeric: true }));
+    return { slice, kind: slice === 'local' ? 'local' : 'foreign', label: SUP_SLICE_LBL[slice], rows: gr, debit: gr.reduce((a, r) => a + r.debit, 0), credit: gr.reduce((a, r) => a + r.credit, 0) };
+  }).filter(g => g.rows.length);
+  const debit = groups.reduce((a, g) => a + g.debit, 0), credit = groups.reduce((a, g) => a + g.credit, 0);
+  const byCurrency = {};
+  coded.map(norm).forEach(r => { const c = byCurrency[r.currency] || (byCurrency[r.currency] = { currency: r.currency, debit: 0, credit: 0 }); c.debit += r.debit; c.credit += r.credit; });
+  Object.values(byCurrency).forEach(c => { c.difference = Math.round((c.debit - c.credit) * 100) / 100; c.balanced = Math.abs(c.difference) < 0.005; });
+  const difference = Math.round((debit - credit) * 100) / 100;
+  return { groups, codedCount: coded.length, uncoded, uncodedCount: uncoded.length,
+    debit, credit, difference, balanced: Math.abs(difference) < 0.005, byCurrency: Object.values(byCurrency) };
+}
+/* v5.32: الموقف الشامل — إجماليات المتكودين فقط بكل الشرائح (للقوائم والتحليلات) */
+function supplierAggregate(list) {
+  const rows = list || [];
+  const coded = rows.filter(isCodedSupplier);
+  const blank = () => ({ count: 0, debit: 0, credit: 0 });
+  const bySlice = { local: blank(), foreign_eng: blank(), foreign_ind: blank(), unclassified: blank() };
+  const byCurrency = {};
+  let debit = 0, credit = 0, snapshotDate = '';
+  coded.forEach(s => {
+    const d = num(s.balance_debit), c = num(s.balance_credit), sl = supplierSlice(s);
+    debit += d; credit += c;
+    bySlice[sl].count++; bySlice[sl].debit += d; bySlice[sl].credit += c;
+    const cur = s.currency || 'EGP';
+    const bc = byCurrency[cur] || (byCurrency[cur] = { currency: cur, count: 0, debit: 0, credit: 0 });
+    bc.count++; bc.debit += d; bc.credit += c;
+  });
+  rows.forEach(s => { const d = String(s.tb_snapshot_date || '').slice(0, 10); if (d > snapshotDate) snapshotDate = d; });
+  Object.values(bySlice).forEach(x => { x.net = x.debit - x.credit; });
+  const difference = Math.round((debit - credit) * 100) / 100;
+  return { total: rows.length, codedCount: coded.length, uncodedCount: rows.length - coded.length,
+    unclassifiedCount: rows.filter(isUnclassifiedSupplier).length,
+    debit, credit, net: debit - credit, difference, balanced: Math.abs(difference) < 0.005,
+    bySlice, byCurrency: Object.values(byCurrency), snapshotDate: snapshotDate || null };
+}
+/* v5.32: تحليلات أداء كل رول وشخص — ملخص وتفصيلي (دالة نقية)
+   المدخلات: members/suppliers/lcs/customers(محسوبة)/warehouses/moves/usageEvents/backups
+   المشرف ومدير الحسابات والمدير المالي يرون الكل؛ غيرهم يرى نفسه فقط. */
+const ROLE_ANALYTICS_FULL = ['manager', 'accounts_manager', 'cfo'];
+function canSeeAllRoleAnalytics(role) { return ROLE_ANALYTICS_FULL.includes(role); }
+function rolePersonAnalytics(input) {
+  input = input || {};
+  const members = input.members || [], suppliers = input.suppliers || [], lcs = input.lcs || [];
+  const customers = input.customers || [], warehouses = input.warehouses || [], moves = input.moves || [];
+  const events = input.usageEvents || [], backups = input.backups || [];
+  const periodDays = [7, 30, 90].includes(Number(input.periodDays)) ? Number(input.periodDays) : 30;
+  const now = input.nowMs || Date.now(), DAY = 86400000, since = now - periodDays * DAY;
+  const viewer = input.viewer || {};
+  const seeAll = canSeeAllRoleAnalytics(viewer.role);
+  const supByName = new Map(suppliers.map(s => [String(s.name || '').trim(), s]));
+  const lcNums = (rows) => new Set(rows.map(r => r.lc_number)).size;
+  const personsAll = members.map(m => {
+    const mine = suppliers.filter(s => supplierRespId(s) === String(m.id));
+    const mineCoded = mine.filter(isCodedSupplier);
+    const mySupNames = new Set(mine.map(s => String(s.name || '').trim()));
+    const myLcs = lcs.filter(r => mySupNames.has(String(r.supplier || '').trim()));
+    const slice = roleSupplierSlice(m.role);
+    const sliceSup = slice ? suppliers.filter(s => supplierSlice(s) === slice) : [];
+    const sliceLcs = m.role === 'ext_sup_eng' || m.role === 'ext_sup_ind'
+      ? lcs.filter(r => { const s = supByName.get(String(r.supplier || '').trim()); return s && supplierSlice(s) === slice; }) : [];
+    const ev = events.filter(e => String(e.user_id) === String(m.user_id));
+    const evIn = ev.filter(e => new Date(e.created_at).getTime() >= since);
+    const screens = {};
+    evIn.filter(e => e.event_type === 'screen_view' && e.screen).forEach(e => { screens[e.screen] = (screens[e.screen] || 0) + 1; });
+    const last = ev.length ? Math.max(...ev.map(e => new Date(e.created_at).getTime()).filter(isFinite)) : null;
+    const custResp = ['manager', 'accountant', 'accounts_manager', 'cfo', 'cust_accountant'].includes(m.role);
+    const whResp = ['manager', 'accountant', 'logistics'].includes(m.role);
+    const pending = [];
+    const uncodedMine = mine.filter(s => !isCodedSupplier(s)).length;
+    if (uncodedMine) pending.push({ kind: 'uncoded', count: uncodedMine, label: 'موردون مسؤول عنهم بلا كود حساب — لا تسمع في الميزان' });
+    if (SUP_CLASSIFY_ROLES.includes(m.role)) {
+      const uncl = suppliers.filter(isUnclassifiedSupplier).length;
+      if (uncl) pending.push({ kind: 'unclassified', count: uncl, label: 'موردون غير مصنّفين بانتظار التصنيف' });
+    }
+    const overdueCust = customers.filter(c => num(c.overdue) > 0.005);
+    if (custResp && overdueCust.length) pending.push({ kind: 'cust-overdue', count: overdueCust.length, amount: overdueCust.reduce((a, c) => a + num(c.overdue), 0), label: 'عملاء متأخرون' });
+    if (['manager', 'accountant'].includes(m.role)) {
+      const noSup = lcNums(lcs.filter(r => !String(r.supplier || '').trim()));
+      if (noSup) pending.push({ kind: 'lc-no-supplier', count: noSup, label: 'اعتمادات بلا مورّد مسجل' });
+      const pendMembers = members.filter(x => x.is_active === false).length;
+      if (m.role === 'manager' && pendMembers) pending.push({ kind: 'pending-members', count: pendMembers, label: 'أعضاء بانتظار التفعيل' });
+    }
+    return {
+      memberId: m.id, userId: m.user_id, name: m.display_name || m.email || '', email: m.email || '', role: m.role,
+      isActive: m.is_active !== false,
+      suppliers: { count: mine.length, coded: mineCoded.length, uncoded: uncodedMine,
+        debit: mineCoded.reduce((a, s) => a + num(s.balance_debit), 0), credit: mineCoded.reduce((a, s) => a + num(s.balance_credit), 0) },
+      sliceSuppliers: slice ? { slice, count: sliceSup.length, coded: sliceSup.filter(isCodedSupplier).length,
+        debit: sliceSup.filter(isCodedSupplier).reduce((a, s) => a + num(s.balance_debit), 0),
+        credit: sliceSup.filter(isCodedSupplier).reduce((a, s) => a + num(s.balance_credit), 0) } : null,
+      lcs: { count: lcNums(myLcs), rows: myLcs.length, value: myLcs.reduce((a, r) => a + num(r.amount_egp), 0),
+        sliceCount: lcNums(sliceLcs) },
+      customers: custResp ? { count: customers.length, overdueCount: overdueCust.length,
+        overdue: overdueCust.reduce((a, c) => a + num(c.overdue), 0) } : null,
+      warehouses: whResp ? { count: warehouses.length,
+        movesInPeriod: moves.filter(x => new Date(x.movement_date).getTime() >= since).length } : null,
+      uploads: backups.filter(b => String(b.created_by) === String(m.user_id) && new Date(b.created_at).getTime() >= since).length,
+      usage: { opens: evIn.filter(e => e.event_type === 'app_open').length,
+        logins: evIn.filter(e => e.event_type === 'login').length,
+        activeDays: new Set(evIn.map(e => String(e.created_at).slice(0, 10))).size,
+        minutes: Math.round(evIn.reduce((a, e) => a + (Number(e.duration_sec) || 0), 0) / 60),
+        last: isFinite(last) ? last : null,
+        topScreens: Object.entries(screens).sort((a, b) => b[1] - a[1]).slice(0, 3) },
+      pending
+    };
+  });
+  const persons = seeAll ? personsAll : personsAll.filter(p => String(p.memberId) === String(viewer.memberId) || String(p.userId) === String(viewer.userId));
+  const roles = ALL_ROLES.map(role => {
+    const ps = personsAll.filter(p => p.role === role);
+    if (!ps.length) return null;
+    const slice = roleSupplierSlice(role);
+    const sliceSup = slice ? suppliers.filter(s => supplierSlice(s) === slice) : (SUP_FULL_ROLES.includes(role) ? suppliers.filter(s => !isUnclassifiedSupplier(s)) : []);
+    const codedSlice = sliceSup.filter(isCodedSupplier);
+    return { role, members: ps.length, active: ps.filter(p => p.isActive).length,
+      suppliers: { count: sliceSup.length, coded: codedSlice.length, uncoded: sliceSup.length - codedSlice.length,
+        debit: codedSlice.reduce((a, s) => a + num(s.balance_debit), 0), credit: codedSlice.reduce((a, s) => a + num(s.balance_credit), 0) },
+      lcs: ps.reduce((a, p) => a + Math.max(p.lcs.count, p.lcs.sliceCount), 0),
+      uploads: ps.reduce((a, p) => a + p.uploads, 0),
+      opens: ps.reduce((a, p) => a + p.usage.opens, 0), logins: ps.reduce((a, p) => a + p.usage.logins, 0),
+      last: ps.reduce((a, p) => Math.max(a, p.usage.last || 0), 0) || null,
+      pending: ps.reduce((a, p) => a + p.pending.reduce((x, y) => x + y.count, 0), 0) };
+  }).filter(Boolean);
+  return { periodDays, seeAll, persons, roles: seeAll ? roles : roles.filter(r => persons.some(p => p.role === r.role)) };
+}
+/* /v5.32 pure */
+/* v5.33 pure: فواتير فترة محفوظة + مطابقة دفعات مقترحة (دوال نقية) */
+const CUST_PERIOD_INV_FIELDS = {
+  invoice_no: ['رقم الفاتورة', 'الفاتورة', 'رقم المستند', 'invoice no', 'invoice_no', 'invoice number', 'document no'],
+  invoice_date: ['تاريخ الفاتورة', 'التاريخ', 'invoice date', 'invoice_date', 'date'],
+  customer_code: ['كود العميل', 'الكود', 'customer code', 'code'],
+  customer_name: ['اسم العميل', 'العميل', 'customer', 'customer name', 'name'],
+  amount: ['قيمة الفاتورة', 'القيمة', 'الإجمالي', 'اجمالي الفاتورة', 'المبلغ', 'amount', 'total', 'gross'],
+  currency: ['عملة', 'العملة', 'currency'],
+  tax_amount: ['ضريبة', 'الضريبة', 'ضريبة القيمة المضافة', 'قيمة الضريبة', 'tax', 'vat', 'tax amount'],
+  net_amount: ['صافي', 'الصافي', 'صافي الفاتورة', 'القيمة قبل الضريبة', 'net', 'net amount'],
+  due_date: ['تاريخ الاستحقاق', 'الاستحقاق', 'due date', 'due_date'],
+  notes: ['ملاحظات', 'notes']
+};
+const INV_STATUS_LBL = { open: 'مفتوحة', partial: 'مسددة جزئياً', paid: 'مسددة' };
+function parseCustPeriodInvoices(rows, keyOf, opts) {
+  opts = opts || {};
+  const map = new Map(); let skipped = 0, dupes = 0;
+  (rows || []).forEach(r => {
+    const code = keyOf.customer_code ? String(r[keyOf.customer_code] ?? '').trim() : '';
+    const name = keyOf.customer_name ? String(r[keyOf.customer_name] ?? '').trim() : '';
+    if ((!code && !name) || /احذف هذا الصف/.test(name)) { skipped++; return; }
+    const tax = keyOf.tax_amount ? num(r[keyOf.tax_amount]) : 0;
+    let net = keyOf.net_amount ? num(r[keyOf.net_amount]) : 0;
+    let amount = keyOf.amount ? num(r[keyOf.amount]) : 0;
+    if (!(amount > 0) && net > 0) amount = net + tax;
+    if (!(amount > 0)) { skipped++; return; }
+    if (!(net > 0)) net = Math.max(amount - tax, 0);
+    const invDate = parseExcelDate(keyOf.invoice_date ? r[keyOf.invoice_date] : null) || today();
+    const rec = {
+      customer_code: code, customer_name: name,
+      invoice_no: keyOf.invoice_no ? (String(r[keyOf.invoice_no] ?? '').trim() || null) : null,
+      invoice_date: invDate,
+      due_date: (keyOf.due_date ? parseExcelDate(r[keyOf.due_date]) : null) || invDate,
+      amount: Math.round(amount * 100) / 100,
+      currency: (keyOf.currency ? String(r[keyOf.currency] ?? '').trim().toUpperCase() : '') || 'EGP',
+      tax_amount: Math.round(tax * 100) / 100,
+      net_amount: Math.round(net * 100) / 100,
+      notes: keyOf.notes ? (String(r[keyOf.notes] ?? '').trim() || null) : null
+    };
+    const k = (code || name.toLowerCase()) + '|' + (rec.invoice_no || (rec.invoice_date + '|' + rec.amount));
+    if (map.has(k)) dupes++;
+    map.set(k, rec);
+  });
+  const list = [...map.values()].sort((a, b) => String(a.invoice_date).localeCompare(String(b.invoice_date)));
+  const dates = list.map(x => x.invoice_date).filter(Boolean).sort();
+  const periodFrom = opts.from || (dates.length ? dates[0] : null);
+  const periodTo = opts.to || (dates.length ? dates[dates.length - 1] : null);
+  let outside = 0;
+  list.forEach(x => {
+    x.source_period_from = periodFrom; x.source_period_to = periodTo;
+    if ((opts.from && x.invoice_date < opts.from) || (opts.to && x.invoice_date > opts.to)) outside++;
+  });
+  return { list, skipped, dupes, outside, periodFrom, periodTo };
+}
+function allocsOfInvoice(invId, allocs) { return (allocs || []).filter(a => String(a.invoice_id) === String(invId)); }
+function allocsOfPayment(payId, allocs) { return (allocs || []).filter(a => String(a.payment_id) === String(payId)); }
+function invPaidAmount(inv, allocs) {
+  const fromAllocs = allocsOfInvoice(inv.id, allocs).reduce((s, a) => s + num(a.amount), 0);
+  return Math.round(Math.max(fromAllocs, num(inv.paid_amount)) * 100) / 100;
+}
+function invRemaining(inv, allocs) { return Math.round(Math.max(num(inv.amount) - invPaidAmount(inv, allocs), 0) * 100) / 100; }
+function invStatusOf(inv, allocs) {
+  const paid = invPaidAmount(inv, allocs);
+  if (paid >= num(inv.amount) - 0.005 && num(inv.amount) > 0) return 'paid';
+  return paid > 0.005 ? 'partial' : 'open';
+}
+function payAllocatedAmount(pay, allocs) { return Math.round(allocsOfPayment(pay.id, allocs).reduce((s, a) => s + num(a.amount), 0) * 100) / 100; }
+function payUnallocated(pay, allocs) { return Math.round(Math.max(num(pay.amount) - payAllocatedAmount(pay, allocs), 0) * 100) / 100; }
+function payAllocStatus(pay, allocs) {
+  const a = payAllocatedAmount(pay, allocs);
+  if (a >= num(pay.amount) - 0.005 && num(pay.amount) > 0) return 'allocated';
+  return a > 0.005 ? 'partial' : 'unallocated';
+}
+function invAging(inv, allocs, todayStr) {
+  const rem = invRemaining(inv, allocs);
+  const due = inv.due_date || inv.invoice_date || '';
+  const days = due ? Math.round((new Date(todayStr) - new Date(due)) / 86400000) : 0;
+  let bucket = 'current';
+  if (rem > 0.005 && days > 90) bucket = '90+';
+  else if (rem > 0.005 && days > 60) bucket = '61-90';
+  else if (rem > 0.005 && days > 30) bucket = '31-60';
+  else if (rem > 0.005 && days > 0) bucket = '1-30';
+  return { remaining: rem, daysOverdue: Math.max(days, 0), bucket };
+}
+function suggestPaymentMatches(payment, invoices, allocs, opts) {
+  opts = opts || {};
+  const tolPct = opts.tolPct != null ? num(opts.tolPct) : 1;
+  const tolAbs = opts.tolAbs != null ? num(opts.tolAbs) : 100;
+  const unalloc = payUnallocated(payment, allocs);
+  if (!(unalloc > 0.005)) return [];
+  const tol = Math.max(tolAbs, unalloc * tolPct / 100);
+  const open = (invoices || []).filter(inv => String(inv.customer_id) === String(payment.customer_id)
+    && invRemaining(inv, allocs) > 0.005
+    && (!inv.currency || !payment.currency || String(inv.currency).toUpperCase() === String(payment.currency).toUpperCase()));
+  const dayDiff = (inv) => {
+    const a = payment.payment_date, b = inv.invoice_date || inv.due_date;
+    return (a && b) ? Math.abs(Math.round((new Date(a) - new Date(b)) / 86400000)) : 9999;
+  };
+  const out = [];
+  open.forEach(inv => {
+    const rem = invRemaining(inv, allocs);
+    const diff = Math.round((unalloc - rem) * 100) / 100;
+    if (Math.abs(diff) <= 0.005) out.push({ kind: 'exact', label: 'مطابقة تامة', invoiceIds: [inv.id], invoices: [inv], total: rem, diff: 0, alloc: [{ invoice_id: inv.id, amount: rem }], score: dayDiff(inv) });
+    else if (Math.abs(diff) <= tol) out.push({ kind: 'near', label: 'قريبة', invoiceIds: [inv.id], invoices: [inv], total: rem, diff, alloc: [{ invoice_id: inv.id, amount: Math.min(unalloc, rem) }], score: 10000 + Math.abs(diff) + dayDiff(inv) });
+  });
+  /* مجموع فاتورتين/ثلاث = الدفعة (أو قريب منها) */
+  const pool = open.slice().sort((a, b) => invRemaining(b, allocs) - invRemaining(a, allocs)).slice(0, 14);
+  const combos = [];
+  for (let i = 0; i < pool.length; i++) for (let j = i + 1; j < pool.length; j++) {
+    combos.push([pool[i], pool[j]]);
+    for (let k = j + 1; k < pool.length; k++) combos.push([pool[i], pool[j], pool[k]]);
+  }
+  combos.forEach(combo => {
+    const total = Math.round(combo.reduce((s, inv) => s + invRemaining(inv, allocs), 0) * 100) / 100;
+    const diff = Math.round((unalloc - total) * 100) / 100;
+    if (Math.abs(diff) <= 0.005 || Math.abs(diff) <= tol) {
+      out.push({ kind: 'multi', label: 'مجموع ' + combo.length + ' فواتير' + (Math.abs(diff) <= 0.005 ? ' — مطابقة تامة' : ' — قريبة'),
+        invoiceIds: combo.map(x => x.id), invoices: combo, total, diff,
+        alloc: combo.map(inv => ({ invoice_id: inv.id, amount: invRemaining(inv, allocs) })),
+        score: (Math.abs(diff) <= 0.005 ? 5000 : 20000) + Math.abs(diff) + combo.reduce((s, inv) => s + dayDiff(inv), 0) });
+    }
+  });
+  return out.sort((a, b) => a.score - b.score).slice(0, opts.limit || 5);
+}
+function buildMatchSuggestions(payments, invoices, allocs, opts) {
+  const rows = [];
+  (payments || []).forEach(pay => {
+    if (payUnallocated(pay, allocs) <= 0.005) return;
+    const sug = suggestPaymentMatches(pay, invoices, allocs, opts);
+    if (sug.length) rows.push({ payment: pay, unallocated: payUnallocated(pay, allocs), suggestions: sug, best: sug[0] });
+  });
+  return rows.sort((a, b) => String(b.payment.payment_date || '').localeCompare(String(a.payment.payment_date || '')));
+}
+function custInvoiceComparison(customers, invoices, payments, allocs, opts) {
+  opts = opts || {};
+  const inPeriod = (d) => (!opts.from || (d || '') >= opts.from) && (!opts.to || (d || '') <= opts.to);
+  const invs = (invoices || []).filter(x => inPeriod(x.invoice_date));
+  const pays = (payments || []).filter(x => inPeriod(x.payment_date));
+  const rows = (customers || []).map(c => {
+    const ci = invs.filter(x => String(x.customer_id) === String(c.id));
+    const cp = pays.filter(x => String(x.customer_id) === String(c.id));
+    if (!ci.length && !cp.length) return null;
+    return { customer: c, invCount: ci.length, invTotal: ci.reduce((s, x) => s + num(x.amount), 0),
+      openCount: ci.filter(x => invRemaining(x, allocs) > 0.005).length,
+      openValue: ci.reduce((s, x) => s + invRemaining(x, allocs), 0),
+      payCount: cp.length, payTotal: cp.reduce((s, x) => s + num(x.amount), 0),
+      allocated: cp.reduce((s, x) => s + payAllocatedAmount(x, allocs), 0),
+      unallocated: cp.reduce((s, x) => s + payUnallocated(x, allocs), 0) };
+  }).filter(Boolean).sort((a, b) => b.openValue - a.openValue);
+  const suggestions = buildMatchSuggestions(pays, invoices, allocs, opts);
+  return { rows, suggestions,
+    unmatchedInvoices: invs.filter(x => invRemaining(x, allocs) > 0.005),
+    unmatchedPayments: pays.filter(x => payUnallocated(x, allocs) > 0.005),
+    totals: { invTotal: rows.reduce((s, r) => s + r.invTotal, 0), openValue: rows.reduce((s, r) => s + r.openValue, 0),
+      openCount: rows.reduce((s, r) => s + r.openCount, 0), payTotal: rows.reduce((s, r) => s + r.payTotal, 0),
+      allocated: rows.reduce((s, r) => s + r.allocated, 0), unallocated: rows.reduce((s, r) => s + r.unallocated, 0),
+      suggested: suggestions.length } };
+}
+function planPeriodInvoiceMerge(list, customers, existing) {
+  const byCode = new Map((customers || []).filter(c => c.code).map(c => [String(c.code).trim(), c]));
+  const byName = new Map((customers || []).map(c => [String(c.name || '').trim().toLowerCase(), c]));
+  const stubs = [], stubKeys = new Set();
+  const resolved = (list || []).map(rec => {
+    const cust = (rec.customer_code && byCode.get(rec.customer_code))
+      || (rec.customer_name && byName.get(rec.customer_name.trim().toLowerCase())) || null;
+    if (!cust) {
+      const k = rec.customer_code || rec.customer_name.trim().toLowerCase();
+      if (!stubKeys.has(k)) { stubKeys.add(k); stubs.push({ code: rec.customer_code || null, name: rec.customer_name || rec.customer_code, is_stub: true }); }
+    }
+    return { ...rec, customer_id: cust ? cust.id : null, _stubKey: cust ? null : (rec.customer_code || rec.customer_name.trim().toLowerCase()) };
+  });
+  const invKey = (cid, r) => String(cid) + '|' + (String(r.invoice_no || '').trim() || (r.invoice_date + '|' + num(r.amount)));
+  const exByKey = new Map((existing || []).map(x => [invKey(x.customer_id, x), x]));
+  let inserts = 0, updates = 0;
+  resolved.forEach(rec => {
+    if (rec.customer_id && exByKey.has(invKey(rec.customer_id, rec))) { rec._existingId = exByKey.get(invKey(rec.customer_id, rec)).id; updates++; }
+    else inserts++;
+  });
+  return { resolved, stubs, counts: { total: resolved.length, inserts, updates, stubs: stubs.length } };
+}
+/* /v5.33 pure */
+function myMemberId() {
+  if (state.myMemberId) return state.myMemberId;
+  const u = (state.users || []).find(x => String(x.user_id) === String(state.myId));
+  return u ? u.id : null;
+}
+function canUploadSuppliers() {
+  if (state.demo) return true;
+  if (!state.roleReady) return false;
+  return ['manager', 'accountant', 'accounts_manager', 'local_sup_accountant', 'ext_sup_eng', 'ext_sup_ind'].includes(state.role)
+    || permFor(state.role, 'partners').write;
+}
+function canCodeSupplier(s) {
+  if (state.demo) return true;
+  if (!state.roleReady || !s) return false;
+  if (['manager', 'accountant', 'accounts_manager'].includes(state.role)) return true;
+  if (myMemberId() && supplierRespId(s) === String(myMemberId())) return true;
+  return isLocalSupRole() && supplierKind(s) === 'local' && !supplierRespId(s);
+}
+function canClassifySuppliers() { return state.demo || (state.roleReady && SUP_CLASSIFY_ROLES.includes(state.role)); } /* v5.32 */
 function lcSector(r) {
   if (!r) return null;
   const sups = state.suppliers || [];
@@ -2300,11 +2868,8 @@ function lcVisibleForRole(r, role) {
 }
 function visibleLcs() { return (state.lcs || []).filter(r => lcVisibleForRole(r)); }
 function visibleSuppliers() {
-  let list = state.suppliers || [];
-  if (isLocalSupRole()) list = list.filter(s => supplierKind(s) === 'local'); /* v5.30: المحلي فقط */
-  const sec = roleSector(state.role);
-  if (sec) list = list.filter(s => supplierSector(s) === null || supplierSector(s) === sec);
-  return list;
+  /* v5.31: المسؤول يرى مورديه دائماً + نطاق الدور (محلي فقط / قطاع) — مفروض أيضاً في RLS */
+  return (state.suppliers || []).filter(s => supplierVisibleForRole(s, state.role, myMemberId()));
 }
 function guardWrite() {
   if (state.demo) { toast('هذه نسخة تجريبية — سجّل الدخول للتعديل.'); return false; }
@@ -2342,10 +2907,10 @@ async function loadRole() {
   try {
     const { data: { user } } = await db.auth.getUser();
     if (!user || !state.org) return;
-    const { data, error } = await db.from('org_members').select('role,is_active,avatar_url').eq('org_id', state.org).eq('user_id', user.id).maybeSingle();
+    const { data, error } = await db.from('org_members').select('id,role,is_active,avatar_url').eq('org_id', state.org).eq('user_id', user.id).maybeSingle();
     if (error || !data || !data.role) { state.role = 'viewer'; state.roleReady = true; return; }
     if (data.is_active === false) { state.pending = true; state.role = 'viewer'; state.roleReady = true; return; }
-    state.role = data.role; state.roleReady = true; state.myAvatar = data.avatar_url || null; renderUserChip();
+    state.role = data.role; state.roleReady = true; state.myAvatar = data.avatar_url || null; state.myMemberId = data.id || null; renderUserChip();
   } catch (e) { state.role = 'viewer'; state.roleReady = true; }
 }
 
@@ -2844,13 +3409,14 @@ async function fetchServerTotals() {
 async function loadAll() {
   state.stockReady = true;
   await Promise.all([loadLCs(), loadItems(), loadMoves(), loadPartners(), loadCustoms(), loadCustomers(), loadTransfers()]);
+  await loadSupplierAggregate(); /* v5.32: الموقف الشامل */
   loadNews(); loadOrgInfo();
   await fetchServerTotals();
   loadFxHistory();
   if (!state.stockReady) setMsg('البيانات غير متاحة حالياً، تواصل مع المدير');
   renderAll();
 }
-function renderAll() { renderDash(); renderLC(); renderLcStatus(); renderLcAlerts(); renderStock(); renderMoves(); renderItems(); renderPartners(); renderCustomers(); renderTransfers(); refreshLists(); renderTicker(); if ($('p-lctrack') && $('p-lctrack').classList.contains('active')) renderLcCosts(); }
+function renderAll() { renderSupplierAggBoxes(); renderDash(); renderLC(); renderLcStatus(); renderLcAlerts(); renderStock(); renderMoves(); renderItems(); renderPartners(); renderCustomers(); renderTransfers(); refreshLists(); renderTicker(); if ($('p-lctrack') && $('p-lctrack').classList.contains('active')) renderLcCosts(); }
 
 /* ============ حسابات المخزون ============ */
 function computeBalances(wh) {
@@ -2941,6 +3507,93 @@ function renderDashStrip() {
     + '</span>');
   el.innerHTML = chips.join('');
 }
+/* v5.32: تحليلات أداء كل رول وشخص في الداشبورد */
+async function loadRoleAnalytics() {
+  const msg = $('raMsg'), body = $('raBody'); if (!body) return;
+  const period = state.raPeriod || 30;
+  const sel = $('raPeriod'); if (sel) sel.value = String(period);
+  if (msg) msg.textContent = 'جاري التحميل...';
+  try {
+    let members, events, backups;
+    if (state.demo) {
+      members = state.users || []; events = usageDemoEvents(); backups = state.demoBackups || [];
+    } else {
+      if (!(state.users || []).length) await loadUsers();
+      members = state.users || [];
+      const since = new Date(Date.now() - period * 86400000).toISOString();
+      const [ev, bk] = await Promise.all([
+        db.from('app_usage_events').select('*').eq('org_id', state.org).gte('created_at', since).order('created_at', { ascending: false }).limit(20000),
+        db.from('backups').select('id,section,created_by,created_by_name,created_at').eq('org_id', state.org).gte('created_at', since).limit(2000)
+      ]);
+      events = ev.error ? [] : (ev.data || []);
+      backups = bk.error ? [] : (bk.data || []);
+      if (ev.error && msg) msg.textContent = 'أحداث الاستخدام غير متاحة بعد (ترحيل v5.32) — المسؤوليات والرفع ظاهرة.';
+    }
+    state.raData = rolePersonAnalytics({
+      members, suppliers: state.suppliers || [], lcs: state.lcs || [],
+      customers: (state.customers || []).length ? custRows(false) : [],
+      warehouses: state.warehouses || [], moves: state.moves || [],
+      usageEvents: events, backups, periodDays: period,
+      viewer: { role: state.role, memberId: myMemberId(), userId: state.myId }
+    });
+    if (msg && !msg.textContent.includes('غير متاحة')) msg.textContent = 'آخر ' + period + ' يوماً — ' + (state.raData.seeAll ? 'كل الأدوار والأشخاص' : 'بياناتك أنت فقط');
+    renderRoleAnalytics();
+  } catch (e) {
+    logErr('roleAnalytics', e);
+    if (msg) msg.textContent = 'تعذّر تحميل التحليلات — تأكد من الاتصال وحاول مجدداً.';
+  }
+}
+function renderRoleAnalytics() {
+  const body = $('raBody'), a = state.raData; if (!body || !a) return;
+  const when = (t) => t ? usageFmtWhen(t) : '—';
+  let h = '<h3 style="margin:10px 0 6px">📋 ملخص كل رول</h3>'
+    + '<div class="tblwrap"><table><thead><tr><th>الرول</th><th>أعضاء (مفعّل)</th><th>موردون متكود/الكل</th><th>مدين / دائن (متكود)</th><th>اعتمادات</th><th>رفع شيتات</th><th>فتح/دخول</th><th>آخر نشاط</th><th>معلّق</th></tr></thead><tbody>'
+    + a.roles.map(r => '<tr><td><b>' + esc(ROLE_LBL[r.role] || r.role) + '</b></td><td>' + fmt(r.members, 0) + ' (' + fmt(r.active, 0) + ')</td>'
+      + '<td>' + fmt(r.suppliers.coded, 0) + ' / ' + fmt(r.suppliers.count, 0) + '</td><td>' + fmt(r.suppliers.debit, 0) + ' / ' + fmt(r.suppliers.credit, 0) + '</td>'
+      + '<td>' + fmt(r.lcs, 0) + '</td><td>' + fmt(r.uploads, 0) + '</td><td>' + fmt(r.opens, 0) + ' / ' + fmt(r.logins, 0) + '</td>'
+      + '<td style="white-space:nowrap">' + esc(when(r.last)) + '</td><td>' + (r.pending ? '<b style="color:#dc2626">' + fmt(r.pending, 0) + '</b>' : '—') + '</td></tr>').join('')
+    + '</tbody></table></div>'
+    + '<h3 style="margin:16px 0 6px">👤 موقف كل شخص ومسؤولياته</h3>'
+    + '<div class="tblwrap"><table><thead><tr><th>الشخص</th><th>الرول</th><th>موردوه متكود/الكل</th><th>اعتماداته</th><th>رفع</th><th>فتح/دخول</th><th>آخر ظهور</th><th>معلّق</th><th></th></tr></thead><tbody>'
+    + a.persons.map((p, i) => '<tr><td><b>' + esc(p.name || p.email || '—') + '</b>' + (p.isActive ? '' : '<br><span class="muted">⏳ غير مفعّل</span>') + '</td>'
+      + '<td>' + esc(ROLE_LBL[p.role] || p.role) + '</td><td>' + fmt(p.suppliers.coded, 0) + ' / ' + fmt(p.suppliers.count, 0) + '</td>'
+      + '<td>' + fmt(Math.max(p.lcs.count, p.lcs.sliceCount), 0) + '</td><td>' + fmt(p.uploads, 0) + '</td>'
+      + '<td>' + fmt(p.usage.opens, 0) + ' / ' + fmt(p.usage.logins, 0) + '</td><td style="white-space:nowrap">' + esc(when(p.usage.last)) + '</td>'
+      + '<td>' + (p.pending.length ? '<b style="color:#dc2626">' + fmt(p.pending.reduce((x, y) => x + y.count, 0), 0) + '</b>' : '—') + '</td>'
+      + '<td><button class="sm ghost no-print" onclick="togglePersonDetail(' + i + ')">تفصيلي</button></td></tr>'
+      + '<tr id="raDetail-' + i + '" class="hide"><td colspan="9">' + personDetailHtml(p) + '</td></tr>').join('')
+    + '</tbody></table></div>'
+    + '<div class="muted" style="font-size:12px;margin-top:6px">الموردون والاعتمادات حسب المسؤولية والشريحة؛ أرصدة الموردين من المتكودين فقط؛ الرفع من أرشيف النسخ الاحتياطية في الفترة؛ النشاط من أحداث الاستخدام (يبدأ من v5.24). العملاء والمخازن مسؤولية مشتركة لأدوارها لعدم وجود مسؤول فردي مسجل لكل عميل/مخزن.</div>';
+  body.innerHTML = h;
+}
+function personDetailHtml(p) {
+  const rows = [];
+  rows.push('🤝 موردوه: ' + fmt(p.suppliers.count, 0) + ' (متكود ' + fmt(p.suppliers.coded, 0) + '، غير متكود ' + fmt(p.suppliers.uncoded, 0) + ') — مدين ' + fmt(p.suppliers.debit) + ' / دائن ' + fmt(p.suppliers.credit));
+  if (p.sliceSuppliers) rows.push('🧩 شريحته (' + SUP_SLICE_LBL[p.sliceSuppliers.slice] + '): ' + fmt(p.sliceSuppliers.count, 0) + ' مورد، متكود ' + fmt(p.sliceSuppliers.coded, 0) + ' — مدين ' + fmt(p.sliceSuppliers.debit) + ' / دائن ' + fmt(p.sliceSuppliers.credit));
+  rows.push('📑 اعتمادات مورديه: ' + fmt(p.lcs.count, 0) + ' اعتماد (' + fmt(p.lcs.rows, 0) + ' فاتورة، قيمة بضاعة ' + fmt(p.lcs.value, 0) + ' ج.م)' + (p.lcs.sliceCount ? ' — اعتمادات قطاعه: ' + fmt(p.lcs.sliceCount, 0) : ''));
+  if (p.customers) rows.push('👥 العملاء (مسؤولية مشتركة): ' + fmt(p.customers.count, 0) + ' عميل — متأخر ' + fmt(p.customers.overdue, 0) + ' ج.م عند ' + fmt(p.customers.overdueCount, 0) + ' عميل');
+  if (p.warehouses) rows.push('🏭 المخازن (مسؤولية مشتركة): ' + fmt(p.warehouses.count, 0) + ' مخزن — حركات الفترة المحمّلة: ' + fmt(p.warehouses.movesInPeriod, 0));
+  rows.push('📥 رفع شيتات في الفترة: ' + fmt(p.uploads, 0));
+  rows.push('📱 النشاط: فتح ' + fmt(p.usage.opens, 0) + '، دخول ' + fmt(p.usage.logins, 0) + '، أيام نشطة ' + fmt(p.usage.activeDays, 0) + '، ' + fmt(p.usage.minutes, 0) + ' دقيقة، آخر ظهور ' + (p.usage.last ? usageFmtWhen(p.usage.last) : '—')
+    + (p.usage.topScreens.length ? ' — أكثر الشاشات: ' + p.usage.topScreens.map(([k, n]) => usageScreenLbl(k) + ' (' + n + ')').join('، ') : ''));
+  rows.push(p.pending.length ? '⏳ المعلّق: ' + p.pending.map(x => x.label + ' (' + fmt(x.count, 0) + (x.amount ? ' — ' + fmt(x.amount, 0) + ' ج.م' : '') + ')').join('؛ ') : '✅ لا معلّق عليه');
+  return '<div class="mini-list">' + rows.map(r => '<div class="mini-row"><span>' + esc(r) + '</span></div>').join('') + '</div>';
+}
+function togglePersonDetail(i) { const el = $('raDetail-' + i); if (el) el.classList.toggle('hide'); }
+function exportRoleAnalytics() {
+  const a = state.raData;
+  if (!a) { toast('اضغط «تحديث» في قسم أداء الأدوار أولاً.'); return; }
+  const rows = a.roles.map(r => ({ 'النوع': 'رول', 'الاسم': ROLE_LBL[r.role] || r.role, 'أعضاء': r.members, 'مفعّلون': r.active,
+    'موردون': r.suppliers.count, 'متكودون': r.suppliers.coded, 'مدين': r.suppliers.debit, 'دائن': r.suppliers.credit,
+    'اعتمادات': r.lcs, 'رفع شيتات': r.uploads, 'فتحات': r.opens, 'دخولات': r.logins, 'معلّق': r.pending }));
+  a.persons.forEach(p => rows.push({ 'النوع': 'شخص', 'الاسم': p.name || p.email, 'الرول': ROLE_LBL[p.role] || p.role,
+    'موردوه': p.suppliers.count, 'متكودون': p.suppliers.coded, 'غير متكود': p.suppliers.uncoded,
+    'مدين': p.suppliers.debit, 'دائن': p.suppliers.credit, 'اعتمادات': Math.max(p.lcs.count, p.lcs.sliceCount),
+    'رفع شيتات': p.uploads, 'فتحات': p.usage.opens, 'دخولات': p.usage.logins, 'أيام نشطة': p.usage.activeDays,
+    'دقائق': p.usage.minutes, 'آخر ظهور': p.usage.last ? new Date(p.usage.last).toISOString().slice(0, 16).replace('T', ' ') : '',
+    'المعلّق': p.pending.map(x => x.label + ' (' + x.count + ')').join('؛ ') }));
+  downloadXlsx(rows, 'أداء الأدوار والأشخاص', 'role-person-analytics-' + a.periodDays + 'd.xlsx');
+}
 function renderDash() {
   const d = dashNumbers();
   const lcs = visibleLcs();
@@ -2989,11 +3642,15 @@ function renderDash() {
   const top1Share = supTotal > 0 && supEntries.length ? supEntries[0][1] / supTotal * 100 : 0;
   const lcNoSup = new Set(lcs.filter(r => !String(r.supplier || '').trim()).map(r => r.lc_number)).size;
   const sk = $('dashSupKpis');
+  const agg = supplierAggNow(); /* v5.32: الداشبورد بالموقف الشامل، والتفصيل بياناتي */
+  const mySlice = roleSupplierSlice(state.role);
+  const myCoded = sups.filter(isCodedSupplier);
   if (sk) sk.innerHTML =
-    '<div class="kpi clickable" onclick="switchTab(\'partners\')"><div class="l">عدد الموردين</div><div class="v">' + fmt(sups.length, 0) + '</div></div>'
-    + '<div class="kpi"><div class="l">قطاع هندسي</div><div class="v">' + fmt(eng, 0) + '</div></div>'
-    + '<div class="kpi"><div class="l">قطاع صناعي</div><div class="v">' + fmt(ind, 0) + '</div></div>'
-    + '<div class="kpi ' + (uncl ? 'bad' : 'ok') + '"><div class="l">غير مصنّف القطاع</div><div class="v">' + fmt(uncl, 0) + '</div>' + (uncl ? '<div class="sub">صنّفهم من شاشة الموردين</div>' : '') + '</div>'
+    '<div class="kpi clickable" onclick="switchTab(\'partners\')"><div class="l">🌐 الموقف الشامل — موردون</div><div class="v">' + fmt(agg.total, 0) + '</div><div class="sub">متكود ' + fmt(agg.codedCount, 0) + ' / غير متكود ' + fmt(agg.uncodedCount, 0) + (agg.snapshotDate ? ' — موقف ' + esc(agg.snapshotDate) : '') + '</div></div>'
+    + '<div class="kpi"><div class="l">🌐 الموقف الشامل (متكودون)</div><div class="v">' + fmt(agg.credit - agg.debit, 0) + '</div><div class="sub">صافي دائن — مدين ' + fmt(agg.debit, 0) + ' / دائن ' + fmt(agg.credit, 0) + (agg.balanced ? ' — متوازن ✅' : ' — فرق ' + fmt(Math.abs(agg.difference), 0) + ' ⚠️') + '</div></div>'
+    + '<div class="kpi clickable" onclick="switchTab(\'partners\')"><div class="l">بياناتي' + (mySlice ? ' — ' + esc(SUP_SLICE_LBL[mySlice]) : '') + '</div><div class="v">' + fmt(sups.length, 0) + '</div><div class="sub">متكود ' + fmt(myCoded.length, 0) + ' — صافي دائن ' + fmt(myCoded.reduce((a, x) => a + num(x.balance_credit) - num(x.balance_debit), 0), 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">قطاع هندسي / صناعي</div><div class="v">' + fmt(eng, 0) + ' / ' + fmt(ind, 0) + '</div><div class="sub">في نطاق رؤيتك</div></div>'
+    + '<div class="kpi ' + (agg.unclassifiedCount ? 'bad' : 'ok') + '"><div class="l">غير مصنّف (شامل)</div><div class="v">' + fmt(agg.unclassifiedCount, 0) + '</div>' + (agg.unclassifiedCount ? '<div class="sub">يُصنَّف من شاشة الموردين — المشرف ومدير الحسابات</div>' : '') + '</div>'
     + '<div class="kpi"><div class="l">تركّز أكبر مورد</div><div class="v">' + fmt(top1Share, 1) + '%</div><div class="sub">من قيمة اعتمادات الموردين المعروفين</div></div>';
   const sb = $('dashSupBody');
   if (sb) sb.innerHTML = '<h3 style="margin:8px 0 4px">🏆 أكبر 3 موردين بقيمة اعتماداتهم (قيمة البضاعة)</h3>'
@@ -3059,7 +3716,9 @@ function renderDash() {
     '<div class="kpi clickable" onclick="switchTab(\'customers\')"><div class="l">إجمالي المستحقات (ج.م)</div><div class="v">' + fmt(ct.receivables, 0) + '</div><div class="sub">' + fmt(ct.rows.length, 0) + ' عميل حقيقي</div></div>'
     + '<div class="kpi ' + (ct.overdue > 0 ? 'bad' : 'ok') + '"><div class="l">المتأخر (ج.م)</div><div class="v">' + fmt(ct.overdue, 0) + '</div><div class="sub">' + fmt(ct.overdueCust, 0) + ' عميل متأخر</div></div>'
     + '<div class="kpi"><div class="l">فواتير الشهر (ج.م)</div><div class="v">' + fmt(ct.monthInvoices, 0) + '</div></div>'
-    + '<div class="kpi"><div class="l">تحصيلات الشهر (ج.م)</div><div class="v">' + fmt(ct.monthPayments, 0) + '</div>' + (ct.credit ? '<div class="sub">أرصدة دائنة للعملاء: ' + fmt(ct.credit, 0) + '</div>' : '') + '</div>';
+    + '<div class="kpi"><div class="l">تحصيلات الشهر (ج.م)</div><div class="v">' + fmt(ct.monthPayments, 0) + '</div>' + (ct.credit ? '<div class="sub">أرصدة دائنة للعملاء: ' + fmt(ct.credit, 0) + '</div>' : '') + '</div>'
+    + (() => { const mk = custMatchKpis(); return '<div class="kpi clickable" onclick="switchTab(\'customers\')"><div class="l">فواتير مفتوحة</div><div class="v">' + fmt(mk.openValue, 0) + ' ج.م</div><div class="sub">' + fmt(mk.openCount, 0) + ' فاتورة بمتبقي</div></div>'
+      + '<div class="kpi ' + (mk.suggested ? 'bad' : 'ok') + ' clickable" onclick="switchTab(\'customers\')"><div class="l">💡 اقتراحات مطابقة معلّقة</div><div class="v">' + fmt(mk.suggested, 0) + '</div><div class="sub">دفعات بفاتورة بنفس المبلغ/قريبة</div></div>'; })(); /* v5.33 */
   const cb = $('dashCustBody');
   if (cb) {
     if (!state.customersReady && !state.demo) {
@@ -3773,17 +4432,41 @@ async function loadPartners() {
   state.partnersReady = !(w.error && MISSING_TABLE(w.error)) && !(s.error && MISSING_TABLE(s.error));
   state.warehouses = w.data || []; state.suppliers = s.data || [];
 }
+function fillRespFilter(el, list) {
+  if (!el) return;
+  const cur = el.value;
+  const seen = new Map();
+  (list || []).forEach(x => { const id = supplierRespId(x); const nm = x.responsible_name || ''; if (id || nm) seen.set(id || nm, nm || id); });
+  el.innerHTML = '<option value="">كل المسؤولين</option><option value="__mine">مورديني أنا</option>'
+    + [...seen.entries()].map(([v, nm]) => `<option value="${esc(v)}">المسؤول: ${esc(nm)}</option>`).join('');
+  el.value = [...el.options].some(o => o.value === cur) ? cur : '';
+}
 function renderPartners() {
   fillSupplierDatalist();
   const q = $('ptSearch').value.trim().toLowerCase();
   const f = (a) => a.filter(x => !q || JSON.stringify(x).toLowerCase().includes(q));
   $('whBody').innerHTML = f(state.warehouses).map(w => `<tr class="clickable" onclick="openWarehouseDetail('${w.id}')"><td>${esc(w.code)}</td><td>${esc(w.name)}</td><td>${esc(w.location)}</td><td>${canDelete() ? `<button class="sm bad" onclick="event.stopPropagation();delPartner('warehouses','${w.id}')">حذف</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">لا توجد مخازن.</td></tr>';
   const kf = ($('spKindFilter') && $('spKindFilter').value) || '';
-  const note = $('localSupNote'); if (note) note.classList.toggle('hide', !isLocalSupRole());
-  const supList = visibleSuppliers().filter(s => !kf || supplierKind(s) === kf);
-  $('spBody').innerHTML = f(supList).map(s => `<tr class="clickable" onclick="openSupplierDetail('${s.id}')"><td>${esc(s.code)}</td><td>${esc(s.name)}</td><td>${esc(s.country)}</td><td>${esc(s.phone)}</td><td>${canWrite() ? `<select onchange="event.stopPropagation();setSupplierKind('${s.id}',this.value)" title="نوع المورد"><option value="foreign" ${supplierKind(s) === 'foreign' ? 'selected' : ''}>خارجي</option><option value="local" ${supplierKind(s) === 'local' ? 'selected' : ''}>محلي</option></select>` : `<span class="sector-badge ${supplierKind(s) === 'local' ? 'sector-eng' : 'sector-none'}">${KIND_LBL[supplierKind(s)]}</span>`}</td><td>${canWrite() ? `<select onchange="event.stopPropagation();setSupplierSector('${s.id}',this.value)" title="قطاع المورد"><option value="">—</option><option value="eng" ${supplierSector(s) === 'eng' ? 'selected' : ''}>هندسي</option><option value="ind" ${supplierSector(s) === 'ind' ? 'selected' : ''}>صناعي</option></select>` : esc(SECTOR_LBL[supplierSector(s)] || '—')}</td><td>${canDelete() ? `<button class="sm bad" onclick="event.stopPropagation();delPartner('suppliers','${s.id}')">حذف</button>` : ''}</td></tr>`).join('') || ((state.suppliers || []).length === 0 && !q
-    ? '<tr><td colspan="7">' + emptyGuideHtml('suppliers') + '</td></tr>'
-    : '<tr><td colspan="7" class="muted">لا موردين مطابقون للبحث.</td></tr>');
+  const note = $('localSupNote');
+  if (note) { const sl = roleSupplierSlice(state.role); note.classList.toggle('hide', !sl);
+    if (sl) note.textContent = '🧩 «بياناتي» هي شريحة ' + SUP_SLICE_LBL[sl] + ' فقط (وموردوك المسؤول عنهم) — والموقف الشامل يظهر إجماليات فقط في القوائم والتحليلات والداشبورد.'; }
+  const up = $('supUploadCard'); if (up) up.style.display = canUploadSuppliers() ? '' : 'none';
+  const vis = visibleSuppliers();
+  fillRespFilter($('spRespFilter'), vis); fillRespFilter($('tbRespFilter'), vis);
+  const rf = ($('spRespFilter') && $('spRespFilter').value) || '';
+  const cf = ($('spCodeFilter') && $('spCodeFilter').value) || '';
+  let supList = vis.filter(x => !kf || supplierKind(x) === kf);
+  if (rf === '__mine') supList = supList.filter(x => myMemberId() && supplierRespId(x) === String(myMemberId()));
+  else if (rf) supList = supList.filter(x => supplierRespId(x) === rf || String(x.responsible_name || '') === rf);
+  if (cf === 'coded') supList = supList.filter(isCodedSupplier);
+  if (cf === 'uncoded') supList = supList.filter(x => !isCodedSupplier(x));
+  const balTxt = (x) => num(x.balance_debit) || num(x.balance_credit)
+    ? (num(x.balance_debit) ? 'مدين ' + fmt(x.balance_debit) : '') + (num(x.balance_debit) && num(x.balance_credit) ? ' / ' : '') + (num(x.balance_credit) ? 'دائن ' + fmt(x.balance_credit) : '') + ' ' + esc(x.currency || 'EGP')
+    : '—';
+  $('spBody').innerHTML = f(supList).map(x => `<tr class="clickable" onclick="openSupplierDetail('${x.id}')"><td>${esc(x.code)}</td><td>${esc(x.name)}${myMemberId() && supplierRespId(x) === String(myMemberId()) ? ' <span class="sector-badge sector-eng">موردي</span>' : ''}</td><td>${isCodedSupplier(x) ? esc(x.account_code) : '<span class="badge" style="background:#dc2626">غير متكود</span>'}</td><td>${esc(x.responsible_name || '—')}</td><td>${esc(x.phone)}</td><td>${canWrite() ? `<select onchange="event.stopPropagation();setSupplierKind('${x.id}',this.value)" title="نوع المورد"><option value="foreign" ${supplierKind(x) === 'foreign' ? 'selected' : ''}>خارجي</option><option value="local" ${supplierKind(x) === 'local' ? 'selected' : ''}>محلي</option></select>` : `<span class="sector-badge ${supplierKind(x) === 'local' ? 'sector-eng' : 'sector-none'}">${isUnclassifiedSupplier(x) ? 'غير مصنّف' : KIND_LBL[supplierKind(x)]}</span>`}</td><td>${canWrite() ? `<select onchange="event.stopPropagation();setSupplierSector('${x.id}',this.value)" title="قطاع المورد"><option value="">—</option><option value="eng" ${supplierSector(x) === 'eng' ? 'selected' : ''}>هندسي</option><option value="ind" ${supplierSector(x) === 'ind' ? 'selected' : ''}>صناعي</option></select>` : esc(SECTOR_LBL[supplierSector(x)] || '—')}</td><td>${balTxt(x)}</td><td>${canDelete() ? `<button class="sm bad" onclick="event.stopPropagation();delPartner('suppliers','${x.id}')">حذف</button>` : ''}</td></tr>`).join('') || ((state.suppliers || []).length === 0 && !q
+    ? '<tr><td colspan="9">' + emptyGuideHtml('suppliers') + '</td></tr>'
+    : '<tr><td colspan="9" class="muted">لا موردين مطابقون للبحث/الفلاتر.</td></tr>');
+  renderTrialBalance(); renderSupplierClassify(); renderSupplierAggBoxes();
 }
 async function setSupplierSector(id, val) {
   const sector = (val === 'eng' || val === 'ind') ? val : null;
@@ -3823,6 +4506,11 @@ async function addPartner(kind) {
     const kd = ($('sKind') && $('sKind').value) === 'local' ? 'local' : 'foreign';
     const { error: kindErr } = await db.from('suppliers').update({ kind: kd }).eq('org_id', state.org).eq('code', rec.code);
     if (kindErr) sectorNote += ' — النوع لم يُحفظ: نفّذ ملف ترحيل v5.30 أولاً.';
+    /* v5.31: المورد الجديد يُسند لمن أضافه كمسؤول */
+    if (myMemberId()) {
+      const { error: respErr } = await db.from('suppliers').update({ responsible_member_id: myMemberId(), responsible_name: bkMyName() }).eq('org_id', state.org).eq('code', rec.code);
+      if (respErr) sectorNote += ' — المسؤول لم يُحفظ: نفّذ ملف ترحيل v5.31 أولاً.';
+    }
   }
   ['wCode', 'wName', 'wLoc', 'sCode', 'sName', 'sCountry', 'sPhone'].forEach(id => $(id).value = '');
   if ($('sSector')) $('sSector').value = ''; if ($('sKind')) $('sKind').value = 'foreign';
@@ -3834,6 +4522,233 @@ async function delPartner(kind, id) {
   const { error } = await db.from(kind).delete().eq('id', id);
   if (error) { logErr('delete', error); setMsg('تعذّر الحذف — حاول مجدداً.'); return; }
   await loadPartners(); renderAll();
+}
+
+/* ============ v5.32: ميزان شامل يتقسم شرائح + بياناتي/الموقف الشامل ============ */
+function downloadSuppliersTemplate() {
+  saveTemplate('قالب_ميزان_الموردين_الشامل.xlsx', 'ميزان الموردين الشامل', [
+    ['كود الحساب', 'اسم المورد', 'محلي/خارجي', 'قطاع', 'المسؤول', 'مدين', 'دائن', 'عملة', 'تليفون', 'إيميل', 'رقم ضريبي', 'ملاحظات'],
+    ['211101', 'مورد محلي مثال (احذف هذا الصف)', 'محلي', '', '', 0, 100000, 'EGP', '', '', '', 'بلا كود حساب لا يسمع في الميزان'],
+    ['211201', 'مورد خارجي مثال (احذف هذا الصف)', 'خارجي', 'صناعي', '', 0, 250000, 'EGP', '', '', '', 'بلا قطاع = غير مصنّف عند المشرف ومدير الحسابات']
+  ], null, [14, 30, 12, 12, 18, 14, 14, 9, 15, 22, 15, 30]);
+}
+async function importSupplierStatement(e) {
+  const inp = e && e.target, file = inp && inp.files && inp.files[0];
+  const msg = (t) => { const el = $('supUploadMsg'); if (el) el.textContent = t; };
+  if (!file) return;
+  if (!canUploadSuppliers()) { toast('رفع ميزان الموردين الشامل لمحاسبي الموردين والمحاسبين فقط.'); inp.value = ''; return; }
+  try {
+    if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
+    if (!state.demo && !state.org) throw new Error('سجّل الدخول أولاً.');
+    msg('جاري قراءة الميزان الشامل...');
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    const sn = wb.SheetNames.find(n => /مورد|supplier|vendor/i.test(n)) || wb.SheetNames[0];
+    const ws = wb.Sheets[sn];
+    const head = (XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' })[0] || []).map(String);
+    const rawRows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+    const keyOf = {};
+    for (const [f, al] of Object.entries(SUP_UPLOAD_FIELDS)) { const a = al.map(normH); keyOf[f] = head.find(h => a.includes(normH(h))); }
+    if (!keyOf.name) { msg('لم أجد عمود «اسم المورد» في الشيت — حمّل القالب وقارن العناوين.'); return; }
+    const rows = rawRows.map(r => normalizeSupplierRow(r, keyOf, null)); /* v5.32: بلا تثبيت شريحة الرافع */
+    const snapshotDate = ($('supTbDate') && $('supTbDate').value) || today();
+    if (!state.demo && !(state.users || []).length) { try { await loadUsers(); } catch (e) {} }
+    const visibleNow = state.demo ? (state.suppliers || []).map(x => ({ ...x })) : await bkFetchAll('suppliers');
+    let current = visibleNow;
+    if (!state.demo) { try { const idx = await loadSupplierMatchIndex(); if (idx && idx.length) current = idx; } catch (e) { logErr('supplierMatchIndex', e); } }
+    const plan = planSupplierUpload(rows, current, { full: true, snapshotDate, uploaderId: state.demo ? null : state.myId,
+      uploaderName: bkMyName(), members: state.users || [] });
+    if (!plan.list.length) { msg('لا صفوف صالحة في الميزان (اسم المورد مطلوب لكل صف).'); return; }
+    const labels = { name: 'اسم المورد', account_code: 'كود الحساب', kind: 'محلي/خارجي', sector: 'القطاع', balance_debit: 'مدين', balance_credit: 'دائن', currency: 'العملة', phone: 'التليفون', email: 'الإيميل', tax_no: 'الرقم الضريبي', country: 'الدولة', notes: 'ملاحظات', responsible_name: 'المسؤول' };
+    const newRows = plan.list.map(x => {
+      const old = x.matchId ? current.find(c => String(c.id) === String(x.matchId)) : null;
+      return { ...(old || {}), ...x.payload, id: x._key, kind: x.payload.kind, sector: x.payload.sector !== undefined ? x.payload.sector : (old ? old.sector : null) };
+    });
+    const applied = await bkGate({
+      title: 'ميزان مراجعة الموردين الشامل — موقف ' + snapshotDate, fileName: file.name,
+      note: 'جديد: ' + plan.counts.added + ' — تحديث موجود: ' + plan.counts.updated + ' — غير متكود (لن يسمع في الميزان): ' + plan.counts.uncoded + ' — غير مصنّف (للمشرف ومدير الحسابات حتى يُصنَّف): ' + plan.counts.unclassified + (plan.counts.skipped ? ' — صفوف بلا اسم تُتخطى: ' + plan.counts.skipped : '') + '. الشرائح: محلي ' + plan.counts.slices.local + '، خارجي هندسي ' + plan.counts.slices.foreign_eng + '، خارجي صناعي ' + plan.counts.slices.foreign_ind + '. الصفوف لا تُسند إليك كمسؤول، والغائب من الملف يبقى كما هو.',
+      groups: [{
+        section: 'suppliers', title: 'ميزان الموردين الشامل (شيت "' + sn + '")', mode: 'merge',
+        oldRows: visibleNow, newRows,
+        keyFn: r => String(r.id),
+        labelFn: r => (r.account_code || 'غير متكود') + ' — ' + (r.name || ''),
+        fields: Object.keys(labels).map(k => ({ k, label: labels[k], num: k.startsWith('balance_') })),
+        backupCols: [{ k: 'code', label: 'كود المورد', w: 120 }, { k: 'account_code', label: 'كود الحساب', w: 130 }, { k: 'name', label: 'اسم المورد', w: 240 }, { k: 'kind', label: 'محلي/خارجي', w: 110 }, { k: 'sector', label: 'القطاع', w: 110 }, { k: 'responsible_name', label: 'المسؤول', w: 160 }, { k: 'balance_debit', label: 'مدين', w: 140, num: 1 }, { k: 'balance_credit', label: 'دائن', w: 140, num: 1 }, { k: 'currency', label: 'العملة', w: 90 }, { k: 'phone', label: 'التليفون', w: 140 }, { k: 'email', label: 'الإيميل', w: 200 }, { k: 'tax_no', label: 'الرقم الضريبي', w: 150 }, { k: 'notes', label: 'ملاحظات', w: 220 }],
+        missingLabel: 'غير موجود في الملف — يبقى كما هو',
+        note: 'الدمج بكود الحساب وإلا بالاسم+النوع — التحديث في المكان والغائب يبقى.'
+      }],
+      apply: async () => {
+        if (state.demo) {
+          plan.list.forEach(x => {
+            if (x.matchId) { const t = state.suppliers.find(c => String(c.id) === String(x.matchId)); if (t) Object.assign(t, x.payload); }
+            else state.suppliers.push({ id: 'd-sp-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), country: null, phone: null, sector: null, ...x.payload });
+          });
+          msg('تم تطبيق الميزان الشامل (تجريبي — لا يُحفظ): جديد ' + plan.counts.added + '، تحديث ' + plan.counts.updated + '، غير متكود ' + plan.counts.uncoded + '، غير مصنّف ' + plan.counts.unclassified + '.');
+          renderAll(); return;
+        }
+        let ok = 0; const errs = [];
+        for (const x of plan.list) {
+          const payload = { ...x.payload };
+          const q = x.matchId
+            ? db.from('suppliers').update(payload).eq('id', x.matchId).eq('org_id', state.org)
+            : db.from('suppliers').insert({ org_id: state.org, ...payload });
+          const { error } = await q;
+          if (error) { errs.push(error.message); logErr('supplierStatement', error); } else ok++;
+        }
+        msg('تم تطبيق الميزان الشامل: ' + ok + ' من ' + plan.list.length + ' (جديد ' + plan.counts.added + '، تحديث ' + plan.counts.updated + '، غير متكود ' + plan.counts.uncoded + '، غير مصنّف ' + plan.counts.unclassified + ')'
+          + (errs.length ? ' — تعذّر حفظ ' + errs.length + ' صف؛ إن تكرر الخطأ نفّذ ملفي ترحيل v5.31 وv5.32 في قاعدة البيانات أولاً.' : ' ✅'));
+        await loadPartners(); await loadSupplierAggregate(); renderAll();
+      }
+    });
+    if (!applied) msg('تم إلغاء رفع الميزان — لم يتغير شيء (الباكب محفوظ في الأرشيف).');
+  } catch (err) { logErr('supplierStatement', err); msg('خطأ أثناء رفع الميزان الشامل' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملف وحاول مجدداً.')); }
+  finally { if (inp) inp.value = ''; }
+}
+/* v5.32: فهرس مطابقة شامل للرفع (حقول دنيا، لأدوار الرفع فقط في SQL) */
+async function loadSupplierMatchIndex() {
+  const { data, error } = await db.rpc('supplier_tb_index', { p_org: state.org });
+  if (error) throw error;
+  return data || [];
+}
+/* v5.32: الموقف الشامل من الخادم (إجماليات فقط) — RLS الشرائح لا تحجبه */
+async function loadSupplierAggregate() {
+  if (state.demo) { state.supplierAgg = { ...supplierAggregate(state.suppliers || []), comprehensive: true }; return state.supplierAgg; }
+  if (!state.org) return null;
+  try {
+    const { data, error } = await db.rpc('supplier_aggregate', { p_org: state.org });
+    if (error) throw error;
+    const a = typeof data === 'string' ? JSON.parse(data) : data;
+    state.supplierAgg = { ...a, comprehensive: true };
+  } catch (e) {
+    logErr('supplierAggregate', e);
+    state.supplierAgg = { ...supplierAggregate(visibleSuppliers()), comprehensive: false }; /* قبل SQL: نطاقك فقط بصراحة */
+  }
+  return state.supplierAgg;
+}
+function supplierAggNow() {
+  if (state.supplierAgg) return state.supplierAgg;
+  return { ...supplierAggregate(state.demo ? (state.suppliers || []) : visibleSuppliers()), comprehensive: !!state.demo };
+}
+function supplierAggHtml(title) {
+  const a = supplierAggNow();
+  const sliceTxt = ['local', 'foreign_eng', 'foreign_ind', 'unclassified'].map(k => {
+    const x = (a.bySlice || {})[k] || { count: 0, debit: 0, credit: 0 };
+    return SUP_SLICE_LBL[k] + ': ' + fmt(x.count, 0) + ' متكود (مدين ' + fmt(x.debit, 0) + ' / دائن ' + fmt(x.credit, 0) + ')';
+  }).join(' • ');
+  return '<div class="msg" style="background:#eff6ff"><b>🌐 ' + esc(title || 'الموقف الشامل للموردين') + '</b>'
+    + (a.snapshotDate ? ' — موقف ' + esc(a.snapshotDate) : '')
+    + '<br>المتكودون فقط: <b>مدين ' + fmt(a.debit) + ' — دائن ' + fmt(a.credit) + '</b> — '
+    + (a.balanced ? 'متوازن ✅' : '<b style="color:#dc2626">فرق ' + fmt(Math.abs(a.difference)) + ' ' + (a.difference > 0 ? 'مدين' : 'دائن') + ' ⚠️</b>')
+    + '<br><span class="muted">' + esc(sliceTxt) + ' — غير متكود خارج الموقف: ' + fmt(a.uncodedCount, 0) + '، غير مصنّف: ' + fmt(a.unclassifiedCount, 0) + '.</span>'
+    + (a.comprehensive ? '' : '<br><span class="muted">⚠️ هذه إجماليات نطاقك فقط — شغّل ترحيل v5.32 في قاعدة البيانات ليظهر الموقف الشامل الحقيقي.</span>')
+    + '</div>';
+}
+function renderSupplierAggBoxes() {
+  const box = $('supAggBox'); if (box) box.innerHTML = supplierAggHtml('الموقف الشامل (إجماليات كل الشرائح)');
+  const fs = $('fsSupplierAgg'); if (fs) fs.innerHTML = canView('finstmt') ? supplierAggHtml('الموقف الشامل للموردين — داخل القوائم المالية مجمّعاً') : '';
+  const an = $('anSupplierAgg'); if (an) an.innerHTML = canView('analysis') ? supplierAggHtml('الموقف الشامل للموردين — داخل التحليلات مجمّعاً') : '';
+}
+/* v5.32: بطاقة تصنيف غير المصنّفين (مشرف/مدير حسابات) */
+function renderSupplierClassify() {
+  const card = $('supClassifyCard'), body = $('supClassifyBody'); if (!card || !body) return;
+  if (!canClassifySuppliers()) { card.classList.add('hide'); body.innerHTML = ''; return; }
+  const rows = (state.suppliers || []).filter(isUnclassifiedSupplier);
+  if (rows.length && !state.demo && !(state.users || []).length && !state._classifyUsersLoading) {
+    state._classifyUsersLoading = true;
+    loadUsers().then(() => { state._classifyUsersLoading = false; renderSupplierClassify(); }).catch(() => { state._classifyUsersLoading = false; });
+  }
+  card.classList.toggle('hide', !rows.length);
+  if (!rows.length) { body.innerHTML = ''; return; }
+  const members = (state.users || []).filter(u => u.is_active !== false);
+  const memOpts = '<option value="">— المسؤول —</option>' + members.map(u => '<option value="' + esc(u.id) + '">' + esc(u.display_name || u.email || u.id) + ' (' + esc(ROLE_LBL[u.role] || u.role) + ')</option>').join('');
+  body.innerHTML = '<div class="tblwrap"><table><thead><tr><th>المورد</th><th>كود الحساب</th><th>الرصيد</th><th>النوع</th><th>القطاع</th><th>المسؤول</th><th></th></tr></thead><tbody>'
+    + rows.map(x => '<tr data-sup-id="' + esc(x.id) + '"><td><b>' + esc(x.name) + '</b></td><td>' + esc(x.account_code || 'غير متكود') + '</td>'
+      + '<td>' + (num(x.balance_debit) ? 'مدين ' + fmt(x.balance_debit) : '') + (num(x.balance_credit) ? 'دائن ' + fmt(x.balance_credit) : '') + (!num(x.balance_debit) && !num(x.balance_credit) ? '—' : '') + ' ' + esc(x.currency || 'EGP') + '</td>'
+      + '<td><select class="cl-kind"><option value="">— اختر —</option><option value="local">محلي</option><option value="foreign">خارجي</option></select></td>'
+      + '<td><select class="cl-sector"><option value="">—</option><option value="eng">هندسي</option><option value="ind">صناعي</option></select></td>'
+      + '<td><select class="cl-resp">' + memOpts + '</select></td>'
+      + '<td><button class="sm ok" onclick="saveSupplierClassify(this)">حفظ التصنيف</button></td></tr>').join('')
+    + '</tbody></table></div>';
+}
+async function saveSupplierClassify(btn) {
+  const tr = btn && btn.closest ? btn.closest('tr') : null; if (!tr) return;
+  const id = tr.dataset.supId;
+  const kind = (tr.querySelector('.cl-kind') || {}).value || '';
+  const sector = (tr.querySelector('.cl-sector') || {}).value || '';
+  const respId = (tr.querySelector('.cl-resp') || {}).value || '';
+  if (!kind) { toast('اختر النوع أولاً: محلي أم خارجي.'); return; }
+  if (kind === 'foreign' && !sector) { toast('المورد الخارجي يحتاج قطاعاً: هندسي أم صناعي — وإلا بقي غير مصنّف.'); return; }
+  const mem = (state.users || []).find(u => String(u.id) === String(respId));
+  const patch = { kind, sector: kind === 'local' ? null : sector };
+  if (respId) { patch.responsible_member_id = respId; patch.responsible_name = mem ? (mem.display_name || mem.email || '') : ''; }
+  const sup = (state.suppliers || []).find(x => String(x.id) === String(id));
+  if (state.demo) { if (sup) Object.assign(sup, patch); toast('تم التصنيف (تجريبي — لا يُحفظ) — صار يظهر للمحاسب المختص 🏷️'); renderAll(); return; }
+  const { error } = await db.from('suppliers').update(patch).eq('id', id).eq('org_id', state.org);
+  if (error) { logErr('supplierClassify', error); toast('تعذّر حفظ التصنيف — نفّذ ملف ترحيل v5.32 في قاعدة البيانات أولاً.'); return; }
+  if (sup) Object.assign(sup, patch);
+  await loadSupplierAggregate();
+  toast('تم التصنيف — صار المورد يظهر في «بياناتي» عند المحاسب المختص 🏷️'); renderAll();
+}
+function trialBalanceNow() {
+  return supplierTrialBalance(visibleSuppliers(), {
+    kind: ($('tbKindFilter') && $('tbKindFilter').value) || '',
+    responsible: ($('tbRespFilter') && $('tbRespFilter').value) || '',
+    myMemberId: myMemberId()
+  });
+}
+function renderTrialBalance() {
+  const body = $('supTrialBody'); if (!body) return;
+  const tb = trialBalanceNow();
+  const netTxt = (r) => r.net === 0 ? '—' : (r.net > 0 ? 'مدين ' + fmt(r.net) : 'دائن ' + fmt(-r.net));
+  let h = '';
+  if (!tb.codedCount) h += '<div class="msg" style="background:#fffbeb">لا موردين متكودين في هذا النطاق بعد — أضف كود حساب للمورد (من قائمة غير المتكودين أسفل، أو من بيان Excel) حتى يسمع رصيده في الميزان.</div>';
+  tb.groups.forEach(g => {
+    h += '<h3 style="margin:14px 0 6px">' + (g.slice === 'local' ? '🏠 ' : g.slice === 'unclassified' ? '🏷️ ' : '🌍 ') + esc(g.label) + ' (' + fmt(g.rows.length, 0) + ' متكود)</h3>'
+      + '<div class="tblwrap"><table><thead><tr><th>كود الحساب</th><th>المورد</th><th>المسؤول</th><th>مدين</th><th>دائن</th><th>الصافي</th><th>العملة</th></tr></thead><tbody>'
+      + g.rows.map(r => `<tr><td>${esc(r.account_code)}</td><td>${esc(r.name)}</td><td>${esc(r.responsible_name || '—')}</td><td>${r.debit ? fmt(r.debit) : '—'}</td><td>${r.credit ? fmt(r.credit) : '—'}</td><td><b>${netTxt(r)}</b></td><td>${esc(r.currency)}</td></tr>`).join('')
+      + `</tbody><tfoot><tr><td colspan="3"><b>إجمالي ${esc(g.label)}</b></td><td><b>${fmt(g.debit)}</b></td><td><b>${fmt(g.credit)}</b></td><td colspan="2"></td></tr></tfoot></table></div>`;
+  });
+  if (tb.codedCount) {
+    h += '<div class="msg" style="background:' + (tb.balanced ? '#f0fdf4' : '#fef2f2') + '">⚖️ <b>إجمالي ميزان بياناتي (المتكودون فقط): مدين ' + fmt(tb.debit) + ' — دائن ' + fmt(tb.credit) + '</b> — '
+      + (tb.balanced ? 'الميزان متوازن ✅' : '<b style="color:#dc2626">فرق الميزان: ' + fmt(Math.abs(tb.difference)) + ' ' + (tb.difference > 0 ? 'مدين' : 'دائن') + ' ⚠️</b>')
+      + (tb.byCurrency.length > 1 ? '<br>حسب العملة: ' + tb.byCurrency.map(c => esc(c.currency) + ': مدين ' + fmt(c.debit) + ' / دائن ' + fmt(c.credit) + (c.balanced ? ' (متوازن)' : ' (فرق ' + fmt(Math.abs(c.difference)) + ')')).join(' • ') : '')
+      + '</div>';
+  }
+  h += '<h3 style="margin:16px 0 6px">🚫 غير متكودين — لا تسمع في الميزان (' + fmt(tb.uncodedCount, 0) + ')</h3>';
+  if (!tb.uncoded.length) h += '<div class="muted">كل الموردين في هذا النطاق متكودون ✅</div>';
+  else h += '<div class="tblwrap"><table><thead><tr><th>المورد</th><th>النوع</th><th>المسؤول</th><th>الرصيد (خارج الميزان)</th><th>إضافة كود حساب</th></tr></thead><tbody>'
+    + tb.uncoded.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(isUnclassifiedSupplier(x) ? 'غير مصنّف' : KIND_LBL[supplierKind(x)])}</td><td>${esc(x.responsible_name || '—')}</td><td>${num(x.balance_debit) ? 'مدين ' + fmt(x.balance_debit) : ''}${num(x.balance_credit) ? 'دائن ' + fmt(x.balance_credit) : ''}${!num(x.balance_debit) && !num(x.balance_credit) ? '—' : ''} ${esc(x.currency || 'EGP')}</td><td>${canCodeSupplier(x) ? `<span class="row no-print" style="margin:0"><input id="acc-${esc(x.id)}" placeholder="كود الحساب" style="width:120px" /><button class="sm ok" onclick="setSupplierAccountCode('${x.id}')">حفظ الكود</button></span>` : '<span class="muted">يضيفه المسؤول أو المحاسب</span>'}</td></tr>`).join('')
+    + '</tbody></table></div>';
+  body.innerHTML = h;
+}
+async function setSupplierAccountCode(id) {
+  const inp = $('acc-' + id), code = inp ? inp.value.trim() : '';
+  const sup = (state.suppliers || []).find(x => String(x.id) === String(id));
+  if (!code) { toast('اكتب كود الحساب أولاً.'); return; }
+  if (!sup || !canCodeSupplier(sup)) { toast('إضافة الكود للمسؤول عن المورد أو المحاسب/المشرف.'); return; }
+  const dup = (state.suppliers || []).find(x => String(x.id) !== String(id) && String(x.account_code || '').trim() === code);
+  if (dup) { toast('كود الحساب مستخدم لمورد آخر: ' + (dup.name || '')); return; }
+  if (state.demo) { sup.account_code = code; toast('تم حفظ كود الحساب (تجريبي — لا يُحفظ) — صار يسمع في الميزان ⚖️'); renderAll(); return; }
+  const patch = { account_code: code };
+  if (!supplierRespId(sup) && myMemberId()) { patch.responsible_member_id = myMemberId(); patch.responsible_name = bkMyName(); }
+  const { error } = await db.from('suppliers').update(patch).eq('id', id).eq('org_id', state.org);
+  if (error) { logErr('setSupplierAccountCode', error); toast('تعذّر حفظ الكود — نفّذ ملف ترحيل v5.31 في قاعدة البيانات أولاً.'); return; }
+  Object.assign(sup, patch);
+  toast('تم حفظ كود الحساب — صار المورد يسمع في ميزان المراجعة ⚖️'); renderAll();
+}
+function exportTrialBalance() {
+  if (!window.XLSX) { toast('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت.'); return; }
+  const tb = trialBalanceNow();
+  const aoa = [['ميزان مراجعة الموردين — بياناتي (المتكودون فقط)', '', '', '', '', '', ''],
+    ['كود الحساب', 'المورد', 'النوع', 'المسؤول', 'مدين', 'دائن', 'العملة']];
+  tb.groups.forEach(g => {
+    g.rows.forEach(r => aoa.push([r.account_code, r.name, g.label, r.responsible_name, r.debit, r.credit, r.currency]));
+    aoa.push(['', 'إجمالي ' + g.label, '', '', g.debit, g.credit, '']);
+  });
+  aoa.push(['', 'إجمالي ميزان بياناتي', '', '', tb.debit, tb.credit, '']);
+  aoa.push(['', tb.balanced ? 'الميزان متوازن' : 'فرق الميزان', '', '', tb.difference > 0 ? tb.difference : 0, tb.difference < 0 ? -tb.difference : 0, '']);
+  aoa.push([], ['غير متكودين — لا تسمع في الميزان (' + tb.uncodedCount + ')'], ['المورد', 'النوع', 'المسؤول', 'مدين', 'دائن', 'العملة', '']);
+  tb.uncoded.forEach(x => aoa.push([x.name, isUnclassifiedSupplier(x) ? 'غير مصنّف' : KIND_LBL[supplierKind(x)], x.responsible_name || '', num(x.balance_debit), num(x.balance_credit), x.currency || 'EGP', '']));
+  saveTemplate('ميزان_مراجعة_الموردين.xlsx', 'ميزان الموردين', aoa, null, [16, 32, 12, 20, 16, 16, 10]);
 }
 
 /* ============ استيراد Excel: مخازن / أصناف / موردين ============ */
@@ -4379,14 +5294,17 @@ async function seedSpecialAccounts() {
 }
 async function loadCustomers() {
   if (state.demo) return;
-  if (!state.org || !canView('customers')) { state.customers = []; state.customerInvoices = []; state.customerPayments = []; state.periodSnapshots = []; state.periodRows = []; return; }
+  if (!state.org || !canView('customers')) { state.customers = []; state.customerInvoices = []; state.customerPayments = []; state.paymentAllocations = []; state.periodSnapshots = []; state.periodRows = []; return; }
   try {
     const [cu, inv, pay] = await Promise.all([bkFetchAll('customers'), bkFetchAll('customer_invoices'), bkFetchAll('customer_payments')]);
     state.customers = cu; state.customerInvoices = inv; state.customerPayments = pay; state.customersReady = true;
   } catch (e) {
     logErr('loadCustomers', e);
-    state.customers = []; state.customerInvoices = []; state.customerPayments = []; state.customersReady = false;
+    state.customers = []; state.customerInvoices = []; state.customerPayments = []; state.paymentAllocations = []; state.customersReady = false;
   }
+  try { /* v5.33: تخصيصات الدفعات — قبل ترحيل v5.33 فارغة بلا كسر */
+    state.paymentAllocations = await bkFetchAll('payment_allocations'); state.allocReady = true;
+  } catch (e) { logErr('loadAllocations', e); state.paymentAllocations = []; state.allocReady = false; }
   try {
     const [sn, pr] = await Promise.all([bkFetchAll('customer_period_snapshots'), bkFetchAll('customer_period_rows')]);
     state.periodSnapshots = sn.sort((a, b) => String(a.period_from || a.created_at || '').localeCompare(String(b.period_from || b.created_at || '')));
@@ -4497,6 +5415,7 @@ function renderCustomers() {
   if (foot) foot.innerHTML = '<tr><td colspan="3">الإجمالي' + (inc ? ' (شامل الحسابات الخاصة)' : ' (عملاء حقيقيون فقط)') + '</td><td>' + fmt(t.receivables - t.credit) + '</td><td class="muted">مستحقات ' + fmt(t.receivables) + (t.credit ? ' — دائن ' + fmt(t.credit) : '') + '</td><td>' + fmt(t.overdue) + '</td><td colspan="2"></td></tr>'
     + (t.specialRows.length ? '<tr><td colspan="3">الحسابات الخاصة وحدها</td><td>' + fmt(t.specialRows.reduce((s, r) => s + r.balance, 0)) + '</td><td class="muted">' + ['advance', 'insurance', 'dummy'].filter(kk => t.specialByKind[kk].count).map(kk => (kk === 'dummy' ? '⚠️ ' : '') + CUST_KIND_LBL[kk] + ': ' + fmt(t.specialByKind[kk].balance, 0)).join(' — ') + '</td><td></td><td colspan="2"></td></tr>' : '');
   renderCustPeriods();
+  renderCustInvoiceRegister(); renderCustMatching(); /* v5.33 */
   if (state.custDetailId) renderCustomerDetail();
 }
 function openCustomerForm(id) {
@@ -4635,7 +5554,8 @@ async function saveCustTx() {
   if (!customerId) { toast('اختر العميل أولاً — أو أضف عميلاً جديداً.'); return; }
   if (!date || !(amount > 0)) { toast('التاريخ ومبلغ أكبر من صفر مطلوبان.'); return; }
   const rec = isInv
-    ? { customer_id: customerId, invoice_no: $('ctxNo').value.trim() || null, invoice_date: date, due_date: $('ctxDue').value || date, amount, notes: $('ctxNotes').value.trim() || null }
+    ? { customer_id: customerId, invoice_no: $('ctxNo').value.trim() || null, invoice_date: date, due_date: $('ctxDue').value || date, amount, notes: $('ctxNotes').value.trim() || null,
+        ...(state.allocReady || state.demo ? { currency: 'EGP', tax_amount: 0, net_amount: amount, paid_amount: 0, status: 'open' } : {}) } /* v5.33 */
     : { customer_id: customerId, payment_date: date, amount, method: $('ctxMethod').value || null, notes: $('ctxNotes').value.trim() || null };
   const table = isInv ? 'customer_invoices' : 'customer_payments';
   if (state.demo) {
@@ -4644,7 +5564,10 @@ async function saveCustTx() {
     else arr.push({ id: 'd-ctx-' + Date.now(), ...rec });
     closeV5Modal('custTxModal'); toast('تم الحفظ (تجريبي — لا يُحفظ)');
     if (!state.custDetailId) openCustomerDetail(customerId); else renderCustomers();
-    renderDash(); return;
+    renderDash();
+    if (!isInv) { const sg = buildMatchSuggestions(state.customerPayments.filter(x => String(x.customer_id) === String(customerId)), state.customerInvoices, state.paymentAllocations || [], matchTolOpts());
+      if (sg.length) toast('💡 اقتراح مطابقة لهذه الدفعة — راجع «مطابقة الدفعات» في العملاء.', 6000); } /* v5.33 */
+    return;
   }
   if (!state.customersReady) { toast('قسم العملاء غير مفعّل بعد على قاعدة البيانات.'); return; }
   const res = id
@@ -4653,12 +5576,15 @@ async function saveCustTx() {
   if (res.error) { logErr('saveCustTx', res.error); setMsg('تعذّر الحفظ — حاول مجدداً.'); return; }
   closeV5Modal('custTxModal'); toast(isInv ? 'تم حفظ الفاتورة ✅' : 'تم تسجيل التحصيل ✅');
   await loadCustomers();
+  if (!isInv) { const sg = buildMatchSuggestions(state.customerPayments.filter(x => String(x.customer_id) === String(customerId)), state.customerInvoices, state.paymentAllocations || [], matchTolOpts());
+    if (sg.length) toast('💡 اقتراح مطابقة لهذه الدفعة — راجع «مطابقة الدفعات» في العملاء.', 6000); } /* v5.33 */
   if (!state.custDetailId) openCustomerDetail(customerId); else renderCustomers();
   renderDash();
 }
 async function deleteCustTx(kind, id) {
   if (!guardCustWrite()) return;
   const isInv = kind === 'invoice';
+  if (isInv && !state.demo && state.role !== 'manager') { toast('حذف الفاتورة للمشرف فقط.'); return; } /* v5.33 */
   if (!confirm(isInv ? 'حذف هذه الفاتورة نهائياً؟' : 'حذف هذا التحصيل نهائياً؟')) return;
   if (state.demo) {
     if (isInv) state.customerInvoices = state.customerInvoices.filter(x => String(x.id) !== String(id));
@@ -5217,6 +6143,258 @@ async function importCustomerInvoicesXlsx(e) {
 
 
 
+/* ===== v5.33: فواتير فترة محفوظة + سجل فواتير + مطابقة دفعات مقترحة ===== */
+const CUST_INV_WRITE_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant'];
+function canCustInvWrite() { return state.demo || (state.roleReady && CUST_INV_WRITE_ROLES.includes(state.role)); }
+function guardCustInvWrite() {
+  if (canCustInvWrite()) return true;
+  toast('رفع الفواتير والمطابقة للمشرف والمحاسب ومدير الحسابات ومحاسب العملاء فقط.'); return false;
+}
+function custNameOf(id) { const c = (state.customers || []).find(x => String(x.id) === String(id)); return c ? c.name : '—'; }
+function custById(id) { return (state.customers || []).find(x => String(x.id) === String(id)) || null; }
+function matchTolOpts() {
+  const p = $('matchTolPct'), a = $('matchTolAbs');
+  return { tolPct: p && p.value !== '' ? num(p.value) : 1, tolAbs: a && a.value !== '' ? num(a.value) : 100 };
+}
+function downloadPeriodInvoicesTemplate() {
+  const wb = XLSX.utils.book_new();
+  const head = ['رقم الفاتورة', 'تاريخ الفاتورة', 'كود العميل', 'اسم العميل', 'قيمة الفاتورة', 'عملة', 'ضريبة', 'صافي', 'تاريخ الاستحقاق', 'ملاحظات'];
+  const sample = ['INV-2026-001', '2026-12-01', 'CUST-001', 'عميل مثال (احذف هذا الصف)', 114000, 'EGP', 14000, 100000, '2026-12-31', ''];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([head, sample]), 'فواتير الفترة');
+  wb.Workbook = { Views: [{ RTL: true }] };
+  XLSX.writeFile(wb, 'قالب_فواتير_فترة.xlsx');
+}
+async function importPeriodInvoicesXlsx(e) {
+  const inp = e.target, file = inp.files && inp.files[0]; if (!file) return;
+  try {
+    if (!guardCustInvWrite()) return;
+    if (!state.demo && !state.customersReady) { toast('قسم العملاء غير مفعّل بعد على قاعدة البيانات.'); return; }
+    const { rows, head } = await custReadSheet(file, ['فاتور', 'invoice']);
+    const keyOf = headerMap(head, CUST_PERIOD_INV_FIELDS);
+    if ((!keyOf.amount && !keyOf.net_amount) || (!keyOf.customer_code && !keyOf.customer_name)) {
+      setMsg('لم أجد أعمدة العميل وقيمة الفاتورة في الشيت — راجع قالب فواتير الفترة.'); return;
+    }
+    const from = ($('invPerFrom') && $('invPerFrom').value) || null;
+    const to = ($('invPerTo') && $('invPerTo').value) || null;
+    const parsed = parseCustPeriodInvoices(rows, keyOf, { from, to });
+    if (!parsed.list.length) { setMsg('لا توجد فواتير صالحة في الملف.'); return; }
+    const current = (state.demo ? state.customerInvoices : await bkFetchAll('customer_invoices'))
+      .map(x => ({ ...x, customer_code: (custById(x.customer_id) || {}).code || '', customer_name: custNameOf(x.customer_id) }));
+    const plan = planPeriodInvoiceMerge(parsed.list, state.customers || [], current);
+    const invKey = r => String(r.customer_id || r.customer_code || r.customer_name || '') + '|' + (String(r.invoice_no || '').trim() || (r.invoice_date + '|' + num(r.amount)));
+    const applied = await bkGate({
+      title: 'رفع فواتير فترة ' + (parsed.periodFrom || '') + ' ← ' + (parsed.periodTo || ''), fileName: file.name,
+      groups: [{
+        section: 'customers', title: 'فواتير الفترة المحفوظة', mode: 'merge',
+        oldRows: current, newRows: plan.resolved, keyFn: invKey,
+        labelFn: r => (r.customer_name || custNameOf(r.customer_id)) + ' — فاتورة ' + (r.invoice_no || '—') + ' — ' + fmt(r.amount) + ' ' + (r.currency || 'EGP'),
+        fields: [{ k: 'invoice_date', label: 'تاريخ الفاتورة' }, { k: 'due_date', label: 'الاستحقاق' }, { k: 'amount', label: 'القيمة', num: 1 },
+          { k: 'currency', label: 'عملة' }, { k: 'tax_amount', label: 'ضريبة', num: 1 }, { k: 'net_amount', label: 'صافي', num: 1 }, { k: 'notes', label: 'ملاحظات' }],
+        backupCols: [{ k: 'customer_code', label: 'كود العميل', w: 130 }, { k: 'customer_name', label: 'اسم العميل', w: 220 },
+          { k: 'invoice_no', label: 'رقم الفاتورة', w: 140 }, { k: 'invoice_date', label: 'تاريخ الفاتورة', w: 130 },
+          { k: 'due_date', label: 'الاستحقاق', w: 130 }, { k: 'amount', label: 'القيمة', w: 150, num: 1 },
+          { k: 'currency', label: 'عملة', w: 80 }, { k: 'tax_amount', label: 'ضريبة', w: 120, num: 1 },
+          { k: 'net_amount', label: 'صافي', w: 120, num: 1 }, { k: 'notes', label: 'ملاحظات', w: 200 }],
+        backupTotals: { label: 'إجمالي الفواتير', values: { amount: Math.round(current.reduce((s, x) => s + num(x.amount), 0) * 100) / 100 } },
+        note: 'الفترة: ' + (parsed.periodFrom || '—') + ' ← ' + (parsed.periodTo || '—') + ' — جديد ' + plan.counts.inserts
+          + '، تحديث في المكان ' + plan.counts.updates + '، عملاء جدد يُنشأون كحساب مؤقت معلّم ⚠️ ' + plan.counts.stubs
+          + (parsed.skipped ? '، تخطي ' + parsed.skipped + ' صف' : '') + (parsed.dupes ? '، مكرر داخل الملف ' + parsed.dupes + ' (الأخير يفوز)' : '')
+          + (parsed.outside ? '، خارج الفترة المختارة ' + parsed.outside + ' فاتورة (تُحفظ وتُعلَّم)' : '')
+          + '. الغائب من الملف يبقى كما هو ولا يُحذف شيء.'
+      }],
+      apply: async () => {
+        const strip = r => ({ customer_id: r.customer_id, invoice_no: r.invoice_no, invoice_date: r.invoice_date, due_date: r.due_date,
+          amount: r.amount, currency: r.currency, tax_amount: r.tax_amount, net_amount: r.net_amount,
+          source_period_from: r.source_period_from, source_period_to: r.source_period_to, notes: r.notes });
+        if (state.demo) {
+          const stubIds = {};
+          plan.stubs.forEach(s => {
+            const c = { id: 'd-cu-stub-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), code: s.code, name: s.name, kind: 'customer', is_stub: true, opening_balance: 0 };
+            state.customers.push(c); stubIds[s.code || s.name.trim().toLowerCase()] = c.id;
+          });
+          plan.resolved.forEach(rec => {
+            if (!rec.customer_id) rec.customer_id = stubIds[rec._stubKey];
+            const ex = state.customerInvoices.find(x => String(x.id) === String(rec._existingId));
+            if (ex) Object.assign(ex, strip(rec));
+            else state.customerInvoices.push({ id: 'd-ci-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), paid_amount: 0, status: 'open', ...strip(rec) });
+          });
+          setMsg('تم حفظ ' + plan.counts.total + ' فاتورة فترة (تجريبي — لا يُحفظ).');
+          renderCustomers(); renderDash(); return;
+        }
+        /* إنشاء العملاء المؤقتين أولاً */
+        const stubIds = {};
+        for (const s of plan.stubs) {
+          const { data, error } = await db.from('customers')
+            .insert({ org_id: state.org, code: s.code, name: s.name, kind: 'customer', is_stub: true, opening_balance: 0 })
+            .select('id').single();
+          if (error) { logErr('periodInvStub', error); }
+          else stubIds[s.code || s.name.trim().toLowerCase()] = data.id;
+        }
+        const inserts = [], updates = []; let noCust = 0;
+        plan.resolved.forEach(rec => {
+          if (!rec.customer_id) rec.customer_id = stubIds[rec._stubKey] || null;
+          if (!rec.customer_id) { noCust++; return; }
+          if (rec._existingId) updates.push({ id: rec._existingId, org_id: state.org, ...strip(rec) });
+          else inserts.push({ org_id: state.org, ...strip(rec) });
+        });
+        let ok = 0, bad = 0;
+        if (inserts.length) { const r = await insertBatches('customer_invoices', inserts, 200); ok += r.ok; bad += inserts.length - r.ok; }
+        for (let i = 0; i < updates.length; i += 200) {
+          const { error } = await db.from('customer_invoices').upsert(updates.slice(i, i + 200), { onConflict: 'id' });
+          if (error) { logErr('periodInvUpd', error); bad += Math.min(200, updates.length - i); } else ok += Math.min(200, updates.length - i);
+        }
+        setMsg('تم حفظ فواتير الفترة: ' + ok + ' فاتورة'
+          + (plan.counts.stubs ? ' — عملاء مؤقتون جدد ' + Object.keys(stubIds).length : '')
+          + (noCust ? ' — بلا عميل ' + noCust : '')
+          + (bad ? ' — تعذّر حفظ ' + bad + '؛ إن تكرر الخطأ نفّذ ترحيل v5.33 في قاعدة البيانات أولاً' : ' ✅'));
+        await loadCustomers(); renderCustomers(); renderDash();
+        const sug = buildMatchSuggestions(state.customerPayments, state.customerInvoices, state.paymentAllocations || [], matchTolOpts());
+        if (sug.length) toast('💡 اقتراحات مطابقة دفعات بانتظارك: ' + sug.length + ' — راجع «مطابقة الدفعات» أسفل العملاء.', 6000);
+      }
+    });
+    if (!applied) setMsg('تم إلغاء الرفع — لم يتغير شيء.');
+  } catch (err) { logErr('importPeriodInvoicesXlsx', err); setMsg('خطأ أثناء رفع فواتير الفترة' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملف وحاول مجدداً.')); }
+  finally { inp.value = ''; }
+}
+function regFilteredInvoices() {
+  const from = $('regFrom') ? $('regFrom').value : '', to = $('regTo') ? $('regTo').value : '';
+  const cust = $('regCust') ? $('regCust').value : '', st = $('regStatus') ? $('regStatus').value : '';
+  const allocs = state.paymentAllocations || [];
+  return (state.customerInvoices || []).filter(inv =>
+    (!from || (inv.invoice_date || '') >= from) && (!to || (inv.invoice_date || '') <= to)
+    && (!cust || String(inv.customer_id) === String(cust))
+    && (!st || invStatusOf(inv, allocs) === st))
+    .sort((a, b) => String(b.invoice_date || '').localeCompare(String(a.invoice_date || '')));
+}
+function renderCustInvoiceRegister() {
+  const body = $('regBody'); if (!body) return;
+  const card = $('custInvRegCard'); if (card) card.style.display = canView('customers') || state.demo ? '' : 'none';
+  const sel = $('regCust');
+  if (sel) {
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">كل العملاء</option>' + (state.customers || [])
+      .map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + (c.is_stub ? ' ⚠️ مؤقت' : '') + '</option>').join('');
+    sel.value = cur;
+  }
+  const allocs = state.paymentAllocations || [];
+  const rows = regFilteredInvoices();
+  const td = today();
+  const aging = { current: 0, '1-30': 0, '31-60': 0, '61-90': 0, '90+': 0 };
+  rows.forEach(inv => { aging[invAging(inv, allocs, td).bucket] += invRemaining(inv, allocs); });
+  const tot = { amount: rows.reduce((s, x) => s + num(x.amount), 0),
+    paid: rows.reduce((s, x) => s + invPaidAmount(x, allocs), 0),
+    rem: rows.reduce((s, x) => s + invRemaining(x, allocs), 0),
+    open: rows.filter(x => invRemaining(x, allocs) > 0.005).length };
+  const k = $('regTotals');
+  if (k) k.innerHTML =
+    '<div class="kpi"><div class="l">فواتير معروضة</div><div class="v">' + fmt(rows.length, 0) + '</div><div class="sub">مفتوحة/جزئية: ' + fmt(tot.open, 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">إجمالي القيمة</div><div class="v">' + fmt(tot.amount, 0) + '</div></div>'
+    + '<div class="kpi ok"><div class="l">المسدد بالتخصيصات</div><div class="v">' + fmt(tot.paid, 0) + '</div></div>'
+    + '<div class="kpi ' + (tot.rem > 0 ? 'bad' : 'ok') + '"><div class="l">المتبقي المفتوح</div><div class="v">' + fmt(tot.rem, 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">أعمار المتبقي (استحقاق)</div><div class="sub" style="font-size:13px">جارٍ ' + fmt(aging.current, 0)
+    + ' — 1-30: ' + fmt(aging['1-30'], 0) + ' — 31-60: ' + fmt(aging['31-60'], 0)
+    + ' — 61-90: ' + fmt(aging['61-90'], 0) + ' — +90: ' + fmt(aging['90+'], 0) + '</div></div>';
+  const stBadge = (s) => '<span class="badge" style="background:' + (s === 'paid' ? '#16a34a' : s === 'partial' ? '#d97706' : '#dc2626') + '">' + INV_STATUS_LBL[s] + '</span>';
+  body.innerHTML = rows.slice(0, 300).map(inv => {
+    const c = custById(inv.customer_id), ag = invAging(inv, allocs, td), st = invStatusOf(inv, allocs);
+    return '<tr><td>' + esc(inv.invoice_no || '—') + '</td><td>' + esc(inv.invoice_date || '—') + '</td>'
+      + '<td>' + esc(c ? c.name : '—') + (c && c.is_stub ? ' <span class="badge" style="background:#d97706">⚠️ عميل مؤقت</span>' : '') + '</td>'
+      + '<td>' + fmt(inv.amount) + ' ' + esc(inv.currency || 'EGP') + '</td><td>' + fmt(inv.tax_amount || 0) + '</td><td>' + fmt(inv.net_amount || 0) + '</td>'
+      + '<td>' + esc(inv.due_date || '—') + (ag.daysOverdue > 0 && ag.remaining > 0.005 ? ' <span class="low">متأخر ' + ag.daysOverdue + ' يوم</span>' : '') + '</td>'
+      + '<td>' + fmt(invPaidAmount(inv, allocs)) + '</td><td><b>' + fmt(ag.remaining) + '</b></td><td>' + stBadge(st) + '</td>'
+      + '<td class="muted">' + esc(inv.source_period_from ? (inv.source_period_from + ' ← ' + (inv.source_period_to || '')) : 'إدخال مباشر') + '</td></tr>';
+  }).join('') || '<tr><td colspan="11" class="muted">لا فواتير مطابقة — ارفع فواتير فترة من الأعلى لتُحفظ هنا.</td></tr>';
+  if (rows.length > 300) body.innerHTML += '<tr><td colspan="11" class="muted">…و ' + fmt(rows.length - 300, 0) + ' فاتورة أخرى — ضيّق الفلاتر أو صدّر Excel.</td></tr>';
+  const msg = $('regReadyMsg');
+  if (msg) msg.innerHTML = (!state.allocReady && !state.demo)
+    ? '<div class="msg" style="background:#fffbeb">حفظ فواتير الفترة والمطابقة يحتاج ترحيل v5.33 في قاعدة البيانات — السجل يعرض الفواتير الحالية وحالتها بلا تخصيصات حتى يُشغَّل.</div>' : '';
+}
+function exportCustInvoiceRegister() {
+  if (!canExport('customers')) { toast('التصدير غير مسموح لدورك.'); return; }
+  const allocs = state.paymentAllocations || [];
+  const rows = regFilteredInvoices().map(inv => {
+    const c = custById(inv.customer_id);
+    return { 'رقم الفاتورة': inv.invoice_no || '', 'تاريخ الفاتورة': inv.invoice_date || '', 'كود العميل': c ? (c.code || '') : '',
+      'اسم العميل': c ? c.name : '', 'عميل مؤقت': c && c.is_stub ? 'نعم' : '', 'القيمة': num(inv.amount), 'عملة': inv.currency || 'EGP',
+      'ضريبة': num(inv.tax_amount), 'صافي': num(inv.net_amount), 'الاستحقاق': inv.due_date || '',
+      'المسدد': invPaidAmount(inv, allocs), 'المتبقي': invRemaining(inv, allocs), 'الحالة': INV_STATUS_LBL[invStatusOf(inv, allocs)],
+      'فترة المصدر': inv.source_period_from ? (inv.source_period_from + ' ← ' + (inv.source_period_to || '')) : '', 'ملاحظات': inv.notes || '' };
+  });
+  downloadXlsx(rows, 'سجل الفواتير', 'customer-invoices-register.xlsx');
+}
+function renderCustMatching() {
+  const box = $('matchBody'); if (!box) return;
+  const allocs = state.paymentAllocations || [];
+  const from = $('regFrom') ? $('regFrom').value : '', to = $('regTo') ? $('regTo').value : '';
+  const cmp = custInvoiceComparison(state.customers || [], state.customerInvoices || [], state.customerPayments || [], allocs,
+    { from: from || null, to: to || null, ...matchTolOpts() });
+  state._matchSuggestions = cmp.suggestions;
+  const sugHtml = cmp.suggestions.length ? cmp.suggestions.map((row, i) => {
+    const p = row.payment, s = row.best;
+    return '<div class="msg" style="background:#eff6ff;margin:8px 0">'
+      + '💵 دفعة <b>' + fmt(p.amount) + '</b> من <b>' + esc(custNameOf(p.customer_id)) + '</b> بتاريخ ' + esc(p.payment_date || '—')
+      + (payAllocatedAmount(p, allocs) > 0.005 ? ' (مخصص منها ' + fmt(payAllocatedAmount(p, allocs)) + '، المتبقي ' + fmt(row.unallocated) + ')' : '')
+      + '<br>💡 اقتراح: <b>' + esc(s.label) + '</b> — ' + s.invoices.map(inv => 'فاتورة ' + esc(inv.invoice_no || '—') + ' (' + fmt(invRemaining(inv, allocs)) + '، ' + esc(inv.invoice_date || '—') + ')').join(' + ')
+      + ' = <b>' + fmt(s.total) + '</b>'
+      + (Math.abs(s.diff) > 0.005 ? ' — الفرق <b>' + fmt(s.diff) + '</b> (' + (s.diff > 0 ? 'الدفعة أكبر' : 'الفاتورة أكبر') + ')' : ' — بلا فرق')
+      + (row.suggestions.length > 1 ? '<br><span class="muted">بدائل أخرى: ' + row.suggestions.slice(1).map(x => esc(x.label) + ' ' + x.invoices.map(inv => esc(inv.invoice_no || '—')).join('+') + ' (' + fmt(x.total) + ')').join('، ') + '</span>' : '')
+      + (canCustInvWrite() ? '<div class="row no-print" style="margin-top:6px"><label class="muted">مبلغ التخصيص <input type="number" step="0.01" min="0" id="matchAmt' + i + '" value="' + Math.min(row.unallocated, s.total) + '" style="width:130px" /></label>'
+        + '<button class="ok sm" onclick="applyMatchSuggestion(' + i + ')">✅ تأكيد التخصيص</button>'
+        + '<span class="muted">لن يُطبَّق شيء بلا تأكيدك — عدّل المبلغ للتخصيص الجزئي.</span></div>' : '')
+      + '</div>';
+  }).join('') : '<div class="muted">لا اقتراحات مطابقة حالياً — كل الدفعات مخصصة أو لا فاتورة بنفس المبلغ/قريبة منه لنفس العميل.</div>';
+  const cmpRows = cmp.rows.map(r => '<tr><td>' + esc(r.customer.name) + (r.customer.is_stub ? ' ⚠️' : '') + '</td>'
+    + '<td>' + fmt(r.invCount, 0) + '</td><td>' + fmt(r.invTotal) + '</td><td>' + fmt(r.openCount, 0) + '</td><td><b>' + fmt(r.openValue) + '</b></td>'
+    + '<td>' + fmt(r.payCount, 0) + '</td><td>' + fmt(r.payTotal) + '</td><td>' + fmt(r.allocated) + '</td><td>' + fmt(r.unallocated) + '</td></tr>').join('');
+  box.innerHTML =
+    '<h3 style="margin:6px 0">💡 اقتراحات مطابقة الدفعات (' + fmt(cmp.suggestions.length, 0) + ')</h3>' + sugHtml
+    + '<h3 style="margin:14px 0 6px">⚖️ مقارنة الفواتير والدفعات' + (from || to ? ' — فترة ' + esc(from || '…') + ' ← ' + esc(to || '…') : '') + '</h3>'
+    + '<div class="tblwrap"><table><thead><tr><th>العميل</th><th>فواتير</th><th>قيمتها</th><th>مفتوحة</th><th>المتبقي</th><th>دفعات</th><th>قيمتها</th><th>مخصص</th><th>غير مخصص</th></tr></thead><tbody>'
+    + (cmpRows || '<tr><td colspan="9" class="muted">لا فواتير ولا دفعات في الفترة.</td></tr>')
+    + '</tbody><tfoot><tr><td>الإجمالي</td><td></td><td>' + fmt(cmp.totals.invTotal) + '</td><td>' + fmt(cmp.totals.openCount, 0) + '</td><td>' + fmt(cmp.totals.openValue)
+    + '</td><td></td><td>' + fmt(cmp.totals.payTotal) + '</td><td>' + fmt(cmp.totals.allocated) + '</td><td>' + fmt(cmp.totals.unallocated) + '</td></tr></tfoot></table></div>'
+    + '<div class="muted" style="margin-top:8px">🧾 فواتير بلا سداد كامل: ' + fmt(cmp.unmatchedInvoices.length, 0) + ' بمتبقي ' + fmt(cmp.totals.openValue)
+    + ' — 💵 دفعات غير مخصصة بالكامل: ' + fmt(cmp.unmatchedPayments.length, 0) + ' بمبلغ ' + fmt(cmp.totals.unallocated) + '.</div>';
+}
+async function applyMatchSuggestion(i) {
+  if (!guardCustInvWrite()) return;
+  const row = (state._matchSuggestions || [])[i]; if (!row) return;
+  const p = row.payment, s = row.best;
+  const amtEl = $('matchAmt' + i);
+  let total = amtEl ? num(amtEl.value) : Math.min(row.unallocated, s.total);
+  if (!(total > 0)) { toast('مبلغ التخصيص يجب أن يكون أكبر من صفر.'); return; }
+  total = Math.min(total, row.unallocated, s.total);
+  /* توزيع المبلغ على فواتير الاقتراح بالترتيب (جزئي عند الحاجة) */
+  let left = total; const allocRows = [];
+  s.invoices.forEach(inv => {
+    if (left <= 0.005) return;
+    const a = Math.min(left, invRemaining(inv, state.paymentAllocations || []));
+    if (a > 0.005) { allocRows.push({ invoice_id: inv.id, amount: Math.round(a * 100) / 100 }); left -= a; }
+  });
+  if (!allocRows.length) { toast('لا متبقي على فواتير الاقتراح.'); return; }
+  if (!confirm('تخصيص ' + fmt(total) + ' من دفعة ' + custNameOf(p.customer_id) + ' (' + fmt(p.amount) + ') على '
+    + s.invoices.map(inv => 'فاتورة ' + (inv.invoice_no || '—')).join(' + ') + '؟')) return;
+  const kind = s.kind === 'multi' ? 'multi' : (Math.abs(s.diff) <= 0.005 && total >= s.total - 0.005 ? 'exact' : (total < s.total - 0.005 ? 'partial' : 'near'));
+  if (state.demo) {
+    allocRows.forEach(a => state.paymentAllocations.push({ id: 'd-al-' + Date.now() + '-' + Math.floor(Math.random() * 1e6),
+      customer_id: p.customer_id, payment_id: p.id, match_kind: kind, diff_amount: s.diff, ...a }));
+    state.customerInvoices.forEach(inv => { inv.paid_amount = invPaidAmount(inv, state.paymentAllocations); inv.status = invStatusOf(inv, state.paymentAllocations); });
+    toast('تم التخصيص (تجريبي) ✅'); renderCustomers(); renderDash(); return;
+  }
+  if (!state.allocReady) { toast('المطابقة تحتاج ترحيل v5.33 في قاعدة البيانات أولاً.'); return; }
+  const { error } = await db.from('payment_allocations').insert(allocRows.map(a => ({
+    org_id: state.org, customer_id: p.customer_id, payment_id: p.id, match_kind: kind, diff_amount: s.diff, ...a })));
+  if (error) { logErr('applyMatch', error); setMsg('تعذّر حفظ التخصيص — قد يكون مكرراً أو ترحيل v5.33 غير مشغَّل.'); return; }
+  toast('تم تخصيص الدفعة على الفاتورة ✅');
+  await loadCustomers(); renderCustomers(); renderDash();
+}
+function custMatchKpis() {
+  const allocs = state.paymentAllocations || [];
+  const open = (state.customerInvoices || []).filter(inv => invRemaining(inv, allocs) > 0.005);
+  const sug = buildMatchSuggestions(state.customerPayments || [], state.customerInvoices || [], allocs, { tolPct: 1, tolAbs: 100 });
+  return { openCount: open.length, openValue: open.reduce((s, x) => s + invRemaining(x, allocs), 0), suggested: sug.length };
+}
+
 /* ===== v5.16: شيتات فترات العملاء — مقارنة وتحليل تفصيلي ===== */
 const PERIOD_FIELDS = {
   customer_code: ['كود العميل', 'الكود', 'كود', 'customer code', 'code'],
@@ -5604,14 +6782,17 @@ const DEMO_DATA = {
     { id: 'd-wh-1', code: 'WH-01', name: 'المخزن الرئيسي', location: 'المصنع' },
     { id: 'd-wh-2', code: 'WH-02', name: 'منتج نهائى', location: 'المصنع' }
   ],
-  suppliers: [ { id: 'd-sp-1', code: 'SUP-001', name: 'مورد تجريبي', country: 'الصين', phone: '', sector: 'eng', kind: 'foreign' }, { id: 'd-sp-2', code: 'SUP-002', name: 'مورد صناعي تجريبي', country: 'ألمانيا', phone: '', sector: 'ind', kind: 'foreign' }, { id: 'd-sp-3', code: 'SUP-003', name: 'مورد محلي تجريبي', country: 'مصر', phone: '', sector: null, kind: 'local' } ],
+  suppliers: [ { id: 'd-sp-1', code: 'SUP-001', name: 'مورد تجريبي', country: 'الصين', phone: '', sector: 'eng', kind: 'foreign', account_code: '211001', responsible_member_id: 'd-mem-2', responsible_name: 'أحمد المحاسب', balance_debit: 0, balance_credit: 500000, currency: 'EGP' }, { id: 'd-sp-2', code: 'SUP-002', name: 'مورد صناعي تجريبي', country: 'ألمانيا', phone: '', sector: 'ind', kind: 'foreign', account_code: '211002', responsible_member_id: 'd-mem-2', responsible_name: 'أحمد المحاسب', balance_debit: 200000, balance_credit: 0, currency: 'EGP' }, { id: 'd-sp-3', code: 'SUP-003', name: 'مورد محلي تجريبي', country: 'مصر', phone: '', sector: null, kind: 'local', account_code: '211101', responsible_member_id: 'd-mem-1', responsible_name: 'أنت (مشرف تجريبي)', balance_debit: 0, balance_credit: 300000, currency: 'EGP' }, { id: 'd-sp-4', code: 'SUP-004', name: 'مورد محلي غير متكود تجريبي', country: 'مصر', phone: '', sector: null, kind: 'local', account_code: null, responsible_member_id: 'd-mem-1', responsible_name: 'أنت (مشرف تجريبي)', balance_debit: 0, balance_credit: 999999, currency: 'EGP' }, { id: 'd-sp-5', code: 'SUP-005', name: 'مورد غير مصنّف تجريبي', country: '', phone: '', sector: null, kind: null, account_code: '211900', responsible_member_id: null, responsible_name: '', balance_debit: 0, balance_credit: 200000, currency: 'EGP', tb_snapshot_date: '2026-12-12' }, { id: 'd-sp-6', code: 'SUP-006', name: 'مورد خارجي هندسي ثانٍ تجريبي', country: 'إيطاليا', phone: '', sector: 'eng', kind: 'foreign', account_code: '211003', responsible_member_id: 'd-mem-6', responsible_name: 'هندسة خارجيين', balance_debit: 0, balance_credit: 100000, currency: 'EGP', tb_snapshot_date: '2026-12-12' } ],
   /* v5.13: مستخدمون تجريبيون للوحة الأدمن والمحادثات والإشعارات في الوضع التجريبي */
   users: [
     { id: 'd-mem-1', user_id: 'd-user-me', display_name: 'أنت (مشرف تجريبي)', email: 'manager@demo.example', role: 'manager', is_active: true, created_at: '2026-01-01', avatar_url: null },
     { id: 'd-mem-2', user_id: 'd-user-acc', display_name: 'أحمد المحاسب', email: 'ahmed@demo.example', role: 'accountant', is_active: true, created_at: '2026-01-05', avatar_url: null },
     { id: 'd-mem-3', user_id: 'd-user-cfo', display_name: 'سارة المدير المالي', email: 'sara@demo.example', role: 'cfo', is_active: true, created_at: '2026-01-10', avatar_url: null },
     { id: 'd-mem-4', user_id: 'd-user-log', display_name: 'منى اللوجستيكس', email: 'mona@demo.example', role: 'logistics', is_active: true, created_at: '2026-02-01', avatar_url: null },
-    { id: 'd-mem-5', user_id: 'd-user-new', display_name: 'كريم جديد', email: 'karim@demo.example', role: 'viewer', is_active: false, created_at: '2026-12-10', avatar_url: null }
+    { id: 'd-mem-5', user_id: 'd-user-new', display_name: 'كريم جديد', email: 'karim@demo.example', role: 'viewer', is_active: false, created_at: '2026-12-10', avatar_url: null },
+    { id: 'd-mem-6', user_id: 'd-user-ext-ind', display_name: 'صناعة خارجيين', email: 'extind@demo.example', role: 'ext_sup_ind', is_active: true, created_at: '2026-02-05', avatar_url: null },
+    { id: 'd-mem-7', user_id: 'd-user-local', display_name: 'محليون', email: 'local@demo.example', role: 'local_sup_accountant', is_active: true, created_at: '2026-02-06', avatar_url: null },
+    { id: 'd-mem-8', user_id: 'd-user-am', display_name: 'مدير الحسابات', email: 'am@demo.example', role: 'accounts_manager', is_active: true, created_at: '2026-02-07', avatar_url: null }
   ],
   /* v5.16: عملاء تجريبيون — التواريخ نسبية لليوم وتُملأ في enterDemo */
   customers: [
@@ -5636,7 +6817,7 @@ const DEMO_DATA = {
 function enterDemo() {
   /* v5.13: الوضع التجريبي بدور مشرف حتى تُستكشف لوحة الأدمن كاملة — كل الإجراءات محلية فقط */
   state.demo = true; state.org = 'demo'; state.role = 'manager'; state.roleReady = true; state.pending = false;
-  state.myId = 'd-user-me';
+  state.myId = 'd-user-me'; state.myMemberId = 'd-mem-1';
   state.lcs = DEMO_DATA.lcs.map(x => ({ ...x })); state.items = DEMO_DATA.items.map(x => ({ ...x }));
   state.moves = DEMO_DATA.moves.map(x => ({ ...x })); state.warehouses = DEMO_DATA.warehouses.map(x => ({ ...x }));
   state.suppliers = DEMO_DATA.suppliers.map(x => ({ ...x }));
@@ -5657,9 +6838,17 @@ function enterDemo() {
     { id: 'd-cp-1', customer_id: 'd-cu-1', payment_date: dOff(-35), amount: 100000, method: 'تحويل بنكي', notes: '' },
     { id: 'd-cp-2', customer_id: 'd-cu-2', payment_date: dOff(-5), amount: 60000, method: 'كاش', notes: '' },
     { id: 'd-cp-3', customer_id: 'd-cu-3', payment_date: dOff(-2), amount: 70000, method: 'إنستاباي', notes: '' },
-    { id: 'd-cp-4', customer_id: 'd-cu-4', payment_date: dOff(-1), amount: 15000, method: 'شيك', notes: '' },
+    { id: 'd-cp-4', customer_id: 'd-cu-4', payment_date: dOff(-1), amount: 45000, method: 'شيك', notes: '' }, /* v5.33: مطابقة تامة مقترحة مع INV-122 */
     { id: 'd-cp-5', customer_id: 'd-cu-adv', payment_date: dOff(-6), amount: 40000, method: 'تحويل بنكي', notes: 'دفعة مقدمة' }
   ];
+  /* v5.33: تخصيصات تجريبية — INV-120 مسددة، INV-101 جزئية، ودفعة الشروق اقتراح مطابقة تامة بانتظار التأكيد */
+  state.paymentAllocations = [
+    { id: 'd-al-1', customer_id: 'd-cu-2', payment_id: 'd-cp-2', invoice_id: 'd-ci-3', amount: 60000, match_kind: 'exact', diff_amount: 0 },
+    { id: 'd-al-2', customer_id: 'd-cu-1', payment_id: 'd-cp-1', invoice_id: 'd-ci-1', amount: 50000, match_kind: 'partial', diff_amount: 0 }
+  ];
+  state.allocReady = true;
+  state.customerInvoices.forEach(inv => { inv.currency = 'EGP'; inv.tax_amount = 0; inv.net_amount = inv.amount;
+    inv.paid_amount = invPaidAmount(inv, state.paymentAllocations); inv.status = invStatusOf(inv, state.paymentAllocations); });
   state.customersReady = true; state.custDetailId = null; state.custShowSpecial = false;
   /* v5.16: فترتان تجريبيتان للمقارنة والتحليل */
   state.periodSnapshots = [
@@ -7189,7 +8378,7 @@ function openCompanyModal() {
 }
 
 /* ================= v5 (g): الطباعة ================= */
-const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' , archive: 'أرشيف النسخ الاحتياطية', customers: 'العملاء — الأرصدة والفواتير', transfers: 'التحويلات الخارجية' };
+const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' , archive: 'أرشيف النسخ الاحتياطية', customers: 'العملاء — الأرصدة والفواتير', transfers: 'التحويلات الخارجية', partners: 'الموردين — ميزان مراجعة المتكودين' };
 function printReport(tab) {
   const t = $('printTitle'); if (t) t.textContent = PRINT_TITLES[tab] || 'تقرير';
   const f = [];
@@ -7361,7 +8550,7 @@ function openSupplierDetail(id) {
   const s = (state.suppliers || []).find(x => x.id === id); if (!s) return;
   const lcs = (state.lcs || []).filter(r => (r.supplier || '') === s.name || (r.supplier_id || '') === s.id);
   const mvs = (state.moves || []).filter(m => lcs.some(l => l.lc_number === m.lc_number));
-  showDetailModal('مورد: ' + s.name, `<dt>الكود</dt><dd>${esc(s.code || '')}</dd><dt>القطاع</dt><dd>${esc(SECTOR_LBL[supplierSector(s)] || 'غير مصنّف')}</dd><dt>الدولة</dt><dd>${esc(s.country || '—')}</dd><dt>الهاتف</dt><dd>${esc(s.phone || '—')}</dd><dt>اعتمادات مرتبطة</dt><dd>${lcs.length ? lcs.map(l => esc(l.lc_number)).join('، ') : 'لا توجد اعتمادات مرتبطة بهذا المورد في البيانات المحمّلة.'}</dd><dt>حركات مرتبطة</dt><dd>${mvs.length} حركة (في الحركات المحمّلة)</dd>`);
+  showDetailModal('مورد: ' + s.name, `<dt>الكود</dt><dd>${esc(s.code || '')}</dd><dt>كود الحساب</dt><dd>${esc(s.account_code || 'غير متكود — لا يسمع في ميزان المراجعة')}</dd><dt>المسؤول</dt><dd>${esc(s.responsible_name || '—')}</dd><dt>النوع</dt><dd>${esc(isUnclassifiedSupplier(s) ? 'غير مصنّف' : KIND_LBL[supplierKind(s)])}</dd><dt>الرصيد</dt><dd>مدين ${fmt(s.balance_debit)} / دائن ${fmt(s.balance_credit)} ${esc(s.currency || 'EGP')}</dd><dt>القطاع</dt><dd>${esc(SECTOR_LBL[supplierSector(s)] || 'غير مصنّف')}</dd><dt>الدولة</dt><dd>${esc(s.country || '—')}</dd><dt>الهاتف</dt><dd>${esc(s.phone || '—')}</dd><dt>اعتمادات مرتبطة</dt><dd>${lcs.length ? lcs.map(l => esc(l.lc_number)).join('، ') : 'لا توجد اعتمادات مرتبطة بهذا المورد في البيانات المحمّلة.'}</dd><dt>حركات مرتبطة</dt><dd>${mvs.length} حركة (في الحركات المحمّلة)</dd>`);
 }
 function openMoveDetail(id) {
   const m = (state.moves || []).find(x => x.id === id); if (!m) return;
@@ -7441,7 +8630,7 @@ function renderAnalysis() {
   if (sum) sum.innerHTML = `<div class="kpis"><div class="kpi"><div class="l">توصيات عالية الأولوية</div><div class="v">${fmt(high, 0)}</div></div><div class="kpi"><div class="l">قيمة المخزون الراكد (ج.م)</div><div class="v">${fmt(idle, 0)}</div></div><div class="kpi"><div class="l">التوفير المحتمل التقديري (ج.م)</div><div class="v">${fmt(pot, 0)}</div></div></div>`;
   const priLbl = { high: 'عالية', med: 'متوسطة', low: 'منخفضة' };
   const dg = $('alertDigestShare'); if (dg) dg.innerHTML = shareButtonsHtml('shareAlertDigest');
-  renderFinAnalytics();
+  renderSupplierAggBoxes(); renderFinAnalytics();
   list.innerHTML = shown.length ? shown.map(r => `<div class="rec-card pri-${r.pri}"><div class="row" style="margin-bottom:4px"><b style="flex:1">${esc(r.title)}</b><span class="pri-tag">${priLbl[r.pri]}</span></div><div>${esc(r.problem)}</div><div class="muted">${esc(r.num)}</div>${r.save ? `<div><b>التوفير/الأثر التقديري: ${fmt(r.save)} ج.م</b></div>` : ''}<div class="row" style="margin-top:8px"><button class="sm ok" onclick="${r.action}">${esc(r.actionLabel)}</button></div></div>`).join('') : '<div class="muted">لا توجد توصيات مطابقة للفلاتر — أو لا توجد بيانات كافية. جرّب تغيير الفلاتر أو تحميل بيانات أكثر.</div>';
 }
 
@@ -7578,6 +8767,7 @@ function buildFsOpinion() {
   state.fsOpinion = out; state.fsRecs = recs; return out;
 }
 function renderFsPanel() {
+  renderSupplierAggBoxes(); /* v5.32: الموقف الشامل مجمّعاً حتى قبل رفع قائمة */
   const st = $('fsStatus'); if (!st) return;
   const fs = state.fs;
   if (!fs || !fs.items || !Object.keys(fs.items).length) {
