@@ -1306,7 +1306,7 @@
       <!-- v5.34: مراجعة تحويلات ACH واردة من البنك لعملاء -->
       <div class="card" id="achCard">
         <h2>🏦 مراجعة تحويلات ACH من البنك</h2>
-        <p class="muted">جالك من البنك ملفات ACH كتير لعملاء؟ ارفعها <b>كلها مرة واحدة</b> — يقبل <b>.ach/.txt</b> بصيغة Nacha، و<b>CSV/Excel</b>، و<b>PDF</b> فيه نص، وصيغ بنوك مصرية عامة (مبلغ/تاريخ/مرجع/اسم في كل سطر). النظام يراجع كل تحويل ويقترح <b>مين العميل</b> (كود/تشابه اسم عربي وإنجليزي/فاتورة بنفس المبلغ/دفعات سابقة) بنسبة ثقة وأسباب، و<b>أقرب فاتورة</b> له (تامة/قريبة بالفرق/مجموع فواتير، الأقدم استحقاقاً أولاً). المكرر (نفس التتبع/المرجع والمبلغ والتاريخ) يُعلَّم ولا يُنشأ مرتين. <b>لا يُطبَّق شيء بلا تأكيدك</b> — التأكيد ينشئ دفعة عميل بطريقة ACH ويربطها بالفاتورة، أو علّم التحويل «ليس عميل/أخرى».</p>
+        <p class="muted">جالك من البنك ملفات ACH كتير لعملاء؟ ارفعها <b>كلها مرة واحدة</b> — يقبل <b>إشعارات EG-ACH Payment Advice بصيغة PDF</b> (ملفات كتير مرة واحدة، وكل صفحة إشعار = تحويل)، و<b>.ach/.txt</b> بصيغة Nacha، و<b>CSV/Excel</b>، و<b>PDF</b> فيه نص، وصيغ بنوك مصرية عامة. في إشعار EG-ACH يُقرأ المدين (العميل) وبنكه والمبلغ وتاريخ التسوية ومعرّفات Instruction/End To End/Transaction وRemittance Information — وإن ذُكر رقم فاتورة فيها تُقدَّم تلك الفاتورة في الاقتراح، ولا يُقترح المستفيد (Creditor) كعميل أبداً. النظام يراجع كل تحويل ويقترح <b>مين العميل</b> (كود/تشابه اسم عربي وإنجليزي/فاتورة بنفس المبلغ/دفعات سابقة) بنسبة ثقة وأسباب، و<b>أقرب فاتورة</b> له (تامة/قريبة بالفرق/مجموع فواتير، الأقدم استحقاقاً أولاً). المكرر (نفس التتبع/المرجع والمبلغ والتاريخ) يُعلَّم ولا يُنشأ مرتين. <b>لا يُطبَّق شيء بلا تأكيدك</b> — التأكيد ينشئ دفعة عميل بطريقة ACH ويربطها بالفاتورة، أو علّم التحويل «ليس عميل/أخرى».</p>
         <div class="row no-print">
           <label class="muted">📥 رفع ملفات ACH (اختر كتير مرة واحدة) <input type="file" multiple accept=".ach,.txt,.csv,.xlsx,.xls,.pdf" onchange="importAchFiles(event)" /></label>
           <button class="ok sm" onclick="bulkConfirmAchExact()">✅ تأكيد جماعي: التامة عالية الثقة فقط</button>
@@ -1887,7 +1887,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.35</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.36</span></footer>
 </div>
 </div>
 
@@ -2092,7 +2092,7 @@
       <div class="help-sec" id="help-moves"><h3>🔁 حركة الأصناف</h3><ol><li>لتسجيل حركة: اختر الصنف والنوع (وارد/منصرف/تسوية/افتتاحي) والكمية وتكلفة الوحدة والمخزن ثم «حفظ الحركة».</li><li>في التسوية أدخل كمية موجبة للزيادة أو سالبة للعجز.</li><li>فلتر السجل بالصنف أو النوع أو رقم الاعتماد أو التاريخ. عند اختيار صنف معين يظهر شريط ملخص برصيده وقيمته ومتوسط تكلفته.</li></ol></div>
       <div class="help-sec" id="help-items"><h3>🏷️ دليل الأصناف</h3><ol><li>أضف صنفاً بالكود والاسم والوحدة والتصنيف وحد الطلب، أو عدّل صنفاً موجوداً بزر «تعديل».</li><li>رتّب القائمة من القائمة المنسدلة: الاسم (أ-ي/ي-أ) أو الأحدث/الأقدم أولاً.</li><li>لا يمكن حذف صنف له حركات.</li></ol></div>
       <div class="help-sec" id="help-partners"><h3>🤝 الموردين والمخازن</h3><ol><li>أضف مخزناً أو مورداً بالكود والاسم (والموقع/الدولة/الهاتف)، والحذف للمدير فقط.</li><li>ابحث في القائمتين من خانة البحث أعلى الشاشة. الضغط على صف يعرض تفاصيل المخزن أو المورد.</li><li>📥 «رفع ميزان مراجعة الموردين الشامل»: ارفع آخر موقف بكل الموردين (محلي وخارجي) بتاريخه — كل محاسب يرى في «بياناتي» شريحته فقط، والصفوف لا تُسند للرافع، وبلا نوع/قطاع = غير مصنّف عند المشرف ومدير الحسابات حتى يُصنَّف من بطاقة التصنيف فيظهر للمحاسب المختص. الدمج بكود الحساب وإلا بالاسم+النوع، والغائب يبقى، وقبل التطبيق باكب وفروق.</li><li>⚖️ «ميزان مراجعة الموردين — بياناتي» من متكودي شريحتك فقط؛ و«الموقف الشامل» بكل الشرائح يظهر مجمّعاً (إجماليات فقط) في القوائم المالية والتحليلات والداشبورد. بلا كود حساب لا يسمع الرصيد في أيٍّ منهما.</li></ol></div>
-      <div class="help-sec" id="help-customers"><h3>👥 العملاء</h3><ol><li>رصيد كل عميل = الرصيد الافتتاحي + الفواتير − التحصيلات. «مدين» مستحق لنا عنده و«دائن» له رصيد عندنا، والمتأخر هو الجزء غير المسدد من فواتير فات استحقاقها بعد توزيع التحصيلات على الأقدم أولاً.</li><li>اضغط على أي عميل لفتح كشف حسابه (فواتير وتحصيلات بالترتيب مع الرصيد الجاري) وطباعته أو تصديره.</li><li>«➕ عميل جديد» للإضافة، ومن كشف الحساب: «➕ فاتورة» و«💵 تحصيل». التعديل للمشرف والمحاسب ومحاسب العملاء، وحذف العميل للمشرف فقط ولا يتم إن له فواتير أو تحصيلات.</li><li>الاستيراد من Excel أسفل الشاشة: شيت العملاء (بالأرصدة الافتتاحية) ثم شيت الفواتير — قبل التطبيق يُحفظ باكب في الأرشيف وتظهر الفروق.</li><li><b>الحسابات الخاصة:</b> دفعات مقدمة وتأمينات نقدية وحساب وهمي داخل رصيد العملاء — تُنشأ من «إنشاء الحسابات الخاصة» (المشرف) أو من نموذج العميل، وكل حساب يُرفع في شيت لوحده باختيار «وجهة الشيت» قبل الرفع. تظهر في مجموعة منفصلة معلّمة بشارة، ولا تدخل إجماليات العملاء إلا بتفعيل «إظهار الحسابات الخاصة»، والحساب الوهمي معلّم ⚠️ دائماً في كل تقرير وكشف وتصدير.</li><li><b>شيتات الفترات:</b> ارفع شيت فترة (أول الفترة/مدين/دائن/آخر الفترة) ثم «مقارنة فترات» بين فترتين (التغير قيمة ونسبة، أكبر زيادات ونقص، عملاء جدد واتصفّوا) أو «تحليل تفصيلي» (أعمار الديون، التركّز، نسبة التحصيل، الراكد) — للفترة أو للأرصدة الحية.</li><li><b>فواتير الفترة والمطابقة:</b> «📥 رفع فواتير فترة» يحفظ فواتير مستخلصة من برنامجك في سجل الفواتير (تحديث في المكان، عميل غير مسجل = حساب مؤقت معلّم ⚠️، فلترة فترة/عميل/حالة وأعمار متبقي وتصدير). عند رفع حساب العملاء والدفعات أو تسجيل تحصيل يقترح النظام مطابقة الدفعة بفاتورة بنفس المبلغ (مطابقة تامة) أو قريبة منه ضمن حد قرب قابل للضبط (±1٪ أو ±100 ج.م) أو بمجموع فاتورتين/ثلاث لنفس العميل — الفرق ظاهر، والتطبيق بتأكيدك فقط مع إمكانية التخصيص الجزئي، والمقارنة تعرض فواتير/دفعات كل عميل والمفتوح وغير المخصص.</li><li><b>مراجعة ACH:</b> ارفع ملفات ACH البنك كلها مرة واحدة (.ach/.txt Nacha، CSV/Excel، PDF بنص) فيقترح النظام العميل بنسبة ثقة وأسباب وأقرب فاتورة، والمكرر يُعلَّم ولا يتكرر — التأكيد ينشئ دفعة ACH ويربطها بالفاتورة، والتأكيد الجماعي للتامة عالية الثقة فقط بعد معاينة، و«ليس عميل/أخرى» للتجاهل بسبب. صيغة بنكك الفعلية قد تختلف — جرّب ملفاً واحداً أولاً.</li><li><b>أوامر البيع والضمانات:</b> ارفع بيان أوامر البيع فيرتبط بالفواتير (اقتراح ربط بتأكيدك) والسدادات والدفعات المقدمة وACH وخطابات الضمان، ولكل أمر مفوتر/مسدد/متبقي ونسبة تحصيل وخط زمني؛ خطابات الضمان CRUD ورفع إكسيل وتنبيه انتهاء 30/15/7 أيام في الشاشة والداشبورد.</li></ol></div>
+      <div class="help-sec" id="help-customers"><h3>👥 العملاء</h3><ol><li>رصيد كل عميل = الرصيد الافتتاحي + الفواتير − التحصيلات. «مدين» مستحق لنا عنده و«دائن» له رصيد عندنا، والمتأخر هو الجزء غير المسدد من فواتير فات استحقاقها بعد توزيع التحصيلات على الأقدم أولاً.</li><li>اضغط على أي عميل لفتح كشف حسابه (فواتير وتحصيلات بالترتيب مع الرصيد الجاري) وطباعته أو تصديره.</li><li>«➕ عميل جديد» للإضافة، ومن كشف الحساب: «➕ فاتورة» و«💵 تحصيل». التعديل للمشرف والمحاسب ومحاسب العملاء، وحذف العميل للمشرف فقط ولا يتم إن له فواتير أو تحصيلات.</li><li>الاستيراد من Excel أسفل الشاشة: شيت العملاء (بالأرصدة الافتتاحية) ثم شيت الفواتير — قبل التطبيق يُحفظ باكب في الأرشيف وتظهر الفروق.</li><li><b>الحسابات الخاصة:</b> دفعات مقدمة وتأمينات نقدية وحساب وهمي داخل رصيد العملاء — تُنشأ من «إنشاء الحسابات الخاصة» (المشرف) أو من نموذج العميل، وكل حساب يُرفع في شيت لوحده باختيار «وجهة الشيت» قبل الرفع. تظهر في مجموعة منفصلة معلّمة بشارة، ولا تدخل إجماليات العملاء إلا بتفعيل «إظهار الحسابات الخاصة»، والحساب الوهمي معلّم ⚠️ دائماً في كل تقرير وكشف وتصدير.</li><li><b>شيتات الفترات:</b> ارفع شيت فترة (أول الفترة/مدين/دائن/آخر الفترة) ثم «مقارنة فترات» بين فترتين (التغير قيمة ونسبة، أكبر زيادات ونقص، عملاء جدد واتصفّوا) أو «تحليل تفصيلي» (أعمار الديون، التركّز، نسبة التحصيل، الراكد) — للفترة أو للأرصدة الحية.</li><li><b>فواتير الفترة والمطابقة:</b> «📥 رفع فواتير فترة» يحفظ فواتير مستخلصة من برنامجك في سجل الفواتير (تحديث في المكان، عميل غير مسجل = حساب مؤقت معلّم ⚠️، فلترة فترة/عميل/حالة وأعمار متبقي وتصدير). عند رفع حساب العملاء والدفعات أو تسجيل تحصيل يقترح النظام مطابقة الدفعة بفاتورة بنفس المبلغ (مطابقة تامة) أو قريبة منه ضمن حد قرب قابل للضبط (±1٪ أو ±100 ج.م) أو بمجموع فاتورتين/ثلاث لنفس العميل — الفرق ظاهر، والتطبيق بتأكيدك فقط مع إمكانية التخصيص الجزئي، والمقارنة تعرض فواتير/دفعات كل عميل والمفتوح وغير المخصص.</li><li><b>مراجعة ACH:</b> ارفع ملفات ACH البنك كلها مرة واحدة — إشعارات EG-ACH Payment Advice PDF (المدين هو العميل المقترح، ورقم الفاتورة في Remittance Information يقدّم فاتورته، والمستفيد لا يُقترح كعميل)، أو .ach/.txt Nacha، CSV/Excel، PDF بنص — فيقترح النظام العميل بنسبة ثقة وأسباب وأقرب فاتورة، والمكرر بمعرّفات Instruction/End To End يُعلَّم ولا يتكرر، والإشعار المرفوض/المرتجع يُعلَّم ولا يُؤكَّد كدفعة. التأكيد ينشئ دفعة ACH ويربطها بالفاتورة، والتأكيد الجماعي للتامة عالية الثقة فقط بعد معاينة، و«ليس عميل/أخرى» للتجاهل بسبب.</li><li><b>أوامر البيع والضمانات:</b> ارفع بيان أوامر البيع فيرتبط بالفواتير (اقتراح ربط بتأكيدك) والسدادات والدفعات المقدمة وACH وخطابات الضمان، ولكل أمر مفوتر/مسدد/متبقي ونسبة تحصيل وخط زمني؛ خطابات الضمان CRUD ورفع إكسيل وتنبيه انتهاء 30/15/7 أيام في الشاشة والداشبورد.</li></ol></div>
       <div class="help-sec" id="help-transfers"><h3>💸 التحويلات الخارجية</h3><ol><li>شاشة واحدة لمتابعة التحويل الخارجي للمورد: تحويل جديد ← بانتظار الشحن ← الشحنة في الطريق ← تجهيز نموذج ٤ ← عند البنك ← نموذج ٤ صدر ← عند المستخلص ← مدفوعة الدفع الإلكتروني ← تم الإفراج. بدّل بين «خط المراحل» و«قائمة»، وفلتر بالمرحلة والبنك والمورد أو المتعثرة فقط.</li><li>اضغط أي تحويل لفتح تفاصيله: تقدّم/رجوع مرحلة بتأكيد (يُسجَّل في سجل المتابعة بالتاريخ واسمك)، قائمة مستندات (طلب التحويل، الفاتورة، الباكنج ليست، البوليصة، نموذج ٤، إيصال الدفع الإلكتروني) تعليماً أو إرفاقاً، وسجل متابعة لاتصالاتك وردود البنك. الانتقال إلى «عند البنك» بلا باكنج ليست وفاتورة وبوليصة ينبّهك ويمكن التجاوز بتأكيد.</li><li>المتعثر يُعلَّم تلقائياً: عند البنك أكثر من 5 أيام، بانتظار الشحن أكثر من 14 يوماً، فات موعد الوصول المتوقع، أو مدفوعة دفع إلكتروني لم تظهر في كشف الحساب — وعلّم ظهورها من تفاصيل التحويل بعد مراجعة الكشف.</li><li><b>نماذج البنك:</b> من تفاصيل التحويل «تعبئة» نموذج ٤ أو طلب تحويل — بيانات الشركة من الإعدادات وبيانات التحويل تُملأ تلقائياً والمبلغ بالحروف يُكتب وحده، وأنت تدخل الأرقام المتغيرة فقط. «مراجعة قبل الإرسال» تفحص الخانات الإلزامية وعلامات الصح والمبلغ أرقاماً وحروفاً والمستندات وخانات مراجعة البنك؛ الطباعة/PDF والإرسال بعد إصلاح الملاحظات أو تأكيد التجاوز. النماذج الحالية عامة حتى تُبنى قوالب مطابقة لنماذج بنكك.</li><li><b>أرشيف ملاحظات البنوك:</b> أي رد من البنك احفظه من سجل المتابعة بزر «حفظ كملاحظة بنك» — تظهر الملاحظة كخانة مراجعة إلزامية في كل نموذج تالٍ لنفس البنك حتى لا يتكرر الرفض.</li><li><b>قوالب من ملفاتك:</b> «إضافة قالب من ملف Excel أو PDF» — اختر ملفاً أو أكثر؛ Excel تُكتشف خاناته من العناوين والخلايا الفارغة المجاورة وتراجعها قبل الحفظ، وPDF تُقرأ خاناته الجاهزة إن وُجدت، أو تُكتشف خاناته المتغيرة من مثال مملوء وتُبيَّض قيم المثال، أو تضع الخانات بنفسك بالنقر على صورة الصفحة وسحبها إن كان ممسوحاً بلا نص. شكل الصفحة والبيانات الثابتة المطبوعة تبقى كما هي وبيانات شركتك الثابتة تُربط وتظهر كل مرة. كل ملف مسودة مستقلة في قائمة مراجعة (عدا صفحتي Word المتسلسلتين)، وملف Word القديم ‎.doc يُرفض — احفظه ‎.docx أو PDF. التعبئة بعدها كالمعتاد مع المراجعة وملاحظات البنك، وقالب Excel يُنزَّل معبأً في خلاياه، وقالب PDF يُطبع بقيم فوق صورة النموذج (جرّب طباعة تجريبية لضبط المواضع). ملف PDF الممسوح ضوئياً بلا نص لا يُقرأ. وملف Word ‏(.docx) لنموذج ممسوح معبأ كمثال (ملفان = صفحتا قالب واحد): تُؤخذ صورة النموذج ومواضع مربعات النص وتُحذف قيم المثال نهائياً ولا يُرفع ملف Word الأصلي — راجع عنوان كل خانة وربطها فوق الصورة واسحبها للضبط، ثم جرّب طباعة تجريبية وقارنها بالأصل قبل الإرسال للبنك.</li><li><b>رفع جماعي لحركات البنوك:</b> اختر شيتات Excel/CSV/PDF لعدة بنوك مرة واحدة أو ZIP فيه الشيتات (RAR غير مدعوم) — يُقترح البنك لكل ملف، تراجع الصفوف وتصحح ربط الأعمدة إن لزم، والدمج مع الموجود: الجديد يُضاف والمعدّل يُحدَّث في مكانه والمكررة بلا تغيير مستبعدة، وما ليس في الجديد يبقى كما هو بلا حذف. كل ملف يمر بالباكب والفروق قبل التطبيق ثم يظهر تقرير.</li><li><b>صوت الترحيب:</b> صوت مميز متزامن مع رسم اللوجو في الانترو (مسح مع Σ، موج وصفارة سفينة، رنين مع الحروف، ختام دافئ). إن منع المتصفح الصوت قبل التفاعل يبدأ مع أول لمسة من نفس لحظة الانترو لا من الصفر — تشغيله وكتمه وسماعه مع إعادة الانترو من الملف الشخصي أو إعدادات الأدمن.</li><li>الكتابة للمشرف والمحاسب ومسؤولة اللوجستيكس، والحذف للمشرف فقط، والشاشة مخفية عن المشاهد ومحاسب العملاء ومحاسبي المورّدين الخارجيين. الاستيراد من Excel يمر بالباكب والفروق والأرشيف كالمعتاد.</li></ol></div>
       <div class="help-sec" id="help-import"><h3>⬆️ استيراد Excel</h3><ol><li>حمّل القالب المناسب ثم املأه وارفعه — الصف الذي كوده موجود يُحدَّث والجديد يُضاف.</li><li>كشف الأرصدة: اكتب اسم المخزن وفترة الكشف، وعلّم «تضمين الرصيد الافتتاحي» عند أول رفع فقط.</li><li>الحركات التفصيلية لها قالب وملف خاص.</li></ol></div>
       <div class="help-sec" id="help-audit"><h3>🕘 سجل التعديلات</h3><ol><li>يعرض آخر 200 حركة: من عدّل، ومتى، وماذا تغيّر — من كل الجداول.</li><li>اضغط «تحديث» لإعادة تحميل السجل.</li></ol></div>
@@ -2326,7 +2326,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.35'; /* v5.35: ACH + أوامر بيع وخطابات ضمان */
+const APP_VERSION = 'v5.36'; /* v5.36: EG-ACH Payment Advice PDF */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
@@ -2856,7 +2856,10 @@ function achDate(v) {
 }
 function achEntryBase(fileName, format) {
   return { file_name: fileName || '', format: format || '', amount: 0, currency: 'EGP', entry_date: null,
-    payer_name: '', payer_code: '', reference: '', trace_no: '', description: '', batch_no: '', status: 'pending', raw_line: '' };
+    payer_name: '', payer_code: '', reference: '', trace_no: '', description: '', batch_no: '', status: 'pending', raw_line: '',
+    transaction_id: '', end_to_end_id: '', instruction_id: '', settlement_date: null, sending_date: null, receiving_date: null,
+    purpose: '', remittance_info: '', invoice_ref: '', invoice_refs: [], debtor_bank: '', debtor_branch: '', debtor_bic: '',
+    debtor_customer_no: '', creditor_name: '', creditor_bank: '', advice_status: '', advice_reason: '' };
 }
 /* Nacha 94 حرفاً: 5=batch header (تاريخ فعّال 69-74 YYMMDD، رقم دفعة 87-93)،
    6=entry (نوع 1-2، مبلغ سنتات 29-38، تعريف 39-53، اسم 54-75، تتبع 79-93)، 7=addenda */
@@ -2964,42 +2967,76 @@ function parseAchGenericLines(lines, fileName) {
   return out;
 }
 function parseAchText(text, fileName) {
+  const advice = parseEgAchAdviceText(text, fileName);
+  if (advice.length) return advice;
   const nacha = parseNachaAch(text, fileName);
   if (nacha.length) return nacha;
   const delim = parseAchDelimited(text, fileName);
   if (delim.length) return delim;
   return parseAchGenericLines(String(text || '').split(/\r?\n/), fileName);
 }
+function achIdentityKeys(e) {
+  const keys = [];
+  const add = (kind, v) => { const x = String(v || '').trim().toUpperCase(); if (x) keys.push('egach:' + kind + ':' + x); };
+  add('instruction', e && e.instruction_id);
+  add('endtoend', e && e.end_to_end_id);
+  add('transaction', e && e.transaction_id);
+  return keys;
+}
 function achDedupeKey(e) {
-  const ref = String(e.trace_no || e.reference || '').trim().toUpperCase();
-  return (ref ? 'ref:' + ref : 'nm:' + achNormName(e.payer_name)) + '|' + Math.round(num(e.amount) * 100) + '|' + (e.entry_date || '');
+  const ids = achIdentityKeys(e);
+  if (ids.length) return ids[0];
+  const ref = String((e && (e.trace_no || e.reference)) || '').trim().toUpperCase();
+  return (ref ? 'ref:' + ref : 'nm:' + achNormName(e && e.payer_name)) + '|' + Math.round(num(e && e.amount) * 100) + '|' + ((e && e.entry_date) || '');
+}
+function achAllDedupeKeys(e) {
+  const keys = new Set(achIdentityKeys(e));
+  keys.add(achDedupeKey(e));
+  /* توافق مع إدخالات EG-ACH المحفوظة قبل أعمدة v5.36: reference=Instruction وtrace=EndToEnd */
+  if (e && (e.format === 'eg-ach-advice' || e.remittance_info || e.advice_status)) {
+    if (e.reference) keys.add('egach:instruction:' + String(e.reference).trim().toUpperCase());
+    if (e.trace_no) keys.add('egach:endtoend:' + String(e.trace_no).trim().toUpperCase());
+  }
+  return [...keys];
 }
 function markAchDuplicates(entries, existing, payments) {
   const seen = new Map();
-  (existing || []).forEach(e => { if (e.status !== 'ignored') seen.set(achDedupeKey(e), 'موجود في مراجعة سابقة (' + (e.file_name || '') + ')'); });
+  const remember = (keys, why) => keys.forEach(k => { if (!seen.has(k)) seen.set(k, why); });
+  (existing || []).forEach(e => {
+    if (e.status !== 'ignored') remember(achAllDedupeKeys(e), 'موجود في مراجعة سابقة (' + (e.file_name || '') + ')');
+  });
   (payments || []).forEach(p => {
     const ref = String(p.reference || '').trim().toUpperCase();
     const notesRef = String(p.notes || '').match(/ACH[:\s]*([A-Z0-9\-]{4,})/i);
     const r = ref || (notesRef ? notesRef[1].toUpperCase() : '');
-    if (r) seen.set('ref:' + r + '|' + Math.round(num(p.amount) * 100) + '|' + (p.payment_date || ''), 'مسجل كدفعة عميل من قبل');
+    if (r) {
+      remember(['ref:' + r + '|' + Math.round(num(p.amount) * 100) + '|' + (p.payment_date || ''),
+        'egach:instruction:' + r, 'egach:endtoend:' + r, 'egach:transaction:' + r], 'مسجل كدفعة عميل من قبل');
+    }
   });
   let dupes = 0;
   (entries || []).forEach(e => {
-    const k = achDedupeKey(e);
-    if (seen.has(k)) { e.status = 'duplicate'; e.duplicate_of = seen.get(k); dupes++; }
-    else seen.set(k, 'مكرر داخل الملفات المرفوعة (' + (e.file_name || '') + ')');
+    const keys = achAllDedupeKeys(e);
+    const hit = keys.find(k => seen.has(k));
+    if (hit) { e.status = 'duplicate'; e.duplicate_of = seen.get(hit); dupes++; }
+    else remember(keys, 'مكرر داخل الملفات المرفوعة (' + (e.file_name || '') + ')');
   });
   return dupes;
 }
 function suggestAchCustomers(entry, customers, invoices, allocs, payments, history) {
   const tol = Math.max(100, num(entry.amount) * 0.01);
-  const scored = (customers || []).filter(c => !c.kind || c.kind === 'customer').map(c => {
+  const invoiceRefs = achEntryInvoiceRefs(entry).map(achInvoiceRefKey).filter(Boolean);
+  const scored = (customers || []).filter(c => (!c.kind || c.kind === 'customer')
+    && !(entry.creditor_name && achNameSim(entry.creditor_name, c.name) >= 0.92)).map(c => {
     let score = 0; const reasons = [];
     if (entry.payer_code && c.code && String(entry.payer_code).trim() === String(c.code).trim()) { score += 55; reasons.push('كود العميل مطابق'); }
     const sim = Math.max(achNameSim(entry.payer_name, c.name), achNameSim(entry.description, c.name) * 0.8);
     if (sim >= 0.99) { score += 55; reasons.push('اسم المحوّل مطابق'); }
     else if (sim >= 0.6) { score += Math.round(sim * 40); reasons.push('تشابه اسم ' + Math.round(sim * 100) + '٪'); }
     const open = (invoices || []).filter(inv => String(inv.customer_id) === String(c.id) && invRemaining(inv, allocs) > 0.005);
+    if (invoiceRefs.length && open.some(inv => invoiceRefs.includes(achInvoiceRefKey(inv.invoice_no)))) {
+      score += 45; reasons.push('رقم الفاتورة مذكور في Remittance Information');
+    }
     if (open.some(inv => Math.abs(invRemaining(inv, allocs) - num(entry.amount)) <= 0.005)) { score += 30; reasons.push('فاتورة مفتوحة بنفس المبلغ'); }
     else if (open.some(inv => Math.abs(invRemaining(inv, allocs) - num(entry.amount)) <= tol)) { score += 12; reasons.push('فاتورة مفتوحة قريبة من المبلغ'); }
     const prev = (payments || []).filter(p => String(p.customer_id) === String(c.id)
@@ -3017,9 +3054,29 @@ function achInvoiceSuggestion(entry, customerId, invoices, allocs, opts) {
   if (!customerId) return [];
   const fake = { id: '__ach__', customer_id: customerId, amount: num(entry.amount), payment_date: entry.entry_date || today(), currency: entry.currency || 'EGP' };
   const sug = suggestPaymentMatches(fake, invoices, allocs, opts);
+  const refs = achEntryInvoiceRefs(entry).map(achInvoiceRefKey).filter(Boolean);
+  if (refs.length) {
+    const refInvs = (invoices || []).filter(inv => String(inv.customer_id) === String(customerId)
+      && invRemaining(inv, allocs) > 0.005
+      && (!inv.currency || !entry.currency || String(inv.currency).toUpperCase() === String(entry.currency).toUpperCase())
+      && refs.includes(achInvoiceRefKey(inv.invoice_no)))
+      .sort((a, b) => Math.abs(num(entry.amount) - invRemaining(a, allocs)) - Math.abs(num(entry.amount) - invRemaining(b, allocs)));
+    refInvs.slice().reverse().forEach(inv => {
+      const rem = invRemaining(inv, allocs);
+      const diff = Math.round((num(entry.amount) - rem) * 100) / 100;
+      const exact = Math.abs(diff) <= 0.005;
+      const row = { kind: exact ? 'exact' : 'invoice_ref',
+        label: exact ? 'مطابقة تامة — رقم الفاتورة مذكور في الإشعار' : 'رقم الفاتورة مذكور في الإشعار',
+        invoiceIds: [inv.id], invoices: [inv], total: rem, diff,
+        alloc: [{ invoice_id: inv.id, amount: Math.min(num(entry.amount), rem) }], score: -100000 + Math.abs(diff) };
+      const old = sug.findIndex(x => x.invoices.length === 1 && String(x.invoices[0].id) === String(inv.id));
+      if (old >= 0) sug.splice(old, 1);
+      sug.unshift(row);
+    });
+  }
   /* عند تساوي النوع: الأقدم استحقاقاً أولاً */
   return sug.sort((a, b) => {
-    const rank = s => s.kind === 'exact' ? 0 : s.kind === 'multi' ? 1 : 2;
+    const rank = s => s.score < -90000 ? -1 : s.kind === 'exact' ? 0 : s.kind === 'multi' ? 1 : 2;
     if (rank(a) !== rank(b)) return rank(a) - rank(b);
     const da = Math.min(...a.invoices.map(i => i.due_date || i.invoice_date || '9999'));
     const db = Math.min(...b.invoices.map(i => i.due_date || i.invoice_date || '9999'));
@@ -3032,7 +3089,7 @@ function achReviewPlan(entries, customers, invoices, allocs, payments, history, 
     const best = cands[0] || null;
     const invSug = best ? achInvoiceSuggestion(entry, best.customer.id, invoices, allocs, opts) : [];
     return { entry, candidates: cands, best, invoiceSuggestions: invSug, bestInvoice: invSug[0] || null,
-      highExact: !!(entry.status === 'pending' && best && best.confidence >= 85 && invSug[0] && invSug[0].kind === 'exact' && Math.abs(invSug[0].diff) <= 0.005) };
+      highExact: !!(entry.status === 'pending' && !isEgAchAdviceRejected(entry) && best && best.confidence >= 85 && invSug[0] && invSug[0].kind === 'exact' && Math.abs(invSug[0].diff) <= 0.005) };
   });
 }
 function achTotals(entries) {
@@ -3049,6 +3106,197 @@ function achTotals(entries) {
   });
   t.amount = Math.round(t.amount * 100) / 100; t.pendingAmount = Math.round(t.pendingAmount * 100) / 100;
   return t;
+}
+
+/* v5.36 pure: EG-ACH Direct Credit Payment Advice (Crystal Reports PDF) */
+function egAchClean(v) {
+  return String(v ?? '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ')
+    .replace(/\s*\n\s*/g, ' ').replace(/^[\s:：\-–—]+/, '').replace(/[\s|]+$/, '').trim();
+}
+function egAchRedact(text) {
+  return String(text || '')
+    .replace(/\bEG\d{2}(?:[ ]?\d{4}){5,7}\b/gi, '[IBAN محجوب]')
+    .replace(/((?:Acc(?:ount)?\s*(?:No|Number)|IBAN)\s*[:\-]?\s*)[A-Z0-9][A-Z0-9 \-]{5,}/gi, '$1[محجوب]')
+    .replace(/\b\d{14,}\b/g, '[رقم محجوب]');
+}
+const EG_ACH_LABELS = [
+  ['Remittance Information', 'remittance_info'], ['Debtor Information', 'debtor_section'],
+  ['Creditor Information', 'creditor_section'], ['Settlement Date', 'settlement_date'],
+  ['Receiving Date', 'receiving_date'], ['Sending Date', 'sending_date'],
+  ['Transaction ID', 'transaction_id'], ['End To End ID', 'end_to_end_id'],
+  ['End-to-End ID', 'end_to_end_id'], ['Instruction ID', 'instruction_id'],
+  ['Customer No', 'customer_no'], ['Customer Number', 'customer_no'],
+  ['Account Type', 'acc_type'], ['Account No', 'acc_no'], ['Account Number', 'acc_no'],
+  ['Acc Type', 'acc_type'], ['Acc No', 'acc_no'], ['Batch ID', 'batch_id'],
+  ['Purpose', 'purpose'], ['Currency', 'currency'], ['Amount', 'amount'],
+  ['Status', 'advice_status'], ['Reason', 'advice_reason'], ['Branch', 'branch'],
+  ['Bank', 'bank'], ['BIC', 'bic'], ['Name', 'name'], ['IBAN', 'iban']
+];
+function egAchFieldOccurrences(text) {
+  const src = String(text || '').replace(/\r/g, '');
+  const byLabel = new Map(EG_ACH_LABELS.map(([label, key]) => [label.toLowerCase(), key]));
+  const alt = EG_ACH_LABELS.map(([label]) => label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+'))
+    .sort((a, b) => b.length - a.length).join('|');
+  const re = new RegExp('(^|[^A-Za-z])(' + alt + ')\\s*(?::|：)?(?=\\s|$)', 'gi');
+  const hits = [];
+  let m;
+  while ((m = re.exec(src))) {
+    const label = m[2].replace(/\s+/g, ' ');
+    const key = byLabel.get(label.toLowerCase());
+    if (!key) continue;
+    hits.push({ key, label, start: m.index + m[1].length, valueStart: re.lastIndex });
+  }
+  const occ = hits.map((h, i) => {
+    const raw = src.slice(h.valueStart, i + 1 < hits.length ? hits[i + 1].start : src.length)
+      .replace(/^\s*[:：\-–—]\s*/, '')
+      .replace(/\bPage\s+\d+\s+of\s+\d+\b/gi, ' ')
+      .replace(/\bCrystal Reports\b/gi, ' ').trim();
+    return { ...h, raw, value: egAchClean(raw) };
+  });
+  /* قيمة قد تنتهي بكلمة هي نفسها عنوان (مثل اسم بنك ينتهي بـ Bank قبل Branch):
+     العنوان المكرر الفارغ بعد قيمة من نفس النوع جزء من القيمة لا حقل جديد. */
+  for (let i = occ.length - 1; i > 0; i--) {
+    if (!occ[i].value && occ[i - 1].value && occ[i].key === occ[i - 1].key) {
+      occ[i - 1].value = egAchClean(occ[i - 1].value + ' ' + occ[i].label);
+      occ[i - 1].raw += ' ' + occ[i].label;
+      occ.splice(i, 1);
+    }
+  }
+  /* استخراج PDF قد يجمع العناوين ثم القيم سطراً سطراً: وزّع أسطر قيمة العنوان الأخير
+     على العناوين الفارغة السابقة بالترتيب، دون تخمين عند غياب الأسطر الكافية. */
+  for (let i = 0; i < occ.length; i++) {
+    if (occ[i].value) continue;
+    let j = i + 1;
+    while (j < occ.length && !occ[j].value) j++;
+    if (j >= occ.length) break;
+    const emptyCount = j - i;
+    const valueLines = occ[j].raw.split(/\n+/).map(egAchClean).filter(Boolean);
+    if (valueLines.length > emptyCount) {
+      for (let k = 0; k < emptyCount; k++) occ[i + k].value = valueLines[k];
+      occ[j].value = egAchClean(valueLines.slice(emptyCount).join(' '));
+      i = j;
+    }
+  }
+  return occ;
+}
+function egAchValues(occ, key) { return (occ || []).filter(x => x.key === key && x.value).map(x => x.value); }
+function egAchFirst(occ, key) { return egAchValues(occ, key)[0] || ''; }
+function egAchLast(occ, key) { const v = egAchValues(occ, key); return v[v.length - 1] || ''; }
+function egAchId(v) {
+  const m = String(v || '').match(/[A-Za-z0-9][A-Za-z0-9._\/-]*/);
+  return m ? m[0].replace(/[._\/-]+$/, '') : '';
+}
+function egAchInvoiceRefs(text) {
+  const src = String(text || '');
+  const found = [];
+  const add = (raw) => {
+    const ref = String(raw || '').replace(/\s+/g, '').replace(/[.,;:]+$/, '').toUpperCase();
+    if (ref && /\d/.test(ref) && !found.some(x => achInvoiceRefKey(x) === achInvoiceRefKey(ref))) found.push(ref);
+  };
+  let m;
+  const invRe = /\bINV(?![A-Z])\s*(?:NO\.?|NUMBER|#|:|-|_|\.)?\s*([A-Z0-9]+(?:[./-][A-Z0-9]+){0,3})/gi;
+  while ((m = invRe.exec(src))) add(m[0]);
+  const wordRe = /\bInvoice\s*(?:No\.?|Number|#|:|-)?\s*([A-Z0-9]+(?:[./-][A-Z0-9]+){0,3})/gi;
+  while ((m = wordRe.exec(src))) add(/^INV/i.test(m[1]) ? m[1] : 'INV-' + m[1]);
+  const arRe = /(?:فاتورة|فاتوره)\s*(?:رقم|#|:|-)?\s*([A-Z0-9]+(?:[./-][A-Z0-9]+){0,3})/gi;
+  while ((m = arRe.exec(src))) add(m[1]);
+  return found;
+}
+function achInvoiceRefKey(v) {
+  return String(v ?? '').toUpperCase().replace(/\s+/g, '')
+    .replace(/^(?:INV(?:OICE)?(?:NO\.?|NUMBER)?[.\-_\/#:]*)+/, '')
+    .split(/([./-])/).map(part => /^\d+$/.test(part) ? String(parseInt(part, 10)) : part).join('');
+}
+function achEntryInvoiceRefs(entry) {
+  if (!entry) return [];
+  const refs = [];
+  const add = (r) => { if (r && !refs.some(x => achInvoiceRefKey(x) === achInvoiceRefKey(r))) refs.push(String(r)); };
+  (Array.isArray(entry.invoice_refs) ? entry.invoice_refs : []).forEach(add);
+  add(entry.invoice_ref);
+  egAchInvoiceRefs([entry.remittance_info, entry.purpose, entry.description].filter(Boolean).join(' ')).forEach(add);
+  return refs;
+}
+function isEgAchAdviceRejected(entry) {
+  return /^(rejected|returned|failed|declined|cancelled|canceled)$/i.test(String((entry && entry.advice_status) || '').trim());
+}
+function parseEgAchAdviceLines(lines, fileName) {
+  const text = (Array.isArray(lines) ? lines : String(lines || '').split(/\r?\n/)).join('\n');
+  const titleRe = /EG-ACH\s+Direct\s+Credit\s+Payment\s+Advice(?:\s+Report)?/gi;
+  const starts = [];
+  let tm;
+  while ((tm = titleRe.exec(text))) starts.push(tm.index);
+  if (!starts.length) return [];
+  const entries = [];
+  starts.forEach((start, idx) => {
+    const chunk = text.slice(start, idx + 1 < starts.length ? starts[idx + 1] : text.length);
+    const debtorAt = chunk.search(/Debtor\s+Information/i);
+    const creditorAt = chunk.search(/Creditor\s+Information/i);
+    const mainText = debtorAt >= 0 ? chunk.slice(0, debtorAt) : chunk;
+    const debtorText = debtorAt >= 0 ? chunk.slice(debtorAt, creditorAt > debtorAt ? creditorAt : chunk.length) : '';
+    const creditorText = creditorAt >= 0 ? chunk.slice(creditorAt) : '';
+    const main = egAchFieldOccurrences(mainText);
+    let debtor = egAchFieldOccurrences(debtorText);
+    let creditor = egAchFieldOccurrences(creditorText);
+    /* قسما المدين والمستفيد قد يكونا عمودين جنباً إلى جنب: العنوانان في سطر واحد
+       وكل سطر بعده فيه حقل المدين ثم حقل المستفيد بنفس العنوان.
+       عندها أول ظهور لكل عنوان للمدين وثاني ظهور للمستفيد. */
+    const sideBySide = debtorAt >= 0 && creditorAt > debtorAt
+      && !chunk.slice(debtorAt, creditorAt).includes('\n');
+    if (sideBySide || (debtorAt >= 0 && creditorAt > debtorAt
+        && !egAchFirst(debtor, 'name') && !egAchFirst(debtor, 'bank'))) {
+      const combined = egAchFieldOccurrences(chunk.slice(debtorAt));
+      const seenKeys = new Set(); const dOcc = [], cOcc = [];
+      combined.forEach(o => {
+        if (o.key === 'debtor_section' || o.key === 'creditor_section') return;
+        if (!seenKeys.has(o.key)) { seenKeys.add(o.key); dOcc.push(o); }
+        else cOcc.push(o);
+      });
+      if (egAchFirst(dOcc, 'name') || egAchFirst(dOcc, 'bank')) { debtor = dOcc; creditor = cOcc; }
+    }
+    const amountText = egAchFirst(main, 'amount');
+    const amountMatch = amountText.match(/\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?/);
+    const amount = amountMatch ? achMoney(amountMatch[0]) : 0;
+    if (!(amount > 0)) return;
+    const currencyText = (egAchFirst(main, 'currency') + ' ' + amountText).toUpperCase();
+    const currencyMatch = currencyText.match(/\b(EGP|USD|EUR|GBP|SAR|AED|CHF|JPY|CNY|KWD|QAR|BHD|OMR|JOD)\b/);
+    const purposes = egAchValues(main, 'purpose');
+    const purpose = purposes[purposes.length - 1] || '';
+    const remittance = egAchFirst(main, 'remittance_info');
+    const invoiceRefs = egAchInvoiceRefs([remittance, purpose].filter(Boolean).join(' '));
+    const e = achEntryBase(fileName, 'eg-ach-advice');
+    e.amount = amount;
+    e.currency = currencyMatch ? currencyMatch[1] : 'EGP';
+    e.settlement_date = achDate(egAchFirst(main, 'settlement_date'));
+    e.sending_date = achDate(egAchFirst(main, 'sending_date'));
+    e.receiving_date = achDate(egAchFirst(main, 'receiving_date'));
+    e.entry_date = e.settlement_date || e.receiving_date || e.sending_date;
+    e.batch_no = egAchId(egAchFirst(main, 'batch_id'));
+    e.transaction_id = egAchId(egAchFirst(main, 'transaction_id'));
+    e.end_to_end_id = egAchId(egAchFirst(main, 'end_to_end_id'));
+    e.instruction_id = egAchId(egAchFirst(main, 'instruction_id'));
+    e.reference = e.instruction_id || e.end_to_end_id || e.transaction_id;
+    e.trace_no = e.end_to_end_id || e.transaction_id || e.instruction_id;
+    e.purpose = purpose;
+    e.remittance_info = remittance;
+    e.invoice_refs = invoiceRefs;
+    e.invoice_ref = invoiceRefs[0] || '';
+    e.advice_status = (egAchFirst(main, 'advice_status').match(/[A-Za-z]+/) || [''])[0];
+    e.advice_reason = egAchFirst(main, 'advice_reason');
+    e.payer_name = egAchFirst(debtor, 'name');
+    e.debtor_bank = egAchFirst(debtor, 'bank');
+    e.debtor_branch = egAchFirst(debtor, 'branch');
+    e.debtor_bic = egAchId(egAchFirst(debtor, 'bic'));
+    e.debtor_customer_no = egAchId(egAchFirst(debtor, 'customer_no'));
+    e.creditor_name = egAchFirst(creditor, 'name');
+    e.creditor_bank = egAchFirst(creditor, 'bank');
+    e.description = ['EG-ACH Payment Advice', purpose, remittance].filter(Boolean).join(' — ');
+    e.raw_line = egAchRedact(chunk.replace(/\s+/g, ' ').trim()).slice(0, 2000);
+    entries.push(e);
+  });
+  return entries;
+}
+function parseEgAchAdviceText(text, fileName) {
+  return parseEgAchAdviceLines(String(text || '').split(/\r?\n/), fileName);
 }
 /* /v5.34 pure */
 /* v5.35 pure: أوامر البيع وربطها بالفواتير والدفعات وخطابات الضمان (دوال نقية) */
@@ -6894,6 +7142,21 @@ function renderAchReview() {
       + (e.trace_no || e.reference ? ' — مرجع/تتبع ' + esc(e.trace_no || e.reference) : '')
       + ' <span class="badge" style="background:' + stColor + '">' + ACH_STATUS_LBL[e.status] + '</span>'
       + '<br><span class="muted">الملف: ' + esc(e.file_name || '—') + (e.batch_no ? ' — دفعة ' + esc(e.batch_no) : '') + (e.description ? ' — ' + esc(e.description) : '') + '</span>';
+    if (e.format === 'eg-ach-advice' || e.remittance_info || e.instruction_id || e.end_to_end_id || e.transaction_id) {
+      h += '<br><span class="badge" style="background:#17569F">EG-ACH Payment Advice</span>'
+        + (e.advice_status ? ' <span class="badge" style="background:' + (isEgAchAdviceRejected(e) ? '#dc2626' : '#16a34a') + '">' + esc(e.advice_status) + '</span>' : '')
+        + (e.debtor_bank ? ' — بنك المدين: <b>' + esc(e.debtor_bank) + '</b>' : '')
+        + (e.settlement_date ? ' — التسوية: ' + esc(e.settlement_date) : '')
+        + (e.sending_date ? ' — الإرسال: ' + esc(e.sending_date) : '')
+        + '<br><span class="muted" dir="ltr">'
+        + [e.instruction_id ? 'Instruction ID: ' + esc(e.instruction_id) : '',
+           e.end_to_end_id ? 'End To End ID: ' + esc(e.end_to_end_id) : '',
+           e.transaction_id ? 'Transaction ID: ' + esc(e.transaction_id) : ''].filter(Boolean).join(' · ')
+        + '</span>'
+        + (e.remittance_info ? '<br>📝 Remittance Information: <b>' + esc(e.remittance_info) + '</b>' : '')
+        + (achEntryInvoiceRefs(e).length ? '<br>🧾 رقم فاتورة مذكور في الإشعار: <b>' + esc(achEntryInvoiceRefs(e).join('، ')) + '</b>' : '');
+      if (isEgAchAdviceRejected(e)) h += '<br>⛔ <b>إشعار ' + esc(e.advice_status) + '</b>' + (e.advice_reason ? ' — ' + esc(e.advice_reason) : '') + ' — لا يُؤكَّد كدفعة؛ علّمه «ليس عميل/أخرى» أو راجع البنك.';
+    }
     if (e.status === 'duplicate') h += '<br>⚠️ مكرر: ' + esc(e.duplicate_of || 'نفس التتبع/المرجع والمبلغ والتاريخ') + ' — لن يُنشأ مرة أخرى.';
     if (e.status === 'reviewed') h += '<br>✅ رُبط بـ <b>' + esc(custNameOf(e.matched_customer_id)) + '</b>'
       + (e.matched_invoice_id ? ' — فاتورة ' + esc(((state.customerInvoices || []).find(x => String(x.id) === String(e.matched_invoice_id)) || {}).invoice_no || '—') : ' — دفعة بلا فاتورة محددة') + '.';
@@ -6911,7 +7174,7 @@ function renderAchReview() {
       if (canAchWrite()) {
         h += '<div class="row no-print" style="margin-top:6px">'
           + '<label class="muted">العميل <select id="achCust' + i + '">' + custOpts(row.best ? row.best.customer.id : '') + '</select></label>'
-          + '<button class="ok sm" onclick="confirmAchEntry(' + i + ')">✅ تأكيد: دفعة ACH' + (row.bestInvoice ? ' + ربط بالفاتورة' : '') + '</button>'
+          + (isEgAchAdviceRejected(e) ? '' : '<button class="ok sm" onclick="confirmAchEntry(' + i + ')">✅ تأكيد: دفعة ACH' + (row.bestInvoice ? ' + ربط بالفاتورة' : '') + '</button>')
           + '<button class="ghost sm" onclick="createAchStubCustomer(' + i + ')">➕ عميل مؤقت ⚠️</button>'
           + '<button class="ghost sm" onclick="ignoreAchEntry(' + i + ')">🚫 ليس عميل/أخرى</button></div>';
       }
@@ -6924,6 +7187,8 @@ async function achReadFile(file) {
   const name = file.name || '';
   if (/\.pdf$/i.test(name)) {
     const lines = await brPdfLines(await file.arrayBuffer());
+    const advice = parseEgAchAdviceLines(lines, name);
+    if (advice.length) return advice;
     const entries = parseAchGenericLines(lines, name);
     if (!entries.length) throw new Error('لم أجد تحويلات في PDF «' + name + '» — إن كان ممسوحاً بلا نص فلا يُقرأ (لا OCR).');
     return entries;
@@ -6959,10 +7224,13 @@ async function importAchFiles(e) {
         section: 'customers', title: 'تحويلات ACH بانتظار المراجعة', mode: 'merge',
         oldRows, newRows, keyFn: achDedupeKey,
         labelFn: r => (r.payer_name || 'غير واضح') + ' — ' + fmt(r.amount) + ' — ' + (r.entry_date || '—') + ' [' + (r.statusLbl || '') + ']',
-        fields: [{ k: 'amount', label: 'المبلغ', num: 1 }, { k: 'entry_date', label: 'التاريخ' }, { k: 'payer_name', label: 'المحوّل' }, { k: 'statusLbl', label: 'الحالة' }],
+        fields: [{ k: 'amount', label: 'المبلغ', num: 1 }, { k: 'entry_date', label: 'التاريخ' }, { k: 'payer_name', label: 'المحوّل' }, { k: 'invoice_ref', label: 'فاتورة الإشعار' }, { k: 'statusLbl', label: 'الحالة' }],
         backupCols: [{ k: 'file_name', label: 'الملف', w: 200 }, { k: 'entry_date', label: 'التاريخ', w: 120 }, { k: 'payer_name', label: 'المحوّل', w: 220 },
           { k: 'payer_code', label: 'كود', w: 120 }, { k: 'amount', label: 'المبلغ', w: 150, num: 1 }, { k: 'reference', label: 'مرجع', w: 160 },
-          { k: 'trace_no', label: 'تتبع', w: 160 }, { k: 'statusLbl', label: 'الحالة', w: 160 }],
+          { k: 'trace_no', label: 'تتبع', w: 160 }, { k: 'instruction_id', label: 'Instruction ID', w: 180 },
+          { k: 'end_to_end_id', label: 'End To End ID', w: 180 }, { k: 'remittance_info', label: 'Remittance Information', w: 280 },
+          { k: 'invoice_ref', label: 'فاتورة الإشعار', w: 150 }, { k: 'advice_status', label: 'حالة الإشعار', w: 130 },
+          { k: 'statusLbl', label: 'الحالة', w: 160 }],
         backupTotals: { label: 'إجمالي ACH السابق', values: { amount: Math.round(oldRows.reduce((s, x) => s + num(x.amount), 0) * 100) / 100 } },
         note: 'قُرئ ' + all.length + ' تحويل من ' + files.length + ' ملف — مكرر يُعلَّم ولا يُنشأ: ' + dupes
           + (failed.length ? ' — تعذّرت قراءة: ' + failed.join('، ') : '')
@@ -6974,11 +7242,26 @@ async function importAchFiles(e) {
           setMsg('قُرئ ' + all.length + ' تحويل ACH (' + dupes + ' مكرر) — راجع الاقتراحات أسفل العملاء' + (state.demo ? ' (تجريبي).' : ' — الحفظ الدائم يحتاج ترحيل v5.34.'));
           renderCustomers(); return;
         }
-        const rows = all.map(x => ({ org_id: state.org, file_name: x.file_name, format: x.format, amount: x.amount,
+        const baseRows = all.map(x => ({ org_id: state.org, file_name: x.file_name, format: x.format, amount: x.amount,
           currency: x.currency, entry_date: x.entry_date, payer_name: x.payer_name, payer_code: x.payer_code,
           reference: x.reference, trace_no: x.trace_no, description: x.description, batch_no: x.batch_no,
           status: x.status, duplicate_of: x.duplicate_of || null, raw_line: x.raw_line }));
-        const r = await insertBatches('ach_entries', rows, 200);
+        const rows = all.map((x, ix) => ({ ...baseRows[ix],
+          transaction_id: x.transaction_id || null, end_to_end_id: x.end_to_end_id || null,
+          instruction_id: x.instruction_id || null, settlement_date: x.settlement_date || null,
+          sending_date: x.sending_date || null, receiving_date: x.receiving_date || null,
+          purpose: x.purpose || null, remittance_info: x.remittance_info || null,
+          invoice_ref: x.invoice_ref || null, debtor_bank: x.debtor_bank || null,
+          debtor_branch: x.debtor_branch || null, debtor_bic: x.debtor_bic || null,
+          debtor_customer_no: x.debtor_customer_no || null, creditor_name: x.creditor_name || null,
+          creditor_bank: x.creditor_bank || null, advice_status: x.advice_status || null,
+          advice_reason: x.advice_reason || null }));
+        let r = await insertBatches('ach_entries', rows, 200);
+        if (!r.ok && /column|schema cache|could not find/i.test((r.errs || []).join(' '))) {
+          /* قبل ترحيل v5.36: احفظ الأساسيات (reference=Instruction، trace=EndToEnd، والبيان فيه Remittance) */
+          r = await insertBatches('ach_entries', baseRows, 200);
+          if (r.ok) setMsg('حُفظت تحويلات ACH بالحقول الأساسية — حفظ معرّفات/Remittance إشعار EG-ACH كاملة يحتاج ترحيل v5.36.');
+        }
         setMsg('حُفظ ' + r.ok + ' تحويل ACH للمراجعة (' + dupes + ' مكرر معلّم)' + (r.ok < rows.length ? ' — تعذّر حفظ ' + (rows.length - r.ok) : ' ✅'));
         await loadCustomers(); renderCustomers();
       }
@@ -6999,6 +7282,7 @@ async function confirmAchEntry(i, opts) {
   if (!guardCustInvWrite()) return false;
   const row = (state._achPlan || achPlan())[i]; if (!row || row.entry.status !== 'pending') return false;
   const e = row.entry;
+  if (isEgAchAdviceRejected(e)) { toast('إشعار EG-ACH حالته ' + e.advice_status + ' — لا يُؤكَّد كدفعة.'); return false; }
   const sel = $('achCust' + i);
   const customerId = opts.customerId || (sel ? sel.value : '') || (row.best ? row.best.customer.id : '');
   if (!customerId) { toast('اختر العميل أولاً — الاقتراح غير واضح.'); return false; }
@@ -7009,7 +7293,9 @@ async function confirmAchEntry(i, opts) {
     + (s ? ' وربطها بـ' + s.label + ' (' + s.invoices.map(inv => 'فاتورة ' + (inv.invoice_no || '—')).join(' + ') + ')' : ' بلا فاتورة محددة (دفعة مقدمة/على الحساب)') + '؟')) return false;
   const ref = e.trace_no || e.reference || '';
   const payRec = { customer_id: customerId, payment_date: e.entry_date || today(), amount: num(e.amount),
-    method: 'ACH', notes: 'ACH' + (ref ? ': ' + ref : '') + (e.payer_name ? ' — ' + e.payer_name : '') + (e.file_name ? ' — ' + e.file_name : '') };
+    method: 'ACH', notes: 'ACH' + (ref ? ': ' + ref : '') + (e.payer_name ? ' — ' + e.payer_name : '')
+      + (achEntryInvoiceRefs(e).length ? ' — فاتورة ' + achEntryInvoiceRefs(e).join('، ') : '')
+      + (e.remittance_info ? ' — ' + e.remittance_info : '') + (e.file_name ? ' — ' + e.file_name : '') };
   let paymentId = null;
   if (state.demo) {
     paymentId = 'd-cp-ach-' + Date.now() + '-' + Math.floor(Math.random() * 1e6);
@@ -7093,6 +7379,10 @@ function exportAchReview() {
   const rows = plan.map(row => { const e = row.entry; return {
     'الملف': e.file_name || '', 'التاريخ': e.entry_date || '', 'المحوّل': e.payer_name || '', 'كود المحوّل': e.payer_code || '',
     'المبلغ': num(e.amount), 'عملة': e.currency || 'EGP', 'مرجع': e.reference || '', 'تتبع': e.trace_no || '',
+    'Instruction ID': e.instruction_id || '', 'End To End ID': e.end_to_end_id || '', 'Transaction ID': e.transaction_id || '',
+    'تاريخ التسوية': e.settlement_date || '', 'تاريخ الإرسال': e.sending_date || '', 'بنك المدين': e.debtor_bank || '',
+    'Remittance Information': e.remittance_info || '', 'فاتورة مذكورة في الإشعار': achEntryInvoiceRefs(e).join('، '),
+    'حالة الإشعار': e.advice_status || '',
     'الحالة': ACH_STATUS_LBL[e.status] || e.status,
     'العميل المقترح': row.best ? row.best.customer.name : '', 'الثقة٪': row.best ? row.best.confidence : '',
     'أسباب الاقتراح': row.best ? row.best.reasons.join('، ') : '',
@@ -7883,7 +8173,7 @@ function enterDemo() {
   state.allocReady = true;
   /* v5.34/v5.35 تجريبي: ACH بانتظار المراجعة + أمرا بيع + خطابا ضمان */
   state.achEntries = [
-    { id: 'd-ach-1', file_name: 'ach-demo.ach', format: 'nacha', amount: 80000, currency: 'EGP', entry_date: dOff(-1), payer_name: 'شركه النيل التجاريه', payer_code: '', reference: '', trace_no: '091000019999001', description: 'إيداع ACH', batch_no: '1', status: 'pending', raw_line: '' },
+    { id: 'd-ach-1', file_name: 'eg-ach-advice-demo.pdf', format: 'eg-ach-advice', amount: 80000, currency: 'EGP', entry_date: dOff(-1), settlement_date: dOff(-1), sending_date: dOff(-2), payer_name: 'شركه النيل التجاريه', payer_code: '', reference: 'INS-DEMO-001', trace_no: 'E2E-DEMO-001', instruction_id: 'INS-DEMO-001', end_to_end_id: 'E2E-DEMO-001', transaction_id: 'TXN-DEMO-001', purpose: 'Supplier Payment', remittance_info: 'Payment for INV-118', invoice_ref: 'INV-118', invoice_refs: ['INV-118'], debtor_bank: 'بنك تجريبي', creditor_name: 'SIGMA DEMO', advice_status: 'Accepted', description: 'EG-ACH Payment Advice — Supplier Payment — Payment for INV-118', batch_no: 'B-DEMO-1', status: 'pending', raw_line: '' },
     { id: 'd-ach-2', file_name: 'ach-demo.csv', format: 'sheet', amount: 30000, currency: 'EGP', entry_date: dOff(0), payer_name: 'محول غير معروف', payer_code: '', reference: 'REF999', trace_no: '', description: '', batch_no: '', status: 'pending', raw_line: '' }
   ];
   state.achReady = true;
