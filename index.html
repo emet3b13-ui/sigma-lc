@@ -13,10 +13,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="SigmaFlow" />
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<!-- v5.57: مكتبات مثبّتة بأرقام إصدار كاملة — لا تتغير صامتاً -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
 <style>
   :root{
     --bg:#eef2f7; --card:#ffffff; --card2:#f8fafc; --ink:#0f172a; --mut:#64748b; --line:#e2e8f0;
@@ -2324,7 +2325,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.56</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.57</span></footer>
 </div>
 </div>
 
@@ -2806,7 +2807,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.56'; /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.57'; /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -5244,8 +5245,13 @@ async function saveLCRow() {
   const id = $('leId').value; if (!id) return;
   if (state.role === 'logistics') {
     // مسؤولة اللوجستيكس: حفظ حقول الشحن فقط عبر RPC (بلا تحديث مباشر)
-    const { error } = await db.rpc('update_lc_shipping', { p_org_id: state.org, p_id: id, p_shipping_company: $('leShipCo').value.trim() || null, p_insurance_company: $('leInsCo').value.trim() || null, p_shipping_method: $('leMethod').value || null });
-    if (error) { logErr('saveShipping', error); setMsg('تعذّر حفظ حقول الشحن — حاول مجدداً.'); return; }
+    const { data: shipSaved, error } = await db.rpc('update_lc_shipping', { p_org_id: state.org, p_id: id, p_shipping_company: $('leShipCo').value.trim() || null, p_insurance_company: $('leInsCo').value.trim() || null, p_shipping_method: $('leMethod').value || null });
+    if (error) { logErr('saveShipping', error); setMsg('تعذّر حفظ حقول الشحن — حاول مجدداً.'); toast('تعذّر حفظ حقول الشحن ❌'); return; }
+    /* v5.57: لا نجاح بلا تأكيد خادم — الدالة ترجع عدد الصفوف المعدّلة (أو true قديماً) */
+    if (!(shipSaved === true || (typeof shipSaved === 'number' && shipSaved >= 1))) {
+      setMsg('لم يُحفظ تعديل الشحن — الاعتماد غير موجود أو لا صلاحية لك على هذه المنشأة. حدّث الصفحة وحاول مجدداً.');
+      toast('لم يُحفظ تعديل الشحن ❌'); return;
+    }
     closeLcEdit(); toast('تم حفظ حقول الشحن ✅');
     await loadLCs(); await fetchServerTotals(); renderAll();
     return;
@@ -9588,18 +9594,61 @@ async function loadChatMessages() {
   state.chatMsgs = data || [];
   renderChatMsgs(user.id);
 }
+/* v5.57: مرفقات الشات في حاوية خاصة — يُخزَّن مسار الملف لا رابط عام،
+   ويُعرض برابط موقّع قصير العمر. الرسائل القديمة برابط عام تُستخرج مساراتها
+   وتُوقَّع أيضاً فتظل تعمل بعد إغلاق الحاوية. */
+function chatFilePathOf(v) {
+  if (!v || typeof v !== 'string') return null;
+  if (/^(blob:|data:)/.test(v)) return null; /* تجريبي/محلي — يُعرض مباشرة */
+  const m = v.match(/\/storage\/v1\/object\/(?:public|sign)\/chat-files\/(.+?)(?:\?|$)/);
+  if (m) { try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } }
+  if (/^https?:\/\//.test(v)) return null; /* رابط خارجي قديم — كما هو */
+  return v; /* مسار مخزّن */
+}
+async function resolveChatFileUrls() {
+  const box = $('chatMsgs'); if (!box || state.demo) return;
+  state._chatSigned = state._chatSigned || {};
+  const els = [...box.querySelectorAll('[data-chat-path]')];
+  await Promise.all(els.map(async (el) => {
+    const path = el.getAttribute('data-chat-path');
+    const hit = state._chatSigned[path];
+    let url = (hit && hit.exp > Date.now()) ? hit.url : null;
+    if (!url) {
+      try {
+        const { data, error } = await db.storage.from('chat-files').createSignedUrl(path, 3600);
+        if (error || !data || !data.signedUrl) throw error || new Error('signed url');
+        url = data.signedUrl;
+        state._chatSigned[path] = { url, exp: Date.now() + 50 * 60 * 1000 };
+      } catch (e) {
+        el.setAttribute('title', 'تعذّر تحميل المرفق — حدّث المحادثة وحاول مجدداً.');
+        if (el.tagName === 'IMG') el.alt = 'تعذّر تحميل الصورة';
+        if (el.tagName === 'A') el.textContent += ' (تعذّر التحميل)';
+        return;
+      }
+    }
+    if (el.tagName === 'A') el.href = url; else el.src = url;
+  }));
+}
 function renderChatMsgs(myId) {
   const box = $('chatMsgs'); if (!box) return;
   box.innerHTML = state.chatMsgs.length ? state.chatMsgs.map(m => {
     const me = m.sender_id === myId;
     let inner = '';
-    if (m.kind === 'image' && m.file_url) inner = `<img src="${esc(m.file_url)}" alt="صورة" />`;
-    else if (m.kind === 'voice' && m.file_url) inner = `<audio controls src="${esc(m.file_url)}" style="max-width:100%"></audio>`;
-    else if (m.kind === 'file' && m.file_url) inner = `<a href="${esc(m.file_url)}" target="_blank">📎 ${esc(m.file_name || 'ملف')}</a>`;
+    const cpath = (m.kind !== 'text' && m.file_url) ? chatFilePathOf(m.file_url) : null;
+    if (m.kind === 'image' && m.file_url) inner = cpath
+      ? `<img data-chat-path="${esc(cpath)}" alt="صورة" />`
+      : `<img src="${esc(m.file_url)}" alt="صورة" />`;
+    else if (m.kind === 'voice' && m.file_url) inner = cpath
+      ? `<audio controls data-chat-path="${esc(cpath)}" style="max-width:100%"></audio>`
+      : `<audio controls src="${esc(m.file_url)}" style="max-width:100%"></audio>`;
+    else if (m.kind === 'file' && m.file_url) inner = cpath
+      ? `<a href="#" data-chat-path="${esc(cpath)}" target="_blank" rel="noopener">📎 ${esc(m.file_name || 'ملف')}</a>`
+      : `<a href="${esc(m.file_url)}" target="_blank" rel="noopener">📎 ${esc(m.file_name || 'ملف')}</a>`;
     else inner = esc(m.body || '');
     return `<div class="mrow ${me ? 'me' : ''}">${inner}<div class="muted" style="font-size:10px">${esc((m.created_at || '').slice(11, 16))}</div></div>`;
   }).join('') : '<div class="muted">لا توجد رسائل بعد — ابدأ المحادثة.</div>';
   box.scrollTop = box.scrollHeight;
+  resolveChatFileUrls().catch(() => {});
 }
 async function sendChatMessage(kind, body, fileUrl, fileName) {
   if (!state.chatWith) { toast('اختر مستخدماً أولاً.'); return; }
@@ -9623,19 +9672,20 @@ async function sendChatText() {
   await sendChatMessage('text', t, null, null);
 }
 async function uploadChatFile(file) {
-  const path = state.org + '/' + Date.now() + '-' + file.name.replace(/[^\w.\-]/g, '_');
+  /* v5.57: المسار <org>/<uid>/<file> — سياسات الحاوية الخاصة تفرض عضوية
+     المنشأة وملكية الرافع، ويُخزَّن المسار فقط (لا رابط عام إطلاقاً). */
+  const path = state.org + '/' + state.myId + '/' + Date.now() + '-' + file.name.replace(/[^\w.\-]/g, '_');
   const { error } = await db.storage.from('chat-files').upload(path, file);
   if (error) throw error;
-  const { data } = db.storage.from('chat-files').getPublicUrl(path);
-  return data.publicUrl;
+  return path;
 }
 async function sendChatFile(input, kind) {
   const file = input.files && input.files[0]; input.value = '';
   if (!file) return;
   if (state.demo) { await sendChatMessage(kind, null, URL.createObjectURL(file), file.name); return; }
   try {
-    const url = await uploadChatFile(file);
-    await sendChatMessage(kind, null, url, file.name);
+    const path = await uploadChatFile(file);
+    await sendChatMessage(kind, null, path, file.name);
   } catch (e) {
     logErr('chat-upload', e); toast('تعذّر رفع الملف — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
   }
@@ -9711,8 +9761,8 @@ async function sendVoice() {
     return;
   }
   try {
-    const url = await uploadChatFile(new File([blob], 'voice-' + Date.now() + '.' + ext, { type: blob.type || 'audio/webm' }));
-    await sendChatMessage('voice', null, url, 'رسالة صوتية');
+    const path = await uploadChatFile(new File([blob], 'voice-' + Date.now() + '.' + ext, { type: blob.type || 'audio/webm' }));
+    await sendChatMessage('voice', null, path, 'رسالة صوتية');
   } catch (e) { logErr('chat-upload', e); toast('تعذّر رفع الرسالة الصوتية — تأكد من الاتصال بالإنترنت وحاول مجدداً.'); }
 }
 function initChat() {
@@ -10828,7 +10878,7 @@ async function parseFsFile(e, which) {
   } catch (err) { if (st) st.textContent = 'خطأ: ' + (err.message || err); }
 }
 async function parseFsPdf(file) {
-  if (typeof pdfjsLib === 'undefined') throw new Error('تعذّر قراءة ملف PDF — ارفع نسخة Excel من نفس القائمة');
+  if (!pdfLibReady()) throw new Error('تعذّر قراءة ملف PDF — مكتبة PDF لم تُحمَّل، تأكد من الاتصال بالإنترنت أو ارفع نسخة Excel من نفس القائمة');
   try {
     const buf = await file.arrayBuffer();
     const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
@@ -10985,6 +11035,8 @@ async function uploadAvatarFile(file, userId) {
     rd.readAsDataURL(file);
   });
   const blob = await (await fetch(dataUrl)).blob();
+  /* v5.57: المسار <uid>/... — سياسات الحاوية: صاحب الصورة أو مشرف منشأته فقط
+     رفعاً واستبدالاً وحذفاً (القراءة عامة لأن الصورة تظهر لكل الفريق). */
   const path = userId + '/' + Date.now() + '.jpg';
   const { error } = await db.storage.from('avatars').upload(path, blob, { contentType: 'image/jpeg', upsert: true });
   if (error) throw error;
@@ -11011,11 +11063,14 @@ async function onAvatarPick(e) {
     }
   } catch (err) { toast('تعذّر رفع الصورة: ' + (err.message || err)); }
 }
-function pickAvatarForUser(userId) { if (state.demo) { toast('الوضع التجريبي — تغيير الصور غير متاح.'); return; } state._avatarTarget = userId; const inp = $('avatarFile'); if (inp) inp.click(); }
+function pickAvatarForUser(userId) { if (state.demo) { toast('الوضع التجريبي — تغيير الصور غير متاح.'); return; } if (state.role !== 'manager') { toast('تغيير صورة عضو آخر للمشرف فقط.'); return; } state._avatarTarget = userId; const inp = $('avatarFile'); if (inp) inp.click(); } /* v5.57: حارس واجهة — الخادم يفرض أيضاً */
 async function removeMyAvatar() {
   try {
     const { error } = await db.rpc('update_my_avatar', { p_avatar_url: null });
     if (error) throw error;
+    /* v5.57: حذف ملف الصورة نفسه من الحاوية (أفضل جهد — لا يوقف الإزالة) */
+    const m = String(state.myAvatar || '').match(/\/storage\/v1\/object\/public\/avatars\/(.+?)(?:\?|$)/);
+    if (m) { try { await db.storage.from('avatars').remove([decodeURIComponent(m[1])]); } catch (e) {} }
     state.myAvatar = null; renderUserChip(); toast('تمت إزالة الصورة');
   } catch (err) { logErr('removeAvatar', err); toast('تعذّر إزالة الصورة — حاول مجدداً.'); }
 }
@@ -11607,16 +11662,22 @@ async function brUploadFile(e, src) {
 }
 
 /* ---- v5.9: سحب البيانات من PDF لكشف البنك — كل المعالجة داخل المتصفح (الملف لا يغادر جهاز المستخدم) ---- */
-function brPdfWorker() {
+/* v5.57: pdf.js 3.11.174 — آخر إصدار ببناء UMD يعرّف pdfjsLib عالمياً؛
+   مسارات 4.2.67 القديمة (pdf.min.js) كانت 404 فتعطّلت قراءة PDF كلها. */
+const PDFJS_WORKER = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+function pdfLibReady() {
   try {
-    if (typeof pdfjsLib !== 'undefined' && pdfjsLib.GlobalWorkerOptions && !pdfjsLib.GlobalWorkerOptions.workerSrc) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.2.67/build/pdf.worker.min.js';
+    if (typeof pdfjsLib === 'undefined' || !pdfjsLib.getDocument) return false;
+    if (pdfjsLib.GlobalWorkerOptions && pdfjsLib.GlobalWorkerOptions.workerSrc !== PDFJS_WORKER) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
     }
-  } catch (e) {}
+    return true;
+  } catch (e) { return false; }
 }
+function brPdfWorker() { pdfLibReady(); }
 async function brPdfLines(buf) {
   brPdfWorker();
-  if (typeof pdfjsLib === 'undefined') throw new Error('تعذّر قراءة ملف PDF — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
+  if (!pdfLibReady()) throw new Error('تعذّر قراءة ملف PDF — مكتبة PDF لم تُحمَّل، تأكد من الاتصال بالإنترنت وحاول مجدداً.');
   const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
   const lines = [];
   for (let p = 1; p <= pdf.numPages; p++) {
@@ -13641,7 +13702,7 @@ async function tplDataUrlToBlob(dataUrl) {
 }
 async function tplParsePdfFile(file) {
   brPdfWorker();
-  if (typeof pdfjsLib === 'undefined') throw new Error('تعذّر قراءة ملف PDF — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
+  if (!pdfLibReady()) throw new Error('تعذّر قراءة ملف PDF — مكتبة PDF لم تُحمَّل، تأكد من الاتصال بالإنترنت وحاول مجدداً.');
   const buf = await file.arrayBuffer();
   const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
   let textLen = 0, textSample = '';
@@ -14275,7 +14336,7 @@ async function tplFetchPageImages(tp) {
   const { data, error } = await db.storage.from('transfer-docs').createSignedUrl(tp.file_path, 3600);
   if (error || !data) throw new Error('signed url');
   const buf = await (await fetch(data.signedUrl)).arrayBuffer();
-  brPdfWorker();
+  if (!pdfLibReady()) throw new Error('تعذّر قراءة ملف PDF — مكتبة PDF لم تُحمَّل، تأكد من الاتصال بالإنترنت وحاول مجدداً.');
   const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
   const imgs = [];
   for (let p = 1; p <= pdf.numPages; p++) {
