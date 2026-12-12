@@ -84,6 +84,11 @@
   .wx-chip{display:inline-flex;gap:6px;align-items:center;background:rgba(6,30,60,.48);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;backdrop-filter:blur(3px);white-space:nowrap}
   .wx-chip:hover{background:rgba(6,30,60,.65)}
   .wx-chip .wx-temp{font-weight:bold;font-size:14px}
+  /* v5.39: ساعة حية أعلى الهيدر + شريحة الطقس في صف علوي واحد يلتف على الموبايل */
+  .hdr-top-row{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+  .clock-chip{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center;background:rgba(6,30,60,.48);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;backdrop-filter:blur(3px);max-width:100%;min-width:0}
+  .clock-time{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";font-weight:bold;font-size:16px;letter-spacing:.5px;white-space:nowrap}
+  .clock-meta{font-size:11.5px;color:#e0f2fe;white-space:normal;overflow-wrap:anywhere}
   @media (prefers-reduced-motion:reduce){.hdr-cloud,.hdr-sea svg,.hdr-rain{animation:none!important}}
   .app-sub{font-size:11px;color:#bfdbfe;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* v5.5: سفينة شحن تبحر براحة عبر الهيدر مرة كل دقيقة (دورة 60 ثانية، إبحار ~25 ثانية مع تمايل، ثم اختفاء) */
@@ -157,7 +162,21 @@
   .app-footer{text-align:center;color:var(--mut);font-size:12px;padding:6px 16px 24px}
   .brand{display:flex;align-items:center;gap:12px}
   .logo{height:44px;max-width:170px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
-  .login-logo{height:84px;width:84px;object-fit:contain;background:#fff;border-radius:16px;padding:6px;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+  /* v5.38: هيدر كارت الدخول — صف أفقي واحد: أيقونة يمين (بداية RTL) واسم بجانبها */
+  .login-brand-row{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;min-width:0;margin-bottom:16px}
+  .login-brand-icon{width:56px;height:56px;flex:none;display:block;border-radius:14px;padding:0;background:transparent;object-fit:cover}
+  .login-brand-text{flex:1;min-width:0;text-align:right}
+  .login-brand-name{font-size:20px;font-weight:bold;line-height:1.25;white-space:nowrap;direction:ltr;text-align:right}
+  .login-brand-name .lb-sigma{color:#0A305E}
+  .login-brand-name .lb-flow{color:#1E9BD7}
+  body.dark .login-brand-name .lb-sigma{color:#dbeafe} /* الكحلي لا يبان على كارت ليلي */
+  .login-brand-sub{font-size:12px;color:#64748b;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .login-tagline{font-size:13px;text-align:center;margin-bottom:12px}
+  .login-divider{height:1px;background:#E5EAF0}
+  #loginOrgInfo{text-align:center;margin-top:8px}
+  #loginOrgInfo:empty{display:none}
+  .login-head h2{margin:16px 0 12px}
+  #loginOrgInfo:not(:empty)+h2{margin-top:8px}
   #loginCard{position:relative;overflow:hidden}
   #loginCard::before{content:"";display:block;height:6px;background:linear-gradient(120deg,#1e40af,#2563eb,#1d4ed8,#0ea5e9);background-size:200% 200%;animation:headerFlow 14s ease-in-out infinite;margin:-18px -18px 14px}
   #logoFallback{background:#fff;color:var(--pri);font-weight:bold;border-radius:8px;padding:8px 14px;font-size:16px}
@@ -181,7 +200,7 @@
   .up{color:var(--bad)} .dn{color:var(--ok)}
   @media(max-width:1000px){.layout{flex-direction:column;align-items:stretch}.side{width:100%;position:static}}
   @media print{
-    header,.ticker,.side,.tabs,.row,button,.msg,#chatPanel,#floatMsgBtn,#supportDock,#unifiedBar,#notifPanel,#profileMenu,.slide-card,.helpq,.ac-list,#splash,#introPreview,#toast,.crumbs,.no-print,.hdr-ship,.hdr-scene,.wx-chip{display:none!important}
+    header,.ticker,.side,.tabs,.row,button,.msg,#chatPanel,#floatMsgBtn,#supportDock,#unifiedBar,#notifPanel,#profileMenu,.slide-card,.helpq,.ac-list,#splash,#introPreview,#toast,.crumbs,.no-print,.hdr-ship,.hdr-scene,.wx-chip,.hdr-top-row,.clock-chip{display:none!important}
     .panel{display:none!important} .panel.active{display:block!important} /* v5.4: الطباعة للتبويب المفتوح فقط */
     body{background:#fff!important;color:#000}
     .card{border:1px solid #999;box-shadow:none;break-inside:avoid}
@@ -651,6 +670,10 @@
 <header data-phase="day" data-wx="clear">
   <div class="hdr-scene" aria-hidden="true"><div class="hdr-sky"><span class="sky-dawn"></span><span class="sky-day"></span><span class="sky-sunset"></span><span class="sky-night"></span></div><div class="hdr-stars"></div><div class="hdr-orb"></div><div class="hdr-cloud c1"></div><div class="hdr-cloud c2"></div><div class="hdr-cloud c3"></div><div class="hdr-cloud c4 cloud-extra"></div><div class="hdr-cloud c5 cloud-extra"></div><div class="hdr-sea"><svg class="w1" viewBox="0 0 800 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 30 Q50 12 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 V60 H0 Z" fill="rgba(255,255,255,.20)"/></svg><svg class="w2" viewBox="0 0 800 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 30 Q50 12 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 V60 H0 Z" fill="rgba(255,255,255,.13)"/></svg></div><div class="hdr-reflect"></div><div class="hdr-rain"></div></div>
   <div class="hdr-ship" aria-hidden="true"><svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg"><path class="ship-body" d="M6 26h100l-7 8H13z"/><rect class="ship-box" x="20" y="14" width="18" height="11"/><rect class="ship-box" x="42" y="14" width="18" height="11"/><rect class="ship-box" x="64" y="11" width="18" height="14"/><rect class="ship-box" x="86" y="8" width="11" height="17"/><circle class="ship-light" cx="29" cy="19" r="1.9"/><circle class="ship-light" cx="51" cy="19" r="1.9"/><circle class="ship-light" cx="73" cy="17" r="1.9"/><circle class="ship-light" cx="91" cy="6" r="2.1"/><path d="M2 37q10-4 20 0t20 0 20 0 20 0 20 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+  <div class="hdr-top-row">
+    <span class="clock-chip" id="clockChip" role="timer" aria-label="الساعة الآن بتوقيت مكانك" title="الساعة الآن بتوقيت مكانك"><span aria-hidden="true">🕐</span><span class="clock-time" id="clockTime" dir="ltr">--:--:--</span><span class="clock-meta" id="clockMeta">جاري الوقت…</span></span>
+    <button type="button" class="wx-chip" id="wxChip" onclick="wxChipTap()" title="الطقس — اضغط لاستخدام موقعك الحالي">🌡️ <span id="wxTxt">جاري الطقس…</span></button>
+  </div>
   <div class="brand clickable" onclick="openCompanyModal()" title="بيانات الشركة — اضغط لعرضها">
     <img id="logoImg" class="logo" src="images/sigmaflow-icon.png" alt="SigmaFlow" onerror="this.classList.add('hide');document.getElementById('logoFallback').classList.remove('hide')" />
     <span id="logoFallback" class="hide">سيجما</span>
@@ -663,7 +686,6 @@
   </div>
   <div class="row" style="margin:0">
     <span class="greet" id="greetTxt">مساء الخير</span>
-    <button type="button" class="wx-chip" id="wxChip" onclick="wxChipTap()" title="الطقس — اضغط لاستخدام موقعك الحالي">🌡️ <span id="wxTxt">جاري الطقس…</span></button>
     <input id="globalSearch" placeholder="🔍 ابحث عن اعتماد أو صنف..." onkeydown="if(event.key==='Enter')globalSearchGo()" />
     <button class="ghost sm" onclick="openHelp()" title="تعليمات استخدام البرنامج">؟ تعليمات الاستخدام</button>
     <button class="ghost sm" id="themeBtn" onclick="toggleTheme()" title="فاتح / غامق">🌙</button>
@@ -752,10 +774,19 @@
   <!-- تسجيل الدخول -->
   <div class="login-layout">
   <div class="card" id="loginCard">
-    <div style="text-align:center"><img src="images/sigmaflow-lockup.png" class="login-logo" alt="SigmaFlow" onerror="this.style.display='none'" /></div>
-    <div class="muted" style="text-align:center;margin-bottom:12px">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن</div>
-    <div id="loginOrgInfo" class="muted" style="text-align:center;margin-bottom:12px"></div>
-    <h2>تسجيل الدخول</h2>
+    <div class="login-head">
+      <div class="login-brand-row">
+        <img src="images/sigmaflow-icon.png" class="login-brand-icon" alt="SigmaFlow" onerror="this.style.display='none'" />
+        <div class="login-brand-text">
+          <div class="login-brand-name"><span class="lb-sigma">Sigma</span><span class="lb-flow">Flow</span></div>
+          <div class="login-brand-sub">سيجما للهندسة المتطورة</div>
+        </div>
+      </div>
+      <div class="login-tagline">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن</div>
+      <div class="login-divider"></div>
+      <div id="loginOrgInfo" class="muted"></div>
+      <h2>تسجيل الدخول</h2>
+    </div>
     <div class="row">
       <form id="loginForm" method="post" action="#" onsubmit="event.preventDefault();login();" style="display:contents">
         <input id="email" name="email" type="email" placeholder="البريد الإلكتروني" autocomplete="username" required />
@@ -1890,7 +1921,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.37</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.39</span></footer>
 </div>
 </div>
 
@@ -2345,7 +2376,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.37'; /* v5.37: انترو يُقرأ + زر رجوع داخل التطبيق */
+const APP_VERSION = 'v5.39'; /* v5.39: ساعة الهيدر + مكان دقيق (حي/مدينة) */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
@@ -6000,6 +6031,47 @@ function initHeaderScene() { /* فحص كل دقيقة: انتقال المرح�
   hdrSceneTimer = setInterval(applyTheme, 60000);
 }
 
+
+/* v5.39: ساعة حية أعلى الهيدر بتوقيت مكان المستخدم — مدينة الطقس بعد إذن الموقع، وإلا منطقة جهاز التوقيت */
+function deviceTimeZone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } }
+function tzPlaceLabel(tz) {
+  const known = { 'Africa/Cairo': 'القاهرة', 'Asia/Riyadh': 'الرياض', 'Asia/Dubai': 'دبي', 'Asia/Qatar': 'الدوحة', 'Asia/Kuwait': 'الكويت', 'Europe/London': 'لندن', 'Europe/Paris': 'باريس', 'America/New_York': 'نيويورك' };
+  if (known[tz]) return known[tz];
+  const last = String(tz || '').split('/').pop().replace(/_/g, ' ').trim();
+  return last || 'توقيت جهازك';
+}
+function clockPlace(cache, deviceTz) {
+  if (cache && !cache.isDefault && cache.city) return { label: cache.city, timeZone: cache.timezone || deviceTz || undefined };
+  return { label: tzPlaceLabel(deviceTz), timeZone: deviceTz || undefined };
+}
+function clockParts(date, timeZone) { /* أرقام غربية واضحة HH:MM:SS + يوم وتاريخ بالعربي */
+  const d = date instanceof Date ? date : new Date(date);
+  const opts = (extra) => Object.assign({ timeZone: timeZone || undefined }, extra);
+  try {
+    const time = new Intl.DateTimeFormat('ar-EG-u-nu-latn', opts({ hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })).format(d);
+    const dateLabel = new Intl.DateTimeFormat('ar-EG-u-nu-latn', opts({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })).format(d);
+    return { time, dateLabel };
+  } catch (e) { /* منطقة توقيت غير صالحة: توقيت الجهاز */
+    return clockParts(d, undefined);
+  }
+}
+function renderClock(now) {
+  const t = $('clockTime'), m = $('clockMeta'), chip = $('clockChip');
+  if (!t || !m) return;
+  const cache = (typeof wxCacheRead === 'function') ? wxCacheRead() : null;
+  const place = clockPlace(cache, deviceTimeZone());
+  const parts = clockParts(now || new Date(), place.timeZone);
+  t.textContent = parts.time; /* tabular-nums: بلا قفز في العرض كل ثانية */
+  m.textContent = parts.dateLabel + ' · ' + place.label;
+  if (chip) chip.title = 'الساعة الآن في ' + place.label + (place.timeZone ? ' (' + place.timeZone + ')' : '');
+}
+let clockTimer = null;
+function initHeaderClock() { /* تحديث كل ثانية — يعمل في الديمو وبعد الدخول (الهيدر دائماً) */
+  renderClock();
+  if (clockTimer) clearInterval(clockTimer);
+  clockTimer = setInterval(() => renderClock(), 1000);
+}
+
 /* v5.29: طقس الهيدر — Open-Meteo بلا مفتاح؛ الموقع الحقيقي عند ضغط الشريحة فقط، والافتراضي القاهرة */
 const WX_DEFAULT = { lat: 30.0444, lon: 31.2357, city: 'القاهرة', isDefault: true };
 const WX_TTL_MS = 30 * 60 * 1000;
@@ -6032,25 +6104,64 @@ function renderWx(d, stale) {
   chip.title = (d.isDefault ? 'طقس القاهرة (افتراضي) — اضغط لاستخدام موقعك الحالي' : 'طقس موقعك — اضغط للتحديث')
     + (stale ? ' · آخر تحديث ' + new Date(d.ts).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) : '');
   if (hdr) hdr.dataset.wx = info.scene; /* مطر/غيوم في المشهد حسب الحالة */
+  if (typeof renderClock === 'function') renderClock(); /* v5.39: اسم المكان الدقيق يصل لشارة الساعة */
 }
 async function fetchWx(lat, lon) {
   const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon + '&current=temperature_2m,weather_code&timezone=auto');
   if (!r.ok) throw new Error('wx ' + r.status);
   const j = await r.json();
-  return { temp: j.current.temperature_2m, code: j.current.weather_code };
+  return { temp: j.current.temperature_2m, code: j.current.weather_code, timezone: j.timezone || null }; /* v5.39: منطقة توقيت المكان للساعة */
 }
-async function reverseCity(lat, lon) { /* اسم المدينة بلا مفتاح، وبديل إحداثيات */
+function cleanPlaceName(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
+function isGovernorateName(v) { return /محافظة|governorate/i.test(String(v || '')); }
+function bdcPlace(j) { /* v5.39: أصغر مكان (حي/مدينة كالعبور) قبل المحافظة */
+  if (!j || typeof j !== 'object') return { name: '', precise: false };
+  const admins = (((j.localityInfo || {}).administrative) || [])
+    .filter(a => a && cleanPlaceName(a.name))
+    .slice().sort((a, b) => (Number(b.adminLevel) || 0) - (Number(a.adminLevel) || 0));
+  const subdivision = cleanPlaceName(j.principalSubdivision);
+  const locality = cleanPlaceName(j.locality);
+  const city = cleanPlaceName(j.city);
+  const district = admins.find(a => (Number(a.adminLevel) || 0) >= 6 && cleanPlaceName(a.name) !== subdivision && !isGovernorateName(a.name));
+  if (locality && locality !== subdivision && !isGovernorateName(locality)) return { name: locality, precise: true };
+  if (district) return { name: cleanPlaceName(district.name), precise: true };
+  if (city && city !== subdivision && !isGovernorateName(city)) return { name: city, precise: true };
+  const broad = city || locality || subdivision || (admins[0] ? cleanPlaceName(admins[0].name) : '');
+  return { name: broad, precise: false }; /* محافظة فقط: جرّب Nominatim */
+}
+function nominatimPlace(j) { /* v5.39: حي/قسم/مدينة قبل المحافظة */
+  const a = (j && j.address) || {};
+  const keys = ['suburb', 'city_district', 'town', 'village', 'city', 'municipality', 'county', 'state_district', 'state'];
+  for (const k of keys) {
+    const name = cleanPlaceName(a[k]);
+    if (name) return { name, precise: ['suburb', 'city_district', 'town', 'village'].includes(k) && !isGovernorateName(name) };
+  }
+  return { name: '', precise: false };
+}
+async function reversePlace(lat, lon) { /* بلا مفتاح، وبإذن الموقع فقط من المستدعي — لا تتبع صامت */
+  let broad = '';
   try {
     const r = await fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lon + '&localityLanguage=ar');
-    if (!r.ok) throw new Error('geo ' + r.status);
-    const j = await r.json();
-    return j.city || j.locality || j.principalSubdivision || (lat.toFixed(2) + '، ' + lon.toFixed(2));
-  } catch (e) { return lat.toFixed(2) + '، ' + lon.toFixed(2); }
+    if (r.ok) {
+      const place = bdcPlace(await r.json());
+      if (place.precise && place.name) return place;
+      broad = place.name || '';
+    }
+  } catch (e) {}
+  try { /* بديل أدق إن أعطى الأول محافظة فقط */
+    const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + lat + '&lon=' + lon + '&zoom=14&accept-language=ar');
+    if (r.ok) {
+      const place = nominatimPlace(await r.json());
+      if (place.name) return place;
+    }
+  } catch (e) {}
+  return { name: broad || (lat.toFixed(2) + '، ' + lon.toFixed(2)), precise: false };
 }
+async function reverseCity(lat, lon) { return (await reversePlace(lat, lon)).name; }
 async function refreshWx(place) { /* فشل الشبكة: آخر كاش بوقته أو إخفاء الشريحة — بلا شريط خطأ أبداً */
   try {
     const w = await fetchWx(place.lat, place.lon);
-    const d = { temp: w.temp, code: w.code, city: place.city, lat: place.lat, lon: place.lon, isDefault: !!place.isDefault, ts: Date.now() };
+    const d = { temp: w.temp, code: w.code, city: place.city, placePrecise: !!place.placePrecise, timezone: w.timezone || place.timezone || null, lat: place.lat, lon: place.lon, isDefault: !!place.isDefault, ts: Date.now() }; /* v5.39: كاش المكان الدقيق ومنطقة التوقيت */
     lsSet('sigma-wx-cache', JSON.stringify(d));
     renderWx(d, false);
     return d;
@@ -6073,8 +6184,8 @@ function wxChipTap() { /* الموقع الحقيقي بإذن صريح عند �
   const txt = $('wxTxt'); if (txt) txt.textContent = 'جاري تحديد موقعك…';
   navigator.geolocation.getCurrentPosition(async (pos) => {
     const lat = pos.coords.latitude, lon = pos.coords.longitude;
-    const city = await reverseCity(lat, lon);
-    const d = await refreshWx({ lat, lon, city, isDefault: false });
+    const place = await reversePlace(lat, lon); const city = place.name;
+    const d = await refreshWx({ lat, lon, city, placePrecise: place.precise, isDefault: false });
     if (d) toast('📍 طقس ' + city + ' الآن ' + Math.round(d.temp) + '°');
   }, () => {
     const c = wxCacheRead();
@@ -17172,7 +17283,7 @@ async function saveEmailDirectConfigured(checked) {
 /* ============ بدء التشغيل ============ */
 /* v5.1: سحب زر الدعم نُقل إلى initSupportDock() أعلاه — مع حفظ الموضع في localStorage وزر تصغير وتمييز الضغطة عن السحب. */
 (async function init() {
-  applyTheme(); initHeaderScene(); initWeather(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); initBackNav(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
+  applyTheme(); initHeaderScene(); initHeaderClock(); initWeather(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); initBackNav(); initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
   document.addEventListener('pointerdown', () => { state.soundOn = true; }, { once: true });
   document.addEventListener('click', (e) => { const p = $('notifPanel'); if (p && p.classList.contains('show') && !p.contains(e.target) && e.target.id !== 'notifBtn') p.classList.remove('show'); const pm = $('profileMenu'); if (pm && !pm.classList.contains('hide') && !pm.contains(e.target) && !(e.target.closest && e.target.closest('#userChip'))) pm.classList.add('hide'); });
   // v5.6: Escape يغلق أي نافذة/لوحة مفتوحة (النوافذ أولاً ثم الشات والإشعارات والملف الشخصي)
