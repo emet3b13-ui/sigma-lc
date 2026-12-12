@@ -1303,6 +1303,53 @@
         </div>
         <div id="matchBody"></div>
       </div>
+      <!-- v5.34: مراجعة تحويلات ACH واردة من البنك لعملاء -->
+      <div class="card" id="achCard">
+        <h2>🏦 مراجعة تحويلات ACH من البنك</h2>
+        <p class="muted">جالك من البنك ملفات ACH كتير لعملاء؟ ارفعها <b>كلها مرة واحدة</b> — يقبل <b>.ach/.txt</b> بصيغة Nacha، و<b>CSV/Excel</b>، و<b>PDF</b> فيه نص، وصيغ بنوك مصرية عامة (مبلغ/تاريخ/مرجع/اسم في كل سطر). النظام يراجع كل تحويل ويقترح <b>مين العميل</b> (كود/تشابه اسم عربي وإنجليزي/فاتورة بنفس المبلغ/دفعات سابقة) بنسبة ثقة وأسباب، و<b>أقرب فاتورة</b> له (تامة/قريبة بالفرق/مجموع فواتير، الأقدم استحقاقاً أولاً). المكرر (نفس التتبع/المرجع والمبلغ والتاريخ) يُعلَّم ولا يُنشأ مرتين. <b>لا يُطبَّق شيء بلا تأكيدك</b> — التأكيد ينشئ دفعة عميل بطريقة ACH ويربطها بالفاتورة، أو علّم التحويل «ليس عميل/أخرى».</p>
+        <div class="row no-print">
+          <label class="muted">📥 رفع ملفات ACH (اختر كتير مرة واحدة) <input type="file" multiple accept=".ach,.txt,.csv,.xlsx,.xls,.pdf" onchange="importAchFiles(event)" /></label>
+          <button class="ok sm" onclick="bulkConfirmAchExact()">✅ تأكيد جماعي: التامة عالية الثقة فقط</button>
+          <button class="sec sm" onclick="exportAchReview()">تصدير تقرير المراجعة Excel</button>
+          <button class="ghost sm" onclick="printReport('customers')">🖨️ طباعة / PDF</button>
+        </div>
+        <div id="achReadyMsg"></div>
+        <div class="kpis" id="achTotals" style="margin-top:10px"></div>
+        <div id="achBody"></div>
+      </div>
+      <!-- v5.35: أوامر البيع وخطابات الضمان -->
+      <div class="card" id="soCard">
+        <h2>📋 أوامر البيع وخطابات الضمان</h2>
+        <p class="muted">ارفع <b>بيان أوامر البيع</b> إكسيل فيُحفظ ويرتبط بالفواتير والسدادات والدفعات وخطابات الضمان: لكل أمر يظهر المفوتر والمسدد والمتبقي ونسبة التحصيل وفرق الأمر عن المفوتر، والدفعات المقدمة تُربط بالأمر، وخطابات الضمان (ابتدائي/نهائي/دفعة مقدمة) بتنبيه انتهاء قبل 30/15/7 أيام. ربط الفاتورة بأمرها يُقترح (نفس العميل + القيمة/المتبقي + التاريخ) و<b>يُطبَّق بتأكيدك فقط</b>.</p>
+        <div class="row no-print">
+          <button class="sec" onclick="downloadSalesOrdersTemplate()">⬇ قالب أوامر البيع</button>
+          <label class="muted">📥 رفع بيان أوامر البيع <input type="file" accept=".xlsx,.xls,.csv" onchange="importSalesOrdersXlsx(event)" /></label>
+          <button class="sec" onclick="downloadGuaranteesTemplate()">⬇ قالب خطابات الضمان</button>
+          <label class="muted">📥 رفع خطابات ضمان <input type="file" accept=".xlsx,.xls,.csv" onchange="importGuaranteesXlsx(event)" /></label>
+          <button class="ok sm" onclick="exportSalesOrders()">تصدير أوامر البيع Excel</button>
+        </div>
+        <div id="soReadyMsg"></div>
+        <div class="kpis" id="soTotals" style="margin-top:10px"></div>
+        <div id="soLinkBody"></div>
+        <h3 style="margin:14px 0 6px">📋 أوامر البيع</h3>
+        <div class="tblwrap"><table><thead><tr><th>رقم الأمر</th><th>التاريخ</th><th>العميل</th><th>القيمة</th><th>مفوتر</th><th>مسدد</th><th>متبقي تحصيل</th><th>٪ تحصيل</th><th>ضمانات سارية</th><th>الحالة</th><th></th></tr></thead>
+        <tbody id="soBody"></tbody></table></div>
+        <div id="soDetailBody"></div>
+        <h3 style="margin:16px 0 6px">🛡️ خطابات الضمان</h3>
+        <div class="row no-print" id="glFormRow">
+          <input id="glNo" placeholder="رقم الخطاب" style="width:130px" />
+          <input id="glBank" placeholder="البنك" style="width:130px" />
+          <input id="glAmount" type="number" step="0.01" placeholder="القيمة" style="width:120px" />
+          <label class="muted">إصدار <input id="glIssue" type="date" /></label>
+          <label class="muted">انتهاء <input id="glExpiry" type="date" /></label>
+          <select id="glType"><option value="initial">ابتدائي</option><option value="final">نهائي</option><option value="advance">دفعة مقدمة</option></select>
+          <select id="glCustomer"></select>
+          <select id="glOrder"></select>
+          <button class="ok sm" onclick="saveGuaranteeLetter()">➕ حفظ خطاب ضمان</button>
+        </div>
+        <div class="tblwrap"><table><thead><tr><th>رقم الخطاب</th><th>البنك</th><th>النوع</th><th>القيمة</th><th>إصدار</th><th>انتهاء</th><th>العميل</th><th>أمر البيع</th><th>الحالة</th><th></th></tr></thead>
+        <tbody id="glBody"></tbody></table></div>
+      </div>
       <div class="card" id="custPeriodCard">
         <h2>🗂️ شيتات الفترات — مقارنة وتحليل تفصيلي</h2>
         <p class="muted">ارفع شيت حساب العملاء عن فترة معينة (الكود/الاسم، رصيد أول الفترة، مدين، دائن، رصيد آخر الفترة). إن غاب رصيد آخر الفترة يُحسب = أول الفترة + مدين − دائن، وإن خالف الشيتُ الحسابَ يظهر تحذير ويُعتمد المحسوب. رفع فترة بنفس الاسم يستبدلها بعد تأكيدك، وقبل التطبيق يُحفظ باكب في الأرشيف وتظهر الفروق. <b>كشف حساب ERP</b> يُرفع هنا أيضاً: اسم الفترة وتاريخاها يُملآن من ترويسته تلقائياً (قابلان للتعديل قبل الرفع التالي)، وصفوف الأرصدة فقط تدخل في إجمالياته.</p>
@@ -1840,7 +1887,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.33</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات المستندية والتكاليف والمخازن — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.35</span></footer>
 </div>
 </div>
 
@@ -2045,7 +2092,7 @@
       <div class="help-sec" id="help-moves"><h3>🔁 حركة الأصناف</h3><ol><li>لتسجيل حركة: اختر الصنف والنوع (وارد/منصرف/تسوية/افتتاحي) والكمية وتكلفة الوحدة والمخزن ثم «حفظ الحركة».</li><li>في التسوية أدخل كمية موجبة للزيادة أو سالبة للعجز.</li><li>فلتر السجل بالصنف أو النوع أو رقم الاعتماد أو التاريخ. عند اختيار صنف معين يظهر شريط ملخص برصيده وقيمته ومتوسط تكلفته.</li></ol></div>
       <div class="help-sec" id="help-items"><h3>🏷️ دليل الأصناف</h3><ol><li>أضف صنفاً بالكود والاسم والوحدة والتصنيف وحد الطلب، أو عدّل صنفاً موجوداً بزر «تعديل».</li><li>رتّب القائمة من القائمة المنسدلة: الاسم (أ-ي/ي-أ) أو الأحدث/الأقدم أولاً.</li><li>لا يمكن حذف صنف له حركات.</li></ol></div>
       <div class="help-sec" id="help-partners"><h3>🤝 الموردين والمخازن</h3><ol><li>أضف مخزناً أو مورداً بالكود والاسم (والموقع/الدولة/الهاتف)، والحذف للمدير فقط.</li><li>ابحث في القائمتين من خانة البحث أعلى الشاشة. الضغط على صف يعرض تفاصيل المخزن أو المورد.</li><li>📥 «رفع ميزان مراجعة الموردين الشامل»: ارفع آخر موقف بكل الموردين (محلي وخارجي) بتاريخه — كل محاسب يرى في «بياناتي» شريحته فقط، والصفوف لا تُسند للرافع، وبلا نوع/قطاع = غير مصنّف عند المشرف ومدير الحسابات حتى يُصنَّف من بطاقة التصنيف فيظهر للمحاسب المختص. الدمج بكود الحساب وإلا بالاسم+النوع، والغائب يبقى، وقبل التطبيق باكب وفروق.</li><li>⚖️ «ميزان مراجعة الموردين — بياناتي» من متكودي شريحتك فقط؛ و«الموقف الشامل» بكل الشرائح يظهر مجمّعاً (إجماليات فقط) في القوائم المالية والتحليلات والداشبورد. بلا كود حساب لا يسمع الرصيد في أيٍّ منهما.</li></ol></div>
-      <div class="help-sec" id="help-customers"><h3>👥 العملاء</h3><ol><li>رصيد كل عميل = الرصيد الافتتاحي + الفواتير − التحصيلات. «مدين» مستحق لنا عنده و«دائن» له رصيد عندنا، والمتأخر هو الجزء غير المسدد من فواتير فات استحقاقها بعد توزيع التحصيلات على الأقدم أولاً.</li><li>اضغط على أي عميل لفتح كشف حسابه (فواتير وتحصيلات بالترتيب مع الرصيد الجاري) وطباعته أو تصديره.</li><li>«➕ عميل جديد» للإضافة، ومن كشف الحساب: «➕ فاتورة» و«💵 تحصيل». التعديل للمشرف والمحاسب ومحاسب العملاء، وحذف العميل للمشرف فقط ولا يتم إن له فواتير أو تحصيلات.</li><li>الاستيراد من Excel أسفل الشاشة: شيت العملاء (بالأرصدة الافتتاحية) ثم شيت الفواتير — قبل التطبيق يُحفظ باكب في الأرشيف وتظهر الفروق.</li><li><b>الحسابات الخاصة:</b> دفعات مقدمة وتأمينات نقدية وحساب وهمي داخل رصيد العملاء — تُنشأ من «إنشاء الحسابات الخاصة» (المشرف) أو من نموذج العميل، وكل حساب يُرفع في شيت لوحده باختيار «وجهة الشيت» قبل الرفع. تظهر في مجموعة منفصلة معلّمة بشارة، ولا تدخل إجماليات العملاء إلا بتفعيل «إظهار الحسابات الخاصة»، والحساب الوهمي معلّم ⚠️ دائماً في كل تقرير وكشف وتصدير.</li><li><b>شيتات الفترات:</b> ارفع شيت فترة (أول الفترة/مدين/دائن/آخر الفترة) ثم «مقارنة فترات» بين فترتين (التغير قيمة ونسبة، أكبر زيادات ونقص، عملاء جدد واتصفّوا) أو «تحليل تفصيلي» (أعمار الديون، التركّز، نسبة التحصيل، الراكد) — للفترة أو للأرصدة الحية.</li><li><b>فواتير الفترة والمطابقة:</b> «📥 رفع فواتير فترة» يحفظ فواتير مستخلصة من برنامجك في سجل الفواتير (تحديث في المكان، عميل غير مسجل = حساب مؤقت معلّم ⚠️، فلترة فترة/عميل/حالة وأعمار متبقي وتصدير). عند رفع حساب العملاء والدفعات أو تسجيل تحصيل يقترح النظام مطابقة الدفعة بفاتورة بنفس المبلغ (مطابقة تامة) أو قريبة منه ضمن حد قرب قابل للضبط (±1٪ أو ±100 ج.م) أو بمجموع فاتورتين/ثلاث لنفس العميل — الفرق ظاهر، والتطبيق بتأكيدك فقط مع إمكانية التخصيص الجزئي، والمقارنة تعرض فواتير/دفعات كل عميل والمفتوح وغير المخصص.</li></ol></div>
+      <div class="help-sec" id="help-customers"><h3>👥 العملاء</h3><ol><li>رصيد كل عميل = الرصيد الافتتاحي + الفواتير − التحصيلات. «مدين» مستحق لنا عنده و«دائن» له رصيد عندنا، والمتأخر هو الجزء غير المسدد من فواتير فات استحقاقها بعد توزيع التحصيلات على الأقدم أولاً.</li><li>اضغط على أي عميل لفتح كشف حسابه (فواتير وتحصيلات بالترتيب مع الرصيد الجاري) وطباعته أو تصديره.</li><li>«➕ عميل جديد» للإضافة، ومن كشف الحساب: «➕ فاتورة» و«💵 تحصيل». التعديل للمشرف والمحاسب ومحاسب العملاء، وحذف العميل للمشرف فقط ولا يتم إن له فواتير أو تحصيلات.</li><li>الاستيراد من Excel أسفل الشاشة: شيت العملاء (بالأرصدة الافتتاحية) ثم شيت الفواتير — قبل التطبيق يُحفظ باكب في الأرشيف وتظهر الفروق.</li><li><b>الحسابات الخاصة:</b> دفعات مقدمة وتأمينات نقدية وحساب وهمي داخل رصيد العملاء — تُنشأ من «إنشاء الحسابات الخاصة» (المشرف) أو من نموذج العميل، وكل حساب يُرفع في شيت لوحده باختيار «وجهة الشيت» قبل الرفع. تظهر في مجموعة منفصلة معلّمة بشارة، ولا تدخل إجماليات العملاء إلا بتفعيل «إظهار الحسابات الخاصة»، والحساب الوهمي معلّم ⚠️ دائماً في كل تقرير وكشف وتصدير.</li><li><b>شيتات الفترات:</b> ارفع شيت فترة (أول الفترة/مدين/دائن/آخر الفترة) ثم «مقارنة فترات» بين فترتين (التغير قيمة ونسبة، أكبر زيادات ونقص، عملاء جدد واتصفّوا) أو «تحليل تفصيلي» (أعمار الديون، التركّز، نسبة التحصيل، الراكد) — للفترة أو للأرصدة الحية.</li><li><b>فواتير الفترة والمطابقة:</b> «📥 رفع فواتير فترة» يحفظ فواتير مستخلصة من برنامجك في سجل الفواتير (تحديث في المكان، عميل غير مسجل = حساب مؤقت معلّم ⚠️، فلترة فترة/عميل/حالة وأعمار متبقي وتصدير). عند رفع حساب العملاء والدفعات أو تسجيل تحصيل يقترح النظام مطابقة الدفعة بفاتورة بنفس المبلغ (مطابقة تامة) أو قريبة منه ضمن حد قرب قابل للضبط (±1٪ أو ±100 ج.م) أو بمجموع فاتورتين/ثلاث لنفس العميل — الفرق ظاهر، والتطبيق بتأكيدك فقط مع إمكانية التخصيص الجزئي، والمقارنة تعرض فواتير/دفعات كل عميل والمفتوح وغير المخصص.</li><li><b>مراجعة ACH:</b> ارفع ملفات ACH البنك كلها مرة واحدة (.ach/.txt Nacha، CSV/Excel، PDF بنص) فيقترح النظام العميل بنسبة ثقة وأسباب وأقرب فاتورة، والمكرر يُعلَّم ولا يتكرر — التأكيد ينشئ دفعة ACH ويربطها بالفاتورة، والتأكيد الجماعي للتامة عالية الثقة فقط بعد معاينة، و«ليس عميل/أخرى» للتجاهل بسبب. صيغة بنكك الفعلية قد تختلف — جرّب ملفاً واحداً أولاً.</li><li><b>أوامر البيع والضمانات:</b> ارفع بيان أوامر البيع فيرتبط بالفواتير (اقتراح ربط بتأكيدك) والسدادات والدفعات المقدمة وACH وخطابات الضمان، ولكل أمر مفوتر/مسدد/متبقي ونسبة تحصيل وخط زمني؛ خطابات الضمان CRUD ورفع إكسيل وتنبيه انتهاء 30/15/7 أيام في الشاشة والداشبورد.</li></ol></div>
       <div class="help-sec" id="help-transfers"><h3>💸 التحويلات الخارجية</h3><ol><li>شاشة واحدة لمتابعة التحويل الخارجي للمورد: تحويل جديد ← بانتظار الشحن ← الشحنة في الطريق ← تجهيز نموذج ٤ ← عند البنك ← نموذج ٤ صدر ← عند المستخلص ← مدفوعة الدفع الإلكتروني ← تم الإفراج. بدّل بين «خط المراحل» و«قائمة»، وفلتر بالمرحلة والبنك والمورد أو المتعثرة فقط.</li><li>اضغط أي تحويل لفتح تفاصيله: تقدّم/رجوع مرحلة بتأكيد (يُسجَّل في سجل المتابعة بالتاريخ واسمك)، قائمة مستندات (طلب التحويل، الفاتورة، الباكنج ليست، البوليصة، نموذج ٤، إيصال الدفع الإلكتروني) تعليماً أو إرفاقاً، وسجل متابعة لاتصالاتك وردود البنك. الانتقال إلى «عند البنك» بلا باكنج ليست وفاتورة وبوليصة ينبّهك ويمكن التجاوز بتأكيد.</li><li>المتعثر يُعلَّم تلقائياً: عند البنك أكثر من 5 أيام، بانتظار الشحن أكثر من 14 يوماً، فات موعد الوصول المتوقع، أو مدفوعة دفع إلكتروني لم تظهر في كشف الحساب — وعلّم ظهورها من تفاصيل التحويل بعد مراجعة الكشف.</li><li><b>نماذج البنك:</b> من تفاصيل التحويل «تعبئة» نموذج ٤ أو طلب تحويل — بيانات الشركة من الإعدادات وبيانات التحويل تُملأ تلقائياً والمبلغ بالحروف يُكتب وحده، وأنت تدخل الأرقام المتغيرة فقط. «مراجعة قبل الإرسال» تفحص الخانات الإلزامية وعلامات الصح والمبلغ أرقاماً وحروفاً والمستندات وخانات مراجعة البنك؛ الطباعة/PDF والإرسال بعد إصلاح الملاحظات أو تأكيد التجاوز. النماذج الحالية عامة حتى تُبنى قوالب مطابقة لنماذج بنكك.</li><li><b>أرشيف ملاحظات البنوك:</b> أي رد من البنك احفظه من سجل المتابعة بزر «حفظ كملاحظة بنك» — تظهر الملاحظة كخانة مراجعة إلزامية في كل نموذج تالٍ لنفس البنك حتى لا يتكرر الرفض.</li><li><b>قوالب من ملفاتك:</b> «إضافة قالب من ملف Excel أو PDF» — اختر ملفاً أو أكثر؛ Excel تُكتشف خاناته من العناوين والخلايا الفارغة المجاورة وتراجعها قبل الحفظ، وPDF تُقرأ خاناته الجاهزة إن وُجدت، أو تُكتشف خاناته المتغيرة من مثال مملوء وتُبيَّض قيم المثال، أو تضع الخانات بنفسك بالنقر على صورة الصفحة وسحبها إن كان ممسوحاً بلا نص. شكل الصفحة والبيانات الثابتة المطبوعة تبقى كما هي وبيانات شركتك الثابتة تُربط وتظهر كل مرة. كل ملف مسودة مستقلة في قائمة مراجعة (عدا صفحتي Word المتسلسلتين)، وملف Word القديم ‎.doc يُرفض — احفظه ‎.docx أو PDF. التعبئة بعدها كالمعتاد مع المراجعة وملاحظات البنك، وقالب Excel يُنزَّل معبأً في خلاياه، وقالب PDF يُطبع بقيم فوق صورة النموذج (جرّب طباعة تجريبية لضبط المواضع). ملف PDF الممسوح ضوئياً بلا نص لا يُقرأ. وملف Word ‏(.docx) لنموذج ممسوح معبأ كمثال (ملفان = صفحتا قالب واحد): تُؤخذ صورة النموذج ومواضع مربعات النص وتُحذف قيم المثال نهائياً ولا يُرفع ملف Word الأصلي — راجع عنوان كل خانة وربطها فوق الصورة واسحبها للضبط، ثم جرّب طباعة تجريبية وقارنها بالأصل قبل الإرسال للبنك.</li><li><b>رفع جماعي لحركات البنوك:</b> اختر شيتات Excel/CSV/PDF لعدة بنوك مرة واحدة أو ZIP فيه الشيتات (RAR غير مدعوم) — يُقترح البنك لكل ملف، تراجع الصفوف وتصحح ربط الأعمدة إن لزم، والدمج مع الموجود: الجديد يُضاف والمعدّل يُحدَّث في مكانه والمكررة بلا تغيير مستبعدة، وما ليس في الجديد يبقى كما هو بلا حذف. كل ملف يمر بالباكب والفروق قبل التطبيق ثم يظهر تقرير.</li><li><b>صوت الترحيب:</b> صوت مميز متزامن مع رسم اللوجو في الانترو (مسح مع Σ، موج وصفارة سفينة، رنين مع الحروف، ختام دافئ). إن منع المتصفح الصوت قبل التفاعل يبدأ مع أول لمسة من نفس لحظة الانترو لا من الصفر — تشغيله وكتمه وسماعه مع إعادة الانترو من الملف الشخصي أو إعدادات الأدمن.</li><li>الكتابة للمشرف والمحاسب ومسؤولة اللوجستيكس، والحذف للمشرف فقط، والشاشة مخفية عن المشاهد ومحاسب العملاء ومحاسبي المورّدين الخارجيين. الاستيراد من Excel يمر بالباكب والفروق والأرشيف كالمعتاد.</li></ol></div>
       <div class="help-sec" id="help-import"><h3>⬆️ استيراد Excel</h3><ol><li>حمّل القالب المناسب ثم املأه وارفعه — الصف الذي كوده موجود يُحدَّث والجديد يُضاف.</li><li>كشف الأرصدة: اكتب اسم المخزن وفترة الكشف، وعلّم «تضمين الرصيد الافتتاحي» عند أول رفع فقط.</li><li>الحركات التفصيلية لها قالب وملف خاص.</li></ol></div>
       <div class="help-sec" id="help-audit"><h3>🕘 سجل التعديلات</h3><ol><li>يعرض آخر 200 حركة: من عدّل، ومتى، وماذا تغيّر — من كل الجداول.</li><li>اضغط «تحديث» لإعادة تحميل السجل.</li></ol></div>
@@ -2151,7 +2198,7 @@
       <label id="ctxDateLbl">تاريخ الفاتورة *<input id="ctxDate" type="date" /></label>
       <label id="ctxDueWrap">تاريخ الاستحقاق<input id="ctxDue" type="date" /></label>
       <label>المبلغ (ج.م) *<input id="ctxAmount" type="number" step="any" min="0" placeholder="0" /></label>
-      <label id="ctxMethodWrap">طريقة التحصيل<select id="ctxMethod"><option value="كاش">كاش</option><option value="تحويل بنكي">تحويل بنكي</option><option value="شيك">شيك</option><option value="إنستاباي">إنستاباي</option><option value="أخرى">أخرى</option></select></label>
+      <label id="ctxMethodWrap">طريقة التحصيل<select id="ctxMethod"><option value="كاش">كاش</option><option value="تحويل بنكي">تحويل بنكي</option><option value="شيك">شيك</option><option value="إنستاباي">إنستاباي</option><option value="ACH">ACH</option><option value="أخرى">أخرى</option></select></label>
       <label>ملاحظات<input id="ctxNotes" placeholder="ملاحظات" /></label>
     </div>
     <div class="muted" id="ctxHint" style="margin-top:8px"></div>
@@ -2228,7 +2275,7 @@ const state = { org: '', lcs: [], items: [], moves: [], stockReady: true, sort: 
   /* v5.13 لوحة الأدمن */
   myId: null, adminSection: 'users', slides: null, dbNotifsReady: false, memberNames: {}, sentNotifs: [], _demoThresholds: null, _demoChat: {},
   /* v5.16 العملاء */
-  customers: [], customerInvoices: [], customerPayments: [], paymentAllocations: [], allocReady: true, customersReady: true, custDetailId: null, custShowSpecial: false, periodSnapshots: [], periodRows: [], periodsReady: true, custReportExport: null,
+  customers: [], customerInvoices: [], customerPayments: [], paymentAllocations: [], allocReady: true, achEntries: [], achReady: true, salesOrders: [], guaranteeLetters: [], soReady: true, _soDetailId: null, customersReady: true, custDetailId: null, custShowSpecial: false, periodSnapshots: [], periodRows: [], periodsReady: true, custReportExport: null,
   /* v5.24 إحصائيات الاستخدام */
   usagePeriod: 30, usageEvents: null, usageAgg: null };
 
@@ -2279,7 +2326,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.33'; /* v5.33: رقم الإصدار في الفوتر */
+const APP_VERSION = 'v5.35'; /* v5.35: ACH + أوامر بيع وخطابات ضمان */
 function isAllowedRole(role){ return ALL_ROLES.includes(role); } /* v5.28: تحقق واجهة — الدور ضمن الأحد عشر المسموحة في قاعدة البيانات */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
@@ -2767,6 +2814,407 @@ function planPeriodInvoiceMerge(list, customers, existing) {
   return { resolved, stubs, counts: { total: resolved.length, inserts, updates, stubs: stubs.length } };
 }
 /* /v5.33 pure */
+/* v5.34 pure: مراجعة تحويلات ACH واردة من البنك لعملاء (دوال نقية) */
+const ACH_STATUS_LBL = { pending: 'بانتظار المراجعة', reviewed: 'تمت مراجعته وتأكيده', ignored: 'ليس عميل/أخرى', duplicate: 'مكرر' };
+function achNormName(s) {
+  return String(s ?? '').toLowerCase()
+    .replace(/[ً-ٰٟ]/g, '').replace(/ـ/g, '')
+    .replace(/[إأآا]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+    .replace(/\b(شركه|شركة|مؤسسه|مؤسسة|مكتب|ال|company|co|corp|corporation|ltd|llc|inc|group|holding)\b/g, ' ')
+    .replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function achTokens(s) { return achNormName(s).split(' ').filter(t => t.length > 1); }
+function achNameSim(a, b) {
+  const na = achNormName(a), nb = achNormName(b);
+  if (!na || !nb) return 0;
+  if (na === nb) return 1;
+  if (na.includes(nb) || nb.includes(na)) return 0.92;
+  const ta = new Set(achTokens(a)), tb = new Set(achTokens(b));
+  if (!ta.size || !tb.size) return 0;
+  let inter = 0; ta.forEach(t => { if (tb.has(t)) inter++; });
+  const jac = inter / (ta.size + tb.size - inter);
+  const cover = inter / Math.min(ta.size, tb.size);
+  return Math.round((jac * 0.5 + cover * 0.5) * 1000) / 1000;
+}
+function achMoney(v) {
+  if (typeof v === 'number') return Math.round(v * 100) / 100;
+  const s = String(v ?? '').replace(/[٠-٩]/g, ch => '٠١٢٣٤٥٦٧٨٩'.indexOf(ch)).replace(/[,٬\s]/g, '').replace(/٫/g, '.');
+  const n = Number(s.replace(/[^0-9.\-]/g, ''));
+  return Number.isFinite(n) ? Math.round(Math.abs(n) * 100) / 100 : 0;
+}
+function achDate(v) {
+  if (!v && v !== 0) return null;
+  if (v instanceof Date && !isNaN(v.getTime())) return v.toISOString().slice(0, 10);
+  const s = String(v).trim().replace(/[٠-٩]/g, ch => '٠١٢٣٤٥٦٧٨٩'.indexOf(ch));
+  let m = s.match(/(20\d{2})[-/](\d{1,2})[-/](\d{1,2})/);
+  if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');
+  m = s.match(/(\d{1,2})[-/](\d{1,2})[-/](20\d{2})/);
+  if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
+  m = s.match(/^(\d{2})(\d{2})(\d{2})$/); /* YYMMDD ناتشا */
+  if (m) return '20' + m[1] + '-' + m[2] + '-' + m[3];
+  return null;
+}
+function achEntryBase(fileName, format) {
+  return { file_name: fileName || '', format: format || '', amount: 0, currency: 'EGP', entry_date: null,
+    payer_name: '', payer_code: '', reference: '', trace_no: '', description: '', batch_no: '', status: 'pending', raw_line: '' };
+}
+/* Nacha 94 حرفاً: 5=batch header (تاريخ فعّال 69-74 YYMMDD، رقم دفعة 87-93)،
+   6=entry (نوع 1-2، مبلغ سنتات 29-38، تعريف 39-53، اسم 54-75، تتبع 79-93)، 7=addenda */
+function parseNachaAch(text, fileName) {
+  const lines = String(text || '').split(/\r?\n/).map(l => l.replace(/\s+$/, '')).filter(l => l.trim());
+  const entries = []; let batchDate = null, batchNo = '', company = '';
+  lines.forEach(line => {
+    const rec = line[0];
+    if (rec === '5') {
+      company = line.slice(4, 20).trim();
+      batchDate = achDate(line.slice(69, 75).trim());
+      batchNo = line.slice(87, 94).trim();
+    } else if (rec === '6' && line.length >= 79) {
+      const tx = line.slice(1, 3);
+      const cents = parseInt(line.slice(29, 39).replace(/\D/g, '') || '0', 10);
+      const e = achEntryBase(fileName, 'nacha');
+      e.amount = Math.round(cents) / 100;
+      e.payer_code = line.slice(39, 54).trim();
+      e.payer_name = line.slice(54, 76).trim();
+      e.reference = line.slice(76, 78).trim();
+      e.trace_no = line.slice(79, 94).trim();
+      e.entry_date = batchDate; e.batch_no = batchNo;
+      e.description = (company ? company + ' — ' : '') + (tx.startsWith('2') ? 'إيداع' : tx.startsWith('3') ? 'سحب' : 'حركة') + ' ACH';
+      e.raw_line = line;
+      if (e.amount > 0) entries.push(e);
+    } else if (rec === '7' && entries.length) {
+      const add = line.slice(3, 83).replace(/\*$/, '').trim();
+      if (add) entries[entries.length - 1].description += ' — ' + add;
+    }
+  });
+  return entries;
+}
+const ACH_FIELDS = {
+  amount: ['المبلغ', 'قيمة التحويل', 'القيمة', 'amount', 'credit amount', 'credit', 'value'],
+  entry_date: ['تاريخ التحويل', 'التاريخ', 'تاريخ القيمة', 'date', 'value date', 'effective date', 'transaction date'],
+  payer_name: ['اسم المحول', 'اسم العميل', 'المحول', 'العميل', 'payer', 'payer name', 'originator', 'sender', 'name', 'beneficiary name'],
+  payer_code: ['كود العميل', 'الكود', 'customer code', 'code', 'identification', 'customer id'],
+  reference: ['المرجع', 'رقم المرجع', 'reference', 'ref', 'transaction reference', 'end to end'],
+  trace_no: ['رقم التتبع', 'trace', 'trace number', 'trace no'],
+  currency: ['عملة', 'العملة', 'currency', 'ccy'],
+  description: ['البيان', 'الوصف', 'ملاحظات', 'description', 'details', 'narration', 'remarks']
+};
+function parseAchRows(rows, head, fileName) {
+  const keyOf = {};
+  const norm = s => String(s ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+  Object.entries(ACH_FIELDS).forEach(([f, al]) => { keyOf[f] = (head || []).find(h => al.map(norm).includes(norm(h))); });
+  if (!keyOf.amount) return [];
+  const out = [];
+  (rows || []).forEach(r => {
+    const amount = achMoney(r[keyOf.amount]);
+    if (!(amount > 0)) return;
+    const e = achEntryBase(fileName, 'sheet');
+    e.amount = amount;
+    e.entry_date = keyOf.entry_date ? achDate(r[keyOf.entry_date]) : null;
+    e.payer_name = keyOf.payer_name ? String(r[keyOf.payer_name] ?? '').trim() : '';
+    e.payer_code = keyOf.payer_code ? String(r[keyOf.payer_code] ?? '').trim() : '';
+    e.reference = keyOf.reference ? String(r[keyOf.reference] ?? '').trim() : '';
+    e.trace_no = keyOf.trace_no ? String(r[keyOf.trace_no] ?? '').trim() : '';
+    e.currency = (keyOf.currency ? String(r[keyOf.currency] ?? '').trim().toUpperCase() : '') || 'EGP';
+    e.description = keyOf.description ? String(r[keyOf.description] ?? '').trim() : '';
+    e.raw_line = Object.values(r).join(' | ');
+    out.push(e);
+  });
+  return out;
+}
+function splitAchLine(line, delim) {
+  const out = []; let cur = '', q = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
+    else if (ch === delim && !q) { out.push(cur.trim()); cur = ''; }
+    else cur += ch;
+  }
+  out.push(cur.trim()); return out;
+}
+function parseAchDelimited(text, fileName) {
+  const lines = String(text || '').split(/\r?\n/).filter(l => l.trim());
+  if (!lines.length) return [];
+  const delim = ['\t', ';', '|', ','].map(d => [d, lines[0].split(d).length]).sort((a, b) => b[1] - a[1])[0];
+  if (delim[1] < 2) return [];
+  const head = splitAchLine(lines[0], delim[0]);
+  const rows = lines.slice(1).map(l => { const c = splitAchLine(l, delim[0]); const o = {}; head.forEach((h, i) => { o[h] = c[i] ?? ''; }); return o; });
+  return parseAchRows(rows, head, fileName);
+}
+/* بديل عام لصيغ بنوك مصرية: كل سطر فيه مبلغ وتاريخ ومرجع واسم */
+function parseAchGenericLines(lines, fileName) {
+  const out = [];
+  (lines || []).forEach(line => {
+    const s = String(line || '').trim();
+    if (!s || /^(total|إجمالي|اجمالي|balance|رصيد)/i.test(s)) return;
+    const amounts = [...s.matchAll(/(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+\.\d{2})/g)].map(m => achMoney(m[1])).filter(a => a > 0);
+    if (!amounts.length) return;
+    const date = achDate(s);
+    const refM = s.match(/\b([A-Z0-9]{8,24})\b/);
+    const nameM = s.match(/(?:from|payer|originator|sender|من|المحول|العميل)\s*[:\-]?\s*([^\d|,;]{3,60})/i);
+    const e = achEntryBase(fileName, 'generic');
+    e.amount = amounts[amounts.length - 1];
+    e.entry_date = date;
+    e.reference = refM ? refM[1] : '';
+    e.trace_no = e.reference;
+    e.payer_name = nameM ? nameM[1].trim() : '';
+    e.description = s.slice(0, 300); e.raw_line = s;
+    out.push(e);
+  });
+  return out;
+}
+function parseAchText(text, fileName) {
+  const nacha = parseNachaAch(text, fileName);
+  if (nacha.length) return nacha;
+  const delim = parseAchDelimited(text, fileName);
+  if (delim.length) return delim;
+  return parseAchGenericLines(String(text || '').split(/\r?\n/), fileName);
+}
+function achDedupeKey(e) {
+  const ref = String(e.trace_no || e.reference || '').trim().toUpperCase();
+  return (ref ? 'ref:' + ref : 'nm:' + achNormName(e.payer_name)) + '|' + Math.round(num(e.amount) * 100) + '|' + (e.entry_date || '');
+}
+function markAchDuplicates(entries, existing, payments) {
+  const seen = new Map();
+  (existing || []).forEach(e => { if (e.status !== 'ignored') seen.set(achDedupeKey(e), 'موجود في مراجعة سابقة (' + (e.file_name || '') + ')'); });
+  (payments || []).forEach(p => {
+    const ref = String(p.reference || '').trim().toUpperCase();
+    const notesRef = String(p.notes || '').match(/ACH[:\s]*([A-Z0-9\-]{4,})/i);
+    const r = ref || (notesRef ? notesRef[1].toUpperCase() : '');
+    if (r) seen.set('ref:' + r + '|' + Math.round(num(p.amount) * 100) + '|' + (p.payment_date || ''), 'مسجل كدفعة عميل من قبل');
+  });
+  let dupes = 0;
+  (entries || []).forEach(e => {
+    const k = achDedupeKey(e);
+    if (seen.has(k)) { e.status = 'duplicate'; e.duplicate_of = seen.get(k); dupes++; }
+    else seen.set(k, 'مكرر داخل الملفات المرفوعة (' + (e.file_name || '') + ')');
+  });
+  return dupes;
+}
+function suggestAchCustomers(entry, customers, invoices, allocs, payments, history) {
+  const tol = Math.max(100, num(entry.amount) * 0.01);
+  const scored = (customers || []).filter(c => !c.kind || c.kind === 'customer').map(c => {
+    let score = 0; const reasons = [];
+    if (entry.payer_code && c.code && String(entry.payer_code).trim() === String(c.code).trim()) { score += 55; reasons.push('كود العميل مطابق'); }
+    const sim = Math.max(achNameSim(entry.payer_name, c.name), achNameSim(entry.description, c.name) * 0.8);
+    if (sim >= 0.99) { score += 55; reasons.push('اسم المحوّل مطابق'); }
+    else if (sim >= 0.6) { score += Math.round(sim * 40); reasons.push('تشابه اسم ' + Math.round(sim * 100) + '٪'); }
+    const open = (invoices || []).filter(inv => String(inv.customer_id) === String(c.id) && invRemaining(inv, allocs) > 0.005);
+    if (open.some(inv => Math.abs(invRemaining(inv, allocs) - num(entry.amount)) <= 0.005)) { score += 30; reasons.push('فاتورة مفتوحة بنفس المبلغ'); }
+    else if (open.some(inv => Math.abs(invRemaining(inv, allocs) - num(entry.amount)) <= tol)) { score += 12; reasons.push('فاتورة مفتوحة قريبة من المبلغ'); }
+    const prev = (payments || []).filter(p => String(p.customer_id) === String(c.id)
+      && ((entry.payer_name && achNameSim(entry.payer_name, p.notes) > 0.6)
+        || (entry.reference && String(p.notes || '').toUpperCase().includes(String(entry.reference).toUpperCase()))));
+    if (prev.length) { score += 15; reasons.push('دفعات سابقة بنفس الاسم/المرجع'); }
+    const hist = (history || []).filter(h => h.status === 'reviewed' && String(h.matched_customer_id) === String(c.id)
+      && entry.payer_name && achNameSim(entry.payer_name, h.payer_name) >= 0.8);
+    if (hist.length) { score += 20; reasons.push('رُبط نفس المحوّل بهذا العميل من قبل'); }
+    return { customer: c, confidence: Math.min(score, 99), reasons };
+  }).filter(x => x.confidence > 0).sort((a, b) => b.confidence - a.confidence);
+  return scored.slice(0, 3);
+}
+function achInvoiceSuggestion(entry, customerId, invoices, allocs, opts) {
+  if (!customerId) return [];
+  const fake = { id: '__ach__', customer_id: customerId, amount: num(entry.amount), payment_date: entry.entry_date || today(), currency: entry.currency || 'EGP' };
+  const sug = suggestPaymentMatches(fake, invoices, allocs, opts);
+  /* عند تساوي النوع: الأقدم استحقاقاً أولاً */
+  return sug.sort((a, b) => {
+    const rank = s => s.kind === 'exact' ? 0 : s.kind === 'multi' ? 1 : 2;
+    if (rank(a) !== rank(b)) return rank(a) - rank(b);
+    const da = Math.min(...a.invoices.map(i => i.due_date || i.invoice_date || '9999'));
+    const db = Math.min(...b.invoices.map(i => i.due_date || i.invoice_date || '9999'));
+    return String(da).localeCompare(String(db)) || Math.abs(a.diff) - Math.abs(b.diff);
+  });
+}
+function achReviewPlan(entries, customers, invoices, allocs, payments, history, opts) {
+  return (entries || []).map(entry => {
+    const cands = entry.status === 'pending' ? suggestAchCustomers(entry, customers, invoices, allocs, payments, history) : [];
+    const best = cands[0] || null;
+    const invSug = best ? achInvoiceSuggestion(entry, best.customer.id, invoices, allocs, opts) : [];
+    return { entry, candidates: cands, best, invoiceSuggestions: invSug, bestInvoice: invSug[0] || null,
+      highExact: !!(entry.status === 'pending' && best && best.confidence >= 85 && invSug[0] && invSug[0].kind === 'exact' && Math.abs(invSug[0].diff) <= 0.005) };
+  });
+}
+function achTotals(entries) {
+  const t = { count: (entries || []).length, amount: 0, pending: 0, pendingAmount: 0, reviewed: 0, ignored: 0, duplicate: 0, byFile: {} };
+  (entries || []).forEach(e => {
+    t.amount += num(e.amount);
+    if (e.status === 'pending') { t.pending++; t.pendingAmount += num(e.amount); }
+    if (e.status === 'reviewed') t.reviewed++;
+    if (e.status === 'ignored') t.ignored++;
+    if (e.status === 'duplicate') t.duplicate++;
+    const f = e.file_name || '—';
+    t.byFile[f] = t.byFile[f] || { count: 0, amount: 0 };
+    t.byFile[f].count++; t.byFile[f].amount += num(e.amount);
+  });
+  t.amount = Math.round(t.amount * 100) / 100; t.pendingAmount = Math.round(t.pendingAmount * 100) / 100;
+  return t;
+}
+/* /v5.34 pure */
+/* v5.35 pure: أوامر البيع وربطها بالفواتير والدفعات وخطابات الضمان (دوال نقية) */
+const SO_STATUS_LBL = { open: 'مفتوح', partially_invoiced: 'مفوتر جزئياً', fully_invoiced: 'مفوتر بالكامل', paid: 'مسدد', closed: 'مغلق', cancelled: 'ملغي' };
+const GL_TYPE_LBL = { initial: 'ابتدائي', final: 'نهائي', advance: 'دفعة مقدمة' };
+const GL_STATUS_LBL = { active: 'ساري', expired: 'منتهي', released: 'مفرج عنه', claimed: 'مصادر/مطالب به', cancelled: 'ملغي' };
+const SO_FIELDS = {
+  order_no: ['رقم أمر البيع', 'رقم الامر', 'أمر البيع', 'order no', 'order_no', 'sales order', 'so no'],
+  order_date: ['تاريخ أمر البيع', 'التاريخ', 'order date', 'date'],
+  customer_code: ['كود العميل', 'الكود', 'customer code', 'code'],
+  customer_name: ['اسم العميل', 'العميل', 'customer', 'customer name', 'name'],
+  amount: ['قيمة أمر البيع', 'القيمة', 'المبلغ', 'الإجمالي', 'amount', 'total', 'value'],
+  currency: ['عملة', 'العملة', 'currency'],
+  delivery_date: ['تاريخ التسليم', 'التسليم', 'delivery date', 'delivery'],
+  status: ['حالة', 'الحالة', 'status'],
+  notes: ['ملاحظات', 'notes']
+};
+const GL_FIELDS = {
+  letter_no: ['رقم خطاب الضمان', 'رقم الخطاب', 'الرقم', 'letter no', 'guarantee no', 'lg no'],
+  bank_name: ['البنك', 'اسم البنك', 'bank', 'bank name'],
+  amount: ['القيمة', 'قيمة الخطاب', 'المبلغ', 'amount', 'value'],
+  currency: ['عملة', 'العملة', 'currency'],
+  issue_date: ['تاريخ الإصدار', 'الإصدار', 'issue date', 'issued'],
+  expiry_date: ['تاريخ الانتهاء', 'الانتهاء', 'expiry date', 'expiry', 'valid until'],
+  letter_type: ['النوع', 'نوع الخطاب', 'type'],
+  status: ['حالة', 'الحالة', 'status'],
+  customer_code: ['كود العميل', 'الكود', 'customer code'],
+  customer_name: ['اسم العميل', 'العميل', 'customer', 'customer name'],
+  order_no: ['رقم أمر البيع', 'أمر البيع', 'order no', 'sales order'],
+  notes: ['ملاحظات', 'notes']
+};
+function parseSoStatus(v) {
+  const s = String(v ?? '').trim().toLowerCase();
+  if (/مغلق|closed/.test(s)) return 'closed';
+  if (/ملغ|cancel/.test(s)) return 'cancelled';
+  if (/مسدد|paid/.test(s)) return 'paid';
+  if (/جزئي|partial/.test(s)) return 'partially_invoiced';
+  if (/بالكامل|fully/.test(s)) return 'fully_invoiced';
+  return 'open';
+}
+function parseGlType(v) {
+  const s = String(v ?? '').trim().toLowerCase();
+  if (/مقدمة|advance/.test(s)) return 'advance';
+  if (/نهائي|final|performance/.test(s)) return 'final';
+  return 'initial';
+}
+function parseGlStatus(v) {
+  const s = String(v ?? '').trim().toLowerCase();
+  if (/منتهي|expired/.test(s)) return 'expired';
+  if (/مفرج|released/.test(s)) return 'released';
+  if (/مصادر|مطالب|claimed/.test(s)) return 'claimed';
+  if (/ملغ|cancel/.test(s)) return 'cancelled';
+  return 'active';
+}
+function parseSalesOrders(rows, keyOf) {
+  const map = new Map(); let skipped = 0, dupes = 0;
+  (rows || []).forEach(r => {
+    const no = keyOf.order_no ? String(r[keyOf.order_no] ?? '').trim() : '';
+    const code = keyOf.customer_code ? String(r[keyOf.customer_code] ?? '').trim() : '';
+    const name = keyOf.customer_name ? String(r[keyOf.customer_name] ?? '').trim() : '';
+    const amount = keyOf.amount ? achMoney(r[keyOf.amount]) : 0;
+    if (!no || (!code && !name) || /احذف هذا الصف/.test(name)) { skipped++; return; }
+    if (map.has(no)) dupes++;
+    map.set(no, { order_no: no, customer_code: code, customer_name: name,
+      order_date: (keyOf.order_date ? achDate(r[keyOf.order_date]) : null) || today(),
+      delivery_date: keyOf.delivery_date ? achDate(r[keyOf.delivery_date]) : null,
+      amount, currency: (keyOf.currency ? String(r[keyOf.currency] ?? '').trim().toUpperCase() : '') || 'EGP',
+      status: parseSoStatus(keyOf.status ? r[keyOf.status] : ''),
+      notes: keyOf.notes ? (String(r[keyOf.notes] ?? '').trim() || null) : null });
+  });
+  return { list: [...map.values()], skipped, dupes };
+}
+function parseGuaranteeLetters(rows, keyOf) {
+  const map = new Map(); let skipped = 0, dupes = 0;
+  (rows || []).forEach(r => {
+    const no = keyOf.letter_no ? String(r[keyOf.letter_no] ?? '').trim() : '';
+    const amount = keyOf.amount ? achMoney(r[keyOf.amount]) : 0;
+    if (!no || !(amount > 0) || /احذف هذا الصف/.test(no)) { skipped++; return; }
+    if (map.has(no)) dupes++;
+    map.set(no, { letter_no: no,
+      bank_name: keyOf.bank_name ? String(r[keyOf.bank_name] ?? '').trim() : '',
+      amount, currency: (keyOf.currency ? String(r[keyOf.currency] ?? '').trim().toUpperCase() : '') || 'EGP',
+      issue_date: keyOf.issue_date ? achDate(r[keyOf.issue_date]) : null,
+      expiry_date: keyOf.expiry_date ? achDate(r[keyOf.expiry_date]) : null,
+      letter_type: parseGlType(keyOf.letter_type ? r[keyOf.letter_type] : ''),
+      status: parseGlStatus(keyOf.status ? r[keyOf.status] : ''),
+      customer_code: keyOf.customer_code ? String(r[keyOf.customer_code] ?? '').trim() : '',
+      customer_name: keyOf.customer_name ? String(r[keyOf.customer_name] ?? '').trim() : '',
+      order_no: keyOf.order_no ? String(r[keyOf.order_no] ?? '').trim() : '',
+      notes: keyOf.notes ? (String(r[keyOf.notes] ?? '').trim() || null) : null });
+  });
+  return { list: [...map.values()], skipped, dupes };
+}
+function guaranteeExpiry(g, todayStr) {
+  if (!g || !g.expiry_date) return { days: null, level: 'none', label: 'بلا تاريخ انتهاء' };
+  const days = Math.round((new Date(g.expiry_date) - new Date(todayStr || today())) / 86400000);
+  if (g.status && g.status !== 'active') return { days, level: 'closed', label: GL_STATUS_LBL[g.status] || g.status };
+  if (days < 0) return { days, level: 'expired', label: 'منتهي منذ ' + Math.abs(days) + ' يوم' };
+  if (days <= 7) return { days, level: 'critical', label: 'ينتهي خلال ' + days + ' يوم' };
+  if (days <= 15) return { days, level: 'warn15', label: 'ينتهي خلال ' + days + ' يوم' };
+  if (days <= 30) return { days, level: 'warn30', label: 'ينتهي خلال ' + days + ' يوم' };
+  return { days, level: 'ok', label: 'متبقي ' + days + ' يوم' };
+}
+function salesOrderRollup(order, invoices, payments, allocs, guarantees, achEntries) {
+  const invs = (invoices || []).filter(i => String(i.sales_order_id || '') === String(order.id));
+  const invIds = new Set(invs.map(i => String(i.id)));
+  const invoiced = invs.reduce((s, i) => s + num(i.amount), 0);
+  const paidAlloc = (allocs || []).filter(a => invIds.has(String(a.invoice_id))).reduce((s, a) => s + num(a.amount), 0);
+  const directPays = (payments || []).filter(p => String(p.sales_order_id || '') === String(order.id));
+  const advancePaid = directPays.reduce((s, p) => s + num(p.amount), 0);
+  const achLinked = (achEntries || []).filter(e => String(e.sales_order_id || '') === String(order.id) && e.status === 'reviewed');
+  const paid = Math.round((paidAlloc + advancePaid) * 100) / 100;
+  const amount = num(order.amount);
+  const gls = (guarantees || []).filter(g => String(g.sales_order_id || '') === String(order.id));
+  let status = order.status || 'open';
+  if (status !== 'closed' && status !== 'cancelled') {
+    if (amount > 0 && paid >= amount - 0.005) status = 'paid';
+    else if (amount > 0 && invoiced >= amount - 0.005) status = 'fully_invoiced';
+    else if (invoiced > 0.005) status = 'partially_invoiced';
+    else status = 'open';
+  }
+  return { order, invoices: invs, payments: directPays, achEntries: achLinked, guarantees: gls,
+    invoiced: Math.round(invoiced * 100) / 100, paid, advancePaid: Math.round(advancePaid * 100) / 100,
+    remainingToInvoice: Math.round(Math.max(amount - invoiced, 0) * 100) / 100,
+    remainingToCollect: Math.round(Math.max(invoiced - paid, 0) * 100) / 100,
+    variance: Math.round((invoiced - amount) * 100) / 100,
+    pctInvoiced: amount > 0 ? Math.round(invoiced / amount * 1000) / 10 : 0,
+    pctCollected: amount > 0 ? Math.round(paid / amount * 1000) / 10 : 0,
+    guaranteeTotal: gls.filter(g => g.status === 'active').reduce((s, g) => s + num(g.amount), 0),
+    status };
+}
+function suggestInvoiceOrder(invoice, orders, rollups) {
+  const cands = (orders || []).filter(o => String(o.customer_id) === String(invoice.customer_id)
+    && o.status !== 'closed' && o.status !== 'cancelled').map(o => {
+    let score = 0; const reasons = [];
+    const roll = rollups && rollups[String(o.id)];
+    const remaining = roll ? roll.remainingToInvoice : num(o.amount);
+    if (Math.abs(num(o.amount) - num(invoice.amount)) <= 0.005) { score += 50; reasons.push('قيمة الأمر = قيمة الفاتورة'); }
+    else if (Math.abs(remaining - num(invoice.amount)) <= 0.005) { score += 45; reasons.push('متبقي الأمر = قيمة الفاتورة'); }
+    else if (remaining >= num(invoice.amount) - 0.005) { score += 20; reasons.push('متبقي الأمر يغطي الفاتورة'); }
+    const od = o.order_date, id = invoice.invoice_date;
+    if (od && id) {
+      const days = Math.round((new Date(id) - new Date(od)) / 86400000);
+      if (days >= 0 && days <= 90) { score += 20; reasons.push('فاتورة بعد الأمر بـ' + days + ' يوم'); }
+      else if (days < 0) score -= 30;
+    }
+    if (o.order_no && invoice.notes && String(invoice.notes).includes(o.order_no)) { score += 40; reasons.push('رقم الأمر مذكور في الفاتورة'); }
+    return { order: o, score, reasons };
+  }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+  return cands.slice(0, 3);
+}
+function soGuaranteeKpis(orders, invoices, payments, allocs, guarantees, achEntries, todayStr) {
+  const rolls = (orders || []).map(o => salesOrderRollup(o, invoices, payments, allocs, guarantees, achEntries));
+  const expiring = (guarantees || []).map(g => ({ g, ex: guaranteeExpiry(g, todayStr) }))
+    .filter(x => ['expired', 'critical', 'warn15', 'warn30'].includes(x.ex.level))
+    .sort((a, b) => (a.ex.days ?? 9999) - (b.ex.days ?? 9999));
+  return { rolls, expiring,
+    openOrders: rolls.filter(r => !['closed', 'cancelled', 'paid'].includes(r.status)).length,
+    ordersValue: rolls.reduce((s, r) => s + num(r.order.amount), 0),
+    invoiced: rolls.reduce((s, r) => s + r.invoiced, 0),
+    paid: rolls.reduce((s, r) => s + r.paid, 0),
+    expiring30: expiring.length,
+    expiringValue: expiring.reduce((s, x) => s + num(x.g.amount), 0) };
+}
+/* /v5.35 pure */
+
 function myMemberId() {
   if (state.myMemberId) return state.myMemberId;
   const u = (state.users || []).find(x => String(x.user_id) === String(state.myId));
@@ -3718,7 +4166,9 @@ function renderDash() {
     + '<div class="kpi"><div class="l">فواتير الشهر (ج.م)</div><div class="v">' + fmt(ct.monthInvoices, 0) + '</div></div>'
     + '<div class="kpi"><div class="l">تحصيلات الشهر (ج.م)</div><div class="v">' + fmt(ct.monthPayments, 0) + '</div>' + (ct.credit ? '<div class="sub">أرصدة دائنة للعملاء: ' + fmt(ct.credit, 0) + '</div>' : '') + '</div>'
     + (() => { const mk = custMatchKpis(); return '<div class="kpi clickable" onclick="switchTab(\'customers\')"><div class="l">فواتير مفتوحة</div><div class="v">' + fmt(mk.openValue, 0) + ' ج.م</div><div class="sub">' + fmt(mk.openCount, 0) + ' فاتورة بمتبقي</div></div>'
-      + '<div class="kpi ' + (mk.suggested ? 'bad' : 'ok') + ' clickable" onclick="switchTab(\'customers\')"><div class="l">💡 اقتراحات مطابقة معلّقة</div><div class="v">' + fmt(mk.suggested, 0) + '</div><div class="sub">دفعات بفاتورة بنفس المبلغ/قريبة</div></div>'; })(); /* v5.33 */
+      + '<div class="kpi ' + (mk.suggested ? 'bad' : 'ok') + ' clickable" onclick="switchTab(\'customers\')"><div class="l">💡 اقتراحات مطابقة معلّقة</div><div class="v">' + fmt(mk.suggested, 0) + '</div><div class="sub">دفعات بفاتورة بنفس المبلغ/قريبة</div></div>'
+      + (() => { const g = soGuaranteeDashKpis(); return '<div class="kpi ' + (g.achPending ? 'bad' : 'ok') + ' clickable" onclick="switchTab(\'customers\')"><div class="l">🏦 تحويلات ACH بانتظار المراجعة</div><div class="v">' + fmt(g.achPending, 0) + '</div><div class="sub">' + fmt(g.achPendingAmount, 0) + ' ج.م</div></div>'
+        + '<div class="kpi ' + (g.expiring30 ? 'bad' : 'ok') + ' clickable" onclick="switchTab(\'customers\')"><div class="l">🛡️ ضمانات تنتهي خلال 30 يوم</div><div class="v">' + fmt(g.expiring30, 0) + '</div><div class="sub">أوامر بيع مفتوحة ' + fmt(g.openOrders, 0) + '</div></div>'; })(); })(); /* v5.33-v5.35 */
   const cb = $('dashCustBody');
   if (cb) {
     if (!state.customersReady && !state.demo) {
@@ -5294,7 +5744,7 @@ async function seedSpecialAccounts() {
 }
 async function loadCustomers() {
   if (state.demo) return;
-  if (!state.org || !canView('customers')) { state.customers = []; state.customerInvoices = []; state.customerPayments = []; state.paymentAllocations = []; state.periodSnapshots = []; state.periodRows = []; return; }
+  if (!state.org || !canView('customers')) { state.customers = []; state.customerInvoices = []; state.customerPayments = []; state.paymentAllocations = []; state.achEntries = []; state.salesOrders = []; state.guaranteeLetters = []; state.periodSnapshots = []; state.periodRows = []; return; }
   try {
     const [cu, inv, pay] = await Promise.all([bkFetchAll('customers'), bkFetchAll('customer_invoices'), bkFetchAll('customer_payments')]);
     state.customers = cu; state.customerInvoices = inv; state.customerPayments = pay; state.customersReady = true;
@@ -5305,6 +5755,13 @@ async function loadCustomers() {
   try { /* v5.33: تخصيصات الدفعات — قبل ترحيل v5.33 فارغة بلا كسر */
     state.paymentAllocations = await bkFetchAll('payment_allocations'); state.allocReady = true;
   } catch (e) { logErr('loadAllocations', e); state.paymentAllocations = []; state.allocReady = false; }
+  try { /* v5.34/v5.35: ACH + أوامر بيع + ضمانات — قبل الترحيل فارغة بلا كسر */
+    state.achEntries = await bkFetchAll('ach_entries'); state.achReady = true;
+  } catch (e) { logErr('loadAch', e); state.achEntries = []; state.achReady = false; }
+  try {
+    const [so, gl] = await Promise.all([bkFetchAll('sales_orders'), bkFetchAll('guarantee_letters')]);
+    state.salesOrders = so; state.guaranteeLetters = gl; state.soReady = true;
+  } catch (e) { logErr('loadSalesOrders', e); state.salesOrders = []; state.guaranteeLetters = []; state.soReady = false; }
   try {
     const [sn, pr] = await Promise.all([bkFetchAll('customer_period_snapshots'), bkFetchAll('customer_period_rows')]);
     state.periodSnapshots = sn.sort((a, b) => String(a.period_from || a.created_at || '').localeCompare(String(b.period_from || b.created_at || '')));
@@ -5416,6 +5873,7 @@ function renderCustomers() {
     + (t.specialRows.length ? '<tr><td colspan="3">الحسابات الخاصة وحدها</td><td>' + fmt(t.specialRows.reduce((s, r) => s + r.balance, 0)) + '</td><td class="muted">' + ['advance', 'insurance', 'dummy'].filter(kk => t.specialByKind[kk].count).map(kk => (kk === 'dummy' ? '⚠️ ' : '') + CUST_KIND_LBL[kk] + ': ' + fmt(t.specialByKind[kk].balance, 0)).join(' — ') + '</td><td></td><td colspan="2"></td></tr>' : '');
   renderCustPeriods();
   renderCustInvoiceRegister(); renderCustMatching(); /* v5.33 */
+  renderAchReview(); renderSalesOrders(); /* v5.34/v5.35 */
   if (state.custDetailId) renderCustomerDetail();
 }
 function openCustomerForm(id) {
@@ -5523,6 +5981,12 @@ function renderCustomerDetail() {
       + '<td style="white-space:nowrap">' + (canCustWrite() ? '<button class="sm ghost" onclick="openCustTxForm(\'' + e.kind + '\',\'' + e.id + '\')">تعديل</button> <button class="sm bad" onclick="deleteCustTx(\'' + e.kind + '\',\'' + e.id + '\')">حذف</button>' : '') + '</td></tr>').join('')
     + '</tbody><tfoot><tr><td colspan="3">الرصيد النهائي</td><td>' + fmt(r.invTotal) + '</td><td>' + fmt(r.payTotal) + '</td><td>' + custBalHtml(r) + '</td><td colspan="2"></td></tr></tfoot></table></div>'
     + '<div class="muted" style="margin-top:8px">المتأخر محسوب بتوزيع التحصيلات على الأقدم أولاً (الافتتاحي ثم الفواتير الأقدم استحقاقاً).</div>'
+    + (() => { const rolls = soRollupsMap(); const mine = (state.salesOrders || []).filter(o => String(o.customer_id) === String(c.id));
+        const gls = (state.guaranteeLetters || []).filter(g => String(g.customer_id) === String(c.id));
+        if (!mine.length && !gls.length) return '';
+        return '<h3 style="margin:14px 0 6px">📋 أوامر البيع وخطابات الضمان</h3>'
+          + mine.map(o => { const r = rolls[String(o.id)]; return '<div class="mini-row"><span>أمر <b>' + esc(o.order_no) + '</b> — ' + esc(SO_STATUS_LBL[r.status] || r.status) + '</span><b>' + fmt(o.amount) + ' — مفوتر ' + fmt(r.invoiced) + ' — مسدد ' + fmt(r.paid) + ' (' + fmt(r.pctCollected, 1) + '٪)</b></div>'; }).join('')
+          + gls.map(g => '<div class="mini-row"><span>🛡️ خطاب ' + esc(g.letter_no) + ' (' + esc(GL_TYPE_LBL[g.letter_type] || '') + ') — انتهاء ' + esc(g.expiry_date || '—') + '</span><b>' + fmt(g.amount) + ' — ' + esc(guaranteeExpiry(g, today()).label) + '</b></div>').join(''); })()
     + '<div class="row no-print" style="margin-top:6px"><b>📤 مشاركة ملخص الكشف:</b>' + shareButtonsHtml('shareCustomerStatement') + '</div>';
 }
 function openCustTxForm(kind, id) {
@@ -6395,6 +6859,576 @@ function custMatchKpis() {
   return { openCount: open.length, openValue: open.reduce((s, x) => s + invRemaining(x, allocs), 0), suggested: sug.length };
 }
 
+
+/* ===== v5.34: مراجعة تحويلات ACH ===== */
+function canAchWrite() { return canCustInvWrite(); }
+function achPlan() {
+  return achReviewPlan(state.achEntries || [], state.customers || [], state.customerInvoices || [],
+    state.paymentAllocations || [], state.customerPayments || [], state.achEntries || [], matchTolOpts());
+}
+function renderAchReview() {
+  const body = $('achBody'); if (!body) return;
+  const card = $('achCard'); if (card) card.style.display = canView('customers') || state.demo ? '' : 'none';
+  const msg = $('achReadyMsg');
+  if (msg) msg.innerHTML = (!state.achReady && !state.demo)
+    ? '<div class="msg" style="background:#fffbeb">حفظ مراجعة ACH يحتاج ترحيل v5.34 في قاعدة البيانات — المراجعة تعمل في الجلسة، والتأكيد ينشئ الدفعة ويربطها بالفاتورة.</div>' : '';
+  const t = achTotals(state.achEntries || []);
+  const k = $('achTotals');
+  if (k) k.innerHTML =
+    '<div class="kpi"><div class="l">تحويلات ACH</div><div class="v">' + fmt(t.count, 0) + '</div><div class="sub">' + fmt(t.amount, 0) + ' ج.م</div></div>'
+    + '<div class="kpi ' + (t.pending ? 'bad' : 'ok') + '"><div class="l">بانتظار المراجعة</div><div class="v">' + fmt(t.pending, 0) + '</div><div class="sub">' + fmt(t.pendingAmount, 0) + ' ج.م</div></div>'
+    + '<div class="kpi ok"><div class="l">تم تأكيده</div><div class="v">' + fmt(t.reviewed, 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">مكرر / ليس عميل</div><div class="v">' + fmt(t.duplicate, 0) + ' / ' + fmt(t.ignored, 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">حسب الملف</div><div class="sub" style="font-size:12px">'
+    + (Object.entries(t.byFile).map(([f, v]) => esc(f) + ': ' + fmt(v.count, 0) + ' (' + fmt(v.amount, 0) + ')').join('<br>') || '—') + '</div></div>';
+  const plan = achPlan(); state._achPlan = plan;
+  const custOpts = (selId) => '<option value="">— اختر العميل —</option>' + (state.customers || [])
+    .filter(c => custKind(c) === 'customer')
+    .map(c => '<option value="' + esc(c.id) + '"' + (String(c.id) === String(selId) ? ' selected' : '') + '>' + esc(c.name) + (c.code ? ' (' + esc(c.code) + ')' : '') + (c.is_stub ? ' ⚠️ مؤقت' : '') + '</option>').join('');
+  body.innerHTML = plan.length ? plan.slice(0, 200).map((row, i) => {
+    const e = row.entry;
+    const stColor = e.status === 'reviewed' ? '#16a34a' : e.status === 'duplicate' ? '#64748b' : e.status === 'ignored' ? '#94a3b8' : '#d97706';
+    let h = '<div class="msg" style="background:' + (e.status === 'pending' ? '#eff6ff' : '#f8fafc') + ';margin:8px 0">'
+      + '🏦 <b>' + fmt(e.amount) + ' ' + esc(e.currency || 'EGP') + '</b> — ' + esc(e.entry_date || 'بلا تاريخ')
+      + ' — المحوّل: <b>' + esc(e.payer_name || 'غير واضح') + '</b>' + (e.payer_code ? ' (كود ' + esc(e.payer_code) + ')' : '')
+      + (e.trace_no || e.reference ? ' — مرجع/تتبع ' + esc(e.trace_no || e.reference) : '')
+      + ' <span class="badge" style="background:' + stColor + '">' + ACH_STATUS_LBL[e.status] + '</span>'
+      + '<br><span class="muted">الملف: ' + esc(e.file_name || '—') + (e.batch_no ? ' — دفعة ' + esc(e.batch_no) : '') + (e.description ? ' — ' + esc(e.description) : '') + '</span>';
+    if (e.status === 'duplicate') h += '<br>⚠️ مكرر: ' + esc(e.duplicate_of || 'نفس التتبع/المرجع والمبلغ والتاريخ') + ' — لن يُنشأ مرة أخرى.';
+    if (e.status === 'reviewed') h += '<br>✅ رُبط بـ <b>' + esc(custNameOf(e.matched_customer_id)) + '</b>'
+      + (e.matched_invoice_id ? ' — فاتورة ' + esc(((state.customerInvoices || []).find(x => String(x.id) === String(e.matched_invoice_id)) || {}).invoice_no || '—') : ' — دفعة بلا فاتورة محددة') + '.';
+    if (e.status === 'ignored') h += '<br>🚫 ' + esc(e.ignore_reason || 'ليس عميل/أخرى') + '.';
+    if (e.status === 'pending') {
+      if (row.best) {
+        h += '<br>💡 العميل المقترح: <b>' + esc(row.best.customer.name) + '</b> — ثقة <b>' + fmt(row.best.confidence, 0) + '٪</b> (' + esc(row.best.reasons.join('، ')) + ')';
+        if (row.candidates.length > 1) h += '<br><span class="muted">بدائل: ' + row.candidates.slice(1).map(c => esc(c.customer.name) + ' ' + fmt(c.confidence, 0) + '٪').join('، ') + '</span>';
+      } else h += '<br>❓ العميل غير واضح — اختره بنفسك أو أنشئ عميلاً مؤقتاً أو علّمه ليس عميل.';
+      if (row.bestInvoice) {
+        const s = row.bestInvoice;
+        h += '<br>🧾 أقرب فاتورة: <b>' + esc(s.label) + '</b> — ' + s.invoices.map(inv => 'فاتورة ' + esc(inv.invoice_no || '—') + ' (متبقي ' + fmt(invRemaining(inv, state.paymentAllocations || [])) + '، استحقاق ' + esc(inv.due_date || inv.invoice_date || '—') + ')').join(' + ')
+          + ' = <b>' + fmt(s.total) + '</b>' + (Math.abs(s.diff) > 0.005 ? ' — الفرق <b>' + fmt(s.diff) + '</b>' : ' — بلا فرق');
+      } else if (row.best) h += '<br><span class="muted">لا فاتورة مفتوحة بنفس المبلغ/قريبة لهذا العميل — التأكيد يسجلها دفعة/دفعة مقدمة.</span>';
+      if (canAchWrite()) {
+        h += '<div class="row no-print" style="margin-top:6px">'
+          + '<label class="muted">العميل <select id="achCust' + i + '">' + custOpts(row.best ? row.best.customer.id : '') + '</select></label>'
+          + '<button class="ok sm" onclick="confirmAchEntry(' + i + ')">✅ تأكيد: دفعة ACH' + (row.bestInvoice ? ' + ربط بالفاتورة' : '') + '</button>'
+          + '<button class="ghost sm" onclick="createAchStubCustomer(' + i + ')">➕ عميل مؤقت ⚠️</button>'
+          + '<button class="ghost sm" onclick="ignoreAchEntry(' + i + ')">🚫 ليس عميل/أخرى</button></div>';
+      }
+    }
+    return h + '</div>';
+  }).join('') : '<div class="muted">لا تحويلات ACH بعد — ارفع ملفات البنك كلها مرة واحدة من الأعلى.</div>';
+  if (plan.length > 200) body.innerHTML += '<div class="muted">…و ' + fmt(plan.length - 200, 0) + ' تحويل آخر — صدّر تقرير المراجعة.</div>';
+}
+async function achReadFile(file) {
+  const name = file.name || '';
+  if (/\.pdf$/i.test(name)) {
+    const lines = await brPdfLines(await file.arrayBuffer());
+    const entries = parseAchGenericLines(lines, name);
+    if (!entries.length) throw new Error('لم أجد تحويلات في PDF «' + name + '» — إن كان ممسوحاً بلا نص فلا يُقرأ (لا OCR).');
+    return entries;
+  }
+  if (/\.(xlsx|xls)$/i.test(name)) {
+    const { rows, head } = await custReadSheet(file, ['ach', 'تحويل']);
+    const entries = parseAchRows(rows, head, name);
+    if (!entries.length) throw new Error('لم أجد أعمدة مبلغ/عميل في «' + name + '».');
+    return entries;
+  }
+  const text = await file.text();
+  const entries = parseAchText(text, name);
+  if (!entries.length) throw new Error('لم أجد تحويلات ACH في «' + name + '».');
+  return entries;
+}
+async function importAchFiles(e) {
+  const inp = e.target, files = [...(inp.files || [])]; if (!files.length) return;
+  try {
+    if (!guardCustInvWrite()) return;
+    setMsg('جاري مراجعة ' + files.length + ' ملف ACH...');
+    const all = []; const failed = [];
+    for (const f of files) {
+      try { all.push(...await achReadFile(f)); }
+      catch (err) { logErr('achRead', err); failed.push(f.name); }
+    }
+    if (!all.length) { setMsg('لا تحويلات صالحة في الملفات' + (failed.length ? ' — تعذّرت قراءة: ' + failed.join('، ') : '') + '.'); return; }
+    const dupes = markAchDuplicates(all, state.achEntries || [], state.customerPayments || []);
+    const oldRows = (state.achEntries || []).map(x => ({ ...x, statusLbl: ACH_STATUS_LBL[x.status] || x.status }));
+    const newRows = all.map(x => ({ ...x, statusLbl: ACH_STATUS_LBL[x.status] || x.status }));
+    const applied = await bkGate({
+      title: 'رفع تحويلات ACH (' + files.length + ' ملف)', fileName: files.map(f => f.name).join('، '),
+      groups: [{
+        section: 'customers', title: 'تحويلات ACH بانتظار المراجعة', mode: 'merge',
+        oldRows, newRows, keyFn: achDedupeKey,
+        labelFn: r => (r.payer_name || 'غير واضح') + ' — ' + fmt(r.amount) + ' — ' + (r.entry_date || '—') + ' [' + (r.statusLbl || '') + ']',
+        fields: [{ k: 'amount', label: 'المبلغ', num: 1 }, { k: 'entry_date', label: 'التاريخ' }, { k: 'payer_name', label: 'المحوّل' }, { k: 'statusLbl', label: 'الحالة' }],
+        backupCols: [{ k: 'file_name', label: 'الملف', w: 200 }, { k: 'entry_date', label: 'التاريخ', w: 120 }, { k: 'payer_name', label: 'المحوّل', w: 220 },
+          { k: 'payer_code', label: 'كود', w: 120 }, { k: 'amount', label: 'المبلغ', w: 150, num: 1 }, { k: 'reference', label: 'مرجع', w: 160 },
+          { k: 'trace_no', label: 'تتبع', w: 160 }, { k: 'statusLbl', label: 'الحالة', w: 160 }],
+        backupTotals: { label: 'إجمالي ACH السابق', values: { amount: Math.round(oldRows.reduce((s, x) => s + num(x.amount), 0) * 100) / 100 } },
+        note: 'قُرئ ' + all.length + ' تحويل من ' + files.length + ' ملف — مكرر يُعلَّم ولا يُنشأ: ' + dupes
+          + (failed.length ? ' — تعذّرت قراءة: ' + failed.join('، ') : '')
+          + '. لا يُنشأ أي دفع بلا تأكيدك في قائمة المراجعة.'
+      }],
+      apply: async () => {
+        if (state.demo || !state.achReady) {
+          all.forEach(x => state.achEntries.push({ id: 'd-ach-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), ...x }));
+          setMsg('قُرئ ' + all.length + ' تحويل ACH (' + dupes + ' مكرر) — راجع الاقتراحات أسفل العملاء' + (state.demo ? ' (تجريبي).' : ' — الحفظ الدائم يحتاج ترحيل v5.34.'));
+          renderCustomers(); return;
+        }
+        const rows = all.map(x => ({ org_id: state.org, file_name: x.file_name, format: x.format, amount: x.amount,
+          currency: x.currency, entry_date: x.entry_date, payer_name: x.payer_name, payer_code: x.payer_code,
+          reference: x.reference, trace_no: x.trace_no, description: x.description, batch_no: x.batch_no,
+          status: x.status, duplicate_of: x.duplicate_of || null, raw_line: x.raw_line }));
+        const r = await insertBatches('ach_entries', rows, 200);
+        setMsg('حُفظ ' + r.ok + ' تحويل ACH للمراجعة (' + dupes + ' مكرر معلّم)' + (r.ok < rows.length ? ' — تعذّر حفظ ' + (rows.length - r.ok) : ' ✅'));
+        await loadCustomers(); renderCustomers();
+      }
+    });
+    if (!applied) setMsg('تم إلغاء رفع ACH — لم يتغير شيء.');
+  } catch (err) { logErr('importAchFiles', err); setMsg('خطأ أثناء رفع ACH' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملفات وحاول مجدداً.')); }
+  finally { inp.value = ''; }
+}
+async function achPersistEntry(entry, patch) {
+  Object.assign(entry, patch);
+  if (state.demo || !state.achReady || String(entry.id || '').startsWith('d-')) return true;
+  const { error } = await db.from('ach_entries').update(patch).eq('id', entry.id).eq('org_id', state.org);
+  if (error) { logErr('achPersist', error); return false; }
+  return true;
+}
+async function confirmAchEntry(i, opts) {
+  opts = opts || {};
+  if (!guardCustInvWrite()) return false;
+  const row = (state._achPlan || achPlan())[i]; if (!row || row.entry.status !== 'pending') return false;
+  const e = row.entry;
+  const sel = $('achCust' + i);
+  const customerId = opts.customerId || (sel ? sel.value : '') || (row.best ? row.best.customer.id : '');
+  if (!customerId) { toast('اختر العميل أولاً — الاقتراح غير واضح.'); return false; }
+  const invSug = achInvoiceSuggestion(e, customerId, state.customerInvoices || [], state.paymentAllocations || [], matchTolOpts());
+  const s = invSug[0] || null;
+  if (!opts.bulk && !confirm('تأكيد تحويل ACH ' + fmt(e.amount) + ' من ' + (e.payer_name || 'غير واضح')
+    + ' كدفعة للعميل ' + custNameOf(customerId)
+    + (s ? ' وربطها بـ' + s.label + ' (' + s.invoices.map(inv => 'فاتورة ' + (inv.invoice_no || '—')).join(' + ') + ')' : ' بلا فاتورة محددة (دفعة مقدمة/على الحساب)') + '؟')) return false;
+  const ref = e.trace_no || e.reference || '';
+  const payRec = { customer_id: customerId, payment_date: e.entry_date || today(), amount: num(e.amount),
+    method: 'ACH', notes: 'ACH' + (ref ? ': ' + ref : '') + (e.payer_name ? ' — ' + e.payer_name : '') + (e.file_name ? ' — ' + e.file_name : '') };
+  let paymentId = null;
+  if (state.demo) {
+    paymentId = 'd-cp-ach-' + Date.now() + '-' + Math.floor(Math.random() * 1e6);
+    state.customerPayments.push({ id: paymentId, ...payRec });
+  } else {
+    const rec = { org_id: state.org, ...payRec };
+    if (state.achReady) rec.reference = ref || null;
+    const { data, error } = await db.from('customer_payments').insert(rec).select('id').single();
+    if (error) { logErr('achPayment', error); setMsg('تعذّر إنشاء دفعة ACH — حاول مجدداً.'); return false; }
+    paymentId = data.id;
+  }
+  let matchedInvoiceId = null;
+  if (s) {
+    matchedInvoiceId = s.invoices[0].id;
+    let left = num(e.amount); const allocRows = [];
+    s.invoices.forEach(inv => {
+      if (left <= 0.005) return;
+      const a = Math.min(left, invRemaining(inv, state.paymentAllocations || []));
+      if (a > 0.005) { allocRows.push({ invoice_id: inv.id, amount: Math.round(a * 100) / 100 }); left -= a; }
+    });
+    if (allocRows.length) {
+      const kind = s.kind === 'multi' ? 'multi' : (Math.abs(s.diff) <= 0.005 ? 'exact' : 'near');
+      if (state.demo) {
+        allocRows.forEach(a => state.paymentAllocations.push({ id: 'd-al-ach-' + Date.now() + '-' + Math.floor(Math.random() * 1e6),
+          customer_id: customerId, payment_id: paymentId, match_kind: kind, diff_amount: s.diff, ...a }));
+      } else if (state.allocReady) {
+        const { error } = await db.from('payment_allocations').insert(allocRows.map(a => ({
+          org_id: state.org, customer_id: customerId, payment_id: paymentId, match_kind: kind, diff_amount: s.diff, ...a })));
+        if (error) { logErr('achAlloc', error); toast('أُنشئت الدفعة لكن تعذّر ربطها بالفاتورة — اربطها من مطابقة الدفعات.', 6000); }
+      }
+    }
+  }
+  await achPersistEntry(e, { status: 'reviewed', matched_customer_id: customerId, matched_invoice_id: matchedInvoiceId,
+    matched_payment_id: paymentId, confidence: row.best && String(row.best.customer.id) === String(customerId) ? row.best.confidence : null });
+  if (!opts.bulk) { toast('تم تأكيد تحويل ACH وربطه ✅'); await loadCustomers(); renderCustomers(); renderDash(); }
+  return true;
+}
+async function bulkConfirmAchExact() {
+  if (!guardCustInvWrite()) return;
+  const plan = achPlan(); state._achPlan = plan;
+  const cand = plan.map((row, i) => ({ row, i })).filter(x => x.row.highExact);
+  if (!cand.length) { toast('لا تحويلات ACH بمطابقة تامة عالية الثقة بانتظار التأكيد.'); return; }
+  const list = cand.map(x => '• ' + fmt(x.row.entry.amount) + ' — ' + x.row.best.customer.name
+    + ' — فاتورة ' + (x.row.bestInvoice.invoices[0].invoice_no || '—') + ' (ثقة ' + fmt(x.row.best.confidence, 0) + '٪)').join('\n');
+  if (!confirm('تأكيد جماعي لـ' + cand.length + ' تحويل ACH — مطابقة تامة عالية الثقة فقط:\n' + list + '\n\nسيُنشأ دفع وربط بالفاتورة لكل واحد. متابعة؟')) return;
+  let ok = 0;
+  for (const x of cand) { if (await confirmAchEntry(x.i, { bulk: true, customerId: x.row.best.customer.id })) ok++; }
+  toast('تم التأكيد الجماعي: ' + ok + ' من ' + cand.length + ' ✅');
+  await loadCustomers(); renderCustomers(); renderDash();
+}
+async function ignoreAchEntry(i) {
+  if (!guardCustInvWrite()) return;
+  const row = (state._achPlan || [])[i]; if (!row) return;
+  const reason = prompt('سبب تعليم التحويل «ليس عميل/أخرى»:', 'ليس عميل — ' + (row.entry.payer_name || ''));
+  if (reason === null) return;
+  await achPersistEntry(row.entry, { status: 'ignored', ignore_reason: reason || 'ليس عميل/أخرى' });
+  toast('عُلّم التحويل: ليس عميل/أخرى'); renderCustomers();
+}
+async function createAchStubCustomer(i) {
+  if (!guardCustInvWrite()) return;
+  const row = (state._achPlan || [])[i]; if (!row) return;
+  const name = prompt('اسم العميل المؤقت ⚠️:', row.entry.payer_name || '');
+  if (!name || !name.trim()) return;
+  if (state.demo) {
+    const c = { id: 'd-cu-ach-' + Date.now(), code: row.entry.payer_code || null, name: name.trim(), kind: 'customer', is_stub: true, opening_balance: 0 };
+    state.customers.push(c); renderCustomers();
+    const sel = $('achCust' + i); if (sel) sel.value = c.id;
+    toast('أُنشئ عميل مؤقت ⚠️ (تجريبي) — أكّد التحويل الآن.'); return;
+  }
+  const { data, error } = await db.from('customers')
+    .insert({ org_id: state.org, code: row.entry.payer_code || null, name: name.trim(), kind: 'customer', is_stub: true, opening_balance: 0 })
+    .select('id').single();
+  if (error) { logErr('achStub', error); setMsg('تعذّر إنشاء العميل المؤقت — قد يكون الكود مستخدماً.'); return; }
+  await loadCustomers(); renderCustomers();
+  const sel = $('achCust' + i); if (sel) sel.value = data.id;
+  toast('أُنشئ عميل مؤقت ⚠️ — أكّد التحويل الآن.');
+}
+function exportAchReview() {
+  if (!canExport('customers')) { toast('التصدير غير مسموح لدورك.'); return; }
+  const plan = achPlan();
+  const rows = plan.map(row => { const e = row.entry; return {
+    'الملف': e.file_name || '', 'التاريخ': e.entry_date || '', 'المحوّل': e.payer_name || '', 'كود المحوّل': e.payer_code || '',
+    'المبلغ': num(e.amount), 'عملة': e.currency || 'EGP', 'مرجع': e.reference || '', 'تتبع': e.trace_no || '',
+    'الحالة': ACH_STATUS_LBL[e.status] || e.status,
+    'العميل المقترح': row.best ? row.best.customer.name : '', 'الثقة٪': row.best ? row.best.confidence : '',
+    'أسباب الاقتراح': row.best ? row.best.reasons.join('، ') : '',
+    'أقرب فاتورة': row.bestInvoice ? row.bestInvoice.invoices.map(inv => inv.invoice_no || '—').join('+') : '',
+    'نوع المطابقة': row.bestInvoice ? row.bestInvoice.label : '', 'الفرق': row.bestInvoice ? row.bestInvoice.diff : '',
+    'العميل المؤكد': e.matched_customer_id ? custNameOf(e.matched_customer_id) : '', 'سبب التجاهل/التكرار': e.ignore_reason || e.duplicate_of || ''
+  }; });
+  downloadXlsx(rows, 'مراجعة ACH', 'ach-review.xlsx');
+}
+
+/* ===== v5.35: أوامر البيع وخطابات الضمان ===== */
+function soRollupsMap() {
+  const m = {};
+  (state.salesOrders || []).forEach(o => { m[String(o.id)] = salesOrderRollup(o, state.customerInvoices || [],
+    state.customerPayments || [], state.paymentAllocations || [], state.guaranteeLetters || [], state.achEntries || []); });
+  return m;
+}
+function downloadSalesOrdersTemplate() {
+  const wb = XLSX.utils.book_new();
+  const head = ['رقم أمر البيع', 'تاريخ أمر البيع', 'كود العميل', 'اسم العميل', 'قيمة أمر البيع', 'عملة', 'تاريخ التسليم', 'حالة', 'ملاحظات'];
+  const sample = ['SO-2026-001', '2026-12-01', 'CUST-001', 'عميل مثال (احذف هذا الصف)', 500000, 'EGP', '2027-01-15', 'مفتوح', ''];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([head, sample]), 'أوامر البيع');
+  wb.Workbook = { Views: [{ RTL: true }] };
+  XLSX.writeFile(wb, 'قالب_أوامر_البيع.xlsx');
+}
+function downloadGuaranteesTemplate() {
+  const wb = XLSX.utils.book_new();
+  const head = ['رقم خطاب الضمان', 'البنك', 'القيمة', 'عملة', 'تاريخ الإصدار', 'تاريخ الانتهاء', 'النوع', 'حالة', 'كود العميل', 'اسم العميل', 'رقم أمر البيع', 'ملاحظات'];
+  const sample = ['LG-2026-001', 'بنك مثال', 25000, 'EGP', '2026-12-01', '2027-03-01', 'ابتدائي', 'ساري', 'CUST-001', 'عميل مثال (احذف هذا الصف)', 'SO-2026-001', ''];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([head, sample]), 'خطابات الضمان');
+  wb.Workbook = { Views: [{ RTL: true }] };
+  XLSX.writeFile(wb, 'قالب_خطابات_الضمان.xlsx');
+}
+function resolveCustRef(code, name) {
+  return (code && (state.customers || []).find(c => String(c.code || '').trim() === String(code).trim()))
+    || (name && (state.customers || []).find(c => String(c.name || '').trim().toLowerCase() === String(name).trim().toLowerCase())) || null;
+}
+async function importSalesOrdersXlsx(e) {
+  const inp = e.target, file = inp.files && inp.files[0]; if (!file) return;
+  try {
+    if (!guardCustInvWrite()) return;
+    const { rows, head } = await custReadSheet(file, ['أوامر', 'order']);
+    const keyOf = headerMap(head, SO_FIELDS);
+    if (!keyOf.order_no || (!keyOf.customer_code && !keyOf.customer_name)) { setMsg('لم أجد أعمدة رقم أمر البيع والعميل — راجع القالب.'); return; }
+    const parsed = parseSalesOrders(rows, keyOf);
+    if (!parsed.list.length) { setMsg('لا أوامر بيع صالحة في الملف.'); return; }
+    const current = (state.salesOrders || []).map(o => ({ ...o, customer_name: custNameOf(o.customer_id) }));
+    const list = parsed.list.map(r => { const c = resolveCustRef(r.customer_code, r.customer_name);
+      return { ...r, customer_id: c ? c.id : null, customer_name: c ? c.name : r.customer_name }; });
+    const applied = await bkGate({
+      title: 'رفع بيان أوامر البيع', fileName: file.name,
+      groups: [{ section: 'customers', title: 'أوامر البيع', mode: 'merge', oldRows: current, newRows: list,
+        keyFn: r => String(r.order_no || '').trim(),
+        labelFn: r => 'أمر ' + r.order_no + ' — ' + (r.customer_name || '—') + ' — ' + fmt(r.amount),
+        fields: [{ k: 'order_date', label: 'التاريخ' }, { k: 'amount', label: 'القيمة', num: 1 }, { k: 'delivery_date', label: 'التسليم' }, { k: 'status', label: 'الحالة' }],
+        backupCols: [{ k: 'order_no', label: 'رقم الأمر', w: 150 }, { k: 'customer_name', label: 'العميل', w: 220 }, { k: 'order_date', label: 'التاريخ', w: 120 },
+          { k: 'amount', label: 'القيمة', w: 150, num: 1 }, { k: 'delivery_date', label: 'التسليم', w: 120 }, { k: 'status', label: 'الحالة', w: 140 }],
+        note: 'جديد/تحديث في المكان برقم الأمر — الغائب يبقى ولا يُحذف شيء'
+          + (parsed.skipped ? ' — تخطي ' + parsed.skipped + ' صف' : '') + (parsed.dupes ? ' — مكرر داخل الملف ' + parsed.dupes + ' (الأخير يفوز)' : '')
+          + (list.some(r => !r.customer_id) ? ' — أوامر بعميل غير مسجل تُنشأ له حساب مؤقت معلّم ⚠️' : '') + '.'
+      }],
+      apply: async () => {
+        const strip = r => ({ order_no: r.order_no, customer_id: r.customer_id, order_date: r.order_date,
+          delivery_date: r.delivery_date, amount: r.amount, currency: r.currency, status: r.status, notes: r.notes });
+        if (state.demo || !state.soReady) {
+          for (const r of list) {
+            if (!r.customer_id) { const c = { id: 'd-cu-so-' + Date.now() + '-' + Math.floor(Math.random() * 1e6),
+              code: r.customer_code || null, name: r.customer_name || r.customer_code, kind: 'customer', is_stub: true, opening_balance: 0 };
+              state.customers.push(c); r.customer_id = c.id; }
+            const ex = state.salesOrders.find(o => o.order_no === r.order_no);
+            if (ex) Object.assign(ex, strip(r)); else state.salesOrders.push({ id: 'd-so-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), ...strip(r) });
+          }
+          setMsg('حُفظ ' + list.length + ' أمر بيع' + (state.demo ? ' (تجريبي).' : ' في الجلسة — الحفظ الدائم يحتاج ترحيل v5.35.'));
+          renderCustomers(); renderDash(); return;
+        }
+        for (const r of list) {
+          if (!r.customer_id) {
+            const { data, error } = await db.from('customers')
+              .insert({ org_id: state.org, code: r.customer_code || null, name: r.customer_name || r.customer_code, kind: 'customer', is_stub: true, opening_balance: 0 })
+              .select('id').single();
+            if (!error) r.customer_id = data.id;
+          }
+        }
+        const byNo = new Map(current.map(o => [o.order_no, o]));
+        const inserts = [], updates = [];
+        list.filter(r => r.customer_id).forEach(r => { const ex = byNo.get(r.order_no);
+          if (ex) updates.push({ id: ex.id, org_id: state.org, ...strip(r) }); else inserts.push({ org_id: state.org, ...strip(r) }); });
+        let ok = 0, bad = 0;
+        if (inserts.length) { const r = await insertBatches('sales_orders', inserts, 200); ok += r.ok; bad += inserts.length - r.ok; }
+        for (let i = 0; i < updates.length; i += 200) {
+          const { error } = await db.from('sales_orders').upsert(updates.slice(i, i + 200), { onConflict: 'id' });
+          if (error) { logErr('soUpd', error); bad += Math.min(200, updates.length - i); } else ok += Math.min(200, updates.length - i);
+        }
+        setMsg('حُفظ ' + ok + ' أمر بيع' + (bad ? ' — تعذّر حفظ ' + bad : ' ✅'));
+        await loadCustomers(); renderCustomers(); renderDash();
+      }
+    });
+    if (!applied) setMsg('تم إلغاء رفع أوامر البيع — لم يتغير شيء.');
+  } catch (err) { logErr('importSalesOrders', err); setMsg('خطأ أثناء رفع أوامر البيع' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملف.')); }
+  finally { inp.value = ''; }
+}
+async function importGuaranteesXlsx(e) {
+  const inp = e.target, file = inp.files && inp.files[0]; if (!file) return;
+  try {
+    if (!guardCustInvWrite()) return;
+    const { rows, head } = await custReadSheet(file, ['ضمان', 'guarantee']);
+    const keyOf = headerMap(head, GL_FIELDS);
+    if (!keyOf.letter_no || !keyOf.amount) { setMsg('لم أجد أعمدة رقم خطاب الضمان والقيمة — راجع القالب.'); return; }
+    const parsed = parseGuaranteeLetters(rows, keyOf);
+    if (!parsed.list.length) { setMsg('لا خطابات ضمان صالحة في الملف.'); return; }
+    const current = (state.guaranteeLetters || []).map(g => ({ ...g, customer_name: custNameOf(g.customer_id),
+      order_no: ((state.salesOrders || []).find(o => String(o.id) === String(g.sales_order_id)) || {}).order_no || '' }));
+    const list = parsed.list.map(r => { const c = resolveCustRef(r.customer_code, r.customer_name);
+      const o = r.order_no ? (state.salesOrders || []).find(x => x.order_no === r.order_no) : null;
+      return { ...r, customer_id: c ? c.id : (o ? o.customer_id : null), sales_order_id: o ? o.id : null,
+        customer_name: c ? c.name : r.customer_name }; });
+    const applied = await bkGate({
+      title: 'رفع خطابات الضمان', fileName: file.name,
+      groups: [{ section: 'customers', title: 'خطابات الضمان', mode: 'merge', oldRows: current, newRows: list,
+        keyFn: r => String(r.letter_no || '').trim(),
+        labelFn: r => 'خطاب ' + r.letter_no + ' — ' + (r.bank_name || '—') + ' — ' + fmt(r.amount) + ' — انتهاء ' + (r.expiry_date || '—'),
+        fields: [{ k: 'bank_name', label: 'البنك' }, { k: 'amount', label: 'القيمة', num: 1 }, { k: 'expiry_date', label: 'الانتهاء' }, { k: 'status', label: 'الحالة' }],
+        backupCols: [{ k: 'letter_no', label: 'رقم الخطاب', w: 160 }, { k: 'bank_name', label: 'البنك', w: 160 }, { k: 'amount', label: 'القيمة', w: 150, num: 1 },
+          { k: 'issue_date', label: 'إصدار', w: 120 }, { k: 'expiry_date', label: 'انتهاء', w: 120 }, { k: 'customer_name', label: 'العميل', w: 200 }, { k: 'order_no', label: 'أمر البيع', w: 140 }],
+        note: 'جديد/تحديث في المكان برقم الخطاب — الغائب يبقى' + (parsed.skipped ? ' — تخطي ' + parsed.skipped : '') + '.'
+      }],
+      apply: async () => {
+        const strip = r => ({ letter_no: r.letter_no, bank_name: r.bank_name, amount: r.amount, currency: r.currency,
+          issue_date: r.issue_date, expiry_date: r.expiry_date, letter_type: r.letter_type, status: r.status,
+          customer_id: r.customer_id, sales_order_id: r.sales_order_id, notes: r.notes });
+        if (state.demo || !state.soReady) {
+          list.forEach(r => { const ex = state.guaranteeLetters.find(g => g.letter_no === r.letter_no);
+            if (ex) Object.assign(ex, strip(r)); else state.guaranteeLetters.push({ id: 'd-gl-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), ...strip(r) }); });
+          setMsg('حُفظ ' + list.length + ' خطاب ضمان' + (state.demo ? ' (تجريبي).' : ' في الجلسة — يحتاج ترحيل v5.35.'));
+          renderCustomers(); renderDash(); return;
+        }
+        const byNo = new Map(current.map(g => [g.letter_no, g]));
+        const inserts = [], updates = [];
+        list.forEach(r => { const ex = byNo.get(r.letter_no);
+          if (ex) updates.push({ id: ex.id, org_id: state.org, ...strip(r) }); else inserts.push({ org_id: state.org, ...strip(r) }); });
+        let ok = 0, bad = 0;
+        if (inserts.length) { const r = await insertBatches('guarantee_letters', inserts, 200); ok += r.ok; bad += inserts.length - r.ok; }
+        for (let i = 0; i < updates.length; i += 200) {
+          const { error } = await db.from('guarantee_letters').upsert(updates.slice(i, i + 200), { onConflict: 'id' });
+          if (error) { logErr('glUpd', error); bad += Math.min(200, updates.length - i); } else ok += Math.min(200, updates.length - i);
+        }
+        setMsg('حُفظ ' + ok + ' خطاب ضمان' + (bad ? ' — تعذّر حفظ ' + bad : ' ✅'));
+        await loadCustomers(); renderCustomers(); renderDash();
+      }
+    });
+    if (!applied) setMsg('تم إلغاء رفع خطابات الضمان.');
+  } catch (err) { logErr('importGuarantees', err); setMsg('خطأ أثناء رفع خطابات الضمان' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملف.')); }
+  finally { inp.value = ''; }
+}
+function renderSalesOrders() {
+  const body = $('soBody'); if (!body) return;
+  const card = $('soCard'); if (card) card.style.display = canView('customers') || state.demo ? '' : 'none';
+  const msg = $('soReadyMsg');
+  if (msg) msg.innerHTML = (!state.soReady && !state.demo)
+    ? '<div class="msg" style="background:#fffbeb">حفظ أوامر البيع وخطابات الضمان يحتاج ترحيل v5.35 في قاعدة البيانات — الرفع يعمل في الجلسة حتى يُشغَّل.</div>' : '';
+  const kpis = soGuaranteeKpis(state.salesOrders || [], state.customerInvoices || [], state.customerPayments || [],
+    state.paymentAllocations || [], state.guaranteeLetters || [], state.achEntries || [], today());
+  const k = $('soTotals');
+  if (k) k.innerHTML =
+    '<div class="kpi"><div class="l">أوامر بيع مفتوحة</div><div class="v">' + fmt(kpis.openOrders, 0) + '</div><div class="sub">قيمة الأوامر ' + fmt(kpis.ordersValue, 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">مفوتر من الأوامر</div><div class="v">' + fmt(kpis.invoiced, 0) + '</div></div>'
+    + '<div class="kpi ok"><div class="l">مسدد من الأوامر</div><div class="v">' + fmt(kpis.paid, 0) + '</div></div>'
+    + '<div class="kpi ' + (kpis.expiring30 ? 'bad' : 'ok') + '"><div class="l">🛡️ ضمانات تنتهي خلال 30 يوم</div><div class="v">' + fmt(kpis.expiring30, 0) + '</div><div class="sub">' + fmt(kpis.expiringValue, 0) + ' ج.م</div></div>';
+  /* اقتراحات ربط فواتير غير مرتبطة بأوامرها */
+  const rolls = soRollupsMap();
+  const unlinked = (state.customerInvoices || []).filter(inv => !inv.sales_order_id)
+    .map(inv => ({ inv, sug: suggestInvoiceOrder(inv, state.salesOrders || [], rolls) }))
+    .filter(x => x.sug.length).slice(0, 20);
+  state._soLinkSug = unlinked;
+  const lb = $('soLinkBody');
+  if (lb) lb.innerHTML = unlinked.length
+    ? '<h3 style="margin:10px 0 6px">💡 اقتراحات ربط فواتير بأوامر بيع (' + fmt(unlinked.length, 0) + ')</h3>'
+      + unlinked.map((x, i) => '<div class="msg" style="background:#eff6ff;margin:6px 0">🧾 فاتورة <b>' + esc(x.inv.invoice_no || '—')
+        + '</b> (' + fmt(x.inv.amount) + '، ' + esc(custNameOf(x.inv.customer_id)) + ') ← أمر <b>' + esc(x.sug[0].order.order_no)
+        + '</b> (' + fmt(x.sug[0].order.amount) + ') — ' + esc(x.sug[0].reasons.join('، '))
+        + (canCustInvWrite() ? ' <button class="ok sm no-print" onclick="linkInvoiceToOrder(' + i + ')">✅ تأكيد الربط</button>' : '') + '</div>').join('')
+    : '';
+  body.innerHTML = kpis.rolls.length ? kpis.rolls.map(r => {
+    const o = r.order;
+    return '<tr class="clickable" onclick="openSalesOrderDetail(\'' + o.id + '\')"><td><b>' + esc(o.order_no) + '</b></td><td>' + esc(o.order_date || '—')
+      + '</td><td>' + esc(custNameOf(o.customer_id)) + '</td><td>' + fmt(o.amount) + ' ' + esc(o.currency || 'EGP')
+      + '</td><td>' + fmt(r.invoiced) + (Math.abs(r.variance) > 0.005 && r.invoiced > 0 ? ' <span class="muted">(فرق ' + fmt(r.variance) + ')</span>' : '')
+      + '</td><td>' + fmt(r.paid) + (r.advancePaid ? ' <span class="muted">منها مقدم ' + fmt(r.advancePaid) + '</span>' : '')
+      + '</td><td><b>' + fmt(r.remainingToCollect) + '</b></td><td>' + fmt(r.pctCollected, 1) + '٪</td><td>' + fmt(r.guaranteeTotal)
+      + '</td><td>' + esc(SO_STATUS_LBL[r.status] || r.status) + '</td>'
+      + '<td><button class="sm ghost" onclick="event.stopPropagation();openSalesOrderDetail(\'' + o.id + '\')">الخط الزمني</button></td></tr>';
+  }).join('') : '<tr><td colspan="11" class="muted">لا أوامر بيع بعد — ارفع بيان أوامر البيع من الأعلى.</td></tr>';
+  /* خطابات الضمان + نموذج الإضافة */
+  const gc = $('glCustomer'), go = $('glOrder');
+  if (gc) { const cur = gc.value; gc.innerHTML = '<option value="">— العميل —</option>' + (state.customers || [])
+    .filter(c => custKind(c) === 'customer').map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>').join(''); gc.value = cur; }
+  if (go) { const cur = go.value; go.innerHTML = '<option value="">— أمر البيع —</option>' + (state.salesOrders || [])
+    .map(o => '<option value="' + esc(o.id) + '">' + esc(o.order_no) + ' — ' + esc(custNameOf(o.customer_id)) + '</option>').join(''); go.value = cur; }
+  const gl = $('glBody');
+  if (gl) {
+    const rows = (state.guaranteeLetters || []).slice().sort((a, b) => String(a.expiry_date || '9999').localeCompare(String(b.expiry_date || '9999')));
+    gl.innerHTML = rows.length ? rows.map(g => {
+      const ex = guaranteeExpiry(g, today());
+      const badge = ['expired', 'critical'].includes(ex.level) ? '<span class="badge" style="background:#dc2626">⚠️ ' + esc(ex.label) + '</span>'
+        : ['warn15', 'warn30'].includes(ex.level) ? '<span class="badge" style="background:#d97706">⏰ ' + esc(ex.label) + '</span>'
+        : '<span class="muted">' + esc(ex.label) + '</span>';
+      const o = (state.salesOrders || []).find(x => String(x.id) === String(g.sales_order_id));
+      return '<tr><td><b>' + esc(g.letter_no) + '</b></td><td>' + esc(g.bank_name || '—') + '</td><td>' + esc(GL_TYPE_LBL[g.letter_type] || g.letter_type)
+        + '</td><td>' + fmt(g.amount) + ' ' + esc(g.currency || 'EGP') + '</td><td>' + esc(g.issue_date || '—')
+        + '</td><td>' + esc(g.expiry_date || '—') + ' ' + badge + '</td><td>' + esc(custNameOf(g.customer_id))
+        + '</td><td>' + esc(o ? o.order_no : '—') + '</td><td>' + esc(GL_STATUS_LBL[g.status] || g.status) + '</td>'
+        + '<td style="white-space:nowrap">' + (canCustInvWrite() && g.status === 'active'
+          ? '<button class="sm ghost" onclick="setGuaranteeStatus(\'' + g.id + '\',\'released\')">إفراج</button> ' : '')
+        + (state.demo || state.role === 'manager' ? '<button class="sm bad" onclick="deleteGuaranteeLetter(\'' + g.id + '\')">حذف</button>' : '') + '</td></tr>';
+    }).join('') : '<tr><td colspan="10" class="muted">لا خطابات ضمان بعد — أضفها من النموذج أو ارفعها إكسيل.</td></tr>';
+  }
+  if (state._soDetailId) renderSalesOrderDetail();
+}
+function openSalesOrderDetail(id) { state._soDetailId = id; renderSalesOrderDetail(); }
+function renderSalesOrderDetail() {
+  const box = $('soDetailBody'); if (!box || !state._soDetailId) return;
+  const o = (state.salesOrders || []).find(x => String(x.id) === String(state._soDetailId));
+  if (!o) { box.innerHTML = ''; return; }
+  const r = salesOrderRollup(o, state.customerInvoices || [], state.customerPayments || [],
+    state.paymentAllocations || [], state.guaranteeLetters || [], state.achEntries || []);
+  const allocs = state.paymentAllocations || [];
+  const events = [
+    { date: o.order_date || '', html: '📋 أمر بيع <b>' + esc(o.order_no) + '</b> بقيمة ' + fmt(o.amount) + ' — ' + esc(custNameOf(o.customer_id)) + (o.delivery_date ? ' — تسليم ' + esc(o.delivery_date) : '') },
+    ...r.invoices.map(inv => ({ date: inv.invoice_date || '', html: '🧾 فاتورة <b>' + esc(inv.invoice_no || '—') + '</b> ' + fmt(inv.amount)
+      + ' — مسدد ' + fmt(invPaidAmount(inv, allocs)) + ' — متبقي ' + fmt(invRemaining(inv, allocs)) + ' (' + INV_STATUS_LBL[invStatusOf(inv, allocs)] + ')' })),
+    ...r.payments.map(p => ({ date: p.payment_date || '', html: '💵 دفعة مقدمة/سداد <b>' + fmt(p.amount) + '</b> — ' + esc(p.method || '') + (p.notes ? ' — ' + esc(p.notes) : '') })),
+    ...r.achEntries.map(e => ({ date: e.entry_date || '', html: '🏦 تحويل ACH <b>' + fmt(e.amount) + '</b> — ' + esc(e.payer_name || '') })),
+    ...r.guarantees.map(g => ({ date: g.issue_date || '', html: '🛡️ خطاب ضمان <b>' + esc(g.letter_no) + '</b> (' + esc(GL_TYPE_LBL[g.letter_type] || '') + ') '
+      + fmt(g.amount) + ' — ' + esc(g.bank_name || '') + ' — انتهاء ' + esc(g.expiry_date || '—') + ' (' + esc(guaranteeExpiry(g, today()).label) + ')' }))
+  ].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  box.innerHTML = '<div class="msg" style="background:#f0fdf4;margin-top:10px"><b>🧭 الخط الزمني — أمر ' + esc(o.order_no) + '</b>'
+    + ' — الحالة: ' + esc(SO_STATUS_LBL[r.status] || r.status)
+    + ' — مفوتر ' + fmt(r.invoiced) + ' (' + fmt(r.pctInvoiced, 1) + '٪) — مسدد ' + fmt(r.paid) + ' (' + fmt(r.pctCollected, 1) + '٪)'
+    + ' — متبقي فوترة ' + fmt(r.remainingToInvoice) + ' — متبقي تحصيل ' + fmt(r.remainingToCollect)
+    + (Math.abs(r.variance) > 0.005 ? ' — ⚠️ فرق مفوتر عن الأمر ' + fmt(r.variance) : '')
+    + '<div style="margin-top:8px">' + events.map(ev => '<div>• ' + esc(ev.date || '—') + ' — ' + ev.html + '</div>').join('') + '</div>'
+    + (canCustInvWrite() ? '<div class="row no-print" style="margin-top:8px"><button class="ghost sm" onclick="linkAdvancePaymentToOrder()">💵 ربط دفعة مقدمة بهذا الأمر</button>'
+      + '<button class="ghost sm" onclick="closeSalesOrderDetail()">إغلاق</button></div>' : '')
+    + '</div>';
+}
+function closeSalesOrderDetail() { state._soDetailId = null; const b = $('soDetailBody'); if (b) b.innerHTML = ''; }
+async function linkInvoiceToOrder(i) {
+  if (!guardCustInvWrite()) return;
+  const x = (state._soLinkSug || [])[i]; if (!x) return;
+  if (!confirm('ربط فاتورة ' + (x.inv.invoice_no || '—') + ' (' + fmt(x.inv.amount) + ') بأمر البيع ' + x.sug[0].order.order_no + '؟')) return;
+  x.inv.sales_order_id = x.sug[0].order.id;
+  if (!state.demo && state.soReady) {
+    const { error } = await db.from('customer_invoices').update({ sales_order_id: x.sug[0].order.id })
+      .eq('id', x.inv.id).eq('org_id', state.org);
+    if (error) { logErr('linkInvOrder', error); x.inv.sales_order_id = null; setMsg('تعذّر ربط الفاتورة بالأمر — يحتاج ترحيل v5.35.'); return; }
+  }
+  toast('رُبطت الفاتورة بأمر البيع ✅'); renderCustomers(); renderDash();
+}
+async function linkAdvancePaymentToOrder() {
+  if (!guardCustInvWrite()) return;
+  const o = (state.salesOrders || []).find(x => String(x.id) === String(state._soDetailId)); if (!o) return;
+  const unlinked = (state.customerPayments || []).filter(p => String(p.customer_id) === String(o.customer_id) && !p.sales_order_id);
+  if (!unlinked.length) { toast('لا دفعات غير مرتبطة لهذا العميل — سجّل تحصيلاً أولاً من كشف حسابه.'); return; }
+  const list = unlinked.map((p, idx) => (idx + 1) + ') ' + (p.payment_date || '—') + ' — ' + fmt(p.amount) + ' — ' + (p.method || '')).join('\n');
+  const pick = prompt('اختر رقم الدفعة المقدمة لربطها بأمر ' + o.order_no + ':\n' + list, '1');
+  if (pick === null) return;
+  const p = unlinked[parseInt(pick, 10) - 1]; if (!p) { toast('رقم غير صحيح.'); return; }
+  p.sales_order_id = o.id;
+  if (!state.demo && state.soReady) {
+    const { error } = await db.from('customer_payments').update({ sales_order_id: o.id }).eq('id', p.id).eq('org_id', state.org);
+    if (error) { logErr('linkAdvance', error); p.sales_order_id = null; setMsg('تعذّر ربط الدفعة — يحتاج ترحيل v5.35.'); return; }
+  }
+  toast('رُبطت الدفعة المقدمة بالأمر ✅'); renderCustomers(); renderDash();
+}
+async function saveGuaranteeLetter() {
+  if (!guardCustInvWrite()) return;
+  const rec = { letter_no: $('glNo').value.trim(), bank_name: $('glBank').value.trim(),
+    amount: num($('glAmount').value), currency: 'EGP',
+    issue_date: $('glIssue').value || null, expiry_date: $('glExpiry').value || null,
+    letter_type: $('glType').value, status: 'active',
+    customer_id: $('glCustomer').value || null, sales_order_id: $('glOrder').value || null, notes: null };
+  if (!rec.letter_no || !(rec.amount > 0)) { toast('رقم خطاب الضمان وقيمته مطلوبان.'); return; }
+  if (!rec.customer_id && rec.sales_order_id) {
+    const o = (state.salesOrders || []).find(x => String(x.id) === String(rec.sales_order_id));
+    if (o) rec.customer_id = o.customer_id;
+  }
+  if (state.demo || !state.soReady) {
+    const ex = state.guaranteeLetters.find(g => g.letter_no === rec.letter_no);
+    if (ex) Object.assign(ex, rec); else state.guaranteeLetters.push({ id: 'd-gl-' + Date.now(), ...rec });
+    toast('حُفظ خطاب الضمان' + (state.demo ? ' (تجريبي)' : ' في الجلسة — يحتاج ترحيل v5.35')); renderCustomers(); renderDash(); return;
+  }
+  const ex = (state.guaranteeLetters || []).find(g => g.letter_no === rec.letter_no);
+  const res = ex ? await db.from('guarantee_letters').update(rec).eq('id', ex.id).eq('org_id', state.org)
+    : await db.from('guarantee_letters').insert({ org_id: state.org, ...rec });
+  if (res.error) { logErr('saveGl', res.error); setMsg('تعذّر حفظ خطاب الضمان.'); return; }
+  toast('حُفظ خطاب الضمان ✅'); await loadCustomers(); renderCustomers(); renderDash();
+}
+async function setGuaranteeStatus(id, status) {
+  if (!guardCustInvWrite()) return;
+  const g = (state.guaranteeLetters || []).find(x => String(x.id) === String(id)); if (!g) return;
+  if (!confirm('تعليم خطاب الضمان ' + g.letter_no + ' كـ«' + GL_STATUS_LBL[status] + '»؟')) return;
+  g.status = status;
+  if (!state.demo && state.soReady) {
+    const { error } = await db.from('guarantee_letters').update({ status }).eq('id', id).eq('org_id', state.org);
+    if (error) { logErr('glStatus', error); setMsg('تعذّر تحديث حالة الخطاب.'); await loadCustomers(); }
+  }
+  renderCustomers(); renderDash();
+}
+async function deleteGuaranteeLetter(id) {
+  if (!state.demo && state.role !== 'manager') { toast('حذف خطاب الضمان للمشرف فقط.'); return; }
+  const g = (state.guaranteeLetters || []).find(x => String(x.id) === String(id)); if (!g) return;
+  if (!confirm('حذف خطاب الضمان ' + g.letter_no + ' نهائياً؟')) return;
+  if (state.demo || !state.soReady) { state.guaranteeLetters = state.guaranteeLetters.filter(x => String(x.id) !== String(id)); renderCustomers(); renderDash(); return; }
+  const { error } = await db.from('guarantee_letters').delete().eq('id', id).eq('org_id', state.org);
+  if (error) { logErr('glDel', error); setMsg('تعذّر حذف خطاب الضمان.'); return; }
+  await loadCustomers(); renderCustomers(); renderDash();
+}
+function exportSalesOrders() {
+  if (!canExport('customers')) { toast('التصدير غير مسموح لدورك.'); return; }
+  const rolls = soRollupsMap();
+  const rows = (state.salesOrders || []).map(o => { const r = rolls[String(o.id)]; return {
+    'رقم أمر البيع': o.order_no, 'التاريخ': o.order_date || '', 'العميل': custNameOf(o.customer_id),
+    'قيمة الأمر': num(o.amount), 'عملة': o.currency || 'EGP', 'مفوتر': r.invoiced, 'مسدد': r.paid,
+    'دفعات مقدمة': r.advancePaid, 'متبقي فوترة': r.remainingToInvoice, 'متبقي تحصيل': r.remainingToCollect,
+    'فرق مفوتر عن الأمر': r.variance, '٪ مفوتر': r.pctInvoiced, '٪ تحصيل': r.pctCollected,
+    'ضمانات سارية': r.guaranteeTotal, 'الحالة': SO_STATUS_LBL[r.status] || r.status, 'تسليم': o.delivery_date || ''
+  }; });
+  downloadXlsx(rows, 'أوامر البيع', 'sales-orders.xlsx');
+}
+function soGuaranteeDashKpis() {
+  const k = soGuaranteeKpis(state.salesOrders || [], state.customerInvoices || [], state.customerPayments || [],
+    state.paymentAllocations || [], state.guaranteeLetters || [], state.achEntries || [], today());
+  const ach = achTotals(state.achEntries || []);
+  return { ...k, achPending: ach.pending, achPendingAmount: ach.pendingAmount };
+}
+
 /* ===== v5.16: شيتات فترات العملاء — مقارنة وتحليل تفصيلي ===== */
 const PERIOD_FIELDS = {
   customer_code: ['كود العميل', 'الكود', 'كود', 'customer code', 'code'],
@@ -6847,6 +7881,22 @@ function enterDemo() {
     { id: 'd-al-2', customer_id: 'd-cu-1', payment_id: 'd-cp-1', invoice_id: 'd-ci-1', amount: 50000, match_kind: 'partial', diff_amount: 0 }
   ];
   state.allocReady = true;
+  /* v5.34/v5.35 تجريبي: ACH بانتظار المراجعة + أمرا بيع + خطابا ضمان */
+  state.achEntries = [
+    { id: 'd-ach-1', file_name: 'ach-demo.ach', format: 'nacha', amount: 80000, currency: 'EGP', entry_date: dOff(-1), payer_name: 'شركه النيل التجاريه', payer_code: '', reference: '', trace_no: '091000019999001', description: 'إيداع ACH', batch_no: '1', status: 'pending', raw_line: '' },
+    { id: 'd-ach-2', file_name: 'ach-demo.csv', format: 'sheet', amount: 30000, currency: 'EGP', entry_date: dOff(0), payer_name: 'محول غير معروف', payer_code: '', reference: 'REF999', trace_no: '', description: '', batch_no: '', status: 'pending', raw_line: '' }
+  ];
+  state.achReady = true;
+  state.salesOrders = [
+    { id: 'd-so-1', order_no: 'SO-2026-001', customer_id: 'd-cu-1', order_date: dOff(-80), delivery_date: dOff(10), amount: 200000, currency: 'EGP', status: 'open', notes: '' },
+    { id: 'd-so-2', order_no: 'SO-2026-002', customer_id: 'd-cu-3', order_date: dOff(-20), delivery_date: dOff(25), amount: 50000, currency: 'EGP', status: 'open', notes: '' }
+  ];
+  state.customerInvoices.forEach(inv => { if (inv.id === 'd-ci-1' || inv.id === 'd-ci-2') inv.sales_order_id = 'd-so-1'; });
+  state.guaranteeLetters = [
+    { id: 'd-gl-1', letter_no: 'LG-2026-001', bank_name: 'بنك تجريبي', amount: 10000, currency: 'EGP', issue_date: dOff(-60), expiry_date: dOff(12), letter_type: 'initial', status: 'active', customer_id: 'd-cu-1', sales_order_id: 'd-so-1', notes: '' },
+    { id: 'd-gl-2', letter_no: 'LG-2026-002', bank_name: 'بنك تجريبي', amount: 25000, currency: 'EGP', issue_date: dOff(-10), expiry_date: dOff(120), letter_type: 'advance', status: 'active', customer_id: 'd-cu-3', sales_order_id: 'd-so-2', notes: '' }
+  ];
+  state.soReady = true; state._soDetailId = null;
   state.customerInvoices.forEach(inv => { inv.currency = 'EGP'; inv.tax_amount = 0; inv.net_amount = inv.amount;
     inv.paid_amount = invPaidAmount(inv, state.paymentAllocations); inv.status = invStatusOf(inv, state.paymentAllocations); });
   state.customersReady = true; state.custDetailId = null; state.custShowSpecial = false;
