@@ -409,6 +409,21 @@
   #viewAsBanner{background:#ede9fe;color:#4c1d95;border:2px solid #7c3aed;font-weight:bold}
   body.dark #viewAsBanner{background:#2e1065;color:#ddd6fe}
   body.view-as .panel button:not([data-va-allow]),body.view-as .panel input[type=file]{opacity:.55}
+  /* v5.56: ادخل كدور + تحكم عائم في الدور */
+  #enterRoleCard{border:2px solid #7c3aed;scroll-margin-top:76px}
+  .enter-role-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:10px;margin-top:12px}
+  .enter-role-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card2);display:flex;flex-direction:column;gap:6px}
+  .enter-role-item .er-name{font-size:15px;font-weight:bold}
+  .enter-role-item .er-meta{font-size:12px;color:var(--mut);line-height:1.7}
+  .enter-role-item .er-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+  .enter-role-btn{min-height:44px;padding:10px 14px;font-size:14px;font-weight:bold;border-radius:12px;background:#7c3aed;color:#fff;border:2px solid #5b21b6;cursor:pointer;font-family:inherit}
+  .enter-role-btn:hover{background:#6d28d9}
+  #roleControlBtn{position:fixed;inset-inline-start:14px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:1250;min-height:48px;padding:12px 16px;border-radius:99px;background:#7c3aed;color:#fff;border:2px solid #5b21b6;font-weight:bold;font-size:14px;cursor:pointer;box-shadow:0 8px 24px rgba(76,29,149,.4);font-family:inherit}
+  #roleControlModal .box{max-width:760px}
+  .role-matrix{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:8px;margin-top:10px}
+  .role-matrix .rm-screen{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card2)}
+  .role-matrix label{display:inline-flex;align-items:center;gap:4px;margin:4px 8px 0 0;min-height:32px;cursor:pointer}
+  @media print{#roleControlBtn{display:none!important}}
   body.dark #demoBanner{background:#3a2f10;color:#fde68a}
   /* ===== v4: تجاوزات الوضع الداكن (الفاتح هو الافتراضي) ===== */
   body.dark button.sec{background:#334155;color:#e8ecf3}
@@ -1075,7 +1090,15 @@
 
   <div id="app" class="hide">
     <div id="demoBanner" class="msg hide">🧪 <b>وضع تجريبي</b> — بيانات تجريبية للعرض فقط، ولا يُحفظ أي تعديل. <button class="sm bad" onclick="exitDemo()">خروج من الوضع التجريبي</button></div>
-    <div id="viewAsBanner" class="msg hide">👁️ <span id="viewAsTxt"></span> <button class="sm bad" data-va-allow onclick="exitViewAs()">✕ خروج من المعاينة والرجوع كمشرف</button></div>
+    <div id="viewAsBanner" class="msg hide">👁️ <span id="viewAsTxt"></span> <button class="sm bad" id="viewAsExitBtn" data-va-allow onclick="exitViewAs()">✕ خروج من المعاينة والرجوع كمشرف</button></div>
+    <button type="button" id="roleControlBtn" class="hide" data-va-allow onclick="openRoleControl()">🎛️ تحكم في الدور</button>
+    <div class="modal" id="roleControlModal" onclick="if(event.target===this)closeV5Modal('roleControlModal')">
+      <div class="box">
+        <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('roleControlModal')">✕</button>
+        <h2 style="margin-top:0" id="roleControlTitle">🎛️ تحكم في الدور</h2>
+        <div id="roleControlBody"></div>
+      </div>
+    </div>
     <div class="modal" id="memberControlModal" onclick="if(event.target===this)closeV5Modal('memberControlModal')">
       <div class="box" style="max-width:640px">
         <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('memberControlModal')">✕</button>
@@ -1718,6 +1741,11 @@
       </div>
       <div class="card" id="onboardCard"></div>
       <div class="admin-sec" id="adminSec-users">
+      <div class="card" id="enterRoleCard">
+        <h2>🎭 ادخل كدور — تحكم كامل زي ما الدور شايف</h2>
+        <div class="muted">دوس «ادخل كالدور ده» فتدخل التطبيق كله بصلاحيات الدور: الشريط السفلي بشاشاته بس، والمراقبة ودليله ونطاق قطاعه/نوعه، وتتنقل بين شاشاته. دي <b>معاينة واجهة وصلاحيات فقط — مش انتحال على الخادم</b>: جلستك مشرف، البيانات مفلترة بنطاق الدور، و<b>الكتابة متوقفة</b> طول ما انت جوه. وانت داخل هتلاقي زرار عائم <b>«🎛️ تحكم في الدور»</b> تعدّل منه شاشات الدور وصلاحياتها وتتطبق فوراً، وشريط بنفسجي فوق للخروج والرجوع كمشرف. ولو عايز شخص بعينه، «👁️ شوفها زي ما هو شايفها» جنب كل عضو في جدول المستخدمين.</div>
+        <div id="enterRoleList" class="enter-role-grid"><div class="muted">جاري تجهيز الأدوار…</div></div>
+      </div>
       <div class="card" id="viewAsExplainCard" style="border:2px solid #7c3aed">
         <h2>👁️ شوفها زي ما هو شايفها — كل واحد شايف إيه بالظبط؟</h2>
         <div class="muted">من جدول المستخدمين تحت، دوس الزرار البنفسجي الكبير <b>«👁️ شوفها زي ما هو شايفها»</b> جنب أي عضو، فتفتح التطبيق بواجهته وصلاحياته وشاشاته وقطاعه ومواعيده بالظبط كما تظهر له — معاينة فقط بلا حفظ أي تعديل، وشريط بنفسجي فوق يذكّرك وزر خروج يرجّعك مشرفاً. البيانات المعروضة من جلستك كمشرّف مفلترة بنطاق العضو.</div>
@@ -2296,7 +2324,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.55</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.56</span></footer>
 </div>
 </div>
 
@@ -2778,7 +2806,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.55'; /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.56'; /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -4042,7 +4070,7 @@ function visibleSuppliers() {
   return (state.suppliers || []).filter(s => supplierVisibleForRole(s, state.role, myMemberId()));
 }
 function guardWrite() {
-  if (state.viewAs) { toast('👁️ معاينة فقط — لا تُحفظ أي تعديلات أثناء المشاهدة كعضو.'); return false; } /* v5.47 */
+  if (state.viewAs) { toast(state.viewAs.kind === 'role' ? '🎭 معاينة فقط — انت داخل كدور والكتابة متوقفة، اخرج للرجوع كمشرف.' : '👁️ معاينة فقط — لا تُحفظ أي تعديلات أثناء المشاهدة كعضو.'); return false; } /* v5.47 + v5.56 */
   if (state.demo) { toast('هذه نسخة تجريبية — سجّل الدخول للتعديل.'); return false; }
   if (canWrite()) return true;
   toast('صلاحيتك للعرض فقط، مش للتعديل.'); return false;
@@ -9094,7 +9122,7 @@ function renderControl() {
     const p = permFor(r, key);
     return `<td>${fields.map(([f, fl]) => `<label style="display:inline-block;margin:2px 6px 2px 0;white-space:nowrap"><input type="checkbox" ${p[{ can_view: 'view', can_write: 'write', can_delete: 'del', can_export: 'exp' }[f]] ? 'checked' : ''} onchange="savePerm('${r}','${key}','${f}',this.checked)" /> ${fl}</label>`).join('')}</td>`;
   }).join('') + `</tr>`).join('');
-  loadUsers().catch(() => {}); if (typeof renderCustomRoles === 'function') renderCustomRoles();
+  loadUsers().catch(() => {}); if (typeof renderCustomRoles === 'function') renderCustomRoles(); if (typeof renderEnterAsRole === 'function') renderEnterAsRole(); /* v5.56 */
   renderOnboarding();
   renderMemberEmailCard(); loadEmailLog();
   renderNewsAdmin(); fillOrgSettings(); fillThresholdInputs();
@@ -18426,13 +18454,15 @@ function enterViewAs(memberId) {
   const effRole = effectiveMemberRole(u);
   if (!isAllowedRole(effRole)) { toast('دور العضو غير معروف: ' + (effRole || '—')); return false; }
   const curTab = (document.querySelector('.tab.active') || {}).dataset;
-  state.viewAs = { memberId: u.id, userId: u.user_id, name: vaMemberName(u), role: effRole, baseRole: u.role,
+  state.viewAs = { kind: 'member', memberId: u.id, userId: u.user_id, name: vaMemberName(u), role: effRole, baseRole: u.role,
     work_hours: u.work_hours || null, prevRole: state.role, prevTab: curTab ? curTab.tab : 'control' };
   state.role = effRole; /* الواجهة كلها تطبق دور العضو الفعلي (مخصص أو أساسي) */
   document.body.classList.add('view-as');
   const b = $('viewAsBanner'), t = $('viewAsTxt');
   if (t) t.innerHTML = 'أنت تشاهد كـ <b>' + esc(state.viewAs.name) + ' — ' + esc(roleLabel(effectiveMemberRole(u))) + '</b> (معاينة فقط) — معاينة واجهة وصلاحيات، البيانات المعروضة من جلسة المشرف مفلترة بقطاع/نوع العضو، ولا تُحفظ أي تعديلات.';
   if (b) b.classList.remove('hide');
+  const eb = $('viewAsExitBtn'); if (eb) eb.textContent = '✕ خروج من المعاينة والرجوع كمشرف';
+  const rcb = $('roleControlBtn'); if (rcb) rcb.classList.add('hide'); /* v5.56: التحكم العائم لدخول الدور فقط */
   closeV5Modal('memberControlModal');
   renderRoleUI(); /* يطبق مصفوفة الشاشات + شارة الدور */
   if (typeof renderWorkChip === 'function') renderWorkChip();
@@ -18448,20 +18478,135 @@ function exitViewAs() {
   state.role = prevRole || 'manager';
   document.body.classList.remove('view-as');
   const b = $('viewAsBanner'); if (b) b.classList.add('hide');
+  const rcb = $('roleControlBtn'); if (rcb) rcb.classList.add('hide'); /* v5.56 */
+  closeV5Modal('roleControlModal'); /* v5.56 */
   renderRoleUI();
   if (typeof renderWorkChip === 'function') renderWorkChip();
   switchTab(prevTab && canView(prevTab) ? prevTab : 'control');
   if ((prevTab || 'control') === 'control') switchAdminSection('users');
   renderUsersTable();
+  if (typeof renderEnterAsRole === 'function') renderEnterAsRole(); /* v5.56: عدّادات الشاشات بأحدث مصفوفة */
   toast('رجعت كمشرف ✅');
   return true;
 }
+/* ============ v5.56: «🎭 ادخل كدور» — دخول كأي دور بتحكم كامل ============
+   طلب محمود: «اقدر اخش علي اي رول واتحكم تحكم كامل زي inventory».
+   نفس محرك معاينة العضو (v5.47) بنوع kind:'role': الدور المطبق على
+   الواجهة هو الدور المختار (مصفوفة شاشات + قطاع/نوع + دليل + مراقبة)،
+   بلا عضو بعينه فلا مسؤولية موردين شخصية. معاينة فقط — لا انتحال على
+   الخادم، والكتابة متوقفة؛ الاستثناء الوحيد تعديل مصفوفة الدور نفسه من
+   «🎛️ تحكم في الدور» بسلطة المشرف الأصلي ويُطبق فوراً. الدوال عالمية. */
+function roleBaseKey(role) { const c = customRoleByKey(role); return c ? (c.base_role || 'viewer') : role; }
+function roleScreensCount(role) { return SCREENS.filter(([k]) => permFor(role, k).view).length; }
+function roleScopeNote(role) {
+  const base = roleBaseKey(role), parts = [];
+  if (customRoleByKey(role)) parts.push('رول مخصص — أساسي: ' + roleLabel(base));
+  const sec = roleSector(base);
+  if (sec) parts.push('قطاع: ' + SECTOR_LBL[sec] + ' فقط');
+  if (base === 'local_sup_accountant') parts.push('موردون محليون فقط');
+  const slice = roleSupplierSlice(base);
+  if (slice) parts.push('شريحة الموردين: ' + SUP_SLICE_LBL[slice]);
+  return parts.join(' · ') || 'كل القطاعات والشرائح المصنّفة';
+}
+function renderEnterAsRole() {
+  const box = $('enterRoleList'); if (!box) return false;
+  box.innerHTML = allRoleKeys().map(r => {
+    const members = (state.users || []).filter(u => effectiveMemberRole(u) === r).length;
+    const screens = SCREENS.filter(([k]) => permFor(r, k).view).map(([, l]) => l);
+    return '<div class="enter-role-item" data-enter-role="' + esc(r) + '">'
+      + '<div class="er-name">' + (customRoleByKey(r) ? '🏷️ ' : '🎭 ') + esc(roleLabel(r)) + '</div>'
+      + '<div class="er-meta">شاشات ظاهرة: <b>' + screens.length + '</b> من ' + SCREENS.length
+      + ' · أعضاء عليه: <b>' + members + '</b><br />' + esc(roleScopeNote(r))
+      + (screens.length ? '<br />' + esc(screens.join(' · ')) : '<br />⚠️ لا شاشات مفتوحة — ادخل وافتحها من «تحكم في الدور»') + '</div>'
+      + '<div class="er-actions"><button type="button" class="enter-role-btn" onclick="enterAsRole(\'' + r + '\')">🎭 ادخل كالدور ده</button>'
+      + '<button type="button" class="sm sec" style="min-height:44px" onclick="openRoleGuide(\'' + r + '\')">📖 دليله</button></div></div>';
+  }).join('');
+  return true;
+}
+function enterAsRole(role) {
+  if (state.viewAs) { toast('أنت داخل معاينة بالفعل — اخرج منها أولاً.'); return false; }
+  if (!(state.demo || (state.baseRole || state.role) === 'manager')) { toast('الدخول كدور للمشرف فقط.'); return false; }
+  if (!isAllowedRole(role)) { toast('الدور غير معروف: ' + (role || '—')); return false; }
+  const curTab = (document.querySelector('.tab.active') || {}).dataset;
+  state.viewAs = { kind: 'role', memberId: null, userId: null, name: roleLabel(role), role,
+    baseRole: roleBaseKey(role), work_hours: null,
+    prevRole: state.role, prevBaseRole: state.baseRole, prevTab: curTab ? curTab.tab : 'control' };
+  state.role = role; /* الواجهة كلها تطبق الدور: شريط + مراقبة + دليل + قطاع/نوع */
+  document.body.classList.add('view-as');
+  const b = $('viewAsBanner'), t = $('viewAsTxt');
+  if (t) t.innerHTML = '🎭 انت داخل كـ<b>' + esc(roleLabel(role)) + '</b> — معاينة بصلاحيات الدور فقط، مش انتحال على الخادم: جلستك مشرف والبيانات مفلترة بنطاق الدور (' + esc(roleScopeNote(role)) + ')، والكتابة متوقفة. عدّل شاشاته من «🎛️ تحكم في الدور».';
+  if (b) b.classList.remove('hide');
+  const eb = $('viewAsExitBtn'); if (eb) eb.textContent = '✕ خروج والرجوع كمشرف';
+  const rcb = $('roleControlBtn'); if (rcb) rcb.classList.remove('hide');
+  closeV5Modal('roleControlModal'); closeV5Modal('memberControlModal');
+  renderRoleUI(); /* مصفوفة الشاشات + شارة الدور */
+  if (typeof renderWorkChip === 'function') renderWorkChip();
+  const first = SCREENS.map(x => x[0]).find(k => canView(k));
+  if (first) switchTab(first);
+  else toast('⚠️ الدور ده مالوش شاشات مفتوحة — افتحها من «🎛️ تحكم في الدور».', 5000);
+  if (first) toast('🎭 انت داخل كـ' + roleLabel(role) + ' — ' + roleScreensCount(role) + ' شاشة ظاهرة');
+  return true;
+}
+function openRoleControl() {
+  if (!state.viewAs || state.viewAs.kind !== 'role') { toast('التحكم في الدور يظهر وانت داخل كدور.'); return false; }
+  renderRoleControl();
+  openV5Modal('roleControlModal');
+  return true;
+}
+function renderRoleControl() {
+  const body = $('roleControlBody'), title = $('roleControlTitle');
+  if (!body || !state.viewAs || state.viewAs.kind !== 'role') return false;
+  const role = state.viewAs.role;
+  if (title) title.textContent = '🎛️ تحكم في الدور — ' + roleLabel(role);
+  const fields = [['can_view', 'عرض', 'view'], ['can_write', 'كتابة', 'write'], ['can_delete', 'حذف', 'del'], ['can_export', 'تصدير', 'exp']];
+  body.innerHTML =
+    '<div class="muted">انت داخل كـ<b>' + esc(roleLabel(role)) + '</b> (' + esc(roleScopeNote(role)) + '). '
+    + 'علّم أو ألغِ أي صلاحية فتُطبق <b>فوراً</b> على الشريط والشاشات وانت واقف، وتُحفظ للدور نفسه'
+    + (state.demo ? ' (تجريبي — لن تُحفظ على الخادم)' : '') + '. إلغاء «عرض» يقفل باقي صلاحيات الشاشة، وتفعيل كتابة/حذف/تصدير يفتح العرض. '
+    + 'الكتابة داخل التطبيق نفسه متوقفة طول المعاينة — ده تحكم المشرف في الدور، مش تعديل كالدور.</div>'
+    + '<div class="row" style="margin-top:10px"><button type="button" class="sec" data-va-allow style="min-height:44px" onclick="closeV5Modal(\'roleControlModal\');openRoleGuide(\'' + role + '\')">📖 دليل الدور ده</button>'
+    + '<span class="muted">شاشات ظاهرة دلوقتي: <b id="roleControlCount">' + roleScreensCount(role) + '</b> من ' + SCREENS.length + '</span></div>'
+    + '<div class="role-matrix">' + SCREENS.map(([k, label]) => {
+        const p = permFor(role, k);
+        return '<div class="rm-screen" data-rm-screen="' + k + '"><b>' + esc(label) + '</b><div>'
+          + fields.map(([f, fl, pk]) => '<label><input type="checkbox" data-rm-field="' + f + '" ' + (p[pk] ? 'checked' : '')
+            + ' onchange="saveRoleMatrixPerm(\'' + role + '\',\'' + k + '\',\'' + f + '\',this.checked)" /> ' + fl + '</label>').join('')
+          + '</div></div>';
+      }).join('') + '</div>';
+  return true;
+}
+async function saveRoleMatrixPerm(role, screen, field, value) {
+  /* الاستثناء الوحيد للكتابة في المعاينة: مصفوفة الدور بسلطة المشرف الأصلي */
+  if (!state.viewAs || state.viewAs.kind !== 'role' || state.viewAs.role !== role) { toast('🎭 تعديل المصفوفة من «تحكم في الدور» وانت داخل كالدور نفسه.'); return false; }
+  if (!(state.demo || state.viewAs.prevRole === 'manager' || (state.baseRole || '') === 'manager')) { toast('تحكم الدور للمشرف فقط.'); return false; }
+  const p = permFor(role, screen);
+  const rec = { org_id: state.org, role, screen, can_view: p.view, can_write: p.write, can_delete: p.del, can_export: p.exp };
+  rec[field] = !!value;
+  if (field === 'can_view' && !value) { rec.can_write = false; rec.can_delete = false; rec.can_export = false; }
+  if (field !== 'can_view' && value) rec.can_view = true;
+  if (!state.demo) {
+    const { error } = await db.from('page_permissions').upsert(rec, { onConflict: 'org_id,role,screen' });
+    if (error) { logErr('saveRoleMatrixPerm', error); toast('تعذّر حفظ صلاحية الدور — حاول مجدداً.', 5000); renderRoleControl(); return false; }
+  }
+  state.pagePerms[role + '|' + screen] = rec;
+  applyPagePerms(); /* الشريط يتحدث وانت واقف */
+  renderRoleControl();
+  if (typeof renderEnterAsRole === 'function') renderEnterAsRole();
+  const active = document.querySelector('.tab.active');
+  if (active && !canView(active.dataset.tab)) {
+    const first = SCREENS.map(x => x[0]).find(k => canView(k));
+    if (first) switchTab(first);
+  }
+  toast('🎛️ اتطبقت فوراً على دور «' + roleLabel(role) + '» — شاشات ظاهرة: ' + roleScreensCount(role) + (state.demo ? ' (تجريبي)' : ''));
+  return true;
+}
+
 /* حارس الكتابة في المعاينة: نقرات الأزرار/الإرسال/تغيير الخانات تُمنع ما عدا
    التنقل بين الشاشات والإغلاق والبحث/الفلترة والتصدير/الطباعة */
 function vaClickAllowed(el) {
   if (!el || !el.closest) return true;
   if (el.closest('#viewAsBanner') || el.closest('.tab') || el.closest('.ubar-item')) return true;
-  if (el.closest('[data-va-allow]') || el.closest('.x-close') || el.closest('#adminNav')) return true;
+  if (el.closest('[data-va-allow]') || el.closest('.x-close') || el.closest('#adminNav') || el.closest('#roleControlBtn') || el.closest('#roleControlModal')) return true; /* v5.56 */
   const oc = (el.closest('button,a') || {}).getAttribute ? (el.closest('button,a').getAttribute('onclick') || '') : '';
   if (/switchTab|closeV5Modal|closeModal|export|print|download|render|toggle.*[Vv]iew|exitViewAs/i.test(oc)) return true;
   return false;
@@ -18477,6 +18622,7 @@ document.addEventListener('change', function (e) {
   if (!state.viewAs) return;
   const el = e.target;
   if (!el || !/INPUT|SELECT|TEXTAREA/.test(el.tagName || '')) return;
+  if (el.closest && el.closest('#roleControlModal')) return; /* v5.56: تعديل مصفوفة الدور بسلطة المشرف أثناء المعاينة */
   if (/search|filter|query/i.test((el.id || '') + ' ' + (el.className || '')) || el.type === 'search') return; /* بحث/فلترة للعرض */
   e.preventDefault(); e.stopPropagation();
   toast('👁️ معاينة فقط — التعديل متوقف أثناء المشاهدة كعضو.');
@@ -19278,6 +19424,7 @@ function renderCustomRoles(){
   }).join('') : '<div class="muted">لا أدوار مخصصة بعد — أنشئ أول رول من فوق.</div>';
   const guideSel = $('adminGuideRole');
   if (guideSel) { const cur = guideSel.value; guideSel.innerHTML = allRoleKeys().map(r => '<option value="' + r + '">' + esc(roleLabel(r)) + '</option>').join(''); if (cur) guideSel.value = cur; }
+  if (typeof renderEnterAsRole === 'function') renderEnterAsRole(); /* v5.56: المخصصة تظهر في «ادخل كدور» فوراً */
 }
 function collectCustomRolePerms(){
   const out = {};
@@ -19465,7 +19612,7 @@ function renderRoleGuide(role){
 }
 function openRoleGuide(role){
   const mine = (state.viewAs && state.viewAs.role) || state.role || 'viewer';
-  const canPick = state.demo || state.role === 'manager';
+  const canPick = state.demo || state.role === 'manager' || !!(state.viewAs && state.viewAs.kind === 'role'); /* v5.56 */
   const pick = $('roleGuidePick'), wrap = $('roleGuidePickWrap');
   if (pick) pick.innerHTML = allRoleKeys().map(r => '<option value="' + r + '">' + esc(roleLabel(r)) + '</option>').join(''); /* v5.54 */
   if (wrap) wrap.classList.toggle('hide', !canPick);
