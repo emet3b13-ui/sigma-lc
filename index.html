@@ -216,7 +216,7 @@
   .up{color:var(--bad)} .dn{color:var(--ok)}
   @media(max-width:1000px){.layout{flex-direction:column;align-items:stretch}.side{width:100%;position:static}}
   @media print{
-    header,.ticker,.side,.tabs,.row,button,.msg,#chatPanel,#floatMsgBtn,#supportDock,#unifiedBar,#notifPanel,#profileMenu,.slide-card,.helpq,.ac-list,#splash,#introPreview,#toast,.crumbs,.no-print,.hdr-ship,.hdr-scene,.wx-chip,.hdr-top-row,.clock-chip{display:none!important}
+    header,.ticker,.side,.tabs,.row,button,.msg,#chatPanel,#floatMsgBtn,#supportDock,#uploadFabWrap,#unifiedBar,#notifPanel,#profileMenu,.slide-card,.helpq,.ac-list,#splash,#introPreview,#toast,.crumbs,.no-print,.hdr-ship,.hdr-scene,.wx-chip,.hdr-top-row,.clock-chip{display:none!important}
     .panel{display:none!important} .panel.active{display:block!important} /* v5.4: الطباعة للتبويب المفتوح فقط */
     body{background:#fff!important;color:#000}
     .card{border:1px solid #999;box-shadow:none;break-inside:avoid}
@@ -415,6 +415,33 @@
   .card.sec-folded .sec-fold-sum{display:block}
   @media (prefers-reduced-motion:reduce){.sec-fold-body,.card.sec-folded .sec-fold-body,.sec-fold-chev{transition:none}}
   @media print{.sec-fold-bar,.sec-fold-btn,.sec-fold-sum{display:none!important}.card.sec-folded .sec-fold-body{grid-template-rows:1fr!important;visibility:visible!important}}
+
+  /* v5.73: زر رفع عائم + بوب اب الرفوعات */
+  #uploadFabWrap{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom,0px));right:16px;z-index:95;display:none;flex-direction:column;align-items:flex-end;gap:8px}
+  body.auth-ok #uploadFabWrap.show{display:flex}
+  html[dir="ltr"] #uploadFabWrap{right:auto;left:16px;align-items:flex-start}
+  body[data-tab="dash"] #uploadFabWrap{bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+  body.nav-right #uploadFabWrap{right:100px;bottom:20px}
+  body.nav-left #uploadFabWrap{left:100px;right:auto;bottom:20px}
+  body.nav-right[data-tab="dash"] #uploadFabWrap,body.nav-left[data-tab="dash"] #uploadFabWrap{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  #uploadFab{min-height:56px;padding:0 20px;border:none;border-radius:999px;background:linear-gradient(135deg,#19D9A6,#0e9f7a);color:#06304A;font:inherit;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(6,48,74,.35);display:flex;align-items:center;gap:8px}
+  #uploadFab:hover{filter:brightness(1.06)} #uploadFab:focus-visible{outline:3px solid #17569F;outline-offset:2px}
+  #uploadFabMin{position:absolute;top:-8px;inset-inline-start:-8px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  #uploadFabWrap.min #uploadFab{width:52px;height:52px;min-height:52px;padding:0;justify-content:center;font-size:22px}
+  #uploadFabWrap.min #uploadFab .uf-lbl{display:none}
+  #uploadFabWrap.min #uploadFabMin{display:none}
+  #uploadPop{display:none;width:min(360px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 44px rgba(15,23,42,.32);padding:14px;box-sizing:border-box}
+  #uploadPop.open{display:block}
+  #uploadPop h3{margin:0 0 4px;font-size:16px} #uploadPop .up-sub{font-size:12.5px;color:var(--mut);margin-bottom:10px;line-height:1.7}
+  .upload-item{width:100%;min-height:52px;display:flex;align-items:center;gap:10px;text-align:start;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:13px;padding:9px 12px;margin-top:8px;cursor:pointer;font:inherit;box-sizing:border-box}
+  .upload-item:hover{border-color:#19D9A6}
+  .upload-item .ui-ic{font-size:22px;flex:none}.upload-item .ui-t{font-weight:800;font-size:14px}.upload-item .ui-d{font-size:12px;color:var(--mut);line-height:1.5}
+  .upload-item.primary{background:linear-gradient(135deg,#0F3560,#17569F);color:#fff;border-color:#17569F;box-shadow:0 6px 18px rgba(15,53,96,.3)}
+  .upload-item.primary .ui-d{color:#cfe6ff}
+  .lc-upload-card{border:2px solid #19D9A6!important;background:linear-gradient(135deg,rgba(25,217,166,.12),rgba(23,86,159,.08))}
+  .lc-upload-big{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;border-radius:13px;background:linear-gradient(135deg,#19D9A6,#0e9f7a);color:#06304A;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(6,48,74,.25)}
+  @media(max-width:560px){#uploadFab{min-height:52px;padding:0 16px;font-size:15px}}
+  @media print{#uploadFabWrap{display:none!important}}
   .analysis-value{font-size:30px;font-weight:bold;margin:6px 0 10px;overflow-wrap:anywhere}
   #analysisPopBody h3{margin:14px 0 6px;font-size:15px}
   .analysis-bars{display:grid;gap:6px}
@@ -1523,6 +1550,14 @@
 
     <!-- ========== متابعة الاعتمادات (v5.8: تجمع كل أقسام الاعتمادات) ========== -->
     <div id="p-lctrack" class="panel">
+      <div class="card lc-upload-card no-print" id="lcUploadCard">
+        <h2>📥 رفع شيت الاعتمادات</h2>
+        <div class="muted" style="margin-bottom:10px">ارفع شيت الاعتمادات من هنا — يقبل <b>شيت السيستم SalesOrderFollows-Up</b> كما هو (Consignment / ORG / PO / Vendor / Invoice / Total Cost) والشيت القديم (A:T). الرفع <b>تراكمي</b>: باكب وفروق قبل التطبيق، الجديد يُضاف والمعدّل يُحدَّث برقم الاعتماد، والغائب يبقى كما هو. وزر <b>«📥 رفع شيت»</b> العائم تحت يوصّلك للرفع من أي مكان وانت بتنزل في الشاشة.</div>
+        <div class="row">
+          <label class="lc-upload-big">📥 اختيار شيت الاعتمادات<input id="excelFile" type="file" accept=".xlsx,.xls,.csv" class="hide" onchange="handleExcelUpload(event)" /></label>
+          <span class="muted">SIGMA Trade = هندسي، وSIGMA Industrial / Industrial = صناعي.</span>
+        </div>
+      </div>
       <div class="card" id="lcStatusCard">
         <h2>📑 حالة الاعتمادات <button class="sm ghost helpq" onclick="openHelp('lctrack')" title="تعليمات هذا التبويب">؟</button></h2>
         <div class="row no-print">
@@ -1548,13 +1583,6 @@
           <select id="poBucketFilter" onchange="renderForeignPOs()"><option value="">كل الشحنات</option><option value="overdue">⚠️ فات موعد وصولها</option><option value="soon7">📅 واصلة خلال 7 أيام</option><option value="soon30">🗓️ واصلة خلال 30 يوماً</option><option value="later">⏳ لاحقاً / بلا موعد</option><option value="arrived">✅ وصلت</option></select>
         </div>
         <div id="poBody" style="margin-top:10px"></div>
-      </div>
-      <div class="card">
-        <h2>استيراد من ملف إكسل (شيت 2026)</h2>
-        <div class="row">
-          <input id="excelFile" type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelUpload(event)" />
-          <span class="muted">الأعمدة الأساسية بنفس ترتيب الملف الحالي (A:T)، ويتم تحديث الصف إن وُجد مسبقاً. يمكن إضافة عمود «المورّد» في أي موضع؛ وإن لم يوجد فلن تُمسح أسماء المورّدين المحفوظة.</span>
-        </div>
       </div>
       <div class="card no-print hide" id="lcClassifyCard">
         <h2 style="margin:0"><button type="button" id="lcClassifyToggle" data-va-allow aria-expanded="false" onclick="toggleLcClassify()" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;font:inherit">
@@ -1879,8 +1907,8 @@
               <option value="dummy">⚠️ الحساب الوهمي</option>
             </select>
           </label>
-          <label class="muted">العملاء <input type="file" accept=".xlsx,.xls,.csv" onchange="importCustomersXlsx(event)" /></label>
-          <label class="muted">الفواتير <input type="file" accept=".xlsx,.xls,.csv" onchange="importCustomerInvoicesXlsx(event)" /></label>
+          <label class="muted">العملاء <input id="custImportFile" type="file" accept=".xlsx,.xls,.csv" onchange="importCustomersXlsx(event)" /></label>
+          <label class="muted">الفواتير <input id="custInvImportFile" type="file" accept=".xlsx,.xls,.csv" onchange="importCustomerInvoicesXlsx(event)" /></label>
         </div>
         <div class="muted">لرفع حساب خاص في شيت لوحده: اختر وجهته أولاً ثم ارفع شيت العملاء/الفواتير — كل صفوف الشيت تُسجَّل تحت ذلك الحساب الخاص وتُعلَّم بشارته في كل التقارير. <b>كشف حساب ERP</b> (ترويسة + رصيد مرحل + حركات) يُقرأ تلقائياً من أي مدخل: وجهته تُختار من اسم الحساب الرئيسى (دفعات مقدمة/تأمينات/وهمي) ويمكنك تغييرها قبل الرفع، وصفوف الأرصدة فقط بلا تفاصيل تُحسب في الإجماليات ولا تُنسب لشريك.</div>
       </div>
@@ -1892,7 +1920,7 @@
           <label class="muted">فترة الفواتير من <input type="date" id="invPerFrom" /></label>
           <label class="muted">إلى <input type="date" id="invPerTo" /></label>
           <button class="sec" onclick="downloadPeriodInvoicesTemplate()">⬇ قالب فواتير الفترة</button>
-          <label class="muted">📥 رفع فواتير فترة <input type="file" accept=".xlsx,.xls,.csv" onchange="importPeriodInvoicesXlsx(event)" /></label>
+          <label class="muted">📥 رفع فواتير فترة <input id="periodInvFile" type="file" accept=".xlsx,.xls,.csv" onchange="importPeriodInvoicesXlsx(event)" /></label>
           <span class="muted">إن تركت التاريخين فارغين تُستنتج الفترة من تواريخ الفواتير.</span>
         </div>
         <div id="regReadyMsg"></div>
@@ -1922,7 +1950,7 @@
         <h2>🏦 مراجعة تحويلات ACH من البنك</h2>
         <p class="muted">جالك من البنك ملفات ACH كتير لعملاء؟ ارفعها <b>كلها مرة واحدة</b> — يقبل <b>إشعارات EG-ACH Payment Advice بصيغة PDF</b> (ملفات كتير مرة واحدة، وكل صفحة إشعار = تحويل)، و<b>.ach/.txt</b> بصيغة Nacha، و<b>CSV/Excel</b>، و<b>PDF</b> فيه نص، وصيغ بنوك مصرية عامة. في إشعار EG-ACH يُقرأ المدين (العميل) وبنكه والمبلغ وتاريخ التسوية ومعرّفات Instruction/End To End/Transaction وRemittance Information — وإن ذُكر رقم فاتورة فيها تُقدَّم تلك الفاتورة في الاقتراح، ولا يُقترح المستفيد (Creditor) كعميل أبداً. النظام يراجع كل تحويل ويقترح <b>مين العميل</b> (كود/تشابه اسم عربي وإنجليزي/فاتورة بنفس المبلغ/دفعات سابقة) بنسبة ثقة وأسباب، و<b>أقرب فاتورة</b> له (تامة/قريبة بالفرق/مجموع فواتير، الأقدم استحقاقاً أولاً). المكرر (نفس التتبع/المرجع والمبلغ والتاريخ) يُعلَّم ولا يُنشأ مرتين. <b>لا يُطبَّق شيء بلا تأكيدك</b> — التأكيد ينشئ دفعة عميل بطريقة ACH ويربطها بالفاتورة، أو علّم التحويل «ليس عميل/أخرى».</p>
         <div class="row no-print">
-          <label class="muted">📥 رفع ملفات ACH (اختر كتير مرة واحدة) <input type="file" multiple accept=".ach,.txt,.csv,.xlsx,.xls,.pdf" onchange="importAchFiles(event)" /></label>
+          <label class="muted">📥 رفع ملفات ACH (اختر كتير مرة واحدة) <input id="achFiles" type="file" multiple accept=".ach,.txt,.csv,.xlsx,.xls,.pdf" onchange="importAchFiles(event)" /></label>
           <button class="ok sm" onclick="bulkConfirmAchExact()">✅ تأكيد جماعي: التامة عالية الثقة فقط</button>
           <button class="sec sm" onclick="exportAchReview()">تصدير تقرير المراجعة Excel</button>
           <button class="ghost sm" onclick="printReport('customers')">🖨️ طباعة / PDF</button>
@@ -1937,9 +1965,9 @@
         <p class="muted">ارفع <b>بيان أوامر البيع</b> إكسيل فيُحفظ ويرتبط بالفواتير والسدادات والدفعات وخطابات الضمان: لكل أمر يظهر المفوتر والمسدد والمتبقي ونسبة التحصيل وفرق الأمر عن المفوتر، والدفعات المقدمة تُربط بالأمر، وخطابات الضمان (ابتدائي/نهائي/دفعة مقدمة) بتنبيه انتهاء قبل 30/15/7 أيام. ربط الفاتورة بأمرها يُقترح (نفس العميل + القيمة/المتبقي + التاريخ) و<b>يُطبَّق بتأكيدك فقط</b>.</p>
         <div class="row no-print">
           <button class="sec" onclick="downloadSalesOrdersTemplate()">⬇ قالب أوامر البيع</button>
-          <label class="muted">📥 رفع بيان أوامر البيع <input type="file" accept=".xlsx,.xls,.csv" onchange="importSalesOrdersXlsx(event)" /></label>
+          <label class="muted">📥 رفع بيان أوامر البيع <input id="salesOrdersFile" type="file" accept=".xlsx,.xls,.csv" onchange="importSalesOrdersXlsx(event)" /></label>
           <button class="sec" onclick="downloadGuaranteesTemplate()">⬇ قالب خطابات الضمان</button>
-          <label class="muted">📥 رفع خطابات ضمان <input type="file" accept=".xlsx,.xls,.csv" onchange="importGuaranteesXlsx(event)" /></label>
+          <label class="muted">📥 رفع خطابات ضمان <input id="guaranteesFile" type="file" accept=".xlsx,.xls,.csv" onchange="importGuaranteesXlsx(event)" /></label>
           <button class="ok sm" onclick="exportSalesOrders()">تصدير أوامر البيع Excel</button>
         </div>
         <div id="soReadyMsg"></div>
@@ -2440,7 +2468,7 @@
         <div class="row no-print" style="margin-top:10px">
           <label class="sm ok" style="cursor:pointer;padding:6px 12px;border-radius:6px">🎓 علّم البرنامج صيغة كشف بنك<input type="file" accept=".xlsx,.xls,.csv,.pdf" class="hide" onchange="learnUpload(this)" /></label>
           <label class="sm sec" style="cursor:pointer;padding:6px 12px;border-radius:6px">📥 ابدأ استيراد ملفات<input type="file" multiple accept=".xlsx,.xls,.csv,.pdf,.zip,.rar" class="hide" onchange="hubImportFiles(this)" /></label>
-          <label class="sm ok" style="cursor:pointer;padding:6px 12px;border-radius:6px">📥 رفع كشوف اليوم (ZIP)<input type="file" accept=".zip,.rar" class="hide" onchange="dailyZipUpload(this)" /></label>
+          <label class="sm ok" style="cursor:pointer;padding:6px 12px;border-radius:6px">📥 رفع كشوف اليوم (ZIP)<input id="dailyZipFile" type="file" accept=".zip,.rar" class="hide" onchange="dailyZipUpload(this)" /></label>
           <input id="hubSearch" placeholder="بحث في البنوك والحسابات" oninput="renderHub()" style="min-width:200px" />
         </div>
         <div id="hubMsg" style="margin-top:8px"></div>
@@ -2652,7 +2680,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.72</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.74</span></footer>
 </div>
 </div>
 
@@ -3074,6 +3102,17 @@
   <div style="color:#bcd9f2">افتحه من الأيقونة على شاشتك الرئيسية</div>
   <button class="ok" onclick="reopenApp()">↩ إعادة فتح التطبيق</button>
 </div>
+<div id="uploadFabWrap" class="no-print">
+  <div id="uploadPop" role="dialog" aria-label="رفع شيت">
+    <h3>📥 ارفع شيت</h3>
+    <div class="up-sub">اختر نوع الشيت — الرفع تراكمي بالفروق وباكب قبل التطبيق، والغائب من الشيت الجديد يبقى كما هو.</div>
+    <div id="uploadPopItems"></div>
+  </div>
+  <div style="position:relative">
+    <button id="uploadFab" type="button" onclick="toggleUploadPop()" aria-haspopup="dialog" aria-expanded="false" title="رفع شيت"><span>📥</span><span class="uf-lbl">رفع شيت</span></button>
+    <button id="uploadFabMin" type="button" onclick="event.stopPropagation();minimizeUploadFab()" title="تصغير زر الرفع" aria-label="تصغير زر الرفع">−</button>
+  </div>
+</div>
 <div id="supportDock"><button id="floatMsgBtn" title="الدعم والرسائل" aria-label="الدعم والرسائل">💬</button><button id="supportMinBtn" title="تصغير زر الدعم" aria-label="تصغير زر الدعم">−</button></div>
 <!-- v5.2: حبة التنقل العائمة أُلغيت — الشريط الموحّد #unifiedBar هو التنقل الوحيد -->
 <div id="chatPanel">
@@ -3177,7 +3216,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.72'; /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.74'; /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -4353,6 +4392,8 @@ function canCodeSupplier(s) {
 function canClassifySuppliers() { return state.demo || (state.roleReady && SUP_CLASSIFY_ROLES.includes(state.role)); } /* v5.32 */
 function lcSector(r) {
   if (!r) return null;
+  const own = parseSupplierSectorVal(r.sector); if (own) return own; /* v5.74: قطاع ORG من شيت الاعتمادات */
+  if (r.rows && r.rows.length) { const rs = r.rows.map(x => parseSupplierSectorVal(x.sector)).find(Boolean); if (rs) return rs; }
   const sups = state.suppliers || [];
   if (r.supplier_id) { const byId = sups.find(x => String(x.id) === String(r.supplier_id)); if (byId) return supplierSector(byId); }
   if (r.supplier) { const byName = sups.find(x => (x.name || '').trim() === String(r.supplier).trim()); if (byName) return supplierSector(byName); }
@@ -4368,7 +4409,32 @@ function supplierSectorLabel(name) { const sec = supplierSector(supplierByName(n
 function supplierBadgeHtml(r) {
   const names = lcSupplierNames(r);
   if (!names.length) return '—';
-  return names.map(n => { const sec = supplierSector(supplierByName(n)); return `<span>${esc(n)}</span><span class="sector-badge ${sec ? 'sector-' + sec : 'sector-none'}">${sec ? SECTOR_LBL[sec] : 'غير مصنّف'}</span>`; }).join('<br>');
+  return names.map(n => { const sec = lcSector(r) || supplierSector(supplierByName(n)); return `<span>${esc(n)}</span><span class="sector-badge ${sec ? 'sector-' + sec : 'sector-none'}">${sec ? SECTOR_LBL[sec] : 'غير مصنّف'}</span>`; }).join('<br>');
+}
+
+/* v5.74: اعتماد واحد قد يمتد على عدة أوامر شراء — القيم مرة واحدة، وكل أرقام PO مرتبطة */
+function lcPoNumbers(r) {
+  if (!r) return [];
+  const out = [];
+  const add = (v) => { String(v ?? '').split(/[,،;|]/).map(x => x.trim()).filter(Boolean).forEach(x => { if (!out.includes(x)) out.push(x); }); };
+  if (Array.isArray(r.po_numbers)) r.po_numbers.forEach(add); else add(r.po_numbers);
+  add(r.po_no);
+  const m = String(r.notes || '').match(/أوامر شراء مرتبطة:\s*([^\n]+)/);
+  if (m) add(m[1]);
+  if (r.rows && r.rows.length) r.rows.forEach(x => lcPoNumbers(x).forEach(add));
+  return out;
+}
+function lcPoBadgeHtml(r) {
+  const pos = lcPoNumbers(r);
+  return pos.length > 1 ? ' <span class="sector-badge sector-eng" title="' + esc(pos.join('، ')) + '">🔗 ' + pos.length + ' أمر شراء</span>' : '';
+}
+function lcDuplicateDiff(r) {
+  if (!r) return '';
+  if (r.duplicate_value_diff) return String(r.duplicate_value_diff);
+  const m = String(r.notes || '').match(/⚠️ اختلاف قيم بين سطور الاعتماد المكررة:\s*([^\n]+)/);
+  if (m) return m[1].trim();
+  if (r.rows && r.rows.length) return r.rows.map(x => lcDuplicateDiff(x)).filter(Boolean).join('؛ ');
+  return '';
 }
 function fillSupplierDatalist() {
   const dl = $('supplierList'); if (!dl) return;
@@ -4484,6 +4550,7 @@ function renderRoleUI() {
   document.body.classList.toggle('role-ext_sup_ind', state.roleReady && state.role === 'ext_sup_ind');
   document.body.classList.toggle('role-local_sup_accountant', state.roleReady && state.role === 'local_sup_accountant');
   applyPagePerms();
+  if (typeof updateUploadFab === 'function') updateUploadFab(); /* v5.73 */
 }
 async function loadRole() {
   state.role = null; state.roleReady = false;
@@ -4604,11 +4671,95 @@ async function loadAudit() {
   }).join('') || '<tr><td colspan="5" class="muted">لا توجد حركات مسجّلة بعد.</td></tr>';
 }
 
+
+/* ===== v5.73: زر «📥 رفع شيت» العائم + بوب اب كل الرفوعات =====
+   طلب محمود: مش عارف يرفع شيت الاعتمادات منين، وعايز يشوفها أحسن
+   كبوب اب وهو بينزل لتحت. الزر ثابت فوق الشريط (يمين في العربي،
+   شمال في الإنجليزي)، لا يختفي مع النزول، ومكانه فوق زر التنبيهات
+   اللاصق في المراقبة وبعيد عن زر الشات. البوب اب فيه كل الرفوعات
+   المسموحة لدوره، وشيت الاعتمادات أول واحد ومميّز. */
+const UPLOAD_FAB_SCREENS = ['dash','lctrack','partners','customers','transfers','bankrec','import','stock','moves','items','finstmt','wipreview'];
+const UPLOAD_FAB_MIN_KEY = 'sigma-upload-fab-min';
+function uploadFabItems() {
+  const demo = !!state.demo;
+  const wr = () => demo || canWrite();
+  const scrWr = (scr) => demo || (state.roleReady && canView(scr) && permFor(state.role, scr).write);
+  const items = [
+    { id:'lc', ic:'📑', t:'شيت الاعتمادات', d:'شيت السيستم SalesOrderFollows-Up أو الشيت القديم — تراكمي برقم الاعتماد', screen:'lctrack', input:'excelFile', primary:true, can:wr },
+    { id:'po', ic:'🚢', t:'أوامر الشراء الخارجية', d:'وصول الشحنات وأصنافها ومبالغها', screen:'lctrack', input:'poImportFile', can:() => demo || (typeof canWritePO === 'function' && canWritePO()) },
+    { id:'suppliers', ic:'🤝', t:'ميزان مراجعة الموردين الشامل', d:'الموقف الشامل وشرائح كل محاسب', screen:'partners', input:'supUploadFile', can:() => demo || (typeof canUploadSuppliers === 'function' && canUploadSuppliers()) },
+    { id:'customers', ic:'👥', t:'شيت العملاء / الدفعات / التأمينات', d:'كشف حساب ERP أو شيت عملاء — الوجهة من شاشة العملاء', screen:'customers', input:'custImportFile', can:() => demo || (typeof canCustWrite === 'function' && canCustWrite()) },
+    { id:'period-invoices', ic:'🧾', t:'فواتير فترة', d:'سجل الفواتير ومطابقة الدفعات', screen:'customers', input:'periodInvFile', can:() => demo || (typeof canCustInvWrite === 'function' && canCustInvWrite()) },
+    { id:'ach', ic:'🏦', t:'ملفات ACH من البنك', d:'إشعارات EG-ACH وملفات كتير مرة واحدة', screen:'customers', input:'achFiles', can:() => demo || (typeof canCustInvWrite === 'function' && canCustInvWrite()) },
+    { id:'sales-orders', ic:'📋', t:'بيان أوامر البيع', d:'ربط الفواتير والسدادات والضمانات', screen:'customers', input:'salesOrdersFile', can:() => demo || (typeof canCustInvWrite === 'function' && canCustInvWrite()) },
+    { id:'guarantees', ic:'🛡️', t:'خطابات الضمان', d:'ابتدائي / نهائي / دفعة مقدمة', screen:'customers', input:'guaranteesFile', can:() => demo || (typeof canCustInvWrite === 'function' && canCustInvWrite()) },
+    { id:'daily-zip', ic:'📥', t:'كشوف اليوم (ZIP)', d:'كشوف البنوك اليومية — دمج مع القديم', screen:'bankrec', input:'dailyZipFile', can:wr },
+    { id:'bank-bulk', ic:'🏦', t:'رفع جماعي لحركات البنوك', d:'ملفات كتير Excel/CSV/PDF/ZIP', screen:'transfers', input:'bulkFiles', can:wr },
+    { id:'transfers', ic:'💸', t:'شيت التحويلات الخارجية', d:'استيراد التحويلات من Excel', screen:'transfers', input:'trImportFile', can:() => demo || (typeof canTrWrite === 'function' && canTrWrite()) },
+    { id:'warehouse', ic:'📦', t:'المخازن والأصناف والموردين', d:'استيراد Excel للمخازن', screen:'import', input:'impFile', can:() => scrWr('import') || wr() },
+    { id:'stock-balances', ic:'📊', t:'كشف أرصدة المخازن', d:'افتتاحي / وارد / صادر / ختامي', screen:'import', input:'stFile', can:() => scrWr('import') || wr() },
+    { id:'wip', ic:'🏭', t:'شيت مخزن تحت التشغيل الشهري', d:'تحديث حساب الأستاذ والرصيد', screen:'wipreview', input:'wipUploadFile', can:() => scrWr('wipreview') },
+  ];
+  if (state.viewAs || state.pending) return [];
+  return items.filter(it => { try { return it.can() && (demo || canView(it.screen)); } catch (e) { return false; } });
+}
+function renderUploadPop() {
+  const box = $('uploadPopItems'); if (!box) return;
+  const items = uploadFabItems();
+  box.innerHTML = items.length ? items.map(it =>
+    '<button type="button" class="upload-item' + (it.primary ? ' primary' : '') + '" data-upload-id="' + it.id + '" onclick="openUploadItem(\'' + it.id + '\')">'
+    + '<span class="ui-ic">' + it.ic + '</span><span><span class="ui-t">' + esc(it.t) + '</span><br><span class="ui-d">' + esc(it.d) + '</span></span></button>'
+  ).join('') : '<div class="muted">لا رفوعات متاحة لدورك — راجع المشرف.</div>';
+}
+function updateUploadFab(tab) {
+  const wrap = $('uploadFabWrap'); if (!wrap) return;
+  const cur = tab || document.body.dataset.tab || 'dash';
+  const items = uploadFabItems();
+  const show = document.body.classList.contains('auth-ok') && UPLOAD_FAB_SCREENS.includes(cur) && items.length > 0;
+  wrap.classList.toggle('show', show);
+  if (!show) closeUploadPop();
+  try { wrap.classList.toggle('min', localStorage.getItem(UPLOAD_FAB_MIN_KEY) === '1'); } catch (e) {}
+  if (show) renderUploadPop();
+}
+function toggleUploadPop(force) {
+  const pop = $('uploadPop'), fab = $('uploadFab'); if (!pop) return;
+  const open = typeof force === 'boolean' ? force : !pop.classList.contains('open');
+  if (open) renderUploadPop();
+  pop.classList.toggle('open', open);
+  if (fab) fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function closeUploadPop() { toggleUploadPop(false); }
+function minimizeUploadFab() {
+  const wrap = $('uploadFabWrap'); if (!wrap) return;
+  wrap.classList.add('min'); closeUploadPop();
+  try { localStorage.setItem(UPLOAD_FAB_MIN_KEY, '1'); } catch (e) {}
+  toast('اتصغّر زر الرفع — دوس على 📥 في أي وقت للرفع.');
+}
+function openUploadItem(id) {
+  const it = uploadFabItems().find(x => x.id === id);
+  if (!it) { toast('الرفع ده غير متاح لدورك.'); return; }
+  closeUploadPop();
+  const wrap = $('uploadFabWrap');
+  if (wrap && wrap.classList.contains('min')) { /* يفضل مصغّراً كما اختار */ }
+  switchTab(it.screen);
+  setTimeout(() => {
+    const inp = $(it.input);
+    if (inp) { inp.click(); }
+    else toast('افتح شاشة الرفع من القائمة — مدخل الملف غير ظاهر لدورك.');
+  }, 180);
+}
+document.addEventListener('click', (e) => {
+  const wrap = $('uploadFabWrap');
+  if (wrap && wrap.classList.contains('show') && !wrap.contains(e.target)) closeUploadPop();
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeUploadPop(); });
+
 /* ============ التبويبات ============ */
 function switchTab(name, opts) {
   if (name === 'users') { const ok = switchTab('control', opts); switchAdminSection('users'); return ok; } /* v5.13: المستخدمون داخل لوحة الأدمن */
   if (state.roleReady && (!state.demo || state.viewAs) && !canView(name)) /* v5.47 */ { toast('هذه الشاشة غير متاحة لدورك — راجع المدير.'); if (opts && opts.fromPop) navRestoreCurrent(); return false; } /* v5.37: صلاحية الرجوع كالنقر */
   document.body.dataset.tab = name; /* v5.50 */
+  if (typeof updateUploadFab === 'function') setTimeout(() => updateUploadFab(name), 30); /* v5.73 */
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
   document.querySelectorAll('.ubar-item').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
   if (typeof renderCompactNav === 'function') renderCompactNav(); /* v5.64: حالة «المزيد» إن كانت الشاشة الحالية داخله */
@@ -6978,7 +7129,7 @@ function filteredLCs() {
   if (!state.demo) return rows;
   const q = ($('lcSearch') ? $('lcSearch').value : '').trim().toLowerCase();
   if (!q) return rows;
-  return rows.filter(r => [r.lc_number, r.release_cert_no, r.supplier, r.notes].some(v => String(v || '').toLowerCase().includes(q)));
+  return rows.filter(r => [r.lc_number, r.release_cert_no, r.supplier, r.notes, lcPoNumbers(r).join(' ')].some(v => String(v || '').toLowerCase().includes(q)));
 }
 function renderLC() {
   fillSelect($('lcCur'), uniq(state.lcs.map(r => r.currency)), 'كل العملات');
@@ -6994,7 +7145,7 @@ function renderLC() {
   state.lcView = rows;
   $('lcHead').innerHTML = '<tr>' + LC_COLS.map(c => `<th onclick="sortLC('${c[0]}')">${c[1]}${state.sort.key === c[0] ? (state.sort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('') + '<th></th></tr>';
   $('lcBody').innerHTML = rows.map((r, i) => `<tr class="clickable" onclick="showDetail(${i})">
-    <td>${esc(r.lc_number)}</td><td>${supplierBadgeHtml(r)}</td><td>${esc(r.release_cert_no)}</td><td>${esc(r.invoice_date)}</td><td>${esc(r.currency)}</td>
+    <td>${esc(r.lc_number)}${lcPoBadgeHtml(r)}</td><td>${supplierBadgeHtml(r)}</td><td>${esc(r.release_cert_no)}</td><td>${esc(r.invoice_date)}</td><td>${esc(r.currency)}</td>
     <td>${fmt(r.foreign_amount)}</td><td>${fmt(r.fx_rate, 4)}</td><td>${fmt(r.amount_egp)}</td>
     <td>${fmt(r.other_costs_total)}</td><td>${fmt(r.total_cost)}</td>
     <td class="${r.overhead > getThresholds().overhead ? 'low' : ''}">${fmt(r.overhead, 1)}%</td>
@@ -7023,6 +7174,8 @@ function showDetail(i) {
   const src = r.rows ? r.rows.reduce((a, x) => { Object.keys(costParts(x)).forEach(k => a[k] = (a[k] || 0) + costParts(x)[k]); a.vat = (a.vat || 0) + num(x.vat_amount); a.input = (a.input || 0) + num(x.input_vat); a.wht = (a.wht || 0) + num(x.wht_amount); return a; }, {}) : { ...costParts(r), vat: num(r.vat_amount), input: num(r.input_vat), wht: num(r.wht_amount) };
   const lines = [
     ['المورّد', lcSupplierNames(r).join('، ') || '—'], ['قطاع المورّد', lcSupplierNames(r).length ? [...new Set(lcSupplierNames(r).map(supplierSectorLabel))].join('، ') : '—'],
+    ...(lcPoNumbers(r).length ? [['أوامر الشراء المرتبطة', 'مرتبط بـ ' + lcPoNumbers(r).length + ' أمر شراء: ' + lcPoNumbers(r).join('، ')]] : []),
+    ...(lcDuplicateDiff(r) ? [['⚠️ اختلاف قيم السطور المكررة', lcDuplicateDiff(r) + ' — القيم المالية مأخوذة من سطر واحد فقط (الأول/غير الصفري) ولم تُجمع']] : []),
     ['شهادة الإفراج', r.release_cert_no], ['التاريخ', r.invoice_date], ['العملة', r.currency],
     ['القيمة الأجنبية', fmt(r.foreign_amount)], ['سعر التحويل', fmt(r.fx_rate, 4)], ['القيمة بالجنيه', fmt(r.amount_egp)],
     ...Object.keys(costParts({})).map(k => [k, fmt(src[k])]),
@@ -7120,7 +7273,7 @@ async function deleteLCRow(id) {
 }
 function exportLC() {
   if (!canExport('lctrack')) { toast('التصدير غير مسموح لدورك.'); return; }
-  const rows = (state.lcView || []).map(r => { const o = Object.fromEntries(LC_COLS.map(c => [c[1], r[c[0]] ?? ''])); o['قطاع المورّد'] = lcSupplierNames(r).length ? [...new Set(lcSupplierNames(r).map(supplierSectorLabel))].join('، ') : ''; return o; });
+  const rows = (state.lcView || []).map(r => { const o = Object.fromEntries(LC_COLS.map(c => [c[1], r[c[0]] ?? ''])); o['قطاع المورّد'] = SECTOR_LBL[lcSector(r)] || (lcSupplierNames(r).length ? [...new Set(lcSupplierNames(r).map(supplierSectorLabel))].join('، ') : ''); o['أوامر الشراء المرتبطة'] = lcPoNumbers(r).join('، '); return o; });
   downloadXlsx(rows, 'الاعتمادات', 'letters_of_credit.xlsx');
 }
 
@@ -7145,6 +7298,183 @@ function findSupplierColumn(rows) {
   }
   return -1;
 }
+
+/* ===== v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up =====
+   صفا عنوان ثم عناوين: Consignment, ORG, PO, Date, Vendor, Currency,
+   Invoice, Rate, EGP, Shipment Terms, Shipping Cost EGP, Shipping Cost
+   foreign currency, Total Shipping Cost, Insurance USD/EURO, Insurance,
+   Clearance, Bank Charges, Total Expenses, Total Cost EGP,
+   Invoice Cost %, Invoice Expense %, Shipment type, Note.
+   ⚠️ اعتماد/Consignment واحد قد يمتد على عدة أوامر شراء فيتكرر السطر:
+   القيم المالية من سطر واحد فقط (الأول/غير الصفري) ولا تُجمع أبداً،
+   وكل أرقام PO تُجمع مرتبطة بالاعتماد، واختلاف قيم السطور يُعلَّم. */
+const LC_EXACT_HEADERS = {
+  consignment:'consignment', org:'org', po:'po', date:'date', vendor:'vendor', currency:'currency',
+  invoice:'invoice', rate:'rate', egp:'egp', 'shipment terms':'shipment_terms',
+  'shipping cost egp':'shipping_egp', 'shipping cost foreign currency':'shipping_foreign',
+  'total shipping cost':'total_shipping', 'insurance usd/euro':'insurance_foreign', insurance:'insurance',
+  clearance:'clearance', 'bank charges':'bank_charges', 'total expenses':'total_expenses',
+  'total cost egp':'total_cost', 'invoice cost %':'invoice_cost_pct', 'invoice expense %':'invoice_expense_pct',
+  'shipment type':'shipment_type', note:'note'
+};
+function lcExactHeaderRow(rows) {
+  for (let ri = 0; ri < Math.min(6, (rows || []).length); ri++) {
+    const map = {};
+    (rows[ri] || []).forEach((v, ci) => { const k = LC_EXACT_HEADERS[normImportHeader(v)]; if (k && map[k] === undefined) map[k] = ci; });
+    if (map.consignment !== undefined && map.org !== undefined && map.vendor !== undefined && map.invoice !== undefined) return { row: ri, map };
+  }
+  return null;
+}
+function lcExactCurrency(v) {
+  const t = String(v ?? '').trim().toLowerCase();
+  if (/euro|eur|يورو/.test(t)) return 'Euro';
+  if (/dollar|usd|دولار/.test(t)) return 'US Dollars';
+  return String(v ?? '').trim() || 'US Dollars';
+}
+function parseLcExactRows(allRows) {
+  const head = lcExactHeaderRow(allRows);
+  if (!head) return null;
+  const { map } = head;
+  const txt = (r, k) => map[k] === undefined ? '' : String(r[map[k]] ?? '').trim();
+  const val = (r, k) => map[k] === undefined ? 0 : num(r[map[k]]);
+  const FIN = [
+    ['invoice','قيمة الفاتورة'],['rate','سعر التحويل'],['egp','القيمة بالجنيه'],
+    ['shipping_egp','شحن بالجنيه'],['shipping_foreign','شحن بالعملة الأجنبية'],['total_shipping','إجمالي الشحن'],
+    ['insurance_foreign','تأمين بالعملة الأجنبية'],['insurance','التأمين'],['clearance','التخليص/الجمارك'],
+    ['bank_charges','مصاريف البنك'],['total_expenses','إجمالي المصاريف'],['total_cost','إجمالي التكلفة'],
+    ['invoice_cost_pct','نسبة تكلفة الفاتورة'],['invoice_expense_pct','نسبة مصاريف الفاتورة']
+  ];
+  const groups = new Map(); let rawRows = 0, skipped = 0;
+  for (let ri = head.row + 1; ri < (allRows || []).length; ri++) {
+    const r = allRows[ri] || [];
+    if (!r.some(v => v !== null && v !== undefined && String(v).trim() !== '')) continue;
+    const cons = txt(r, 'consignment').replace(/\.0$/, '');
+    if (!cons) { skipped++; continue; }
+    rawRows++;
+    if (!groups.has(cons)) groups.set(cons, []);
+    groups.get(cons).push(r);
+  }
+  const list = [];
+  for (const [cons, rows] of groups) {
+    const firstTxt = (k) => { for (const r of rows) { const v = txt(r, k); if (v) return v; } return ''; };
+    const firstNum = (k) => { for (const r of rows) { const v = val(r, k); if (v) return v; } return 0; };
+    const pos = [];
+    rows.forEach(r => { const po = txt(r, 'po'); if (po && !pos.includes(po)) pos.push(po); });
+    const diffs = [];
+    FIN.forEach(([k, label]) => {
+      const vals = [...new Set(rows.map(r => val(r, k)).filter(v => v !== 0).map(v => Math.round(v * 100) / 100))];
+      if (vals.length > 1) diffs.push(label);
+    });
+    const invoice = firstNum('invoice'), egp = firstNum('egp');
+    const freight = firstNum('total_shipping') || (firstNum('shipping_egp') + firstNum('shipping_foreign'));
+    const insurance = firstNum('insurance'), clearance = firstNum('clearance'), bank = firstNum('bank_charges');
+    const totalExp = firstNum('total_expenses') || (freight + insurance + clearance + bank);
+    const totalCost = firstNum('total_cost') || (egp + totalExp);
+    const notes = [...new Set(rows.map(r => txt(r, 'note')).filter(Boolean))];
+    const sector = parseSupplierSectorVal(firstTxt('org'));
+    const rec = {
+      lc_number: cons, release_cert_no: cons,
+      invoice_date: parseExcelDate(rows.map(r => r[map.date]).find(v => v)) || null,
+      supplier: firstTxt('vendor'), sector,
+      po_numbers: pos.join('، '), po_count: pos.length, source_rows: rows.length,
+      currency: lcExactCurrency(firstTxt('currency')),
+      foreign_amount: invoice, fx_rate: firstNum('rate') || (invoice ? egp / invoice : 0), amount_egp: egp,
+      import_duty: 0, freight_cost: freight, insurance_cost: insurance,
+      admin_bank_fees: bank, clearance_cost: clearance,
+      misc_cost: Math.max(0, Math.round((totalExp - freight - insurance - clearance - bank) * 100) / 100),
+      other_costs_total: totalExp, total_cost: totalCost,
+      input_vat: 0, vat_amount: 0, wht_amount: 0,
+      shipment_terms: firstTxt('shipment_terms'), shipping_cost_egp: firstNum('shipping_egp'),
+      shipping_cost_foreign: firstNum('shipping_foreign'), insurance_foreign: firstNum('insurance_foreign'),
+      total_expenses: totalExp, invoice_cost_pct: firstNum('invoice_cost_pct'),
+      invoice_expense_pct: firstNum('invoice_expense_pct'), shipment_type: firstTxt('shipment_type'),
+      shipping_method: firstTxt('shipment_type'),
+      duplicate_value_diff: diffs.length ? diffs.join('، ') : '',
+      _noteText: notes.join(' | ')
+    };
+    rec.notes = [
+      pos.length ? 'أوامر شراء مرتبطة: ' + pos.join('، ') : '',
+      rec.shipment_terms ? 'شروط الشحن: ' + rec.shipment_terms : '',
+      rec.shipment_type ? 'نوع الشحنة: ' + rec.shipment_type : '',
+      rec.invoice_cost_pct ? 'نسبة تكلفة الفاتورة: ' + rec.invoice_cost_pct + '%' : '',
+      rec.invoice_expense_pct ? 'نسبة مصاريف الفاتورة: ' + rec.invoice_expense_pct + '%' : '',
+      diffs.length ? '⚠️ اختلاف قيم بين سطور الاعتماد المكررة: ' + diffs.join('، ') + ' — أُخذت القيم من سطر واحد فقط' : '',
+      rec._noteText
+    ].filter(Boolean).join('\n');
+    list.push(rec);
+  }
+  return { list, rawRows, skipped, duplicateGroups: [...groups.values()].filter(v => v.length > 1).length };
+}
+async function applyLcExactImport(orgId, currentLcs, parsed, fileName, sheetName) {
+  const byLc = new Map();
+  (currentLcs || []).forEach(x => { const k = String(x.lc_number || '').trim(); if (k && !byLc.has(k)) byLc.set(k, x); });
+  const fields = [
+    { k:'supplier', label:'المورّد' }, { k:'sector', label:'القطاع' }, { k:'po_numbers', label:'أوامر الشراء المرتبطة' },
+    { k:'invoice_date', label:'التاريخ' }, { k:'currency', label:'العملة' },
+    { k:'foreign_amount', label:'قيمة الفاتورة', num:1 }, { k:'fx_rate', label:'سعر التحويل', num:1 },
+    { k:'amount_egp', label:'القيمة بالجنيه', num:1 }, { k:'freight_cost', label:'إجمالي الشحن', num:1 },
+    { k:'insurance_cost', label:'التأمين', num:1 }, { k:'clearance_cost', label:'التخليص/الجمارك', num:1 },
+    { k:'admin_bank_fees', label:'مصاريف البنك', num:1 }, { k:'other_costs_total', label:'إجمالي المصاريف', num:1 },
+    { k:'total_cost', label:'إجمالي التكلفة', num:1 }, { k:'invoice_cost_pct', label:'نسبة تكلفة الفاتورة %', num:1 },
+    { k:'invoice_expense_pct', label:'نسبة مصاريف الفاتورة %', num:1 },
+    { k:'shipment_terms', label:'شروط الشحن' }, { k:'shipment_type', label:'نوع الشحنة' }, { k:'notes', label:'ملاحظات' }
+  ];
+  const applied = await bkGate({
+    title: 'شيت الاعتمادات — ' + sheetName, fileName,
+    note: 'الهوية رقم الاعتماد (Consignment): ' + parsed.rawRows + ' سطراً في الشيت أصبحت ' + parsed.list.length + ' اعتماداً. الاعتماد الممتد على عدة أوامر شراء قيمه المالية من سطر واحد فقط ولا تُجمع، وكل أرقام PO مرتبطة به.',
+    groups: [{
+      section:'lctrack', title:'الاعتمادات', oldRows: currentLcs, newRows: parsed.list, mode:'merge',
+      keyFn: r => String(r.lc_number || '').trim(),
+      labelFn: r => r.lc_number + (lcPoNumbers(r).length > 1 ? ' — مرتبط بـ ' + lcPoNumbers(r).length + ' أمر شراء' : ''),
+      fields,
+      backupCols: [
+        { k:'lc_number', label:'الاعتماد', w:150 }, { k:'supplier', label:'المورّد', w:200 }, { k:'sector', label:'القطاع', w:110 },
+        { k:'po_numbers', label:'أوامر الشراء المرتبطة', w:220 }, { k:'invoice_date', label:'التاريخ', w:110 },
+        { k:'currency', label:'العملة', w:110 }, { k:'foreign_amount', label:'قيمة الفاتورة', w:140, num:1 },
+        { k:'amount_egp', label:'القيمة بالجنيه', w:150, num:1 }, { k:'freight_cost', label:'الشحن', w:120, num:1 },
+        { k:'insurance_cost', label:'التأمين', w:120, num:1 }, { k:'clearance_cost', label:'التخليص', w:120, num:1 },
+        { k:'admin_bank_fees', label:'مصاريف البنك', w:130, num:1 }, { k:'other_costs_total', label:'إجمالي المصاريف', w:140, num:1 },
+        { k:'total_cost', label:'إجمالي التكلفة', w:150, num:1 }, { k:'notes', label:'ملاحظات', w:260 }
+      ],
+      missingLabel:'غير موجود في الشيت الجديد — يبقى كما هو',
+      note:'دمج تراكمي برقم الاعتماد: الجديد يُضاف والمعدّل يُحدَّث في مكانه، والغائب يبقى — لا يُحذف شيء.'
+    }],
+    apply: async () => {
+      let ok = 0, failed = 0, extraFallback = 0;
+      const CORE = ['invoice_date','supplier','currency','foreign_amount','fx_rate','amount_egp','freight_cost','insurance_cost','admin_bank_fees','clearance_cost','misc_cost','other_costs_total','total_cost','shipping_method','notes'];
+      const EXTRA = ['sector','po_numbers','shipment_terms','shipping_cost_egp','shipping_cost_foreign','insurance_foreign','total_expenses','invoice_cost_pct','invoice_expense_pct','shipment_type','duplicate_value_diff'];
+      for (const rec of parsed.list) {
+        const core = {}; CORE.forEach(k => core[k] = rec[k]);
+        const full = { ...core }; EXTRA.forEach(k => full[k] = rec[k]);
+        const existing = byLc.get(rec.lc_number);
+        let res;
+        if (existing && existing.id) {
+          res = await db.from('foreign_purchases_2026').update(full).eq('org_id', orgId).eq('id', existing.id).select('id');
+          if (res.error && /column|sector|po_numbers|shipment|invoice_|duplicate/i.test(res.error.message || '')) {
+            extraFallback++;
+            res = await db.from('foreign_purchases_2026').update(core).eq('org_id', orgId).eq('id', existing.id).select('id');
+          }
+        } else {
+          const ins = { org_id: orgId, lc_number: rec.lc_number, release_cert_no: rec.release_cert_no, seq_no: null,
+            import_duty: 0, input_vat: 0, vat_amount: 0, wht_amount: 0 };
+          res = await db.from('foreign_purchases_2026').insert({ ...ins, ...full }).select('id');
+          if (res.error && /column|sector|po_numbers|shipment|invoice_|duplicate/i.test(res.error.message || '')) {
+            extraFallback++;
+            res = await db.from('foreign_purchases_2026').insert({ ...ins, ...core }).select('id');
+          }
+        }
+        if (res.error || !(res.data && res.data.length)) { failed++; logErr('lc-exact-row', res.error || 'no row'); } else ok++;
+      }
+      let msg = 'تم تحديث ' + ok + ' اعتماداً من شيت الاعتمادات (' + parsed.rawRows + ' سطراً، ' + parsed.duplicateGroups + ' اعتماداً ممتداً على أكثر من أمر شراء — قيمه مرة واحدة وأرقام PO مرتبطة به).';
+      if (failed) msg += '\nتعذّر رفع ' + failed + ' اعتماداً.';
+      if (extraFallback) msg += '\nملحوظة: أعمدة القطاع/أوامر الشراء الإضافية تحتاج ترحيل v5.74 — البيانات محفوظة في الملاحظات حتى تنفيذه.';
+      setMsg(msg);
+      await loadLCs(); renderAll();
+    }
+  });
+  if (!applied) setMsg('تم إلغاء الاستيراد — لم يتغير شيء في الاعتمادات.');
+  return applied;
+}
 async function handleExcelUpload(e) {
   if (!guardWrite()) { if (e && e.target) e.target.value = ''; return; }
   const inputEl = e.target, file = inputEl?.files?.[0];
@@ -7154,8 +7484,14 @@ async function handleExcelUpload(e) {
     const orgId = state.org || await ensureOrg();
     setMsg('جاري قراءة الملف...');
     const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', sheetRows: 5000, cellStyles: false, cellHTML: false, cellFormula: false });
-    const sheetName = wb.SheetNames.includes('2026') ? '2026' : wb.SheetNames[0];
+    const sheetName = wb.SheetNames.includes('SalesOrderFollows-Up') ? 'SalesOrderFollows-Up' : (wb.SheetNames.includes('2026') ? '2026' : wb.SheetNames[0]);
     const allRows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, range: 'A1:Z5000', blankrows: true });
+    const lcExact = parseLcExactRows(allRows); /* v5.74: شيت السيستم الحقيقي */
+    if (lcExact && lcExact.list.length) {
+      const currentExact = await bkFetchAll('foreign_purchases_2026');
+      await applyLcExactImport(orgId, currentExact, lcExact, file.name, sheetName);
+      return;
+    }
     const supplierCol = findSupplierColumn(allRows);
     const rows = allRows.slice(3); // البيانات تبدأ من الصف 4 كما كان؛ العناوين فوقها تُستخدم فقط لكشف عمود المورّد
     // v5.14: النسخة الحالية كاملة قبل الاستيراد — للباكب والفروق، ومنها لقطة المورّدين
