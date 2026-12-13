@@ -457,13 +457,59 @@
   .lc-upload-big{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;border-radius:13px;background:linear-gradient(135deg,#19D9A6,#0e9f7a);color:#06304A;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(6,48,74,.25)}
   @media(max-width:560px){#uploadFab{min-height:52px;padding:0 16px;font-size:15px}}
   @media print{#uploadFabWrap{display:none!important}}
-  .analysis-value{font-size:30px;font-weight:bold;margin:6px 0 10px;overflow-wrap:anywhere}
-  #analysisPopBody h3{margin:14px 0 6px;font-size:15px}
-  .analysis-bars{display:grid;gap:6px}
-  .analysis-bar-row{display:flex;align-items:center;gap:8px;font-size:13px}
-  .analysis-bar-row .abl{flex:0 0 34%;overflow-wrap:anywhere}
-  .analysis-bar-row .abt{flex:1;height:12px;background:var(--card2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+  .analysis-value{font-size:30px;font-weight:bold;margin:6px 0 10px;overflow-wrap:anywhere;line-height:1.35}
+  /* v5.83: نافذة تحليل واضحة — عنوان كامل وأقسام مرقمة مفسّرة */
+  #analysisPopModal .box{width:min(620px,100%);box-sizing:border-box}
+  #analysisPopTitle{font-size:20px;line-height:1.5;overflow-wrap:anywhere;word-break:break-word;padding-left:56px;margin:0 0 8px}
+  #analysisPopBody{line-height:1.75}
+  #analysisPopBody h3{margin:0 0 6px;font-size:15px;line-height:1.5}
+  #analysisPopBody p{margin:4px 0}
+  .analysis-sec{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--card2)}
+  .analysis-sec.summary{background:var(--info-bg);color:var(--info-ink);border-color:transparent}
+  .analysis-sec.warn{background:var(--warn-bg);color:var(--warn-ink);border-color:transparent}
+  .analysis-sec .sec-note{font-size:12.5px;opacity:.88;margin-bottom:8px}
+  .analysis-eq{display:grid;gap:6px;margin:6px 0}
+  .analysis-eq div{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
+  .analysis-steps{margin:4px 0;padding-inline-start:22px}
+  .analysis-steps li{margin:3px 0}
+  .analysis-bars{display:grid;gap:10px}
+  .analysis-bar-row{display:grid;grid-template-columns:minmax(96px,34%) 1fr auto;align-items:center;gap:8px;font-size:13px}
+  .analysis-bar-row .abl{overflow-wrap:anywhere;line-height:1.45}
+  .analysis-bar-row .abt{height:12px;background:var(--card);border:1px solid var(--line);border-radius:99px;overflow:hidden}
   .analysis-bar-row .abt i{display:block;height:100%;background:linear-gradient(90deg,#17569F,#19D9A6);border-radius:99px}
+  .analysis-bar-row.neg .abt i{background:repeating-linear-gradient(45deg,#b91c1c 0 8px,#ef4444 8px 16px)}
+  .analysis-bar-row.neg b{color:#b91c1c}
+  body.dark .analysis-bar-row.neg b{color:#fca5a5}
+  .analysis-bar-note{grid-column:1/-1;font-size:12px;color:var(--mut);line-height:1.6;margin-top:-6px}
+  @media(max-width:480px){.analysis-bar-row{grid-template-columns:1fr auto}.analysis-bar-row .abt{grid-column:1/-1;order:3}.analysis-bar-note{order:4}}
+
+  /* v5.84: قصة الاعتماد — تفاصيل ومصاريف وخط زمني من أي تنبيه */
+  #detailModal .box{width:min(760px,100%);box-sizing:border-box}
+  #mdTitle{line-height:1.5;overflow-wrap:anywhere;padding-left:56px}
+  #mdBody{line-height:1.75}
+  .lc-story-sec{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--card2)}
+  .lc-story-sec>h3{margin:0 0 8px;font-size:16px;line-height:1.5}
+  .lc-story-sec.summary{background:var(--info-bg);color:var(--info-ink);border-color:transparent}
+  .lc-story-sec.warn{background:var(--warn-bg);color:var(--warn-ink);border-color:transparent}
+  .lc-story-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+  .lc-story-cell{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 10px;overflow-wrap:anywhere}
+  .lc-story-cell .l{font-size:12px;color:var(--mut)} .lc-story-cell .v{font-weight:bold;font-size:16px}
+  .lc-story-sec.summary .lc-story-cell{background:transparent;border-color:currentColor}
+  .lc-story-sec.summary .lc-story-cell .l{color:inherit;opacity:.85}
+  .lc-story-rows{display:grid;gap:6px}.lc-story-row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:5px 0;overflow-wrap:anywhere}
+  .lc-story-row:last-child{border-bottom:none}.lc-story-row b{text-align:end}
+  .lc-exp-row{display:grid;grid-template-columns:minmax(110px,34%) 1fr auto;gap:8px;align-items:center;margin:8px 0;font-size:13.5px}
+  .lc-exp-track{height:12px;background:var(--card);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+  .lc-exp-track i{display:block;height:100%;background:linear-gradient(90deg,#17569F,#19D9A6)}
+  .lc-exp-row.neg .lc-exp-track i{background:repeating-linear-gradient(45deg,#b91c1c 0 8px,#ef4444 8px 16px)}
+  .lc-exp-note{grid-column:1/-1;font-size:12px;color:var(--mut);margin-top:-5px;line-height:1.6}
+  .lc-timeline{list-style:none;margin:4px 0;padding:0}
+  .lc-timeline li{position:relative;padding:0 24px 14px 0;border-right:2px solid var(--line);margin-right:7px}
+  .lc-timeline li:before{content:'';position:absolute;right:-8px;top:5px;width:12px;height:12px;border-radius:50%;background:#17569F;border:2px solid var(--card2)}
+  .lc-timeline .when{font-size:12px;color:var(--mut);font-weight:bold}
+  .lc-story-alert{border:1px solid var(--line);background:var(--card);border-radius:11px;padding:9px 11px;margin:8px 0}
+  .lc-story-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  @media(max-width:480px){.lc-exp-row{grid-template-columns:1fr auto}.lc-exp-track{grid-column:1/-1;order:3}.lc-exp-note{order:4}}
 
   /* v5.59: مكان شريط الشاشات — تحت أو على اليمين */
   .nav-pos-btns{display:flex;gap:8px;flex-wrap:wrap}
@@ -2841,7 +2887,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.82</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.84</span></footer>
 </div>
 </div>
 
@@ -3371,7 +3417,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.82'; /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.84'; /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -13633,43 +13679,43 @@ function computeAnalysis() {
     const last = mvs.map(m => m.movement_date).filter(Boolean).sort().pop();
     const d = daysAgo(last);
     if (d !== null && d >= 90 && b.bal > 0) {
-      recs.push({ key: 'stock-stale:' + b.item.id, kind: 'stock-stale', type: 'stock', pri: 'high', title: 'صنف راكد: ' + b.item.name, problem: `بلا حركة منذ ${d} يوماً (آخر حركة ${last || '—'})`, num: `قيمة مربوطة ${fmt(b.value)} ج.م — رصيد ${fmt(b.bal, 3)}`, save: b.value, action: "switchTab('stock')", actionLabel: 'عرض الأرصدة' });
+      recs.push({ key: 'stock-stale:' + b.item.id, kind: 'stock-stale', type: 'stock', pri: 'high', title: 'صنف راكد: ' + b.item.name, problem: `بلا حركة منذ ${d} يوماً (آخر حركة ${last || '—'})`, num: `قيمة مربوطة ${fmt(b.value)} ج.م — رصيد ${fmt(b.bal, 3)}`, save: b.value, action: "openItemDetail(" + lcStoryArg(b.item.id) + ")", actionLabel: 'فتح الصنف' });
     }
-    if (b.low) recs.push({ key: 'stock-low:' + b.item.id, kind: 'stock-low', type: 'stock', pri: 'high', title: 'صنف تحت حد الطلب: ' + b.item.name, problem: `الرصيد ${fmt(b.bal, 3)} أقل من حد الطلب ${fmt(b.min, 3)}`, num: `العجز ${fmt(b.min - b.bal, 3)}`, save: 0, action: "switchTab('stock')", actionLabel: 'عرض الأرصدة' });
+    if (b.low) recs.push({ key: 'stock-low:' + b.item.id, kind: 'stock-low', type: 'stock', pri: 'high', title: 'صنف تحت حد الطلب: ' + b.item.name, problem: `الرصيد ${fmt(b.bal, 3)} أقل من حد الطلب ${fmt(b.min, 3)}`, num: `العجز ${fmt(b.min - b.bal, 3)}`, save: 0, action: "openItemDetail(" + lcStoryArg(b.item.id) + ")", actionLabel: 'فتح الصنف' });
     const outs = mvs.filter(m => m.movement_type === 'out');
     const totOut = outs.reduce((s, m) => s + num(m.qty), 0);
     const ds = outs.map(m => m.movement_date).filter(Boolean).sort();
     const spanDays = ds.length >= 2 ? Math.max(1, Math.floor((new Date(ds[ds.length - 1]) - new Date(ds[0])) / 86400000)) : null;
     if (spanDays && totOut > 0) {
       const monthly = totOut / (spanDays / 30);
-      if (monthly > 0 && b.bal / monthly > 6) recs.push({ key: 'stock-excess:' + b.item.id, kind: 'stock-excess', type: 'stock', pri: 'med', title: 'مخزون زائد: ' + b.item.name, problem: `الرصيد ${fmt(b.bal, 3)} يغطي أكثر من 6 أشهر من متوسط المنصرف الشهري (${fmt(monthly, 1)})`, num: `قيمة زائدة تقديرية ${fmt(Math.max(0, b.value - monthly * 6 * b.avg))} ج.م`, save: Math.max(0, b.value - monthly * 6 * b.avg), action: "switchTab('stock')", actionLabel: 'عرض الأرصدة' });
+      if (monthly > 0 && b.bal / monthly > 6) recs.push({ key: 'stock-excess:' + b.item.id, kind: 'stock-excess', type: 'stock', pri: 'med', title: 'مخزون زائد: ' + b.item.name, problem: `الرصيد ${fmt(b.bal, 3)} يغطي أكثر من 6 أشهر من متوسط المنصرف الشهري (${fmt(monthly, 1)})`, num: `قيمة زائدة تقديرية ${fmt(Math.max(0, b.value - monthly * 6 * b.avg))} ج.م`, save: Math.max(0, b.value - monthly * 6 * b.avg), action: "openItemDetail(" + lcStoryArg(b.item.id) + ")", actionLabel: 'فتح الصنف' });
     }
     const lastIn = mvs.filter(m => m.movement_type === 'in').map(m => m.movement_date).filter(Boolean).sort().pop();
     const dIn = daysAgo(lastIn);
-    if (dIn !== null && dIn >= 180) recs.push({ key: 'stock-noin:' + b.item.id, kind: 'stock-noin', type: 'stock', pri: 'low', title: 'صنف بلا وارد حديث: ' + b.item.name, problem: `آخر وارد منذ ${dIn} يوماً`, num: `الرصيد الحالي ${fmt(b.bal, 3)}`, save: 0, action: "switchTab('moves')", actionLabel: 'عرض الحركات' });
+    if (dIn !== null && dIn >= 180) recs.push({ key: 'stock-noin:' + b.item.id, kind: 'stock-noin', type: 'stock', pri: 'low', title: 'صنف بلا وارد حديث: ' + b.item.name, problem: `آخر وارد منذ ${dIn} يوماً`, num: `الرصيد الحالي ${fmt(b.bal, 3)}`, save: 0, action: "openItemDetail(" + lcStoryArg(b.item.id) + ")", actionLabel: 'فتح الصنف وحركاته' });
   });
   const rows = visibleLcs();
   const totalGoods = rows.reduce((s, r) => s + num(r.amount_egp), 0);
   rows.forEach(r => {
     if (num(r.amount_egp) > 0 && num(r.freight_cost) / num(r.amount_egp) > th.freight / 100) {
-      recs.push({ key: 'freight:' + r.lc_number, kind: 'freight', lc: r.lc_number, type: 'cost', pri: 'high', title: 'شحن مرتفع: اعتماد ' + r.lc_number, problem: `الشحن ${fmt(num(r.freight_cost) / num(r.amount_egp) * 100, 1)}% من قيمة البضاعة (الحد ${th.freight}%)`, num: `الشحن ${fmt(r.freight_cost)} ج.م — خفضه إلى ${th.freight}% يوفّر ${fmt(Math.max(0, num(r.freight_cost) - (th.freight / 100) * num(r.amount_egp)))} ج.م`, save: Math.max(0, num(r.freight_cost) - (th.freight / 100) * num(r.amount_egp)), action: "switchTab('lctrack')", actionLabel: 'فتح متابعة الاعتمادات' });
+      recs.push({ key: 'freight:' + r.lc_number, kind: 'freight', lc: r.lc_number, type: 'cost', pri: 'high', title: 'شحن مرتفع: اعتماد ' + r.lc_number, problem: `الشحن ${fmt(num(r.freight_cost) / num(r.amount_egp) * 100, 1)}% من قيمة البضاعة (الحد ${th.freight}%)`, num: `الشحن ${fmt(r.freight_cost)} ج.م — خفضه إلى ${th.freight}% يوفّر ${fmt(Math.max(0, num(r.freight_cost) - (th.freight / 100) * num(r.amount_egp)))} ج.م`, save: Math.max(0, num(r.freight_cost) - (th.freight / 100) * num(r.amount_egp)), action: "openLcStory(" + lcStoryArg(r.lc_number) + ")", actionLabel: 'فتح قصة الاعتماد' });
     }
     if (num(r.total_cost) > 0 && num(r.insurance_cost) === 0) {
-      recs.push({ key: 'noins:' + r.lc_number, kind: 'noins', lc: r.lc_number, type: 'cost', pri: 'med', title: 'اعتماد بلا تأمين: ' + r.lc_number, problem: 'تكلفة التأمين = صفر — مخاطر بلا تغطية', num: `قيمة البضاعة ${fmt(r.amount_egp)} ج.م`, save: 0, action: "switchTab('lctrack')", actionLabel: 'فتح متابعة الاعتمادات' });
+      recs.push({ key: 'noins:' + r.lc_number, kind: 'noins', lc: r.lc_number, type: 'cost', pri: 'med', title: 'اعتماد بلا تأمين: ' + r.lc_number, problem: 'تكلفة التأمين = صفر — مخاطر بلا تغطية', num: `قيمة البضاعة ${fmt(r.amount_egp)} ج.م`, save: 0, action: "openLcStory(" + lcStoryArg(r.lc_number) + ")", actionLabel: 'فتح قصة الاعتماد' });
     }
   });
   const bySup = {}; rows.forEach(r => { const k = r.supplier || r.supplier_id; if (!k) return; bySup[k] = (bySup[k] || 0) + num(r.amount_egp); });
   const supEntries = Object.entries(bySup);
   if (rows.length && totalGoods > 0) {
-    if (!supEntries.length) recs.push({ key: 'supplier-nodata', kind: 'supplier-nodata', type: 'supplier', pri: 'low', title: 'لا توجد بيانات كافية', problem: 'الاعتمادات المحمّلة لا تحمل حقل مورد — لا يمكن حساب تركّز الموردين. أضف المورد لكل اعتماد لتفعيل هذه القاعدة.', num: '', save: 0, action: "switchTab('lctrack')", actionLabel: 'فتح متابعة الاعتمادات', nodata: true });
-    else supEntries.forEach(([k, v]) => { if (v / totalGoods > th.supplier / 100) recs.push({ key: 'supplier:' + k, kind: 'supplier', type: 'supplier', pri: 'high', title: 'تركّز مورد واحد: ' + k, problem: `${fmt(v / totalGoods * 100, 1)}% من قيمة الاعتمادات من مورد واحد (الحد ${th.supplier}%)`, num: `قيمة الاعتمادات ${fmt(v)} ج.م من إجمالي ${fmt(totalGoods)} ج.م`, save: 0, action: "switchTab('partners')", actionLabel: 'فتح الموردين' }); });
+    if (!supEntries.length) recs.push({ key: 'supplier-nodata', kind: 'supplier-nodata', type: 'supplier', pri: 'low', title: 'لا توجد بيانات كافية', problem: 'الاعتمادات المحمّلة لا تحمل حقل مورد — لا يمكن حساب تركّز الموردين. أضف المورد لكل اعتماد لتفعيل هذه القاعدة.', num: '', save: 0, action: "switchTab('lctrack')", actionLabel: 'فتح تصنيف الاعتمادات', nodata: true });
+    else supEntries.forEach(([k, v]) => { if (v / totalGoods > th.supplier / 100) recs.push({ key: 'supplier:' + k, kind: 'supplier', type: 'supplier', pri: 'high', title: 'تركّز مورد واحد: ' + k, problem: `${fmt(v / totalGoods * 100, 1)}% من قيمة الاعتمادات من مورد واحد (الحد ${th.supplier}%)`, num: `قيمة الاعتمادات ${fmt(v)} ج.م من إجمالي ${fmt(totalGoods)} ج.م`, save: 0, action: "openSupplierStory(" + lcStoryArg(k) + ")", actionLabel: 'فتح المورد واعتماداته' }); });
   }
   const st = logStats(rows);
   const avgFreight = rows.length ? rows.reduce((s, r) => s + num(r.freight_cost), 0) / rows.length : 0;
-  st.ship.forEach(g => { if (avgFreight > 0 && (g.freight / g.n) > avgFreight * (1 + th.shipper / 100)) recs.push({ key: 'shipper:' + g.name, kind: 'shipper', type: 'cost', pri: 'med', title: 'شركة شحن أغلى من المتوسط: ' + g.name, problem: `متوسط شحنها ${fmt(g.freight / g.n)} مقابل متوسط عام ${fmt(avgFreight)} (+${fmt(((g.freight / g.n) / avgFreight - 1) * 100, 0)}%)`, num: `الفرق التقديري لكل شحنة ${fmt(g.freight / g.n - avgFreight)} ج.م × ${g.n} شحنة`, save: Math.max(0, (g.freight / g.n - avgFreight)) * g.n, action: "switchTab('lctrack')", actionLabel: 'فتح متابعة الاعتمادات' }); });
+  st.ship.forEach(g => { if (avgFreight > 0 && (g.freight / g.n) > avgFreight * (1 + th.shipper / 100)) recs.push({ key: 'shipper:' + g.name, kind: 'shipper', type: 'cost', pri: 'med', title: 'شركة شحن أغلى من المتوسط: ' + g.name, problem: `متوسط شحنها ${fmt(g.freight / g.n)} مقابل متوسط عام ${fmt(avgFreight)} (+${fmt(((g.freight / g.n) / avgFreight - 1) * 100, 0)}%)`, num: `الفرق التقديري لكل شحنة ${fmt(g.freight / g.n - avgFreight)} ج.م × ${g.n} شحنة`, save: Math.max(0, (g.freight / g.n - avgFreight)) * g.n, action: "openShipperStory(" + lcStoryArg(g.name) + ")", actionLabel: 'فتح شحنات الشركة' }); });
   if (rows.length >= 3) {
     const avgAdmin = rows.reduce((s, r) => s + num(r.admin_bank_fees) + num(r.clearance_cost), 0) / rows.length;
-    rows.forEach(r => { const v = num(r.admin_bank_fees) + num(r.clearance_cost); if (avgAdmin > 0 && v > avgAdmin * (1 + th.admin / 100)) recs.push({ key: 'admin:' + r.lc_number, kind: 'admin', lc: r.lc_number, type: 'cost', pri: 'low', title: 'رسوم إدارية/تخليص مرتفعة: اعتماد ' + r.lc_number, problem: `رسوم ${fmt(v)} ج.م مقابل متوسط ${fmt(avgAdmin)} ج.م`, num: `فرق ${fmt(v - avgAdmin)} ج.م`, save: Math.max(0, v - avgAdmin), action: "switchTab('lctrack')", actionLabel: 'فتح متابعة الاعتمادات' }); });
+    rows.forEach(r => { const v = num(r.admin_bank_fees) + num(r.clearance_cost); if (avgAdmin > 0 && v > avgAdmin * (1 + th.admin / 100)) recs.push({ key: 'admin:' + r.lc_number, kind: 'admin', lc: r.lc_number, type: 'cost', pri: 'low', title: 'رسوم إدارية/تخليص مرتفعة: اعتماد ' + r.lc_number, problem: `رسوم ${fmt(v)} ج.م مقابل متوسط ${fmt(avgAdmin)} ج.م`, num: `فرق ${fmt(v - avgAdmin)} ج.م`, save: Math.max(0, v - avgAdmin), action: "openLcStory(" + lcStoryArg(r.lc_number) + ")", actionLabel: 'فتح قصة الاعتماد' }); });
   }
   state.analysisRecs = recs;
   return recs;
@@ -19872,7 +19918,7 @@ function unifiedAlerts() {
   try { log = logAlertsList(); } catch (e) { logErr('unifiedLog', e); }
   log.forEach(a => add({ key: a.key, kind: a.kind, type: 'cost', pri: a.kind === 'freight' ? 'high' : 'med',
     title: a.text, problem: '', num: '', save: 0, lc: a.lc, text: a.text,
-    action: "openLogAlert('" + (a.lc || '') + "')", actionLabel: 'فتح الاعتماد' }));
+    action: a.lc ? "openLcStory(" + lcStoryArg(a.lc) + ")" : "openLogAlert('')", actionLabel: a.lc ? 'فتح قصة الاعتماد' : 'فتح تنبيهات الاعتمادات' }));
   if (typeof poAlerts === 'function') { try { poAlerts().forEach(add); } catch (e) { logErr('unifiedPO', e); } } /* v5.65 */
   if (canView('customers')) {
     try {
@@ -23060,6 +23106,9 @@ function analysisMeaning(area, title) {
     [/دولار|يورو|إسترليني|درهم|USD|EUR|GBP|AED|جمركي/, 'سعر الصرف الحالي بالجنيه كما هو محمّل في التطبيق الآن.'],
     [/قيمة البضاعة/, 'قيمة بضاعة الاعتمادات بالجنيه قبل المصاريف والتحميل.'],
     [/إجمالي التكلفة|التكلفة \(ج/, 'قيمة البضاعة مضافاً إليها كل بنود المصاريف حتى الوصول.'],
+    [/التوفير المحتمل|التوفير.*تقديري/, 'تقدير لما يمكن توفيره لو اتعالجت البنود عالية التكلفة أو غير المعتادة — تقدير للمراجعة، مش مبلغ مؤكد ولا وفر محقق.'],
+    [/أعلى تحميل/, 'أعلى نسبة مصاريف فوق قيمة البضاعة بين الاعتمادات المعروضة. لو قيمة البضاعة صغيرة جداً فالنسبة لا تُعتمد وتحتاج مراجعة بيانات.'],
+    [/إجمالي المصاريف/, 'كل ما زاد فوق قيمة البضاعة: جمارك وشحن وتأمين ومصاريف بنكية وأخرى، وبند «أخرى» السالب يقلّل الإجمالي لأنه تسوية أو خصم.'],
     [/المصاريف/, 'مجموع بنود المصاريف فوق قيمة البضاعة (جمارك/شحن/تأمين/بنكية/أخرى).'],
     [/تحميل/, 'المصاريف كنسبة من قيمة البضاعة — مؤشر كلفة الاستيراد فوق سعر البضاعة.'],
     [/بلا تأمين/, 'اعتمادات لها تكلفة مسجلة بلا بند تأمين — راجع إن كان التأمين ناقصاً فعلاً.'],
@@ -23088,9 +23137,107 @@ function analysisAction(area, title, valueNum) {
     return 'ابدأ بأكبر عميل متأخر وابعث له كشف حساب/تذكير من شاشة العملاء.';
   return 'افتح الشاشة الكاملة لو عايز التفاصيل أو تعديل/تصدير.';
 }
+
+/* ===== v5.83: شرح واضح + علم للتحميل الشاذ =====
+   نسبة التحميل تقسم على قيمة البضاعة؛ لو البضاعة شبه صفر أو النسبة
+   عدّت حد المراجعة، الرقم الحسابي لا يُعرض كحقيقة بل «يحتاج مراجعة». */
+const ANALYSIS_OVERHEAD_REVIEW_PCT = 200;
+function analysisMoney(v) { return fmt(num(v), 0) + ' ج.م'; }
+function analysisOverheadInfo(goods, total, positiveExpenses) {
+  goods = num(goods); total = num(total);
+  const expenses = total - goods;
+  const raw = goods > 0 ? expenses / goods * 100 : null;
+  const pos = positiveExpenses === undefined ? Math.max(expenses, 0) : num(positiveExpenses);
+  const tinyGoods = goods > 0 && pos > 0 && goods < pos * 0.05;
+  const unreliable = (goods <= 0 && expenses !== 0) || tinyGoods
+    || (raw !== null && Math.abs(raw) > ANALYSIS_OVERHEAD_REVIEW_PCT);
+  return { goods, total, expenses, raw, tinyGoods, unreliable,
+    text: unreliable ? 'غير قابل للحساب بثقة — يحتاج مراجعة بيانات'
+      : (raw === null ? '—' : fmt(raw, 1) + '%'),
+    short: unreliable ? 'تحميل يحتاج مراجعة' : ('تحميل ' + (raw === null ? '—' : fmt(raw, 1) + '%')) };
+}
+const ANALYSIS_PART_NOTE = {
+  goods: 'أصل قيمة البضاعة بالجنيه قبل أي مصاريف — وهي المقام الذي تُحسب عليه نسبة التحميل.',
+  duty: 'جمارك ورسوم الاستيراد المسجلة على الاعتمادات المعروضة.',
+  freight: 'تكلفة الشحن المسجلة حتى الوصول.',
+  insurance: 'تكلفة التأمين المسجلة؛ الصفر هنا يعني لا بند تأمين مسجل، لا يعني بالضرورة لا تأمين فعلياً.',
+  bank: 'رسوم ومصاريف بنكية وإدارية مسجلة.',
+  other: 'تخليص ومصاريف متنوعة وفروق تسوية. لو ظهرت بالسالب فهي تقلّل الإجمالي، وليست مصروفاً عادياً.'
+};
+function analysisLcExplain(agg, title) {
+  const t = title || '';
+  const part = k => { const x = agg.parts.find(p => p.key === k); return x ? x.value : 0; };
+  const posExp = agg.parts.filter(p => p.key !== 'goods' && p.value > 0).reduce((a, p) => a + p.value, 0);
+  const negParts = agg.parts.filter(p => p.value < 0);
+  const oh = analysisOverheadInfo(agg.goods, agg.total, posExp);
+  const f = (typeof lcCostFilter === 'function') ? lcCostFilter() : { sector: 'all', supplier: 'all' };
+  const sectorLbl = f.sector === 'all' ? 'كل القطاعات' : (f.sector === 'none' ? 'غير مصنّف' : (SECTOR_LBL[f.sector] || f.sector));
+  const supplierLbl = f.supplier === 'all' ? 'كل الموردين' : (f.supplier === '__none' ? 'بلا مورّد مسجل' : f.supplier);
+  const scope = 'الفترة: ' + dashLcPeriodLabel() + ' · القطاع: ' + sectorLbl + ' · المورّد: ' + supplierLbl
+    + ' · النطاق: ' + fmt(agg.lcs.length, 0) + ' اعتماد (' + fmt(agg.rows.length, 0) + ' فاتورة) في حدود دورك وفلاتر الشاشة'
+    + (state.demo ? ' · بيانات تجريبية للعرض فقط' : '') + '.';
+  const expEq = 'المصاريف = جمارك ' + analysisMoney(part('duty')) + ' + شحن ' + analysisMoney(part('freight'))
+    + ' + تأمين ' + analysisMoney(part('insurance')) + ' + بنكية/إدارية ' + analysisMoney(part('bank'))
+    + ' + أخرى ' + analysisMoney(part('other')) + ' = ' + analysisMoney(agg.expensesTotal) + '.';
+  const totalEq = 'إجمالي التكلفة = قيمة البضاعة ' + analysisMoney(agg.goods) + ' + المصاريف '
+    + analysisMoney(agg.expensesTotal) + ' = ' + analysisMoney(agg.total) + '.';
+  let equation = [totalEq, expEq];
+  if (/تحميل/.test(t)) equation = ['نسبة التحميل = (إجمالي التكلفة − قيمة البضاعة) ÷ قيمة البضاعة × 100.',
+    '(' + analysisMoney(agg.total) + ' − ' + analysisMoney(agg.goods) + ') ÷ ' + analysisMoney(agg.goods)
+      + (oh.unreliable ? ' — لا تُعرض النسبة هنا لأن قيمة البضاعة صغيرة جداً مقارنة بالمصاريف، فالناتج مضلّل.' : ' = ' + oh.text + '.'),
+    totalEq];
+  else if (/قيمة البضاعة/.test(t)) equation = ['قيمة البضاعة = مجموع قيمة بضاعة الفواتير المعروضة بالجنيه = ' + analysisMoney(agg.goods) + '.', totalEq];
+  else if (/إجمالي المصاريف|المصاريف/.test(t)) equation = [expEq, totalEq];
+  else if (/عدد الاعتمادات|بلا تأمين/.test(t)) equation = ['العدد محسوب على أرقام الاعتمادات المختلفة في الفترة والنطاق، لا على عدد سطور الفواتير.',
+    fmt(agg.lcs.length, 0) + ' اعتماد مختلف في ' + fmt(agg.rows.length, 0) + ' فاتورة، منها ' + fmt(agg.noInsCount, 0) + ' بلا بند تأمين مسجل.'];
+  else if (/التوفير/.test(t)) equation = ['رقم التوفير تقدير من قواعد المراجعة، وليس جزءاً من إجمالي التكلفة نفسه.',
+    'سياق التكلفة الذي بُني عليه التقدير: ' + totalEq, expEq];
+  const warnings = [];
+  if (oh.tinyGoods || (agg.goods > 0 && posExp > agg.goods * 20))
+    warnings.push('قيمة البضاعة ' + analysisMoney(agg.goods) + ' صغيرة جداً جنب بنود مصاريف موجبة مجموعها '
+      + analysisMoney(posExp) + '. عشان كده أي نسبة تحميل محسوبة عليها هتطلع ضخمة ومضلّلة، فمش معروضة كنسبة معتمدة. غالباً قيمة البضاعة ناقصة/مترحّلة غلط، أو المصاريف دي تخص اعتماداً تاني، أو الفترة مختارة على جزء صغير من البيانات.');
+  else if (oh.unreliable)
+    warnings.push('نسبة التحميل عدّت حد المراجعة (' + ANALYSIS_OVERHEAD_REVIEW_PCT + '٪) أو قيمة البضاعة صفر/سالبة، فهي غير قابلة للاعتماد قبل مراجعة البيانات.');
+  negParts.forEach(p => warnings.push('بند «' + p.label + '» ظاهر بالسالب (' + analysisMoney(p.value)
+    + ')، يعني تسوية أو خصم أو فرق ترحيل بيقلّل الإجمالي. لو التسوية دي مش مقصودة أو تخص فترة/اعتماد تاني، الإجمالي والتحميل هيبقوا غلط.'));
+  if (agg.lcs.length === 1 && warnings.length) warnings.push('النطاق الحالي فيه اعتماد واحد بس، فالرقم كله جاي منه؛ أي خطأ في سطر واحد هيبان كأنه نتيجة عامة.');
+  const weirdName = agg.lcs.find(g => /^(us dollars?|usd|eur|euro|gbp|aed)$/i.test(String(g.lc_number || '').trim()));
+  if (weirdName) warnings.push('فيه اعتماد مسجل برقم/اسم «' + weirdName.lc_number + '» وده شكله اسم عملة مش رقم اعتماد — راجع ترحيل/استيراد السطر ده، غالباً الأعمدة اتزحزحت.');
+  const sorted = agg.lcs.slice().sort((a, b) => Math.abs(b.total) - Math.abs(a.total));
+  const topShare = agg.total && sorted.length ? Math.abs(sorted[0].total) / Math.abs(agg.total) * 100 : 0;
+  const compare = oh.unreliable
+    ? 'المقارنة الصح هنا بالأموال لا بالنسبة: بضاعة ' + analysisMoney(agg.goods) + '، مصاريف ' + analysisMoney(agg.expensesTotal)
+      + '، إجمالي ' + analysisMoney(agg.total) + ' على ' + fmt(agg.lcs.length, 0) + ' اعتماد. نسبة التحميل موقوفة لحد ما البيانات تتظبط.'
+    : 'التحميل الكلي المرجّح ' + oh.text + ' على ' + fmt(agg.lcs.length, 0) + ' اعتماد، ومتوسط تحميل الاعتماد الواحد '
+      + fmt(agg.avgLcOverhead, 1) + '٪. أكبر اعتماد يمثل ' + fmt(topShare, 1) + '٪ من إجمالي التكلفة المعروضة.';
+  const summary = warnings.length
+    ? 'الخلاصة: الرقم محتاج مراجعة بيانات قبل ما يتصدّق أو يتبني عليه قرار — السبب مكتوب تحت في «ليه الرقم شكله غريب؟».'
+    : 'الخلاصة: الرقم متسق مع مكوّناته في الفترة والنطاق المكتوبين تحت، وتقدر تقارنه بنسبة التحميل والمساهمين.';
+  const actionSteps = warnings.length ? [
+    'افتح الشاشة الكاملة وصفِّي على نفس الفترة، وافتح أكبر اعتماد مساهم تحت.',
+    'راجع قيمة البضاعة بالجنيه وسعر التحويل: هل هي كاملة ولا سطر ناقص/عملة اترحّلت مكان الرقم؟',
+    'راجع بند «أخرى» السالب: تسوية مقصودة بتاريخها واعتمادها، ولا فرق ترحيل؟',
+    'بعد التصحيح ارفع/حدّث البيانات وارجع افتح التحليل؛ النسبة هتظهر بس لما تبقى قابلة للحساب بثقة.'
+  ] : [
+    'قارن أكبر اعتماد ومورّد بالمتوسط المكتوب في المقارنة.',
+    'راجع أكبر بند مصاريف في التفصيل قبل الاعتماد الجاي، خصوصاً لو عدّى حد التنبيه.',
+    'لو الرقم مطابق لمستنداتك، كمّل من الشاشة الكاملة للتصدير أو الطباعة.'
+  ];
+  return { scope, equation, warning: warnings.join(' '), compare, summary, actionSteps,
+    displayValue: /تحميل/.test(t) && oh.unreliable ? oh.text : '',
+    contributorsNote: 'مرتبة بالأكبر في إجمالي التكلفة. «تحميل يحتاج مراجعة» معناها إن بضاعة الاعتماد صغيرة جداً أو ناقصة، فالنسبة مش معروضة.',
+    contributors: sorted.slice(0, 5).map(g => {
+      const gPos = Object.entries(g.parts || {}).filter(([k, v]) => k !== 'goods' && v > 0).reduce((a, [, v]) => a + v, 0);
+      const gOh = analysisOverheadInfo(g.goods, g.total, gPos);
+      return { label: 'اعتماد ' + g.lc_number + (g.supplier ? ' — ' + g.supplier : ''), value: g.total,
+        text: 'إجمالي ' + analysisMoney(g.total) + ' · بضاعة ' + analysisMoney(g.goods)
+          + ' · مصاريف ' + analysisMoney(g.expenses) + ' · ' + gOh.short };
+    }) };
+}
+
 function analysisEnrich(area, title) {
   /* تفصيل/مقارنة/مساهمون من الحالة الحقيقية — كل قسم اختياري وصادق عند الغياب */
-  const out = { breakdown: [], compare: '', contributors: [] };
+  const out = { breakdown: [], compare: '', contributors: [], scope: '', equation: [], warning: '', summary: '', actionSteps: [], contributorsNote: '', displayValue: '' };
   try {
     if (area === 'usage' && state.usageAgg) {
       const a = state.usageAgg;
@@ -23105,13 +23252,11 @@ function analysisEnrich(area, title) {
           text: key ? fmt(p.opens, 0) + ' فتحة · ' + fmt(p.minutes, 0) + ' دقيقة' : 'مثبّت 📲' }));
       const idle = people.filter(p => p.status === 'idle');
       if (idle.length) out.compare += ' خاملون (بلا نشاط 7 أيام): ' + idle.length + '.';
-    } else if ((area === 'lccost' || area === 'lc') && typeof lcCostCurrentAgg === 'function') {
+    } else if (((area === 'lccost' || area === 'lc') || (area === 'analysis' && /اعتماد|تحميل|توفير|مصاريف|تكلفة/.test(title || ''))) && typeof lcCostCurrentAgg === 'function') {
       const agg = lcCostCurrentAgg();
-      out.breakdown = agg.parts.filter(p => p.value !== 0).map(p => ({ label: p.label, value: p.value, text: fmt(p.value, 0) + ' ج.م' }));
-      out.compare = 'التحميل الكلي ' + fmt(agg.overhead, 1) + '% ومتوسط تحميل الاعتماد ' + fmt(agg.avgLcOverhead, 1)
-        + '% على ' + fmt(agg.lcs.length, 0) + ' اعتماد.';
-      out.contributors = agg.lcs.slice(0, 5).map(g => ({ label: g.lc_number + (g.supplier ? ' — ' + g.supplier : ''),
-        value: g.total, text: fmt(g.total, 0) + ' ج.م · تحميل ' + fmt(g.overhead, 1) + '%' }));
+      out.breakdown = agg.parts.filter(p => p.value !== 0).map(p => ({ label: p.label, value: p.value,
+        text: analysisMoney(p.value), note: ANALYSIS_PART_NOTE[p.key] || '' }));
+      Object.assign(out, analysisLcExplain(agg, title));
     } else if (area === 'customers' && typeof custTotals === 'function') {
       const t = custTotals(!!state.custShowSpecial);
       out.breakdown = [['المستحقات', t.receivables], ['المتأخر', t.overdue], ['فواتير الشهر', t.monthInvoices],
@@ -23168,12 +23313,20 @@ function analysisEnrich(area, title) {
 }
 function analysisBarsHtml(items) {
   const rows = (items || []).filter(x => x.value !== null && isFinite(x.value)).slice(0, 8);
-  if (!rows.length) return '<div class="muted">لا تفصيل رقمي متاح لهذه البطاقة بعد.</div>';
+  if (!rows.length) return '<div class="muted">لا تفصيل رقمي متاح لهذه البطاقة بعد — الرقم نفسه والشرح فوق هما المتاح من البيانات المحمّلة.</div>';
   const max = Math.max(...rows.map(x => Math.abs(x.value)), 1);
   return '<div class="analysis-bars">' + rows.map(x =>
-    '<div class="analysis-bar-row"><span class="abl">' + esc(x.label) + '</span>'
-    + '<span class="abt"><i style="width:' + Math.max(2, Math.abs(x.value) / max * 100) + '%"></i></span>'
-    + '<b>' + esc(x.text || fmt(x.value, 0)) + '</b></div>').join('') + '</div>';
+    '<div class="analysis-bar-row' + (x.value < 0 ? ' neg' : '') + '"><span class="abl">' + esc(x.label)
+    + (x.value < 0 ? ' (قيمة سالبة)' : '') + '</span>'
+    + '<span class="abt" aria-hidden="true"><i style="width:' + Math.max(2, Math.abs(x.value) / max * 100) + '%"></i></span>'
+    + '<b>' + esc(x.text || fmt(x.value, 0)) + '</b>'
+    + (x.note ? '<span class="analysis-bar-note">' + esc(x.note) + '</span>' : '')
+    + (x.value < 0 && !x.note ? '<span class="analysis-bar-note">السالب هنا يقلّل الإجمالي (تسوية/خصم/فرق)، وطول الشريط لحجم القيمة فقط.</span>' : '')
+    + '</div>').join('') + '</div>';
+}
+function analysisSection(num, heading, inner, cls, note) {
+  return '<section class="analysis-sec' + (cls ? ' ' + cls : '') + '"><h3>' + num + ') ' + esc(heading) + '</h3>'
+    + (note ? '<div class="sec-note">' + esc(note) + '</div>' : '') + inner + '</section>';
 }
 function openAnalysisPopup(el) {
   if (!el) return;
@@ -23186,22 +23339,52 @@ function openAnalysisPopup(el) {
   const sibs = analysisSiblings(el);
   const enrich = analysisEnrich(area, info.title);
   const breakdown = enrich.breakdown.length ? enrich.breakdown : sibs;
+  const breakdownIsSiblings = !enrich.breakdown.length && sibs.length > 0;
   let compare = enrich.compare;
   if (!compare && valueNum !== null && sibs.length) {
     const avg = sibs.reduce((s, x) => s + x.value, 0) / sibs.length;
-    compare = 'متوسط البطاقات المجاورة في نفس القسم: ' + fmt(avg, 1) + ' — هذه البطاقة ' + (valueNum >= avg ? 'أعلى' : 'أقل') + ' منه بـ ' + fmt(Math.abs(valueNum - avg), 1) + '.';
+    compare = 'متوسط البطاقات المجاورة في نفس القسم: ' + fmt(avg, 1) + ' — هذه البطاقة ' + (valueNum >= avg ? 'أعلى' : 'أقل') + ' منه بـ ' + fmt(Math.abs(valueNum - avg), 1) + '. دي مقارنة تقريبية بين بطاقات مختلفة، مش حكم نهائي.';
   }
-  if (!compare) compare = 'لا مقارنة سابقة/متوسط متاح لهذه البطاقة من البيانات المحمّلة بعد.';
+  if (!compare) compare = 'لا مقارنة سابقة أو متوسط متاح لهذه البطاقة من البيانات المحمّلة بعد، فلا تحكم على الرقم لوحده.';
+  const meaning = analysisMeaning(area, info.title);
+  const scope = enrich.scope || ('القسم: ' + (ANALYSIS_AREA_LBL[area] || area)
+    + ' · محسوب من البيانات المحمّلة حالياً في نطاق دورك وفلاتر الشاشة الحالية'
+    + (state.demo ? ' · بيانات تجريبية للعرض فقط' : '') + '. لو غيّرت فلتر أو فترة، الرقم هيتغير معاهم.');
+  const equation = (enrich.equation && enrich.equation.length) ? enrich.equation
+    : [breakdownIsSiblings
+        ? 'الأرقام في «التفصيل» تحت بطاقات مجاورة للمقارنة، مش مكوّنات بتتجمع وتعمل الرقم ده — عشان كده مفيش معادلة جمع هنا.'
+        : 'الرقم معروض كما حُسب في قسمه؛ التفصيل تحت يورّيك البنود المرتبطة بيه من نفس البيانات.'];
+  let warning = enrich.warning || '';
+  if (!warning && breakdown.some(x => x.value < 0))
+    warning = 'فيه بند سالب في التفصيل تحت؛ السالب يقلّل الإجمالي (تسوية/خصم/فرق) ومش مصروف عادي. لو مش مقصود، راجع مصدره قبل اعتماد الرقم.';
+  if (!warning && /%|٪|نسبة|تحميل/.test(info.title + ' ' + info.value) && valueNum !== null && Math.abs(valueNum) > ANALYSIS_OVERHEAD_REVIEW_PCT)
+    warning = 'النسبة دي عدّت حد المراجعة (' + ANALYSIS_OVERHEAD_REVIEW_PCT + '٪)، فلا تُعتمد كنسبة نهائية قبل مراجعة المقام والبيانات اللي اتحسبت منها.';
+  const summary = enrich.summary || (warning
+    ? 'الخلاصة: الرقم محتاج مراجعة قبل الاعتماد — السبب في قسم «ليه الرقم شكله غريب؟» تحت.'
+    : 'الخلاصة: ده شرح الرقم ومصدره ومكوّناته بالترتيب، عشان تعرف جاي منين وتعمل بيه إيه.');
+  const steps = (enrich.actionSteps && enrich.actionSteps.length) ? enrich.actionSteps
+    : [analysisAction(area, info.title, valueNum), 'لو الرقم مش مطابق لمستنداتك، افتح الشاشة الكاملة وراجع الفلاتر والفترة الأول.'];
+  const shownValue = enrich.displayValue || info.value;
   const titleEl = $('analysisPopTitle'), body = $('analysisPopBody');
   if (!titleEl || !body) return;
   titleEl.textContent = '📊 تحليل: ' + info.title;
+  let n = 0;
   body.innerHTML =
-    '<div class="analysis-value">' + esc(info.value) + (info.sub && info.sub !== info.value ? '<div class="muted" style="font-size:13px">' + esc(info.sub) + '</div>' : '') + '</div>'
-    + '<p><b>يعني إيه؟</b> ' + esc(analysisMeaning(area, info.title)) + '</p>'
-    + '<h3>التفصيل</h3>' + analysisBarsHtml(breakdown)
-    + '<h3>المقارنة</h3><p>' + esc(compare) + '</p>'
-    + (enrich.contributors.length ? '<h3>أكبر المساهمين</h3>' + analysisBarsHtml(enrich.contributors) : '')
-    + '<h3>الإجراء المقترح</h3><p>💡 ' + esc(analysisAction(area, info.title, valueNum)) + '</p>'
+    '<div class="analysis-value">' + esc(shownValue)
+    + (enrich.displayValue ? '<div class="muted" style="font-size:13px">النسبة اللي في البطاقة لا تُعتمد قبل مراجعة البيانات — الشرح تحت.</div>'
+      : (info.sub && info.sub !== info.value ? '<div class="muted" style="font-size:13px">' + esc(info.sub) + '</div>' : '')) + '</div>'
+    + analysisSection(++n, 'الخلاصة في سطر', '<p>' + esc(summary) + '</p>', 'summary')
+    + analysisSection(++n, 'الرقم ده معناه إيه؟', '<p>' + esc(meaning) + '</p>')
+    + analysisSection(++n, 'جاي منين؟ الفترة والنطاق', '<p>' + esc(scope) + '</p>')
+    + analysisSection(++n, 'اتحسب إزاي؟ المعادلة', '<div class="analysis-eq">' + equation.map(x => '<div>' + esc(x) + '</div>').join('') + '</div>')
+    + analysisSection(++n, 'التفصيل بند بند', analysisBarsHtml(breakdown), '',
+        breakdownIsSiblings ? 'دي بطاقات مجاورة للمقارنة، مش مكوّنات بتتجمع للرقم.' : 'كل بند مكتوب معناه تحت اسمه؛ الشريط لحجم القيمة فقط.')
+    + (warning ? analysisSection(++n, 'ليه الرقم شكله غريب؟', '<p>⚠️ ' + esc(warning) + '</p>', 'warn') : '')
+    + analysisSection(++n, 'المقارنة — الرقم ده كبير ولا طبيعي؟', '<p>' + esc(compare) + '</p>')
+    + (enrich.contributors.length ? analysisSection(++n, 'أكبر المساهمين — مين عامل الرقم؟',
+        analysisBarsHtml(enrich.contributors), '', enrich.contributorsNote || 'مرتبة بالأكبر تأثيراً في الرقم المعروض.') : '')
+    + analysisSection(++n, 'تعمل إيه دلوقتي؟',
+        '<ol class="analysis-steps">' + steps.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>')
     + '<div class="row" style="margin-top:12px"><button type="button" class="ok" onclick="analysisOpenFull()">فتح الشاشة الكاملة ←</button>'
     + '<button type="button" class="ghost" onclick="closeV5Modal(\'analysisPopModal\')">إغلاق</button></div>';
   const orig = el.getAttribute('data-analysis-onclick') || '';
@@ -23215,6 +23398,8 @@ function openAnalysisPopup(el) {
     if (tab && document.getElementById('p-' + tab)) switchTab(tab);
   };
   openV5Modal('analysisPopModal');
+  const box = document.querySelector('#analysisPopModal .box');
+  if (box) box.scrollTop = 0; /* العنوان يبان كامل من فوق */
 }
 function analysisOpenFull() { if (_analysisFullAction) _analysisFullAction(); }
 function tagAnalysisTiles(root) {
@@ -24070,8 +24255,8 @@ function poAlerts() {
         + Object.entries(s.totals).map(([c, v]) => fmt(v) + ' ' + c).join(' + '),
       num: '', save: 0,
       text: 'شحنة ' + s.poNos.join('، ') + ' — وصول ' + (s.eta || '—'),
-      action: "switchTab('lctrack');setTimeout(()=>{const el=document.getElementById('poCard');if(el)el.scrollIntoView({behavior:'smooth'})},80)",
-      actionLabel: 'لوحة وصول الشحنات'
+      action: "openPoAlert(" + lcStoryArg(s.key) + ")",
+      actionLabel: 'فتح الشحنة'
     }));
 }
 function renderForeignPOs() {
@@ -24316,6 +24501,323 @@ enterDemo = function () {
   const dOff = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
   seedDemoForeignPOs(dOff);
   renderForeignPOs(); renderDashPO();
+};
+
+/* ===== v5.84: قصة الاعتماد كاملة من أي تنبيه =====
+   زر التنبيه كان يفتح شاشة متابعة الاعتمادات العامة فقط. الآن يفتح
+   الاعتماد نفسه: قصته ومصاريفه وارتباطاته وتنبيهاته، وكل أزرار
+   التنبيهات/التوصيات تفتح سجلها المحدد لا شاشة عامة. */
+function lcStoryArg(v) {
+  return "'" + String(v ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")
+    .replace(/"/g, '&quot;').replace(/\r?\n/g, '\\n') + "'";
+}
+function lcStoryNorm(v) { return String(v ?? '').trim().toLowerCase(); }
+function lcStoryRows(lc) {
+  const key = lcStoryNorm(lc);
+  return (state.lcs || []).filter(r => lcStoryNorm(r.lc_number) === key);
+}
+function lcStoryAgg(rows) {
+  const sum = k => rows.reduce((a, r) => a + num(r[k]), 0);
+  const parts = [
+    { key: 'duty', label: 'جمارك ورسوم استيراد', value: sum('import_duty'), note: 'الجمارك ورسوم الاستيراد المسجلة على هذا الاعتماد.' },
+    { key: 'freight', label: 'شحن', value: sum('freight_cost'), note: 'تكلفة الشحن المسجلة حتى الوصول.' },
+    { key: 'insurance', label: 'تأمين', value: sum('insurance_cost'), note: 'بند التأمين المسجل؛ الصفر يعني لا بند تأمين في البيانات، ويحتاج تأكيداً هل التأمين فعلياً غير موجود أم لم يُسجل.' },
+    { key: 'clearance', label: 'تخليص', value: sum('clearance_cost'), note: 'مصاريف التخليص الجمركي المسجلة.' },
+    { key: 'bank', label: 'بنكية وإدارية', value: sum('admin_bank_fees'), note: 'رسوم ومصاريف بنكية وإدارية مسجلة.' },
+    { key: 'misc', label: 'متنوعة', value: sum('misc_cost'), note: 'مصاريف متنوعة مسجلة على الاعتماد.' }
+  ];
+  const comp = parts.reduce((a, p) => a + p.value, 0);
+  const otherTotal = sum('other_costs_total');
+  const residual = otherTotal - comp;
+  if (Math.abs(residual) > 0.5) parts.push({ key: 'residual', label: residual < 0 ? 'تسوية / فرق غير مصنّف' : 'أخرى غير مصنّفة',
+    value: residual, note: residual < 0
+      ? 'قيمة سالبة تقلّل المصاريف — تسوية أو خصم أو فرق ترحيل يحتاج مراجعة مصدره.'
+      : 'الفرق بين إجمالي «المصاريف الأخرى» وبنودها المصنّفة أعلاه.' });
+  const expenses = Math.abs(otherTotal) > 0.005 || comp === 0 ? otherTotal : comp;
+  const goods = sum('amount_egp'), total = sum('total_cost') || (goods + expenses);
+  const posExp = parts.filter(p => p.value > 0).reduce((a, p) => a + p.value, 0);
+  const oh = (typeof analysisOverheadInfo === 'function')
+    ? analysisOverheadInfo(goods, total, posExp)
+    : { text: goods > 0 ? fmt((total - goods) / goods * 100, 1) + '%' : '—', unreliable: !(goods > 0) };
+  return { goods, foreign: sum('foreign_amount'), expenses, total, parts, posExp, oh,
+    vat: sum('vat_amount'), inputVat: sum('input_vat'), wht: sum('wht_amount') };
+}
+function lcStoryUniq(rows, k) {
+  return [...new Set(rows.map(r => String(r[k] ?? '').trim()).filter(Boolean))];
+}
+function lcStoryLinked(lc, rows) {
+  const key = lcStoryNorm(lc);
+  const poNos = [...new Set(rows.flatMap(r => lcPoNumbers(r)))];
+  const poSet = new Set(poNos.map(lcStoryNorm));
+  const transfers = (state.transfers || []).filter(t => lcStoryNorm(t.lc_number) === key);
+  const transferIds = new Set(transfers.map(t => String(t.id)));
+  let pos = [];
+  try { pos = (typeof visiblePOs === 'function' ? visiblePOs() : (state.foreignPOs || [])); } catch (e) { pos = state.foreignPOs || []; }
+  pos = pos.filter(r => lcStoryNorm(r.lc_number) === key || poSet.has(lcStoryNorm(r.po_no))
+    || (r.transfer_id && transferIds.has(String(r.transfer_id))));
+  const moves = (state.moves || []).filter(m => lcStoryNorm(m.lc_number) === key);
+  return { poNos, transfers, pos, moves };
+}
+function lcStoryAlerts(lc) {
+  const key = lcStoryNorm(lc), out = [], seen = new Set();
+  const add = a => { if (a && a.key && !seen.has(a.key)) { seen.add(a.key); out.push(a); } };
+  try { computeAnalysis().filter(r => lcStoryNorm(r.lc) === key).forEach(add); } catch (e) { logErr('lcStoryAlerts', e); }
+  try { logAlertsList().filter(a => lcStoryNorm(a.lc) === key)
+    .forEach(a => add({ key: a.key, kind: a.kind, pri: a.kind === 'freight' ? 'high' : 'med', title: a.text, problem: '', num: '' })); } catch (e) {}
+  return out;
+}
+function lcStoryRecommendations(rows, agg, linked, alerts) {
+  const recs = [];
+  const kinds = new Set(alerts.map(a => a.kind));
+  if (kinds.has('noins') || (agg.total > 0 && !agg.parts.find(p => p.key === 'insurance').value))
+    recs.push('تأكد من وثيقة التأمين: لو الشحنة مؤمّنة فعلاً سجّل شركة التأمين وقيمته، ولو غير مؤمّنة فالمخاطرة قائمة حتى الوصول والإفراج.');
+  if (kinds.has('freight')) recs.push('راجع عرض/فاتورة الشحن وقارنه ببدائل لنفس الوزن والمسار قبل تكرار نفس شركة الشحن.');
+  if (kinds.has('admin')) recs.push('راجع فواتير التخليص والرسوم البنكية بنداً بنداً؛ هذا الاعتماد أعلى من متوسط الاعتمادات المحمّلة.');
+  if (!lcStoryUniq(rows, 'supplier').length) recs.push('سجّل المورّد على الاعتماد حتى يرث القطاع وتدخل أرقامه في تحليل الموردين صح.');
+  if (!lcSector(rows[0])) recs.push('صنّف قطاع الاعتماد/المورّد (هندسي أو صناعي) حتى يظهر للمحاسب المختص فقط.');
+  if (!lcStoryUniq(rows, 'shipping_company').length && !lcStoryUniq(rows, 'shipping_method').length)
+    recs.push('سجّل شركة الشحن ووسيلته حتى تكتمل متابعة الشحنة ومقارنة شركات الشحن.');
+  if (agg.oh.unreliable) recs.push('راجع قيمة البضاعة وسعر التحويل والمصاريف قبل اعتماد نسبة التحميل؛ النسبة الحالية غير قابلة للحساب بثقة.');
+  if (rows.some(r => lcDuplicateDiff(r))) recs.push('فيه اختلاف قيم بين سطور مكررة لهذا الاعتماد — راجع السطر الصحيح؛ القيم المالية مأخوذة مرة واحدة ولم تُجمع.');
+  if (!linked.transfers.length) recs.push('لا تحويل خارجي مربوط برقم هذا الاعتماد في البيانات المحمّلة — اربطه إن كان موجوداً حتى تظهر قصته البنكية هنا.');
+  if (!linked.pos.length && linked.poNos.length) recs.push('أرقام أوامر الشراء مسجلة على الاعتماد لكن سطورها غير محمّلة/غير مربوطة بعد — ارفع شيت أوامر الشراء أو أكّد الربط المقترح.');
+  if (!recs.length) recs.push('لا إجراء عاجل ظاهر من البيانات الحالية؛ تابع مرحلة الشحنة/التحويل حتى الاستلام والإفراج.');
+  return recs;
+}
+function lcStoryTimeline(rows, linked) {
+  const ev = [];
+  const add = (date, title, detail) => { if (date) ev.push({ date: String(date).slice(0, 10), title, detail: detail || '' }); };
+  linked.pos.forEach(r => {
+    add(r.order_date, '📦 أمر شراء ' + (r.po_no || ''), [r.supplier_name, r.item_name || 'بلا سطور أصناف', PO_STATUS_LBL[r.status] || r.status].filter(Boolean).join(' — '));
+    add(r.eta, '🚢 موعد وصول متوقع — ' + (r.po_no || ''), [r.vessel, r.bl_no ? 'بوليصة ' + r.bl_no : ''].filter(Boolean).join(' — '));
+    add(r.arrival_date, '✅ وصول فعلي — ' + (r.po_no || ''), r.bl_no ? 'بوليصة ' + r.bl_no : '');
+  });
+  linked.transfers.forEach(t => {
+    add(t.transfer_date, '💸 تحويل خارجي', [t.supplier_name, t.bank_name, fmt(t.amount) + ' ' + (t.currency || ''), TR_STAGE_LBL[t.stage] || t.stage].filter(Boolean).join(' — '));
+    add(t.shipping_date, '🚢 شحن التحويل', [t.bl_no ? 'بوليصة ' + t.bl_no : '', t.invoice_no ? 'فاتورة ' + t.invoice_no : ''].filter(Boolean).join(' — '));
+    add(t.eta, '📅 وصول متوقع للشحنة', t.bl_no ? 'بوليصة ' + t.bl_no : '');
+    add(t.form4_submitted_date, '🏦 تقديم نموذج ٤', t.form4_no ? 'رقم ' + t.form4_no : '');
+    add(t.form4_issued_date, '✅ صدور نموذج ٤', t.form4_no ? 'رقم ' + t.form4_no : '');
+    add(t.sent_to_broker_date, '🧾 الإرسال للمستخلص', t.broker_name || '');
+    add(t.epay_date, '💳 دفع إلكتروني', num(t.epay_amount) ? fmt(t.epay_amount) + ' ج.م' + (t.epay_matched ? ' — ظهر في الكشف ✅' : ' — لم يظهر في الكشف بعد ⏳') : '');
+    add(t.release_date, '🎉 إفراج', t.form4_no ? 'نموذج ٤ رقم ' + t.form4_no : '');
+    (typeof trEventsOf === 'function' ? trEventsOf(t.id) : []).forEach(e =>
+      add(String(e.created_at || '').slice(0, 10), '🕘 متابعة تحويل', e.body || ''));
+  });
+  rows.forEach(r => add(r.invoice_date, '🧾 فاتورة/اعتماد مسجل',
+    [r.release_cert_no ? 'شهادة إفراج ' + r.release_cert_no : '', r.currency, num(r.foreign_amount) ? fmt(r.foreign_amount) : '', 'إجمالي ' + fmt(r.total_cost) + ' ج.م'].filter(Boolean).join(' — ')));
+  linked.moves.forEach(m => {
+    const it = (state.items || []).find(x => String(x.id) === String(m.item_id));
+    add(m.movement_date, m.movement_type === 'in' ? '📥 استلام مخزني' : '📤 حركة مخزنية',
+      [(it && it.name) || 'صنف', fmt(m.qty, 3), m.warehouse].filter(Boolean).join(' — '));
+  });
+  return ev.sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
+}
+function lcStoryStatus(rows, linked) {
+  const tr = linked.transfers[0];
+  if (tr) return (TR_STAGE_ICON[tr.stage] || '💸') + ' ' + (TR_STAGE_LBL[tr.stage] || tr.stage);
+  const po = linked.pos.find(r => r.status !== 'arrived') || linked.pos[0];
+  if (po) return PO_STATUS_LBL[po.status] || po.status || 'مسجل';
+  if (linked.moves.some(m => m.movement_type === 'in')) return '📦 استُلمت منه أصناف';
+  if (lcStoryUniq(rows, 'shipping_company').length || lcStoryUniq(rows, 'shipping_method').length) return '🚚 له شحن مسجل';
+  return '📑 مسجل — لا مرحلة شحنة/تحويل مربوطة بعد';
+}
+function lcStoryHtml(lc, rows) {
+  const agg = lcStoryAgg(rows), linked = lcStoryLinked(lc, rows);
+  const alerts = lcStoryAlerts(lc), recs = lcStoryRecommendations(rows, agg, linked, alerts);
+  const suppliers = lcStoryUniq(rows, 'supplier');
+  const sector = lcSector(rows[0]);
+  const sectorLbl = sector ? (sector === 'eng' ? 'القطاع الهندسي' : 'القطاع الصناعي')
+    : (suppliers.length ? [...new Set(suppliers.map(supplierSectorLabel))].join('، ') : 'غير مصنّف');
+  const currencies = lcStoryUniq(rows, 'currency');
+  const rates = [...new Set(rows.map(r => num(r.fx_rate)).filter(Boolean))];
+  const certs = lcStoryUniq(rows, 'release_cert_no');
+  const dates = lcStoryUniq(rows, 'invoice_date').sort();
+  const shipCos = lcStoryUniq(rows, 'shipping_company'), insCos = lcStoryUniq(rows, 'insurance_company');
+  const methods = lcStoryUniq(rows, 'shipping_method'), terms = lcStoryUniq(rows, 'shipment_terms');
+  const shipTypes = lcStoryUniq(rows, 'shipment_type');
+  const notes = lcStoryUniq(rows, 'notes');
+  const dupDiff = [...new Set(rows.map(r => lcDuplicateDiff(r)).filter(Boolean))].join('؛ ');
+  const money = v => fmt(v, 0) + ' ج.م';
+  const cell = (l, v) => '<div class="lc-story-cell"><div class="l">' + esc(l) + '</div><div class="v">' + esc(v) + '</div></div>';
+  const row = (l, v) => '<div class="lc-story-row"><span>' + esc(l) + '</span><b>' + esc(v) + '</b></div>';
+  const maxPart = Math.max(...agg.parts.map(p => Math.abs(p.value)), 1);
+  const expHtml = agg.parts.map(p =>
+    '<div class="lc-exp-row' + (p.value < 0 ? ' neg' : '') + '"><span>' + esc(p.label) + '</span>'
+    + '<span class="lc-exp-track"><i style="width:' + Math.max(p.value ? 2 : 0, Math.abs(p.value) / maxPart * 100) + '%"></i></span>'
+    + '<b>' + money(p.value) + '</b><span class="lc-exp-note">' + esc(p.note)
+    + (agg.goods > 0 && !agg.oh.unreliable ? ' نسبته من قيمة البضاعة ' + fmt(p.value / agg.goods * 100, 1) + '٪.' : '')
+    + '</span></div>').join('');
+  const timeline = lcStoryTimeline(rows, linked);
+  const priLbl = { high: 'عالية', med: 'متوسطة', low: 'منخفضة' };
+  const invoiceRows = rows.map(r =>
+    '<div class="lc-story-row"><span>' + esc(r.invoice_date || 'بلا تاريخ')
+    + (r.release_cert_no ? ' — شهادة ' + esc(r.release_cert_no) : '')
+    + '<br><span class="muted">بضاعة ' + money(r.amount_egp) + ' · مصاريف ' + money(r.other_costs_total) + '</span></span>'
+    + '<span><b>' + money(r.total_cost) + '</b>'
+    + (r.id && canWrite() ? ' <button class="sm ghost" onclick="editLCRow(' + lcStoryArg(r.id) + ')">تعديل</button>' : '')
+    + (r.id && canDelete() ? ' <button class="sm bad" onclick="deleteLCRow(' + lcStoryArg(r.id) + ')">حذف</button>' : '')
+    + '</span></div>').join('');
+  const transferHtml = linked.transfers.length ? linked.transfers.map(t =>
+    '<div class="lc-story-alert"><b>💸 ' + esc(t.supplier_name || 'تحويل خارجي') + '</b> — '
+    + esc(fmt(t.amount) + ' ' + (t.currency || '')) + '<br>'
+    + esc([t.bank_name, TR_STAGE_LBL[t.stage] || t.stage, t.eta ? 'وصول متوقع ' + t.eta : '', t.bl_no ? 'بوليصة ' + t.bl_no : '', t.form4_no ? 'نموذج ٤ ' + t.form4_no : ''].filter(Boolean).join(' — '))
+    + '<div class="lc-story-actions"><button class="sm ok" onclick="closeModal();switchTab(\'transfers\');openTransferDetail(' + lcStoryArg(t.id) + ')">فتح التحويل</button></div></div>').join('')
+    : '<div class="muted">لا تحويل خارجي مربوط برقم هذا الاعتماد في البيانات المحمّلة.</div>';
+  const poHtml = linked.pos.length ? linked.pos.map(r => {
+    const ex = (typeof poExtraOf === 'function') ? poExtraOf(r) : {};
+    return '<div class="lc-story-row"><span><b>' + esc(r.po_no || '—') + '</b>'
+      + (r.item_name ? ' — ' + esc(r.item_name) : ' — بلا سطور أصناف')
+      + '<br><span class="muted">' + esc([r.supplier_name, PO_STATUS_LBL[r.status] || r.status, r.eta ? 'تسليم مطلوب ' + r.eta : '', r.arrival_date ? 'وصل ' + r.arrival_date : '', ex.warehouse ? 'مخزن ' + ex.warehouse : '', r.bl_no || ex.shipment_no ? 'شحنة/بوليصة ' + (r.bl_no || ex.shipment_no) : ''].filter(Boolean).join(' — ')) + '</span></span>'
+      + '<b>' + esc(fmt(r.amount) + ' ' + (r.currency || '')) + '</b></div>';
+  }).join('') : '<div class="muted">'
+    + (linked.poNos.length ? 'أرقام أوامر الشراء مسجلة على الاعتماد، لكن سطورها غير محمّلة أو غير مربوطة بعد.' : 'لا أوامر شراء مربوطة بهذا الاعتماد في البيانات المحمّلة.')
+    + '</div>';
+  return '<div class="lc-story-sec summary"><h3>📌 الخلاصة</h3><div class="lc-story-grid">'
+    + cell('الحالة الآن', lcStoryStatus(rows, linked))
+    + cell('إجمالي التكلفة', money(agg.total))
+    + cell('قيمة البضاعة', money(agg.goods))
+    + cell('المصاريف', money(agg.expenses))
+    + cell('نسبة التحميل', agg.oh.text)
+    + cell('تنبيهات مفتوحة', fmt(alerts.length, 0))
+    + '</div><p>اعتماد ' + esc(lc) + ' عند ' + esc(suppliers.join('، ') || 'مورّد غير مسجل')
+    + ' (' + esc(sectorLbl) + ')، في ' + fmt(rows.length, 0) + ' فاتورة/سطر'
+    + (linked.poNos.length ? '، مرتبط بـ ' + fmt(linked.poNos.length, 0) + ' أمر شراء' : '')
+    + (linked.transfers.length ? ' و' + fmt(linked.transfers.length, 0) + ' تحويل خارجي' : '') + '.</p></div>'
+
+    + '<div class="lc-story-sec"><h3>🧾 الاعتماد والفاتورة</h3><div class="lc-story-rows">'
+    + row('رقم الاعتماد', lc)
+    + row('المورّد', suppliers.join('، ') || 'غير مسجل — يحتاج تصنيف')
+    + row('القطاع', sectorLbl)
+    + row('أوامر الشراء المرتبطة', linked.poNos.length ? linked.poNos.join('، ') : 'لا أرقام مسجلة')
+    + row('شهادة/شهادات الإفراج', certs.join('، ') || '—')
+    + row('تاريخ الفاتورة', dates.length ? (dates[0] === dates[dates.length - 1] ? dates[0] : dates[0] + ' ← ' + dates[dates.length - 1]) : '—')
+    + row('العملة', currencies.join('، ') || '—')
+    + row('القيمة الأجنبية', agg.foreign ? fmt(agg.foreign) + (currencies.length === 1 ? ' ' + currencies[0] : '') : '—')
+    + row('سعر التحويل', rates.length ? rates.map(x => fmt(x, 4)).join('، ') : '—')
+    + row('قيمة البضاعة بالجنيه', money(agg.goods))
+    + (terms.length ? row('شروط الشحن', terms.join('، ')) : '')
+    + (shipTypes.length ? row('نوع الشحنة', shipTypes.join('، ')) : '')
+    + (dupDiff ? row('⚠️ اختلاف سطور مكررة', dupDiff + ' — القيم مرة واحدة ولم تُجمع') : '')
+    + '</div><h3 style="margin-top:14px">سطور/فواتير الاعتماد</h3>' + invoiceRows + '</div>'
+
+    + '<div class="lc-story-sec"><h3>💰 المصاريف بند بند</h3>' + expHtml
+    + '<div class="lc-story-rows" style="margin-top:10px">'
+    + row('إجمالي المصاريف', money(agg.expenses))
+    + row('قيمة البضاعة + المصاريف', money(agg.goods) + ' + ' + money(agg.expenses) + ' = ' + money(agg.goods + agg.expenses))
+    + row('إجمالي التكلفة المسجل', money(agg.total))
+    + (Math.abs(agg.total - agg.goods - agg.expenses) > 0.5
+      ? row('⚠️ فرق يحتاج مراجعة', money(agg.total - agg.goods - agg.expenses) + ' بين الإجمالي المسجل ومجموع البضاعة والمصاريف') : '')
+    + row('نسبة التحميل', agg.oh.unreliable ? agg.oh.text : agg.oh.text + ' — المصاريف ÷ قيمة البضاعة')
+    + (agg.inputVat ? row('ضريبة مدخلات', money(agg.inputVat)) : '')
+    + (agg.vat ? row('ضريبة قيمة مضافة', money(agg.vat)) : '')
+    + (agg.wht ? row('خصم وإضافة WHT', money(agg.wht)) : '')
+    + '</div></div>'
+
+    + '<div class="lc-story-sec"><h3>🚢 الشحنة وحالتها</h3><div class="lc-story-rows">'
+    + row('الحالة', lcStoryStatus(rows, linked))
+    + row('شركة الشحن', shipCos.join('، ') || 'غير مسجلة')
+    + row('وسيلة الشحن', methods.join('، ') || 'غير مسجلة')
+    + row('شركة التأمين', insCos.join('، ') || 'غير مسجلة')
+    + row('بند التأمين', money(agg.parts.find(p => p.key === 'insurance').value))
+    + row('حركات مخزنية مرتبطة', fmt(linked.moves.length, 0) + ' حركة'
+      + (linked.moves.some(m => m.movement_type === 'in')
+        ? ' — استلام بقيمة ' + money(linked.moves.filter(m => m.movement_type === 'in').reduce((a, m) => a + num(m.qty) * num(m.unit_cost), 0)) : ''))
+    + '</div></div>'
+
+    + '<div class="lc-story-sec"><h3>🕘 قصة الاعتماد بالترتيب</h3>'
+    + (timeline.length ? '<ol class="lc-timeline">' + timeline.map(e =>
+      '<li><div class="when">' + esc(e.date) + '</div><b>' + esc(e.title) + '</b>'
+      + (e.detail ? '<div class="muted">' + esc(e.detail) + '</div>' : '') + '</li>').join('') + '</ol>'
+      : '<div class="muted">لا تواريخ كافية لبناء خط زمني بعد — سجّل تاريخ الفاتورة/الشحن أو اربط التحويل وأمر الشراء.</div>')
+    + '</div>'
+
+    + '<div class="lc-story-sec"><h3>🔗 التحويلات وأوامر الشراء المرتبطة</h3>'
+    + '<h3 style="font-size:14px">التحويلات الخارجية</h3>' + transferHtml
+    + '<h3 style="font-size:14px;margin-top:14px">أوامر الشراء الخارجية</h3>' + poHtml + '</div>'
+
+    + '<div class="lc-story-sec' + (alerts.length ? ' warn' : '') + '"><h3>⚠️ التنبيهات والتوصيات</h3>'
+    + (alerts.length ? alerts.map(a =>
+      '<div class="lc-story-alert"><b>' + esc(a.title) + '</b> <span class="pri-tag">' + esc(priLbl[a.pri] || a.pri || '') + '</span>'
+      + (a.problem ? '<div>' + esc(a.problem) + '</div>' : '')
+      + (a.num ? '<div class="muted">' + esc(a.num) + '</div>' : '')
+      + (a.save ? '<div><b>الأثر/التوفير التقديري: ' + money(a.save) + '</b></div>' : '') + '</div>').join('')
+      : '<p>لا تنبيهات مفتوحة على هذا الاعتماد من القواعد الحالية ✅</p>')
+    + '<h3 style="font-size:14px;margin-top:12px">تعمل إيه دلوقتي؟</h3><ol class="analysis-steps">'
+    + recs.map(r => '<li>' + esc(r) + '</li>').join('') + '</ol>'
+    + (notes.length ? '<h3 style="font-size:14px;margin-top:12px">ملاحظات مسجلة</h3><p>' + esc(notes.join(' — ')) + '</p>' : '')
+    + '</div>';
+}
+function openLcStory(lc) {
+  lc = String(lc ?? '').trim();
+  if (!lc) { switchTab('lctrack'); return false; }
+  switchTab('lctrack');
+  const search = $('lcSearch'); if (search) search.value = lc;
+  try { renderLC(); } catch (e) { logErr('lcStoryRender', e); }
+  const rows = lcStoryRows(lc);
+  $('mdTitle').textContent = '📑 قصة الاعتماد ' + lc;
+  $('mdBody').innerHTML = rows.length ? lcStoryHtml(lc, rows)
+    : '<div class="lc-story-sec warn"><h3>الاعتماد مش ظاهر في البيانات المحمّلة</h3>'
+      + '<p>بحثنا برقم «' + esc(lc) + '» وطبّقناه في شاشة متابعة الاعتمادات، لكن سطوره مش في الصفحة المحمّلة حالياً. حدّث البيانات أو راجع رقم الاعتماد، وبعدها افتح التنبيه تاني.</p></div>';
+  $('detailModal').classList.add('show');
+  const box = $('detailModal').querySelector('.box'); if (box) box.scrollTop = 0;
+  return rows.length > 0;
+}
+function openSupplierStory(name) {
+  name = String(name ?? '').trim();
+  const sup = supplierByName(name) || (state.suppliers || []).find(x => String(x.id) === name);
+  const lcs = visibleLcs().filter(r => lcSupplierNames(r).includes(name) || (sup && String(r.supplier_id || '') === String(sup.id)));
+  const groups = groupByLC(lcs);
+  $('mdTitle').textContent = '🤝 المورّد: ' + name;
+  $('mdBody').innerHTML = '<div class="lc-story-sec summary"><h3>📌 الخلاصة</h3><div class="lc-story-grid">'
+    + '<div class="lc-story-cell"><div class="l">اعتمادات ظاهرة</div><div class="v">' + fmt(groups.length, 0) + '</div></div>'
+    + '<div class="lc-story-cell"><div class="l">قيمة البضاعة</div><div class="v">' + fmt(lcs.reduce((a, r) => a + num(r.amount_egp), 0), 0) + ' ج.م</div></div>'
+    + '<div class="lc-story-cell"><div class="l">إجمالي التكلفة</div><div class="v">' + fmt(lcs.reduce((a, r) => a + num(r.total_cost), 0), 0) + ' ج.م</div></div>'
+    + '<div class="lc-story-cell"><div class="l">القطاع</div><div class="v">' + esc(supplierSectorLabel(name)) + '</div></div></div>'
+    + (sup ? '<p>المسؤول: ' + esc(sup.responsible_name || '—') + ' · كود الحساب: ' + esc(sup.account_code || 'غير متكود') + '</p>'
+      : '<p>الاسم ظاهر على الاعتمادات لكنه غير مسجل في قائمة الموردين — سجّله أو صحّح الاسم حتى يرث القطاع والمسؤولية.</p>')
+    + '</div><div class="lc-story-sec"><h3>📑 اعتمادات المورّد — دوس أي اعتماد لقصته</h3>'
+    + (groups.length ? groups.map(g =>
+      '<div class="lc-story-row"><span><b>' + esc(g.lc_number) + '</b><br><span class="muted">' + esc(g.invoice_date || '') + ' — بضاعة ' + fmt(g.amount_egp, 0) + ' ج.م</span></span>'
+      + '<span><b>' + fmt(g.total_cost, 0) + ' ج.م</b> <button class="sm ok" onclick="openLcStory(' + lcStoryArg(g.lc_number) + ')">فتح القصة</button></span></div>').join('')
+      : '<div class="muted">لا اعتمادات ظاهرة لهذا المورّد في نطاقك الحالي.</div>')
+    + '</div>';
+  $('detailModal').classList.add('show');
+  return true;
+}
+function openShipperStory(name) {
+  switchTab('lctrack');
+  try { setLogDrill(3, name, 'ship'); } catch (e) { logErr('shipperStory', e); }
+  setTimeout(() => { const el = $('logBody'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+  toast('🚚 شحنات شركة: ' + name);
+  return true;
+}
+function openPoAlert(key) {
+  switchTab('lctrack');
+  try { renderForeignPOs(); } catch (e) {}
+  const ships = state._poShips || [];
+  let i = ships.findIndex(s => String(s.key) === String(key));
+  if (i < 0) i = ships.findIndex(s => (s.poNos || []).map(lcStoryNorm).includes(lcStoryNorm(key)));
+  if (i >= 0) { openPoShipment(i); return true; }
+  const search = $('poSearch'); if (search) search.value = key;
+  try { renderForeignPOs(); } catch (e) {}
+  setTimeout(() => { const el = $('poCard'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+  toast('الشحنة مش ظاهرة في البيانات المحمّلة — طبّقنا البحث عليها.');
+  return false;
+}
+/* كل الطرق القديمة لفتح اعتماد تصل الآن لقصته نفسها */
+openLcByNumber = function (lc) { return openLcStory(lc); };
+openLogAlert = function (lc) {
+  if (lc) return openLcStory(lc);
+  switchTab('lctrack');
+  setTimeout(() => { const el = $('lcAlertsCard'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  return false;
+};
+const _showDetail_v584 = showDetail;
+showDetail = function (i) {
+  const r = (state.lcView || [])[i];
+  if (r && r.lc_number) { state.lcDrill = 3; try { renderLcCrumbs(); } catch (e) {} return openLcStory(r.lc_number); }
+  return _showDetail_v584(i);
 };
 
 (async function init() {
