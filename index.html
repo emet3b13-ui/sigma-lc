@@ -380,6 +380,41 @@
   .analysis-tile:focus-visible{outline:3px solid #19D9A6;outline-offset:2px}
   .analysis-hint{display:block;margin-top:6px;font-size:11px;font-weight:bold;color:var(--acc,#17569F);opacity:.85}
   #analysisPopModal .box{max-width:560px}
+  /* v5.71: تحليل سعر الصرف */
+  #fxAnalysisModal .box{max-width:860px}
+  .fxa-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+  .fxa-controls select,.fxa-controls input{padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+  .fxa-periods{display:flex;flex-wrap:wrap;gap:6px}
+  .fxa-periods button{min-height:40px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:700}
+  .fxa-periods button.active{background:#17569F;color:#fff;border-color:#17569F}
+  .fxa-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:8px;margin:12px 0}
+  .fxa-kpi{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .fxa-kpi .l{font-size:11px;color:var(--mut)} .fxa-kpi .v{font-size:17px;font-weight:800;margin-top:2px}
+  .fxa-up{color:#16a34a!important}.fxa-dn{color:#dc2626!important}
+  .fxa-chart{border:1px solid var(--line);border-radius:14px;padding:8px;overflow:hidden}
+  .fxa-chart svg{width:100%;height:auto;display:block}
+  .fxa-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin:6px 2px}
+  .fxa-cmp{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0;font-size:13px}
+  .fxa-cmp label{display:inline-flex;gap:5px;align-items:center;min-height:36px;cursor:pointer}
+  .fxa-table{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+  .fxa-table table{width:100%;border-collapse:collapse;font-size:13px}
+  .fxa-table th,.fxa-table td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right}
+  .fx-cell{cursor:pointer}
+  /* v5.72: طي أقسام الشاشات الطويلة */
+  .sec-fold-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  .sec-fold-bar .sfb-t{font-weight:800;font-size:13px}
+  .sec-fold-bar button{min-height:40px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-weight:700}
+  .sec-fold-bar button:active{background:#17569F;color:#fff}
+  .sec-fold-btn{flex:0 0 auto;width:40px;height:40px;min-width:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;vertical-align:middle;margin-inline-end:8px}
+  .sec-fold-chev{display:inline-block;font-size:16px;line-height:1;transition:transform .3s ease}
+  .card.sec-folded .sec-fold-chev{transform:rotate(-90deg)}
+  .sec-fold-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s ease,visibility 0s}
+  .sec-fold-in{overflow:hidden;min-height:0}
+  .card.sec-folded .sec-fold-body{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .32s ease,visibility 0s .32s}
+  .sec-fold-sum{display:none;font-size:12.5px;color:var(--mut);margin-top:6px;overflow-wrap:anywhere}
+  .card.sec-folded .sec-fold-sum{display:block}
+  @media (prefers-reduced-motion:reduce){.sec-fold-body,.card.sec-folded .sec-fold-body,.sec-fold-chev{transition:none}}
+  @media print{.sec-fold-bar,.sec-fold-btn,.sec-fold-sum{display:none!important}.card.sec-folded .sec-fold-body{grid-template-rows:1fr!important;visibility:visible!important}}
   .analysis-value{font-size:30px;font-weight:bold;margin:6px 0 10px;overflow-wrap:anywhere}
   #analysisPopBody h3{margin:14px 0 6px;font-size:15px}
   .analysis-bars{display:grid;gap:6px}
@@ -403,6 +438,28 @@
   body.nav-right[data-tab="dash"] #supportDock{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   body.nav-right #chatPanel{bottom:20px}
   @media print{body.nav-right .shell-main{padding-right:0}}
+  /* v5.68: جهة القائمة/الشريط حسب اللغة + أقسام قائمة ⋮ مطوية من صوت الترحيب */
+  body.nav-left #unifiedBar{top:60px;bottom:0;left:0;right:auto;width:84px;flex-direction:column;border-top:none;border-right:1px solid var(--line);box-shadow:4px 0 18px rgba(15,23,42,.10);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+  body.nav-left .ubar-scroll{flex-direction:column;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y proximity;scroll-padding-block:12px;padding:4px 0}
+  body.nav-left .ubar-item{min-width:0;width:100%;white-space:normal;text-align:center;padding:8px 4px;scroll-snap-align:center}
+  body.nav-left .ubar-sound{width:100%;min-height:40px}
+  body.nav-left .shell-main{padding-left:92px;padding-bottom:24px}
+  body.nav-left[data-tab="dash"] .shell-main{padding-bottom:96px}
+  body.nav-left .home-primary{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  body.nav-left #supportDock{bottom:20px}
+  body.nav-left[data-tab="dash"] #supportDock{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  body.nav-left #chatPanel{bottom:20px}
+  @media print{body.nav-left .shell-main{padding-left:0}}
+  #profileMenu{width:min(360px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px);box-sizing:border-box;overflow-x:hidden!important}
+  body.menu-side-right #profileMenu,body.menu-side-right #notifPanel{right:12px!important;left:auto!important}
+  body.menu-side-left #profileMenu,body.menu-side-left #notifPanel{left:12px!important;right:auto!important}
+  .menu-fold-sec{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
+  .menu-fold-head{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:none;color:var(--ink);font:inherit;font-size:14px;font-weight:bold;text-align:start;padding:8px 2px;cursor:pointer}
+  .menu-fold-head .fold-chev{flex:none;color:var(--mut);transition:transform .2s}
+  .menu-fold-sec.open .menu-fold-head .fold-chev{transform:rotate(180deg)}
+  .menu-fold-body{display:none;padding:2px 0 8px;overflow-wrap:anywhere}
+  .menu-fold-sec.open .menu-fold-body{display:block}
+  .menu-fold-body .row{flex-wrap:wrap}
   /* v5.64: شريط مختصر + «المزيد» + تثبيت شاشات (حد أقصى 8) */
   .ubar-item.ubar-more{font-weight:bold}
   .ubar-item .pin-dot{font-size:9px;line-height:1;color:#19D9A6}
@@ -835,8 +892,62 @@
   header .hdr-top-row{display:none}
   header .row{gap:6px;flex-wrap:nowrap}
   header .row>*{display:none!important}
-  header .row>#notifBtn,header .row>#hdrMenuBtn{display:inline-flex!important;position:relative;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:17px;cursor:pointer}
+  header .row>#notifBtn,header .row>#hdrMenuBtn,header .row>#reloadBtn{display:inline-flex!important;position:relative;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:17px;cursor:pointer}
   #notifBadge{background:#dc2626;color:#fff}
+  /* v5.69: أيقونة إعادة تحميل البرنامج باينة فوق في كل الشاشات */
+  header .row>#reloadBtn{width:44px;height:44px;min-width:44px;font-size:19px}
+  header .row>#reloadBtn:disabled{opacity:.6;cursor:wait}
+  header .row>#reloadBtn.spinning{animation:reloadSpin .8s linear infinite}
+  @keyframes reloadSpin{to{transform:rotate(-360deg)}}
+  @media (prefers-reduced-motion:reduce){header .row>#reloadBtn.spinning{animation:none}}
+  .reload-login-btn{margin-inline-start:auto;flex:none;width:38px;height:38px;min-width:38px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .reload-login-btn:disabled{opacity:.6;cursor:wait}
+  @media print{header .row>#reloadBtn,.reload-login-btn{display:none!important}}
+
+  /* ===== v5.70: رجوع مشهد السما والبحر والمركب في هيدر الرئيسية =====
+     المشهد في الجزء الفاضي جنب اللوجو (شمال في العربي RTL، يمين في الإنجليزي LTR)
+     والشريط أكبر شوية: 92px سطح مكتب / 84px موبايل. اللوجو والاسم والأزرار
+     فوق المشهد (z-index:2) مع ستارة قراءة، والمشهد نفسه لا يلتقط اللمس. */
+  header{height:92px;min-height:92px;padding:10px 16px}
+  header .hdr-scene{display:block!important;inset:0;left:0;right:clamp(200px,34vw,370px);
+    -webkit-mask-image:linear-gradient(to left,transparent 0,#000 16%);mask-image:linear-gradient(to left,transparent 0,#000 16%)}
+  html[dir="ltr"] header .hdr-scene{left:clamp(200px,34vw,370px);right:0;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 16%);mask-image:linear-gradient(to right,transparent 0,#000 16%)}
+  header .hdr-ship{display:block!important;bottom:9px}
+  header::after{background:linear-gradient(90deg,rgba(4,20,45,.30),rgba(4,20,45,.06) 34%,rgba(4,20,45,.10) 62%,rgba(4,20,45,.46))}
+  html[dir="ltr"] header::after{background:linear-gradient(270deg,rgba(4,20,45,.30),rgba(4,20,45,.06) 34%,rgba(4,20,45,.10) 62%,rgba(4,20,45,.46))}
+  header .brand{position:relative;z-index:3;text-shadow:0 1px 6px rgba(3,20,45,.65)}
+  header .brand .logo{width:46px;height:62px;border-radius:12px}
+  header .app-title{font-size:19px}
+  header .app-sub{font-size:11px;color:#d7e7f7}
+  header .row{position:relative;z-index:3}
+  header .row>#notifBtn,header .row>#hdrMenuBtn{background:rgba(4,24,52,.52);border-color:rgba(255,255,255,.34);backdrop-filter:blur(3px)}
+  header .row>#reloadBtn{background:rgba(4,24,52,.52);border-color:rgba(255,255,255,.34);backdrop-filter:blur(3px)}
+  /* الشمس/القمر داخل منطقة المشهد بعيداً عن اللوجو والأزرار */
+  header[data-phase="dawn"] .hdr-orb{left:32%;top:46%}
+  header[data-phase="day"] .hdr-orb{left:28%;top:9px}
+  header[data-phase="sunset"] .hdr-orb{left:52%;top:40%;width:48px;height:48px}
+  header[data-phase="night"] .hdr-orb{left:66%;top:9px}
+  header[data-phase="dawn"] .hdr-reflect{left:calc(32% - 11px)}
+  header[data-phase="sunset"] .hdr-reflect{left:calc(52% - 5px)}
+  header[data-phase="night"] .hdr-reflect{left:calc(66% - 16px)}
+  .hdr-cloud{width:62px;height:17px}
+  .hdr-sea{height:38%}
+  #profileMenu,#notifPanel{top:100px!important;max-height:calc(100dvh - 112px)}
+  body.nav-right #unifiedBar,body.nav-left #unifiedBar{top:92px}
+  @media(max-width:640px){
+    header{height:84px;min-height:84px;padding:8px 10px;gap:8px}
+    header .hdr-scene{right:clamp(168px,46vw,220px)}
+    html[dir="ltr"] header .hdr-scene{left:clamp(168px,46vw,220px);right:0}
+    header .brand .logo{width:38px;height:54px}
+    header .app-title{font-size:16px}
+    header .app-sub{font-size:10px}
+    .hdr-cloud.c3{display:none}
+    header[data-phase="sunset"] .hdr-orb{width:40px;height:40px}
+    #profileMenu,#notifPanel{top:92px!important;max-height:calc(100dvh - 104px)}
+    body.nav-right #unifiedBar,body.nav-left #unifiedBar{top:84px}
+  }
+  @media print{header .hdr-scene,header .hdr-ship{display:none!important}header{height:auto;min-height:0}}
   body[data-tab="dash"] .ticker{display:none}
   .home-top{max-width:100%}
   .home-greet{height:32px;display:flex;align-items:center;gap:10px;margin:2px 0 10px}
@@ -977,6 +1088,7 @@
     <input id="globalSearch" placeholder="🔍 ابحث عن اعتماد أو صنف..." onkeydown="if(event.key==='Enter')globalSearchGo()" />
     <button class="ghost sm" onclick="openHelp()" title="تعليمات استخدام البرنامج">؟ تعليمات الاستخدام</button>
     <button class="ghost sm" id="themeBtn" onclick="toggleTheme()" title="فاتح / غامق">🌙</button>
+    <button type="button" class="ghost sm" id="reloadBtn" onclick="reloadApp(this)" title="إعادة تحميل البرنامج" aria-label="إعادة تحميل البرنامج">🔄</button>
     <button class="ghost sm" id="notifBtn" onclick="toggleNotifPanel(event)" title="الإشعارات" aria-label="الإشعارات">🔔<span id="notifBadge" class="hide">0</span></button>
     <button class="ghost sm" id="hdrMenuBtn" onclick="toggleProfileMenu(event)" title="القائمة" aria-label="القائمة">⋮</button>
     <span id="roleBadge" class="rolechip hide"></span>
@@ -1001,7 +1113,7 @@
   </div>
 </div>
 <div class="muted" style="margin-top:8px">إشعارات داخلية بين المستخدمين تصل للجرس داخل التطبيق (وليست إشعارات دفع على الهاتف)، إضافة إلى تنبيهات التعديلات والأعضاء الجدد ونقص المخزون.</div></div>
-<div id="profileMenu" class="hide" style="position:fixed;top:60px;left:16px;width:min(340px,92vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.25);z-index:80;padding:14px">
+<div id="profileMenu" class="hide" style="position:fixed;top:60px;width:min(360px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.25);z-index:80;padding:14px">
   <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="document.getElementById('profileMenu').classList.add('hide')">✕</button>
   <b>👤 الملف الشخصي</b>
   <button class="ok" style="width:100%;margin:10px 0 4px;min-height:44px" onclick="openRoleGuide()">📖 دليل دوري — مهامي ونتائجي</button>
@@ -1017,7 +1129,7 @@
     <h3 style="margin:14px 0 6px;font-size:14px">📍 مكان شريط الشاشات</h3>
     <div class="nav-pos-btns" id="navPosBtns">
       <button type="button" class="sm sec" data-nav-pos-btn="bottom" onclick="setNavPos('bottom')">⬇️ تحت</button>
-      <button type="button" class="sm sec" data-nav-pos-btn="right" onclick="setNavPos('right')">➡️ على اليمين</button>
+      <button type="button" class="sm sec" data-nav-pos-btn="right" id="navSideBtn" onclick="setNavPos('right')">➡️ على اليمين</button>
     </div>
     <div class="muted" style="margin-top:6px;font-size:12px">يتحفظ على الجهاز ده — بدّل في أي وقت من قائمة ⋮.</div>
     <div class="row" style="margin-top:10px">
@@ -1054,23 +1166,30 @@
       <button class="sm ghost" onclick="logout()">🚪 الخروج</button>
     </div>
   </div>
-  <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
-    <h3 style="margin:0 0 6px;font-size:14px">🎵 صوت الترحيب</h3>
+  <div class="menu-fold-sec" data-menu-fold="welcome">
+    <button type="button" class="menu-fold-head" aria-expanded="false" onclick="toggleMenuFold('welcome')"><span>🎵 صوت الترحيب</span><span class="fold-chev" aria-hidden="true">▾</span></button>
+    <div class="menu-fold-body">
     <div class="muted" style="margin-bottom:8px">صوت مميز متزامن مع رسم اللوجو في الانترو (ثانيتان): مسح صاعد مع رسم Σ، موج وصفارة سفينة، رنين مع الحروف، وختام دافئ. يُسمع مع أول لمسة إن منع المتصفح الصوت قبل التفاعل، ويبدأ من نفس لحظة الانترو لا من الصفر.</div>
     <div class="row"><button class="sm sec welcomeToggleBtn" onclick="toggleWelcomeSound()">🔊 صوت الترحيب: يعمل</button><button class="sm ghost" onclick="previewWelcomeSound()">▶️ سماع</button></div>
+    </div>
   </div>
-  <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
-    <h3 style="margin:0 0 6px;font-size:14px">🔔 صوت تنبيه بريد الشغل</h3>
+  <div class="menu-fold-sec" data-menu-fold="workemail">
+    <button type="button" class="menu-fold-head" aria-expanded="false" onclick="toggleMenuFold('workemail')"><span>🔔 صوت تنبيه بريد الشغل</span><span class="fold-chev" aria-hidden="true">▾</span></button>
+    <div class="menu-fold-body">
     <div class="muted" style="margin-bottom:8px">رنين واضح مكرر مرتين عند وصول إيميل شغل جديد (اعتماد/تحويل/كشف حساب/مستندات شحن — لا «أخرى») أثناء فتح التطبيق. ارفع صوت الجهاز حتى تسمعه، ويبدأ الصوت بعد أول لمسة في التطبيق (قاعدة المتصفح لمنع الصوت المفاجئ).</div>
     <div class="row"><button class="sm sec workEmailSoundBtn" onclick="toggleWorkEmailSound()">🔔 صوت تنبيه بريد الشغل: يعمل</button><button class="sm ghost" onclick="testWorkEmailSound()">▶️ اختبار الصوت</button></div>
+    </div>
   </div>
-  <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
-    <h3 style="margin:0 0 6px;font-size:14px">⏰ تنبيهات انتهاء العمل</h3>
+  <div class="menu-fold-sec" data-menu-fold="workalerts">
+    <button type="button" class="menu-fold-head" aria-expanded="false" onclick="toggleMenuFold('workalerts')"><span>⏰ تنبيهات انتهاء العمل</span><span class="fold-chev" aria-hidden="true">▾</span></button>
+    <div class="menu-fold-body">
     <div class="muted" style="margin-bottom:8px">تنبيه قبل انتهاء عملك بساعة وبنصف ساعة — داخل التطبيق أثناء فتحه فقط (ليس إشعار دفع على الهاتف).</div>
     <div class="row"><button class="sm sec" id="workAlertToggleBtn" onclick="toggleWorkAlerts()">🔔 تنبيهات انتهاء العمل: تعمل</button><button class="sm sec" id="workSoundToggleBtn" onclick="toggleWorkAlertSound()">🔊 صوت التنبيه: يعمل</button></div>
+    </div>
   </div>
-  <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
-    <h3 style="margin:0 0 6px;font-size:14px">🔳 دخول بالباركود</h3>
+  <div class="menu-fold-sec" data-menu-fold="qr">
+    <button type="button" class="menu-fold-head" aria-expanded="false" onclick="toggleMenuFold('qr')"><span>🔳 دخول بالباركود</span><span class="fold-chev" aria-hidden="true">▾</span></button>
+    <div class="menu-fold-body">
     <div class="qr-mini">
       <div class="qr-slot" data-qr="app" role="img" aria-label="باركود دخول SigmaFlow"></div>
       <div>
@@ -1082,11 +1201,14 @@
         </div>
       </div>
     </div>
+    </div>
   </div>
-  <div id="installProfileBox" class="hide" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
-    <h3 style="margin:0 0 6px;font-size:14px">📲 تثبيت التطبيق</h3>
+  <div id="installProfileBox" class="hide menu-fold-sec" data-menu-fold="install">
+    <button type="button" class="menu-fold-head" aria-expanded="false" onclick="toggleMenuFold('install')"><span>📲 تثبيت التطبيق</span><span class="fold-chev" aria-hidden="true">▾</span></button>
+    <div class="menu-fold-body">
     <div class="muted" style="margin-bottom:8px">ثبّت SigmaFlow على الشاشة الرئيسية عشان يفتح زي أي تطبيق، من غير ما تدور على الرابط كل مرة.</div>
     <div class="row"><button class="ok" onclick="installApp('profile')">📲 تثبيت التطبيق</button></div>
+    </div>
   </div>
 </div>
 
@@ -1132,6 +1254,7 @@
           <div class="login-brand-name"><span class="lb-sigma">Sigma</span><span class="lb-flow">Flow</span></div>
           <div class="login-brand-sub">سيجما للهندسة المتطورة</div>
         </div>
+        <button type="button" class="reload-login-btn" id="reloadLoginBtn" onclick="reloadApp(this)" title="إعادة تحميل البرنامج" aria-label="إعادة تحميل البرنامج">🔄</button>
       </div>
       <div class="login-tagline">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء</div>
       <div class="login-divider"></div>
@@ -1516,7 +1639,7 @@
   </div>
   <table class="fxtbl"><tbody id="fxList"></tbody></table>
   <div class="muted" id="fxMeta" style="margin:8px 0"></div>
-  <button class="sec sm" onclick="fetchFx()">تحديث الآن</button>
+  <button class="sec sm" onclick="fetchFx()">تحديث الآن</button> <button class="ok sm" onclick="openFxAnalysis('USD')">📈 تحليل سعر الصرف</button>
   <div class="muted" style="margin-top:8px">الأسعار سعر السوق الوسيط للاسترشاد، وليست سعر البنك المركزي أو البنوك. الين مقابل 100 وحدة.</div>
       </div>
       <div class="card">
@@ -2529,7 +2652,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.67</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.72</span></footer>
 </div>
 </div>
 
@@ -2823,6 +2946,25 @@
     <div id="homeAlertsList"></div>
   </div>
 </div>
+
+<!-- v5.71: تحليل سعر الصرف خلال فترة -->
+<div class="modal" id="fxAnalysisModal" onclick="if(event.target===this)closeV5Modal('fxAnalysisModal')">
+  <div class="box">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('fxAnalysisModal')">✕</button>
+    <h2 id="fxaTitle" style="margin-top:0">📈 تحليل سعر الصرف</h2>
+    <div class="fxa-controls">
+      <label>العملة <select id="fxaCurrency" onchange="renderFxAnalysis()"></select></label>
+      <div class="fxa-periods" id="fxaPeriods" role="group" aria-label="الفترة"></div>
+      <span id="fxaCustom" class="hide">من <input type="date" id="fxaFrom" onchange="renderFxAnalysis()"> إلى <input type="date" id="fxaTo" onchange="renderFxAnalysis()"></span>
+    </div>
+    <div id="fxaBody"></div>
+    <div class="row" style="margin-top:14px;gap:8px;flex-wrap:wrap">
+      <button type="button" class="ok" onclick="exportFxAnalysis()">⬇ تصدير Excel</button>
+      <button type="button" class="sec" onclick="printFxAnalysis()">🖨️ طباعة / PDF</button>
+      <button type="button" class="ghost" onclick="closeV5Modal('fxAnalysisModal')">إغلاق</button>
+    </div>
+  </div>
+</div>
 <div class="modal" id="detailModal" onclick="if(event.target===this)closeModal()">
   <div class="box">
     <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeModal()">✕</button>
@@ -3035,7 +3177,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.67'; /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/شذوذ/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.72'; /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -4485,6 +4627,7 @@ function switchTab(name, opts) {
   if (name === 'transfers') { renderTransfers(); if (!state.demo && canView('transfers')) loadTransfers().then(renderTransfers); if (!state.demo && typeof loadForeignPOs === 'function') loadForeignPOs(); } /* v5.65 */
   if (name === 'wipreview') renderWipReview(); /* v5.63 */
   if (name === 'emailinbox') { renderEmailInbox(); if (!state.demo && canView('emailinbox')) loadEmailInbox().then(renderEmailInbox); } /* v5.49 */
+  if (typeof initSecFold === 'function') setTimeout(() => initSecFold(name), 60); /* v5.72: طي أقسام الشاشة */
   centerUbarItem(name);
   scrollActiveUbarIntoView(name); /* v5.28: التبويب النشط يزحلق لنفسه حتى عند الفتح المباشر */
   navRecordTab(name, opts); /* v5.37: سجل تاريخ للرجوع */
@@ -5437,11 +5580,11 @@ function renderDashTeam() {
 }
 
 
-/* ============ v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/شذوذ/خلصت يومي ============
+/* ============ v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي ============
    طلب محمود «ضيف كله»: 1) مساعد صباح ينطق ملخص ~30 ثانية، 2) خريطة
    شحنات مرسومة بمراحل التحويلات (ليست GPS — الموضع من المرحلة ونص
    المكان المسجل)، 3) توقع سيولة 30/60/90 بنفس محرك v5.27 وافتراضاته
-   مع تنبيه عجز، 4) كشف شذوذ تكلفة/مصاريف الاعتمادات مقابل الوسيط،
+   مع تنبيه عجز، 4) بنود تكلفة/مصاريف اعتمادات تحتاج مراجعة مقابل الوسيط،
    5) «خلصت يومي» ملخص نشاط تلقائي + ملحوظة، وتقرير فريق للمشرف
    (جدول daily_reports في schema-fix-v562.sql — قبل تشغيله حفظ محلي
    صريح، والتجريبي محلي). كل قسم مقيد بدور صاحبه وشاشاته. */
@@ -5456,7 +5599,7 @@ function creativeCanFinance() {
 }
 function creativeIsManager() { return creativeRole() === 'manager'; }
 function creativeCanAnomaly() {
-  /* شذوذ التكلفة لمن له قسم تكاليف الاعتمادات في داشبورده (مالية/محاسب) */
+  /* بنود التكلفة غير المعتادة لمن له قسم تكاليف الاعتمادات في داشبورده (مالية/محاسب) */
   try { return roleDashVisibleSections(creativeRole()).includes('lccost'); } catch (e) { return false; }
 }
 
@@ -5584,7 +5727,7 @@ function morningSummaryText() {
     if (open.length) parts.push('الشحنات والتحويلات المفتوحة ' + arabicNumberWords(open.length) + (late ? '، منها ' + arabicNumberWords(late) + ' فات وصولها المتوقع' : '') + '.');
   }
   if (creativeCanAnomaly()) {
-    try { const an = lcAnomalies(); if (an.flags.length) parts.push('وفيه اعتمادات شاذة التكلفة محتاجة مراجعة، عددها ' + arabicNumberWords(an.flags.length) + '.'); } catch (e) {}
+    try { const an = lcAnomalies(); if (an.flags.length) parts.push('وفيه اعتمادات تكلفتها غير معتادة ومحتاجة مراجعة، عددها ' + arabicNumberWords(an.flags.length) + '.'); } catch (e) {}
   }
   if (creativeCanFinance()) {
     try {
@@ -5711,7 +5854,7 @@ function renderLiquidityCard() {
     + '. تراكمي تقريبي للتخطيط — لا يشمل رصيد بنك افتتاحي ولا التزاماً.</div>';
 }
 
-/* ---------- 4) كشف شذوذ تكلفة الاعتمادات مقابل الوسيط ---------- */
+/* ---------- 4) بنود تكلفة اعتمادات تحتاج مراجعة مقابل الوسيط ---------- */
 function lcAnomalies(rows) {
   const groups = groupByLC(rows || visibleLcs()).filter(g => num(g.amount_egp) > 0 && num(g.total_cost) > 0);
   if (groups.length < 3) return { flags: [], medianOverhead: 0, count: groups.length, enough: false };
@@ -5743,8 +5886,8 @@ function lcAnomalies(rows) {
 }
 function renderLcAnomalies() {
   const an = lcAnomalies();
-  if (!an.enough) return '<div class="muted">كشف الشذوذ يحتاج 3 اعتمادات بتكلفة مسجلة على الأقل في نطاقك (الموجود ' + fmt(an.count, 0) + ').</div>';
-  if (!an.flags.length) return '<div class="muted">✅ لا اعتمادات شاذة — التحميل وبنود المصاريف حول الوسيط (' + fmt(an.medianOverhead, 1) + '٪).</div>';
+  if (!an.enough) return '<div class="muted">فحص البنود غير المعتادة يحتاج 3 اعتمادات بتكلفة مسجلة على الأقل في نطاقك (الموجود ' + fmt(an.count, 0) + ').</div>';
+  if (!an.flags.length) return '<div class="muted">✅ لا بنود تحتاج مراجعة — التحميل وبنود المصاريف حول الوسيط (' + fmt(an.medianOverhead, 1) + '٪).</div>';
   return '<div class="mini-list">' + an.flags.slice(0, 8).map(f =>
       '<div class="mini-row clickable" onclick="openLogAlert(\'' + esc(f.lc_number) + '\')"><span>⚠️ <b>' + esc(f.lc_number) + '</b> — '
       + esc(f.supplier) + '<div class="muted" style="font-size:12px">' + esc(f.reasons.join('؛ ')) + '</div></span>'
@@ -5880,7 +6023,7 @@ function renderCreativeDash() {
   let an = null;
   if (creativeCanAnomaly()) { try { an = lcAnomalies(); } catch (e) { logErr('creativeAnomaly', e); } }
   const anomalyChip = an && an.flags.length
-    ? ' <span class="creative-chip bad">⚠️ شذوذ تكلفة: ' + fmt(an.flags.length, 0) + '</span>' : '';
+    ? ' <span class="creative-chip bad">⚠️ بنود تحتاج مراجعة: ' + fmt(an.flags.length, 0) + '</span>' : '';
   let html = '<h2>✨ مساعدك اليومي — ' + esc(roleLabel(role)) + anomalyChip + '</h2>'
     + '<div class="creative-grid">';
   /* صباح صوتي — لكل دور بملخص نطاقه */
@@ -5897,9 +6040,9 @@ function renderCreativeDash() {
   /* سيولة — للأدوار المالية */
   if (creativeCanFinance())
     html += creativePanel('💧 توقع السيولة 30/60/90', '', renderLiquidityCard());
-  /* شذوذ — لمن يرى الاعتمادات */
+  /* بنود تحتاج مراجعة — لمن يرى الاعتمادات */
   if (creativeCanAnomaly())
-    html += creativePanel('🔎 كشف شذوذ تكلفة الاعتمادات', 'مقارنة بوسيط اعتمادات نطاقك.', renderLcAnomalies());
+    html += creativePanel('🔎 بنود تكلفة اعتمادات تحتاج مراجعة', 'مقارنة بوسيط اعتمادات نطاقك.', renderLcAnomalies());
   /* خلصت يومي — لكل موظف، وتقرير الفريق للمشرف */
   const myToday = (state.dailyReports || []).find(r => String(r.user_id) === String(state.myId) && r.report_date === today());
   html += creativePanel('🏁 خلصت يومي', 'ملخص نشاطك النهاردة يتولّد تلقائياً من بيانات نطاقك — زوّد ملحوظة وسلّم.',
@@ -7404,7 +7547,7 @@ async function saveFxSnapshot() {
   if (!error) state.fxSaved = state.fx.date;
 }
 async function loadCustoms() {
-  const { data, error } = await db.from('customs_rates').select('*').eq('org_id', state.org).order('rate_date', { ascending: false }).limit(30);
+  const { data, error } = await db.from('customs_rates').select('*').eq('org_id', state.org).order('rate_date', { ascending: false }).limit(1000); /* v5.71: سجل كامل لتحليل الفترة */
   if (error) { if (MISSING_TABLE(error)) state.customsReady = false; state.customs = []; renderFx(); return; }
   state.customsReady = true; state.customs = data || []; renderFx(); renderTicker();
 }
@@ -10676,6 +10819,32 @@ function enterDemo() {
 }
 function exitDemo() { location.reload(); }
 
+/* v5.69: إعادة تحميل البرنامج من أيقونة فوق — تحديث SW + مسح الكاش ثم تحميل جديد */
+let _reloadAppBusy = false;
+async function reloadApp(btn) {
+  if (_reloadAppBusy) return;
+  const openModal = document.querySelector('.modal.show');
+  if (openModal && !confirm('في نافذة مفتوحة — أي بيانات كتبتها ولسه ما حفظتهاش هتضيع. إعادة تحميل البرنامج؟')) return;
+  _reloadAppBusy = true;
+  [btn, document.getElementById('reloadBtn'), document.getElementById('reloadLoginBtn')].forEach(b => {
+    if (b) { b.disabled = true; b.classList.add('spinning'); b.setAttribute('aria-busy', 'true'); }
+  });
+  let reloaded = false;
+  const go = () => { if (!reloaded) { reloaded = true; location.reload(); } };
+  setTimeout(go, 1800); /* مهلة أمان: التحميل يحصل حتى لو علّق تحديث الكاش */
+  try {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.update().catch(() => {})));
+    }
+    if (window.caches && caches.keys) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k).catch(() => false)));
+    }
+  } catch (e) { /* التحميل الجديد أهم من نجاح التنظيف */ }
+  go();
+}
+
 /* (ج) تسجيل عضو جديد ذاتياً — signUp للشخص نفسه (الاستخدام الصحيح)، ثم طلب موافقة */
 /* v5.22: رسائل خطأ محددة بدل الرسالة العامة — النموذج والتدفق كما هما */
 function signupErrMsg(error) {
@@ -10854,7 +11023,7 @@ function scrollToAdminSection(sec) { /* v5.55: نزول مباشر لقسم ال
   const el = $('adminSec-' + sec), panel = $('p-control');
   if (!el || !panel || !panel.classList.contains('active')) return false;
   el.classList.remove('hide', 'collapsed'); /* فكّ الطي إن كان القسم مطوياً */
-  const first = el.querySelector(':scope > .card'); if (first) first.classList.remove('collapsed');
+  const first = el.querySelector(':scope > .card'); if (first) { first.classList.remove('collapsed'); if (typeof secFoldSet === 'function') secFoldSet(first, false, true); } /* v5.72 */
   document.querySelectorAll('.admin-sec.admin-flash').forEach(x => x.classList.remove('admin-flash'));
   void el.offsetWidth; /* إعادة تشغيل حركة الإبراز عند تكرار الدوسة */
   el.classList.add('admin-flash');
@@ -10876,7 +11045,7 @@ function goViewAsSection() { /* v5.55: شريحة المعاينة تنزّلك 
   document.querySelectorAll('#adminNav .admin-chip').forEach(c => { const on = c.id === 'adminChipViewAs'; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   const card = $('viewAsExplainCard'), panel = $('p-control');
   if (!card || !panel || !panel.classList.contains('active')) return false;
-  card.classList.remove('hide', 'collapsed', 'admin-flash-card'); void card.offsetWidth; card.classList.add('admin-flash-card');
+  card.classList.remove('hide', 'collapsed', 'admin-flash-card'); if (typeof secFoldSet === 'function') secFoldSet(card, false, true); /* v5.72 */ void card.offsetWidth; card.classList.add('admin-flash-card');
   if (adminFlashTimer) clearTimeout(adminFlashTimer);
   adminFlashTimer = setTimeout(() => card.classList.remove('admin-flash-card'), 1700);
   const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -11717,14 +11886,253 @@ function fxSpark(c) {
 async function loadFxHistory() {
   if (state.demo || !state.org) return;
   try {
-    const { data, error } = await db.from('fx_rates').select('currency,egp_rate,rate_date').eq('org_id', state.org).order('rate_date', { ascending: false }).limit(600);
+    const { data, error } = await db.from('fx_rates').select('currency,egp_rate,rate_date').eq('org_id', state.org).order('rate_date', { ascending: false }).limit(6000); /* v5.71: سجل كامل لتحليل الفترة */
     if (error || !data) return;
     const by = {};
     data.forEach(row => { (by[row.currency] = by[row.currency] || []).push(row); });
-    state.fxHist = {};
-    Object.keys(by).forEach(c => { state.fxHist[c] = by[c].slice(0, 14).reverse().map(x => num(x.egp_rate)); });
+    state.fxHist = {}; state.fxSeries = {};
+    Object.keys(by).forEach(c => {
+      state.fxHist[c] = by[c].slice(0, 14).reverse().map(x => num(x.egp_rate));
+      const seen = new Map();
+      by[c].forEach(x => { if (x.rate_date && num(x.egp_rate) > 0) seen.set(x.rate_date, num(x.egp_rate)); });
+      state.fxSeries[c] = [...seen.entries()].map(([date, rate]) => ({ date, rate })).sort((a, b) => a.date.localeCompare(b.date));
+    });
     renderFx();
   } catch (e) {}
+}
+
+
+/* ================= v5.71: 📈 تحليل سعر الصرف خلال فترة =================
+   طلب محمود: «تحليل سعر الصرف عايز لما أفتح التحليل يجيبلي تحليل
+   السعر خلال فترة والشارت بتاعه ونسبة الزيادة أو النقصان».
+   البيانات من سجل fx_rates المحفوظ يومياً (+ customs_rates للجمركي)
+   فقط — لا أرقام مخترعة؛ لو السجل قليل يُقال عدد النقاط صراحة.
+   الفترة تُحسب من آخر تاريخ متاح في السجل. الدوال عالمية (درس v5.44). */
+state.fxSeries = state.fxSeries || {};
+const FXA_PERIODS = [[7, '٧ أيام'], [30, '٣٠ يوم'], [90, '٩٠ يوم'], [180, '٦ شهور'], [365, 'سنة'], [0, 'فترة مخصصة']];
+const FXA_CMP = [['USD', '#17569F'], ['EUR', '#16a34a'], ['GBP', '#9333ea'], ['AED', '#ea580c'], ['CUSTOMS', '#dc2626']];
+let _fxaPeriod = 30, _fxaCmp = { USD: 1, EUR: 1, GBP: 1, AED: 1, CUSTOMS: 1 };
+function fxName(code) {
+  if (code === 'CUSTOMS') return 'الدولار الجمركي';
+  const f = FX_LIST.find(x => x[0] === code); return f ? f[1] : code;
+}
+function fxEnsureDemoSeries() {
+  if (!state.demo) return;
+  const base = { USD: 48.5, EUR: 52.4, GBP: 61.8, AED: 13.2, CUSTOMS: 49.1 };
+  state.fxSeries = state.fxSeries || {};
+  Object.keys(base).forEach((code, ci) => {
+    if ((state.fxSeries[code] || []).length >= 2) return;
+    const pts = [];
+    for (let i = 119; i >= 0; i--) {
+      const d = new Date(); d.setDate(d.getDate() - i);
+      const wave = Math.sin((119 - i) / 9 + ci) * 0.008 + (119 - i) * 0.00035 * (ci % 2 ? -0.4 : 1);
+      pts.push({ date: d.toISOString().slice(0, 10), rate: +(base[code] * (1 + wave)).toFixed(4) });
+    }
+    state.fxSeries[code] = pts;
+  });
+  if (!(state.customs || []).length)
+    state.customs = state.fxSeries.CUSTOMS.slice().reverse().map(p => ({ rate_date: p.date, usd_rate: p.rate }));
+  if (!state.fx.rates.USD) { state.fx.rates = { USD: 49.9, EUR: 53.1, GBP: 62.4, AED: 13.59 }; state.fx.date = today(); }
+}
+function fxSeriesFor(code) {
+  fxEnsureDemoSeries();
+  let pts = [];
+  if (code === 'CUSTOMS') {
+    const seen = new Map();
+    (state.customs || []).forEach(r => { if (r.rate_date && num(r.usd_rate) > 0) seen.set(r.rate_date, num(r.usd_rate)); });
+    pts = [...seen.entries()].map(([date, rate]) => ({ date, rate }));
+  } else {
+    pts = ((state.fxSeries || {})[code] || []).slice();
+    /* نقطة اليوم الحالية لو مش في السجل بعد */
+    const cur = state.fx && state.fx.rates ? state.fx.rates[code] : null;
+    const d = (state.fx && state.fx.date) || today();
+    if (cur > 0 && !pts.some(p => p.date === d)) pts.push({ date: d, rate: cur });
+    const pr = state.fx && state.fx.prev ? state.fx.prev[code] : null;
+    if (!pts.length && pr > 0 && cur > 0) pts = [{ date: d, rate: pr }, { date: d, rate: cur }];
+  }
+  return pts.filter(p => p.date && p.rate > 0).sort((a, b) => a.date.localeCompare(b.date));
+}
+function fxFilterPeriod(pts, days, from, to) {
+  if (!pts.length) return [];
+  if (!days) return pts.filter(p => (!from || p.date >= from) && (!to || p.date <= to));
+  const end = new Date(pts[pts.length - 1].date + 'T00:00:00');
+  const start = new Date(end); start.setDate(start.getDate() - (days - 1));
+  const s0 = start.toISOString().slice(0, 10);
+  return pts.filter(p => p.date >= s0);
+}
+function fxStats(pts) {
+  if (!pts.length) return null;
+  const first = pts[0], last = pts[pts.length - 1];
+  const rates = pts.map(p => p.rate);
+  const hi = Math.max(...rates), lo = Math.min(...rates);
+  const avg = rates.reduce((a, b) => a + b, 0) / rates.length;
+  const chg = last.rate - first.rate;
+  const pct = first.rate ? chg / first.rate * 100 : 0;
+  const daily = [];
+  for (let i = 1; i < pts.length; i++) if (pts[i - 1].rate) daily.push((pts[i].rate - pts[i - 1].rate) / pts[i - 1].rate * 100);
+  let vol = null;
+  if (daily.length >= 2) {
+    const m = daily.reduce((a, b) => a + b, 0) / daily.length;
+    vol = Math.sqrt(daily.reduce((a, b) => a + (b - m) * (b - m), 0) / daily.length);
+  }
+  const trend = pts.length < 2 ? 'بيانات غير كافية' : pct > 1 ? '📈 صاعد' : pct < -1 ? '📉 هابط' : '➖ مستقر تقريباً';
+  return { n: pts.length, first, last, chg, pct, hi, lo,
+    hiDate: (pts.find(p => p.rate === hi) || {}).date || '', loDate: (pts.find(p => p.rate === lo) || {}).date || '',
+    avg, vol, trend, vsAvg: avg ? (last.rate - avg) / avg * 100 : 0 };
+}
+function fxChartSVG(pts, color) {
+  if (pts.length < 2) return '<div class="muted" style="padding:18px">الشارت يحتاج نقطتين على الأقل في الفترة — المتاح ' + pts.length + ' نقطة.</div>';
+  const W = 640, H = 250, L = 58, R = 14, T = 16, B = 34;
+  const rates = pts.map(p => p.rate);
+  let min = Math.min(...rates), max = Math.max(...rates);
+  if (max === min) { max += 0.01; min -= 0.01; }
+  const pad = (max - min) * 0.08; min -= pad; max += pad;
+  const X = i => L + i / (pts.length - 1) * (W - L - R);
+  const Y = v => T + (max - v) / (max - min) * (H - T - B);
+  const line = pts.map((p, i) => X(i).toFixed(1) + ',' + Y(p.rate).toFixed(1)).join(' ');
+  const area = L + ',' + (H - B) + ' ' + line + ' ' + X(pts.length - 1).toFixed(1) + ',' + (H - B);
+  let grid = '';
+  for (let g = 0; g <= 4; g++) {
+    const v = min + (max - min) * g / 4, y = Y(v);
+    grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="currentColor" opacity=".14"/>'
+      + '<text x="' + (L - 6) + '" y="' + (y + 4).toFixed(1) + '" font-size="11" text-anchor="end" fill="currentColor" opacity=".65">' + fmt(v, 2) + '</text>';
+  }
+  const dots = pts.length <= 45 ? pts.map((p, i) => '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.rate).toFixed(1) + '" r="2.6" fill="' + color + '"><title>' + esc(p.date) + ': ' + fmt(p.rate, 4) + '</title></circle>').join('') : '';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="شارت سعر الصرف خلال الفترة">' + grid
+    + '<polygon points="' + area + '" fill="' + color + '" opacity=".14"/>'
+    + '<polyline points="' + line + '" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' + dots
+    + '<text x="' + L + '" y="' + (H - 10) + '" font-size="11" fill="currentColor" opacity=".65">' + esc(pts[0].date) + '</text>'
+    + '<text x="' + (W - R) + '" y="' + (H - 10) + '" font-size="11" text-anchor="end" fill="currentColor" opacity=".65">' + esc(pts[pts.length - 1].date) + '</text></svg>';
+}
+function fxCompareSVG(seriesList) {
+  const usable = seriesList.filter(x => x.pts.length >= 2);
+  if (!usable.length) return '<div class="muted" style="padding:14px">لا بيانات كافية لمقارنة العملات في الفترة دي.</div>';
+  const W = 640, H = 220, L = 46, R = 14, T = 14, B = 30;
+  const norm = usable.map(x => ({ ...x, vals: x.pts.map(p => p.rate / x.pts[0].rate * 100) }));
+  const all = norm.flatMap(x => x.vals);
+  let min = Math.min(100, ...all), max = Math.max(100, ...all);
+  if (max === min) { max += 0.5; min -= 0.5; }
+  const pad = (max - min) * 0.1; min -= pad; max += pad;
+  const X = (i, n) => L + (n < 2 ? 0 : i / (n - 1) * (W - L - R));
+  const Y = v => T + (max - v) / (max - min) * (H - T - B);
+  let out = '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(100).toFixed(1) + '" y2="' + Y(100).toFixed(1) + '" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"/>'
+    + '<text x="' + (L - 6) + '" y="' + (Y(100) + 4).toFixed(1) + '" font-size="11" text-anchor="end" fill="currentColor" opacity=".65">100</text>';
+  norm.forEach(x => {
+    out += '<polyline points="' + x.vals.map((v, i) => X(i, x.vals.length).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ')
+      + '" fill="none" stroke="' + x.color + '" stroke-width="2.2" stroke-linejoin="round"/>';
+  });
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="مقارنة العملات كنسبة من بداية الفترة">' + out + '</svg>';
+}
+function fxPctHtml(pct) {
+  const cls = pct > 0 ? 'fxa-up' : pct < 0 ? 'fxa-dn' : '';
+  const arrow = pct > 0 ? '▲ زيادة' : pct < 0 ? '▼ نقصان' : '➖ بلا تغيير';
+  return '<span class="' + cls + '">' + arrow + ' ' + fmt(Math.abs(pct), 2) + '%</span>';
+}
+function fxCurrentSelection() {
+  const code = ($('fxaCurrency') && $('fxaCurrency').value) || 'USD';
+  const from = $('fxaFrom') ? $('fxaFrom').value : '', to = $('fxaTo') ? $('fxaTo').value : '';
+  const all = fxSeriesFor(code);
+  const pts = fxFilterPeriod(all, _fxaPeriod, from, to);
+  return { code, from, to, all, pts, stats: fxStats(pts) };
+}
+function openFxAnalysis(code) {
+  const sel = $('fxaCurrency'); if (!sel) return;
+  if (!sel.options.length) {
+    sel.innerHTML = FX_LIST.map(([c, n]) => '<option value="' + c + '">' + c + ' — ' + esc(n) + '</option>').join('')
+      + '<option value="CUSTOMS">الدولار الجمركي</option>';
+  }
+  sel.value = (code === 'CUSTOMS' || FX_LIST.some(x => x[0] === code)) ? code : 'USD';
+  const per = $('fxaPeriods');
+  per.innerHTML = FXA_PERIODS.map(([d, l]) => '<button type="button" data-days="' + d + '" class="' + (d === _fxaPeriod ? 'active' : '')
+    + '" onclick="fxSetPeriod(' + d + ')">' + l + '</button>').join('');
+  $('fxaCustom').classList.toggle('hide', _fxaPeriod !== 0);
+  openV5Modal('fxAnalysisModal');
+  renderFxAnalysis();
+  if (!state.demo && state.org && typeof loadFxHistory === 'function')
+    loadFxHistory().then(() => { if ($('fxAnalysisModal').classList.contains('show')) renderFxAnalysis(); }).catch(() => {});
+}
+function fxSetPeriod(days) {
+  _fxaPeriod = days;
+  document.querySelectorAll('#fxaPeriods button').forEach(b => b.classList.toggle('active', Number(b.dataset.days) === days));
+  $('fxaCustom').classList.toggle('hide', days !== 0);
+  renderFxAnalysis();
+}
+function fxToggleCmp(code, on) { _fxaCmp[code] = on ? 1 : 0; renderFxAnalysis(); }
+function renderFxAnalysis() {
+  const body = $('fxaBody'); if (!body) return;
+  const { code, all, pts, stats } = fxCurrentSelection();
+  $('fxaTitle').textContent = '📈 تحليل سعر الصرف — ' + fxName(code) + (code === 'CUSTOMS' ? '' : ' (' + code + ')');
+  if (!stats) {
+    body.innerHTML = '<div class="muted" style="padding:16px">لا يوجد سجل محفوظ للعملة دي بعد — الأسعار بتتحفظ يومياً من أول ما التطبيق يفتح، وكل يوم يعدي يزود نقطة في الشارت. جرّب عملة تانية أو استنى تراكم السجل.</div>';
+    return;
+  }
+  const sparse = stats.n < 5
+    ? '<div class="muted" style="margin:8px 0">⚠️ السجل في الفترة دي قليل (' + stats.n + ' نقطة بس من أصل ' + all.length + ' نقطة محفوظة) — التحليل على قد البيانات المتاحة، وبيتحسن كل يوم مع حفظ سعر جديد.</div>' : '';
+  const demoNote = state.demo ? '<div class="muted" style="margin:8px 0">بيانات تجريبية للعرض.</div>' : '';
+  const kpi = (l, v, sub) => '<div class="fxa-kpi"><div class="l">' + l + '</div><div class="v">' + v + '</div>' + (sub ? '<div class="muted" style="font-size:11px">' + sub + '</div>' : '') + '</div>';
+  const cmpList = FXA_CMP.filter(([c]) => _fxaCmp[c]).map(([c, color]) => {
+    const p = fxFilterPeriod(fxSeriesFor(c), _fxaPeriod, $('fxaFrom').value, $('fxaTo').value);
+    return { code: c, color, pts: p, stats: fxStats(p) };
+  });
+  const legend = cmpList.map(x => '<span><i style="display:inline-block;width:14px;height:3px;background:' + x.color + ';vertical-align:middle"></i> '
+    + esc(fxName(x.code)) + (x.stats && x.stats.n >= 2 ? ' ' + fxPctHtml(x.stats.pct) : ' — بيانات غير كافية') + '</span>').join('');
+  const rows = pts.slice().reverse().map((p, ri) => {
+    const i = pts.length - 1 - ri, prev = pts[i - 1];
+    const d = prev ? p.rate - prev.rate : null, dp = prev && prev.rate ? d / prev.rate * 100 : null;
+    return '<tr><td>' + esc(p.date) + '</td><td>' + fmt(p.rate, 4) + '</td><td class="'
+      + (d > 0 ? 'fxa-up' : d < 0 ? 'fxa-dn' : '') + '">' + (d === null ? '—' : (d > 0 ? '▲ +' : d < 0 ? '▼ −' : '') + fmt(Math.abs(d), 4)) + '</td><td class="'
+      + (dp > 0 ? 'fxa-up' : dp < 0 ? 'fxa-dn' : '') + '">' + (dp === null ? '—' : fmt(dp, 2) + '%') + '</td></tr>';
+  }).join('');
+  body.innerHTML = demoNote + sparse
+    + '<div class="muted">الفترة من <b>' + esc(stats.first.date) + '</b> إلى <b>' + esc(stats.last.date) + '</b> — ' + stats.n + ' نقطة سعر محفوظة، والأسعار بالجنيه.</div>'
+    + '<div class="fxa-kpis">'
+    + kpi('سعر بداية الفترة', fmt(stats.first.rate, 4), stats.first.date)
+    + kpi('أحدث سعر', fmt(stats.last.rate, 4), stats.last.date)
+    + kpi('التغيّر في الفترة', fxPctHtml(stats.pct), (stats.chg >= 0 ? '+' : '−') + fmt(Math.abs(stats.chg), 4) + ' ج.م')
+    + kpi('أعلى سعر', fmt(stats.hi, 4), stats.hiDate)
+    + kpi('أقل سعر', fmt(stats.lo, 4), stats.loDate)
+    + kpi('متوسط الفترة', fmt(stats.avg, 4), 'الأحدث ' + (stats.vsAvg >= 0 ? 'أعلى' : 'أقل') + ' من المتوسط بـ ' + fmt(Math.abs(stats.vsAvg), 2) + '%')
+    + kpi('الاتجاه', stats.trend, 'قاعدة: أكتر من ١٪ في الفترة')
+    + kpi('التذبذب اليومي', stats.vol === null ? '—' : fmt(stats.vol, 2) + '%', 'انحراف التغيّر اليومي')
+    + '</div>'
+    + '<h3 style="margin:14px 0 6px">الشارت</h3><div class="fxa-chart">' + fxChartSVG(pts, stats.pct < 0 ? '#dc2626' : '#17569F') + '</div>'
+    + '<p style="margin:10px 0"><b>قراءة سريعة:</b> ' + esc(fxName(code)) + ' بدأ الفترة بـ ' + fmt(stats.first.rate, 4)
+    + ' ووصل ' + fmt(stats.last.rate, 4) + ' — ' + (stats.pct > 0 ? 'زيادة' : stats.pct < 0 ? 'نقصان' : 'ثبات') + ' ' + fmt(Math.abs(stats.pct), 2)
+    + '%، وأعلى سعر ' + fmt(stats.hi, 4) + ' وأقل سعر ' + fmt(stats.lo, 4) + ' ومتوسط الفترة ' + fmt(stats.avg, 4) + '.</p>'
+    + '<h3 style="margin:14px 0 4px">مقارنة العملات (بداية الفترة = 100)</h3>'
+    + '<div class="fxa-cmp">' + FXA_CMP.map(([c, color]) => '<label><input type="checkbox" ' + (_fxaCmp[c] ? 'checked' : '')
+      + ' onchange="fxToggleCmp(\'' + c + '\',this.checked)"> <span style="color:' + color + '">■</span> ' + esc(fxName(c)) + '</label>').join('') + '</div>'
+    + '<div class="fxa-chart">' + fxCompareSVG(cmpList) + '</div><div class="fxa-legend">' + legend + '</div>'
+    + '<h3 style="margin:14px 0 6px">الأسعار اليومية في الفترة</h3>'
+    + '<div class="fxa-table"><table><thead><tr><th>التاريخ</th><th>السعر (ج.م)</th><th>التغيّر</th><th>النسبة</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+    + '<div class="muted" style="margin-top:8px">المصدر: سجل الأسعار المحفوظ في التطبيق يومياً (سعر سوق وسيط للاسترشاد، مش سعر بنك مركزي)، والدولار الجمركي من الأسعار المدخلة/المستوردة.</div>';
+}
+function exportFxAnalysis() {
+  const { code, pts, stats } = fxCurrentSelection();
+  if (!stats) { toast('لا بيانات لتصديرها في الفترة دي'); return; }
+  const rows = pts.map((p, i) => {
+    const prev = pts[i - 1];
+    return { 'التاريخ': p.date, 'العملة': fxName(code), 'السعر بالجنيه': p.rate,
+      'التغيّر': prev ? +(p.rate - prev.rate).toFixed(4) : '',
+      'نسبة التغيّر %': prev && prev.rate ? +((p.rate - prev.rate) / prev.rate * 100).toFixed(2) : '' };
+  });
+  downloadXlsx(rows, 'تحليل سعر الصرف', 'sigmaflow-fx-' + code + '-' + stats.first.date + '-' + stats.last.date + '.xlsx');
+}
+function printFxAnalysis() {
+  const { code, pts, stats } = fxCurrentSelection();
+  if (!stats) { toast('لا بيانات لطباعتها في الفترة دي'); return; }
+  const w = window.open('', '_blank');
+  if (!w) { toast('المتصفح منع نافذة الطباعة — اسمح بالنوافذ المنبثقة'); return; }
+  const rows = pts.slice().reverse().map(p => '<tr><td>' + esc(p.date) + '</td><td>' + fmt(p.rate, 4) + '</td></tr>').join('');
+  w.document.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تحليل سعر الصرف</title>'
+    + '<style>body{font-family:Tahoma,Arial,sans-serif;padding:24px;color:#111}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px 10px;text-align:right}svg{width:100%;height:auto}</style></head><body>'
+    + '<h2>📈 تحليل سعر الصرف — ' + esc(fxName(code)) + '</h2>'
+    + '<p>الفترة من ' + esc(stats.first.date) + ' إلى ' + esc(stats.last.date) + ' (' + stats.n + ' نقطة) — بداية ' + fmt(stats.first.rate, 4)
+    + '، أحدث ' + fmt(stats.last.rate, 4) + '، التغيّر ' + fmt(stats.pct, 2) + '%، أعلى ' + fmt(stats.hi, 4) + '، أقل ' + fmt(stats.lo, 4) + '، متوسط ' + fmt(stats.avg, 4) + '.</p>'
+    + fxChartSVG(pts, '#17569F')
+    + '<table><thead><tr><th>التاريخ</th><th>السعر بالجنيه</th></tr></thead><tbody>' + rows + '</tbody></table>'
+    + '<script>window.onload=function(){window.print()}<\/script></body></html>');
+  w.document.close();
 }
 
 /* ================= v5: أدوات عامة ================= */
@@ -12449,12 +12857,7 @@ function openMoveDetail(id) {
   const lines = [['التاريخ', m.movement_date], ['الصنف', it.name || '—'], ['الكود', it.code || '—'], ['النوع', (TYPE_LBL[m.movement_type] || [''])[0]], ['الكمية', fmt(m.qty, 3)], ['تكلفة الوحدة', fmt(m.unit_cost)], ['القيمة', fmt(num(m.qty) * num(m.unit_cost))], ['المخزن', m.warehouse || '—'], ['الاعتماد', m.lc_number || '—'], ['المرجع', m.ref_no || '—'], ['ملاحظات', m.notes || '—']];
   showDetailModal('حركة مخزنية', lines.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v ?? '')}</dd>`).join(''));
 }
-function openFxHistory(code) {
-  const hist = (state.fxHist || {})[code] || [];
-  const cur = state.fx.rates[code], prev = state.fx.prev[code];
-  const vals = hist.length >= 2 ? hist.slice(-14) : (cur && prev ? [prev, cur] : []);
-  showDetailModal('سعر العملة: ' + code, `<dt>السعر الحالي</dt><dd>${cur ? fmt(cur, 4) + ' ج.م' : '—'}</dd><dt>السعر السابق</dt><dd>${prev ? fmt(prev, 4) + ' ج.م' : '—'}</dd><dt>السجل</dt><dd>${vals.length ? vals.map(v => fmt(v, 4)).join(' ← ') : 'لا يوجد سجل محفوظ بعد — تُحفظ الأسعار يومياً في fx_rates.'}</dd>`);
-}
+function openFxHistory(code) { openFxAnalysis(code); } /* v5.71 */
 
 /* ================= v5 (m): تحليل وتوصيات — قواعد من البيانات ================= */
 function computeAnalysis() {
@@ -12728,7 +13131,7 @@ function toggleProfileMenu(e) {
   if (e) e.stopPropagation();
   const m = $('profileMenu'); if (!m) return;
   m.classList.toggle('hide');
-  if (!m.classList.contains('hide')) renderUserChip();
+  if (!m.classList.contains('hide')) { if (typeof applyLanguageSide === 'function') applyLanguageSide(); if (typeof applyMenuFolds === 'function') applyMenuFolds(); renderUserChip(); }
 }
 async function uploadAvatarFile(file, userId) {
   const dataUrl = await new Promise((res, rej) => {
@@ -20593,6 +20996,181 @@ function initDashCollapse() {
 window.addEventListener('beforeprint', () => { dashSections().forEach(sec => applyDashCollapse(sec, false, false)); });
 window.addEventListener('afterprint', () => { const st = dashCollapseState(); dashSections().forEach(sec => applyDashCollapse(sec, sec.id in st ? !!st[sec.id] : true, false)); });
 
+
+/* ================= v5.72: 🗂️ طي أقسام الشاشات الطويلة =================
+   طلب محمود: الشاشات الطويلة المليانة تفاصيل يبقى فيها خيار طي
+   الأقسام في كل حتة — «طي الكل / فتح الكل» لكل شاشة، وكل قسم/كارت
+   أكورديون بحالة محفوظة لكل شاشة، وملخص ظاهر وهو مطوي.
+   يعمّم فكرة طي أقسام المراقبة (v5.48) على باقي الشاشات:
+   الاعتمادات/العملاء/الموردين/البنوك/التحويلات/تحت التشغيل/الأدمن…
+   الافتراضي مفتوح (لا نخفي شغل حد)، والطي اختيار المستخدم ويتحفظ
+   على الجهاز. نقل العقد يحفظ الـid والمستمعين، ومراقب يعيد التهيئة
+   بعد أي إعادة رسم تستبدل محتوى كارت. الدوال عالمية (درس v5.44). */
+const SEC_FOLD_KEY = 'sigma-sec-fold-v1';
+let _secFoldBusy = false;
+function secFoldState() {
+  try { const v = JSON.parse(localStorage.getItem(SEC_FOLD_KEY) || '{}'); return (v && typeof v === 'object') ? v : {}; }
+  catch (e) { return {}; }
+}
+function secFoldSave(st) { try { localStorage.setItem(SEC_FOLD_KEY, JSON.stringify(st || {})); } catch (e) {} }
+function secFoldCards(panel) {
+  if (!panel) return [];
+  return Array.prototype.slice.call(panel.querySelectorAll('.card')).filter(card => {
+    if (card.classList.contains('dept-sec') || card.hasAttribute('data-nofold')) return false;
+    if (card.closest('.modal') || card.closest('#loginCard') || card.closest('#homeTop')) return false;
+    const parentCard = card.parentElement && card.parentElement.closest('.card');
+    if (parentCard && panel.contains(parentCard)) return false; /* كارت جوه كارت: الخارجي يكفي */
+    return !!secFoldHead(card);
+  });
+}
+function secFoldHead(card) {
+  const heads = card.querySelectorAll('h2,h3');
+  for (const h of heads) {
+    if (h.closest('.modal')) continue;
+    let node = h;
+    while (node.parentElement && node.parentElement !== card) node = node.parentElement;
+    if (node.parentElement === card) return { head: h, node };
+  }
+  return null;
+}
+function secFoldKey(panel, card, headText) {
+  if (card.id) return card.id;
+  const base = (headText || 'قسم').replace(/\s+/g, ' ').trim().slice(0, 60);
+  const same = secFoldCards(panel).filter(c => !c.id && ((secFoldHead(c) || {}).head || {}).textContent
+    && secFoldHead(c).head.textContent.replace(/\s+/g, ' ').trim().slice(0, 60) === base);
+  const idx = same.indexOf(card);
+  return base + (same.length > 1 ? '#' + (idx + 1) : '');
+}
+function secFoldSummary(card) {
+  const body = card.querySelector(':scope > .sec-fold-body');
+  const scope = body || card;
+  const kpis = Array.prototype.slice.call(scope.querySelectorAll('.kpi')).slice(0, 3);
+  const parts = kpis.map(k => {
+    const l = k.querySelector('.l'), v = k.querySelector('.v');
+    const lt = l ? l.textContent.trim() : '', vt = v ? v.textContent.trim() : '';
+    return vt ? (lt ? lt + ': ' + vt : vt) : '';
+  }).filter(Boolean);
+  if (parts.length) return parts.join(' • ');
+  const txt = scope.textContent.replace(/\s+/g, ' ').trim();
+  return txt ? txt.slice(0, 120) + (txt.length > 120 ? '…' : '') : 'قسم مطوي — دوس السهم للفتح';
+}
+function secFoldSet(card, folded, save) {
+  if (!card || !card.dataset.secFoldKey) return false;
+  card.classList.toggle('sec-folded', !!folded);
+  const btn = card.querySelector(':scope .sec-fold-btn');
+  if (btn) { btn.setAttribute('aria-expanded', folded ? 'false' : 'true'); btn.title = folded ? 'فتح القسم' : 'طي القسم'; }
+  const body = card.querySelector(':scope > .sec-fold-body');
+  if (body) body.setAttribute('aria-hidden', folded ? 'true' : 'false');
+  const sum = card.querySelector(':scope > .sec-fold-sum');
+  if (sum && folded) sum.textContent = secFoldSummary(card);
+  if (save) {
+    const panel = card.closest('.panel');
+    if (panel) {
+      const st = secFoldState();
+      st[panel.id] = st[panel.id] || {};
+      st[panel.id][card.dataset.secFoldKey] = !!folded;
+      secFoldSave(st);
+      secFoldBarCount(panel);
+    }
+  }
+  return true;
+}
+function secFoldToggle(card) { return secFoldSet(card, !card.classList.contains('sec-folded'), true); }
+function secFoldAll(panelId, folded) {
+  const panel = document.getElementById(panelId);
+  if (!panel) return false;
+  if (panelId === 'p-dash') { if (typeof dashCollapseAll === 'function') dashCollapseAll(!!folded); return true; }
+  initSecFoldPanel(panel);
+  const st = secFoldState(); st[panel.id] = st[panel.id] || {};
+  secFoldCards(panel).forEach(card => {
+    if (card.dataset.secFoldKey) { secFoldSet(card, !!folded, false); st[panel.id][card.dataset.secFoldKey] = !!folded; }
+  });
+  secFoldSave(st); secFoldBarCount(panel);
+  return true;
+}
+function secFoldBarCount(panel) {
+  const bar = panel && panel.querySelector(':scope > .sec-fold-bar .sfb-n');
+  if (!bar) return;
+  const cards = secFoldCards(panel);
+  const folded = cards.filter(c => c.classList.contains('sec-folded')).length;
+  bar.textContent = cards.length + ' قسم' + (folded ? ' — ' + folded + ' مطوي' : '');
+}
+function initSecFoldPanel(panel) {
+  if (!panel || panel.id === 'p-dash') return false; /* المراقبة لها نظامها v5.48 */
+  const cards = secFoldCards(panel);
+  if (!cards.length) return false;
+  _secFoldBusy = true;
+  try {
+    const st = (secFoldState()[panel.id]) || {};
+    cards.forEach(card => {
+      if (card.dataset.secFoldInit) return;
+      const found = secFoldHead(card); if (!found) return;
+      const { head, node } = found;
+      const key = secFoldKey(panel, card, head.textContent);
+      card.dataset.secFoldKey = key;
+      /* لفّ ما بعد العنوان في جسم قابل للطي */
+      const body = document.createElement('div'); body.className = 'sec-fold-body';
+      const inner = document.createElement('div'); inner.className = 'sec-fold-in';
+      body.appendChild(inner);
+      let sib = node.nextSibling;
+      const moving = [];
+      while (sib) { moving.push(sib); sib = sib.nextSibling; }
+      moving.forEach(n => inner.appendChild(n));
+      card.appendChild(body);
+      /* ملخص يظهر وهو مطوي + سهم في العنوان */
+      const sum = document.createElement('div'); sum.className = 'sec-fold-sum no-print';
+      card.insertBefore(sum, body);
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'sec-fold-btn no-print';
+      btn.setAttribute('data-va-allow', ''); btn.setAttribute('aria-expanded', 'true');
+      btn.setAttribute('aria-label', 'طي أو فتح القسم'); btn.title = 'طي القسم';
+      btn.innerHTML = '<span class="sec-fold-chev" aria-hidden="true">▾</span>';
+      btn.onclick = (e) => { e.stopPropagation(); secFoldToggle(card); };
+      head.insertBefore(btn, head.firstChild);
+      head.title = head.title || 'اضغط السهم لطي أو فتح القسم';
+      card.dataset.secFoldInit = '1';
+      secFoldSet(card, key in st ? !!st[key] : false, false); /* الافتراضي مفتوح */
+    });
+    /* شريط طي/فتح الكل أعلى الشاشة */
+    if (cards.length >= 1 && !panel.querySelector(':scope > .sec-fold-bar')) {
+      const bar = document.createElement('div');
+      bar.className = 'sec-fold-bar no-print';
+      bar.innerHTML = '<span class="sfb-t">🗂️ أقسام الشاشة</span><span class="sfb-n muted"></span>'
+        + '<button type="button" data-va-allow onclick="secFoldAll(\'' + panel.id + '\',true)">⬆️ طي الكل</button>'
+        + '<button type="button" data-va-allow onclick="secFoldAll(\'' + panel.id + '\',false)">⬇️ فتح الكل</button>';
+      panel.insertBefore(bar, panel.firstChild);
+    }
+    secFoldBarCount(panel);
+  } finally { _secFoldBusy = false; }
+  return true;
+}
+function initSecFold(name) {
+  if (name) return initSecFoldPanel(document.getElementById('p-' + name));
+  document.querySelectorAll('.panel').forEach(initSecFoldPanel);
+  return true;
+}
+document.addEventListener('DOMContentLoaded', () => initSecFold());
+setTimeout(() => initSecFold(), 900);
+if (typeof MutationObserver !== 'undefined') {
+  let _sfQueued = false;
+  new MutationObserver(() => {
+    if (_secFoldBusy || _sfQueued) return; _sfQueued = true;
+    setTimeout(() => { _sfQueued = false; if (!_secFoldBusy) initSecFold(); }, 160);
+  }).observe(document.documentElement, { childList: true, subtree: true });
+}
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('.card.sec-folded').forEach(c => secFoldSet(c, false, false));
+});
+window.addEventListener('afterprint', () => {
+  const st = secFoldState();
+  document.querySelectorAll('.panel').forEach(panel => {
+    const saved = st[panel.id] || {};
+    secFoldCards(panel).forEach(card => {
+      if (card.dataset.secFoldKey) secFoldSet(card, !!saved[card.dataset.secFoldKey], false);
+    });
+  });
+});
+
 /* ================= v5.50: شاشة المراقبة — كارت النهاردة + ثيمات ================= */
 const HOME_THEMES = ['light', 'blue', 'teal', 'red'];
 function homeTheme() {
@@ -20706,7 +21284,7 @@ function homeFxCell(code, name) {
   const pr = state.fx && state.fx.prev ? state.fx.prev[code] : null;
   let ch = '';
   if (v && pr && Math.abs(v - pr) > 1e-9) ch = '<span class="fc ' + (v > pr ? 'up' : 'dn') + '">' + (v > pr ? '▲' : '▼') + ' ' + fmt(Math.abs(v - pr), 4) + '</span>';
-  return '<div class="fx-cell"><div class="fl">' + esc(name) + ' ' + code + '</div><div class="fv">' + (v ? fmt(v, 4) : '—') + '</div>' + ch + '</div>';
+  return '<div class="fx-cell" data-fx-code="' + code + '" title="اضغط لتحليل سعر الصرف خلال فترة"><div class="fl">' + esc(name) + ' ' + code + '</div><div class="fv">' + (v ? fmt(v, 4) : '—') + '</div>' + ch + '</div>';
 }
 function renderHomeTop() {
   const el = $('homeTop'); if (!el) return;
@@ -20774,7 +21352,7 @@ function renderHomeTop() {
     + '<div class="home-fx"><h3>أسعار الصرف (ج.م)</h3><div class="fx-grid">'
     + homeFxCell('USD', 'دولار أمريكي') + homeFxCell('EUR', 'يورو') + homeFxCell('GBP', 'إسترليني')
     + homeFxCell('AED', 'درهم إماراتي')
-    + '<div class="fx-cell"><div class="fl">الدولار الجمركي</div><div class="fv">' + (cu ? fmt(cu.usd_rate, 4) : '—') + '</div>' + cuCh + '</div>'
+    + '<div class="fx-cell" data-fx-code="CUSTOMS" title="اضغط لتحليل الدولار الجمركي خلال فترة"><div class="fl">الدولار الجمركي</div><div class="fv">' + (cu ? fmt(cu.usd_rate, 4) : '—') + '</div>' + cuCh + '</div>'
     + '</div></div>'
     + '<h3 style="font-size:13px;margin:0 0 8px">آخر حركة</h3>' + lastHtml
     + '<button type="button" class="home-primary" onclick="openAllAlerts()">🔔 عرض كل التنبيهات <span class="pb">' + fmt(d.uni.length, 0) + '</span></button>'
@@ -21836,6 +22414,9 @@ function analysisBarsHtml(items) {
 }
 function openAnalysisPopup(el) {
   if (!el) return;
+  if (el.classList && el.classList.contains('fx-cell')) { /* v5.71: دوسة العملة = تحليل سعر الصرف */
+    openFxAnalysis(el.dataset.fxCode || 'USD'); return;
+  }
   const area = el.dataset.analysisArea || analysisAreaOf(el);
   const info = analysisTileInfo(el);
   const valueNum = analysisNum(info.value);
@@ -22170,26 +22751,77 @@ document.addEventListener('DOMContentLoaded', () => renderCompactNav());
 setTimeout(() => renderCompactNav(), 350);
 
 
-/* v5.59: 📍 مكان شريط الشاشات — تحت / على اليمين (محفوظ على الجهاز) */
+/* v5.59: 📍 مكان شريط الشاشات — تحت / على الجنب (محفوظ على الجهاز)
+   v5.68: الجنب يتبع اللغة — عربي/RTL يمين، إنجليزي/LTR شمال،
+   وقائمة ⋮ تنفتح من نفس الجهة. أقسام القائمة من «صوت الترحيب»
+   وكل اللي بعده مطوية افتراضياً (أكورديون: قسم واحد مفتوح، محفوظ). */
 const NAV_POS_KEY = 'sigma-nav-pos';
+const MENU_FOLD_KEY = 'sigma-menu-fold-open';
 function navPos() { try { return localStorage.getItem(NAV_POS_KEY) === 'right' ? 'right' : 'bottom'; } catch (e) { return 'bottom'; } }
+function uiLangSide() {
+  const el = document.documentElement;
+  const lang = String(el.lang || '').toLowerCase();
+  if (lang.startsWith('en')) return 'left';
+  if (lang.startsWith('ar')) return 'right';
+  return el.dir === 'ltr' ? 'left' : 'right';
+}
+function applyLanguageSide() {
+  const side = uiLangSide();
+  document.body.classList.toggle('menu-side-right', side === 'right');
+  document.body.classList.toggle('menu-side-left', side === 'left');
+  document.body.dataset.menuSide = side;
+  const btn = document.getElementById('navSideBtn');
+  if (btn) btn.textContent = side === 'right' ? '➡️ على اليمين' : '⬅️ على الشمال';
+  if (navPos() === 'right') {
+    document.body.classList.toggle('nav-right', side === 'right');
+    document.body.classList.toggle('nav-left', side === 'left');
+    document.body.dataset.navSide = side;
+  } else {
+    document.body.classList.remove('nav-right', 'nav-left');
+    document.body.dataset.navSide = 'bottom';
+  }
+  return side;
+}
 function setNavPos(pos, quiet) {
   pos = pos === 'right' ? 'right' : 'bottom';
-  document.body.classList.toggle('nav-right', pos === 'right');
-  document.body.dataset.navPos = pos;
   try { localStorage.setItem(NAV_POS_KEY, pos); } catch (e) {}
+  document.body.dataset.navPos = pos;
+  const side = applyLanguageSide();
   document.querySelectorAll('[data-nav-pos-btn]').forEach(b => {
     const on = b.dataset.navPosBtn === pos;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
-  if (typeof renderCompactNav === 'function') renderCompactNav(); /* v5.64: نفس الشريط المختصر يمين/تحت */
+  if (typeof renderCompactNav === 'function') renderCompactNav();
   if (typeof ubarSyncLayout === 'function') setTimeout(ubarSyncLayout, 60);
-  if (!quiet && typeof toast === 'function') toast(pos === 'right' ? '📍 شريط الشاشات بقى على اليمين' : '📍 شريط الشاشات رجع تحت');
+  if (!quiet && typeof toast === 'function') toast(pos === 'right'
+    ? (side === 'right' ? '📍 شريط الشاشات بقى على اليمين' : '📍 شريط الشاشات بقى على الشمال')
+    : '📍 شريط الشاشات رجع تحت');
   return pos;
 }
 function toggleNavPos() { return setNavPos(navPos() === 'right' ? 'bottom' : 'right'); }
-document.addEventListener('DOMContentLoaded', () => setNavPos(navPos(), true));
-setTimeout(() => setNavPos(navPos(), true), 300);
+function menuFoldOpenKey() { try { return localStorage.getItem(MENU_FOLD_KEY) || ''; } catch (e) { return ''; } }
+function applyMenuFolds() {
+  const open = menuFoldOpenKey();
+  document.querySelectorAll('[data-menu-fold]').forEach(sec => {
+    const on = sec.dataset.menuFold === open;
+    sec.classList.toggle('open', on);
+    const head = sec.querySelector('.menu-fold-head');
+    if (head) head.setAttribute('aria-expanded', on ? 'true' : 'false');
+  });
+  return open;
+}
+function toggleMenuFold(key) {
+  const next = menuFoldOpenKey() === key ? '' : key;
+  try { localStorage.setItem(MENU_FOLD_KEY, next); } catch (e) {}
+  applyMenuFolds();
+  return next;
+}
+document.addEventListener('DOMContentLoaded', () => { setNavPos(navPos(), true); applyMenuFolds(); });
+setTimeout(() => { setNavPos(navPos(), true); applyMenuFolds(); }, 300);
+try {
+  new MutationObserver(() => applyLanguageSide())
+    .observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'dir'] });
+} catch (e) {}
 
 /* ================= v5.65: أوامر الشراء الخارجية ووصول الشحنات =================
    طلب محمود: «عايزه يعرف وصول الشحنات واصنافها ومبالغها لما ارفعله
