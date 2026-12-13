@@ -1342,6 +1342,11 @@
         <div class="dept-head"><h2>💸 قسم التحويلات الخارجية</h2><button class="sm no-print" onclick="switchTab('transfers')">عرض الكل ←</button><div class="dept-sub">من التحويل للمورد ونموذج ٤ حتى الإفراج</div></div>
         <div class="dept-body"><div class="kpis" id="dashTrKpis"></div><div id="dashTrBody"></div></div>
       </div>
+      <!-- v5.65: وصول شحنات أوامر الشراء الخارجية -->
+      <div class="card dept-sec dept-po" id="dashSecPo">
+        <div class="dept-head"><h2>🚢 وصول الشحنات — أوامر الشراء الخارجية</h2><button class="sm no-print" onclick="goPoBoard()">لوحة الوصول ←</button><div class="dept-sub">شحنات واصلة وفائتة بأصنافها ومبالغها من شيت أوامر الشراء الخارجية</div></div>
+        <div class="dept-body"><div class="kpis" id="dashPoKpis"></div><div id="dashPoBody"></div></div>
+      </div>
       <!-- v5.61: قسم البنوك في الداشبورد -->
       <div class="card dept-sec dept-bank" id="dashSecBanks">
         <div class="dept-head"><h2>🏦 قسم البنوك</h2><button class="sm no-print" onclick="switchTab('bankrec')">عرض الكل ←</button><div class="dept-sub">الحسابات والكشوف والشيكات غير المدفوعة</div></div>
@@ -1403,6 +1408,22 @@
         </div>
         <div class="kpis" id="lcStatusKpis" style="margin-top:10px"></div>
         <div id="lcPipeline" style="margin-top:10px"></div>
+      </div>
+      <!-- v5.65: أوامر الشراء الخارجية ولوحة وصول الشحنات -->
+      <div class="card" id="poCard">
+        <h2>🚢 أوامر الشراء الخارجية — وصول الشحنات</h2>
+        <div class="muted">ارفع شيت أوامر الشراء الخارجية فيعرف التطبيق كل شحنة: أصنافها وكمياتها ومبالغها وموعد وصولها وبوليصتها. الرفع <b>تراكمي</b>: باكب وفروق قبل التطبيق، الجديد يُضاف والمعدّل يُحدَّث في مكانه برقم الأمر + الصنف، والغائب من الشيت الجديد يبقى كما هو — لا يُحذف شيء ولا تُصفَّر البيانات. دوس على أي شحنة لترى أصنافها وفرق المستلم عن المطلوب واقتراحات ربطها بالاعتماد/المورّد/التحويل.</div>
+        <div id="poMsg" style="margin-top:8px"></div>
+        <div class="kpis" id="poKpis" style="margin-top:10px"></div>
+        <div class="row no-print" style="margin-top:10px;flex-wrap:wrap;gap:8px">
+          <label class="sm ok" id="poUploadLbl" style="cursor:pointer;padding:6px 12px;border-radius:6px">📥 رفع أوامر الشراء الخارجية<input id="poImportFile" type="file" accept=".xlsx,.xls,.csv" class="hide" onchange="importForeignPOs(event)" /></label>
+          <button class="sec sm" onclick="downloadForeignPoTemplate()">⬇️ قالب أوامر الشراء</button>
+          <button class="ghost sm" onclick="exportForeignPOs()">⬇️ تصدير Excel</button>
+          <button class="ghost sm" onclick="printReport('lctrack')">🖨️ طباعة / PDF</button>
+          <input id="poSearch" placeholder="بحث برقم الأمر أو المورّد أو الصنف أو البوليصة" oninput="renderForeignPOs()" style="min-width:240px" />
+          <select id="poBucketFilter" onchange="renderForeignPOs()"><option value="">كل الشحنات</option><option value="overdue">⚠️ فات موعد وصولها</option><option value="soon7">📅 واصلة خلال 7 أيام</option><option value="soon30">🗓️ واصلة خلال 30 يوماً</option><option value="later">⏳ لاحقاً / بلا موعد</option><option value="arrived">✅ وصلت</option></select>
+        </div>
+        <div id="poBody" style="margin-top:10px"></div>
       </div>
       <div class="card">
         <h2>استيراد من ملف إكسل (شيت 2026)</h2>
@@ -2403,6 +2424,7 @@
           <button class="ghost sm" onclick="exportTransfers()">⬇️ تصدير Excel</button>
           <button class="ghost sm" onclick="printReport('transfers')">🖨️ طباعة / PDF</button>
           <label class="sm ghost" style="cursor:pointer;padding:6px 10px;border-radius:6px">⬆️ استيراد Excel<input id="trImportFile" type="file" accept=".xlsx,.xls,.csv" class="hide" onchange="importTransfersXlsx(event)" /></label>
+          <button class="sec sm" onclick="goPoBoard()">🚢 أوامر الشراء ووصول الشحنات</button>
           <button class="ghost sm" onclick="switchTab('bankrec');setTimeout(()=>{const h=document.getElementById('hubCard');if(h)h.scrollIntoView({behavior:'smooth'})},60)">🏦 البنوك والحسابات</button>
           <label class="sm sec" id="bulkUploadLbl" style="cursor:pointer;padding:6px 10px;border-radius:6px">📥 رفع جماعي لحركات البنوك<input id="bulkFiles" type="file" multiple accept=".xlsx,.xls,.csv,.pdf,.zip,.rar" class="hide" onchange="bulkUploadFiles(this)" /></label>
         </div>
@@ -2506,10 +2528,17 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.64</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.65</span></footer>
 </div>
 </div>
 
+<div class="modal" id="poDetailModal" onclick="if(event.target===this)closeV5Modal('poDetailModal')">
+  <div class="box" style="max-width:820px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('poDetailModal')">✕</button>
+    <h2 style="margin-top:0" id="poDetailTitle">🚢 شحنة</h2>
+    <div id="poDetailBody"></div>
+  </div>
+</div>
 <!-- v5.17: نموذج تحويل خارجي -->
 <div class="modal" id="transferModal" onclick="if(event.target===this)closeV5Modal('transferModal')">
   <div class="box" style="max-width:760px">
@@ -3005,7 +3034,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.64'; /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/شذوذ/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.65'; /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/شذوذ/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -4434,13 +4463,13 @@ function switchTab(name, opts) {
   if (name === 'audit') loadAudit();
   if (name === 'control') renderControl();
   trackUsage('screen_view', name); /* v5.24 */
-  if (name === 'lctrack') { renderLC(); renderLogistics(); renderLcCosts(); renderLcStatus(); renderLcAlerts(); }
+  if (name === 'lctrack') { renderLC(); renderLogistics(); renderLcCosts(); renderLcStatus(); renderLcAlerts(); if (typeof renderForeignPOs === 'function') { renderForeignPOs(); if (!state.demo) loadForeignPOs().then(renderForeignPOs); } } /* v5.65 */
   if (name === 'analysis') renderAnalysis();
   if (name === 'finstmt') renderFsPanel();
   if (name === 'bankrec') { renderBrPanel(); renderHub(); if (!state.demo) loadHub(); }
   if (name === 'archive') loadArchive();
   if (name === 'customers') { renderCustomers(); if (!state.demo && canView('customers')) loadCustomers().then(renderCustomers); }
-  if (name === 'transfers') { renderTransfers(); if (!state.demo && canView('transfers')) loadTransfers().then(renderTransfers); }
+  if (name === 'transfers') { renderTransfers(); if (!state.demo && canView('transfers')) loadTransfers().then(renderTransfers); if (!state.demo && typeof loadForeignPOs === 'function') loadForeignPOs(); } /* v5.65 */
   if (name === 'wipreview') renderWipReview(); /* v5.63 */
   if (name === 'emailinbox') { renderEmailInbox(); if (!state.demo && canView('emailinbox')) loadEmailInbox().then(renderEmailInbox); } /* v5.49 */
   centerUbarItem(name);
@@ -4932,7 +4961,7 @@ async function loadAll() {
   state._homeLoading = true; state._homeError = ''; if (typeof renderHomeTop === 'function') renderHomeTop();
   try {
   state.stockReady = true;
-  await Promise.all([loadLCs(), loadItems(), loadMoves(), loadPartners(), loadCustoms(), loadCustomers(), loadTransfers(), (typeof loadEmailInbox === 'function' ? loadEmailInbox() : Promise.resolve())]); /* v5.49 */
+  await Promise.all([loadLCs(), loadItems(), loadMoves(), loadPartners(), loadCustoms(), loadCustomers(), loadTransfers(), (typeof loadEmailInbox === 'function' ? loadEmailInbox() : Promise.resolve()), (typeof loadForeignPOs === 'function' ? loadForeignPOs() : Promise.resolve())]); /* v5.49 + v5.65 */
   await loadSupplierAggregate(); /* v5.32: الموقف الشامل */
   loadNews(); loadOrgInfo();
   await fetchServerTotals();
@@ -4942,7 +4971,7 @@ async function loadAll() {
   renderAll();
   } catch (e) { state._homeLoading = false; state._homeError = 'تعذّر تحميل بيانات الشاشة الرئيسية.'; logErr('loadAllHome', e); if (typeof renderHomeTop === 'function') renderHomeTop(); throw e; }
 }
-function renderAll() { renderSupplierAggBoxes(); renderDash(); renderLC(); renderLcStatus(); renderLcAlerts(); renderStock(); renderMoves(); renderItems(); renderPartners(); renderCustomers(); renderTransfers(); if (typeof renderEmailInbox === 'function') renderEmailInbox(); refreshLists(); renderTicker(); if ($('p-lctrack') && $('p-lctrack').classList.contains('active')) renderLcCosts(); }
+function renderAll() { renderSupplierAggBoxes(); renderDash(); renderLC(); renderLcStatus(); renderLcAlerts(); renderStock(); renderMoves(); renderItems(); renderPartners(); renderCustomers(); renderTransfers(); if (typeof renderForeignPOs === 'function') renderForeignPOs(); if (typeof renderEmailInbox === 'function') renderEmailInbox(); refreshLists(); renderTicker(); if ($('p-lctrack') && $('p-lctrack').classList.contains('active')) renderLcCosts(); }
 
 /* ============ حسابات المخزون ============ */
 function computeBalances(wh) {
@@ -5139,6 +5168,7 @@ const DASH_SEC_META = {
   wh:        { id: 'dashSecWh',        gate: 'stock',     title: '📦 المخازن' },
   cust:      { id: 'dashSecCust',      gate: 'customers', title: '👥 العملاء' },
   transfers: { id: 'dashSecTransfers', gate: 'transfers', title: '💸 التحويلات الخارجية' },
+  po:        { id: 'dashSecPo',        gate: 'lctrack',   title: '🚢 وصول الشحنات' }, /* v5.65 */
   banks:     { id: 'dashSecBanks',     gate: 'bankrec',   title: '🏦 البنوك' },
   finance:   { id: 'dashSecFinance',   gate: 'finstmt',   title: '💼 الملخص المالي' },
   wip:       { id: 'dashSecWip',       gate: 'wipreview', title: '🏭 مخزن تحت التشغيل' }, /* v5.63 */
@@ -5159,16 +5189,16 @@ const ROLE_DASH_FOCUS = {
   viewer: 'ملخص قراءة فقط: اعتمادات ومخازن ونشاط — بلا أرقام مالية تفصيلية.'
 };
 const ROLE_DASH_SECTIONS = {
-  manager:          ['team', 'finance', 'wip', 'lc', 'lccost', 'cust', 'sup', 'transfers', 'banks', 'wh', 'roles', 'act'],
-  accounts_manager: ['finance', 'wip', 'cust', 'sup', 'lc', 'lccost', 'transfers', 'banks', 'roles', 'wh', 'act'],
-  cfo:              ['finance', 'wip', 'lccost', 'lc', 'cust', 'transfers', 'banks', 'roles', 'wh', 'act'],
-  finance_manager:  ['finance', 'wip', 'lccost', 'transfers', 'banks', 'cust', 'lc', 'roles', 'wh', 'act'],
-  accountant:       ['lc', 'wip', 'banks', 'transfers', 'cust', 'sup', 'lccost', 'wh', 'act'],
+  manager:          ['team', 'finance', 'wip', 'lc', 'po', 'lccost', 'cust', 'sup', 'transfers', 'banks', 'wh', 'roles', 'act'],
+  accounts_manager: ['finance', 'wip', 'cust', 'sup', 'lc', 'po', 'lccost', 'transfers', 'banks', 'roles', 'wh', 'act'],
+  cfo:              ['finance', 'wip', 'lccost', 'lc', 'po', 'cust', 'transfers', 'banks', 'roles', 'wh', 'act'],
+  finance_manager:  ['finance', 'wip', 'lccost', 'transfers', 'po', 'banks', 'cust', 'lc', 'roles', 'wh', 'act'],
+  accountant:       ['lc', 'po', 'wip', 'banks', 'transfers', 'cust', 'sup', 'lccost', 'wh', 'act'],
   cust_accountant:  ['cust', 'banks', 'lc'] /* النشاط/الحركات خارج شاشاته */,
-  ext_sup_eng:      ['lc', 'sup'],
-  ext_sup_ind:      ['lc', 'sup'],
+  ext_sup_eng:      ['lc', 'po', 'sup'],
+  ext_sup_ind:      ['lc', 'po', 'sup'],
   local_sup_accountant: ['sup', 'wh'],
-  logistics:        ['transfers', 'lc', 'wh', 'act'],
+  logistics:        ['po', 'transfers', 'lc', 'wh', 'act'],
   viewer:           ['lc', 'wh', 'act']
 };
 const DASH_MANAGER_ROLES = ['manager', 'accounts_manager', 'cfo', 'finance_manager'];
@@ -6261,6 +6291,7 @@ function renderDash() {
   applyRoleDashLayout(); /* v5.61: أقسام وترتيب داشبورد الدور الحالي (أو المعايَن) */
   if (typeof renderCreativeDash === 'function') renderCreativeDash(); /* v5.62 */
   renderDashWip(); /* v5.63 */
+  if (typeof renderDashPO === 'function') renderDashPO(); /* v5.65 */
   renderDashStrip();
   if (typeof renderHomeTop === 'function') renderHomeTop(); /* v5.50 */
   if (typeof renderWorkDash === 'function') renderWorkDash(); /* v5.40 */
@@ -12780,7 +12811,8 @@ const BK_SECTIONS = {
   stock:      { label: 'أرصدة المخازن',     icon: '📦', screen: 'stock' },
   moves:      { label: 'حركات المخازن',     icon: '🔁', screen: 'moves' },
   customers:  { label: 'العملاء',           icon: '👥', screen: 'customers', roles: ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'cust_accountant'] },
-  transfers:  { label: 'التحويلات الخارجية', icon: '💸', screen: 'transfers', roles: ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'logistics'] }
+  transfers:  { label: 'التحويلات الخارجية', icon: '💸', screen: 'transfers', roles: ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'logistics'] },
+  foreignpo:  { label: 'أوامر الشراء الخارجية', icon: '🚢', screen: 'lctrack', roles: ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'logistics'] } /* v5.65 */
 };
 state.backups = []; state.demoBackups = []; state.archiveSection = 'all'; state.archiveReady = true;
 
@@ -18658,6 +18690,7 @@ function unifiedAlerts() {
   log.forEach(a => add({ key: a.key, kind: a.kind, type: 'cost', pri: a.kind === 'freight' ? 'high' : 'med',
     title: a.text, problem: '', num: '', save: 0, lc: a.lc, text: a.text,
     action: "openLogAlert('" + (a.lc || '') + "')", actionLabel: 'فتح الاعتماد' }));
+  if (typeof poAlerts === 'function') { try { poAlerts().forEach(add); } catch (e) { logErr('unifiedPO', e); } } /* v5.65 */
   if (canView('customers')) {
     try {
       custRows(false).filter(r => r.overdue > 0.005).forEach(r => add({
@@ -22139,6 +22172,508 @@ function setNavPos(pos, quiet) {
 function toggleNavPos() { return setNavPos(navPos() === 'right' ? 'bottom' : 'right'); }
 document.addEventListener('DOMContentLoaded', () => setNavPos(navPos(), true));
 setTimeout(() => setNavPos(navPos(), true), 300);
+
+/* ================= v5.65: أوامر الشراء الخارجية ووصول الشحنات =================
+   طلب محمود: «عايزه يعرف وصول الشحنات واصنافها ومبالغها لما ارفعله
+   شيت اوامر الشراء الخارجية». الرفع تراكمي كالمعتاد: باكب + فروق +
+   أرشيف قبل التطبيق، الجديد يُضاف والمعدّل يُحدَّث في مكانه برقم الأمر
+   + الصنف، والغائب من الشيت الجديد يبقى كما هو ولا يُحذف شيء،
+   والخانة الفارغة في الشيت لا تمسح قيمة قديمة. الربط بالاعتماد/
+   المورّد/التحويل اقتراح لا يتم إلا بتأكيد المستخدم. القطاع يرث
+   قطاع المورّد المسجل، وغير المصنّف يظهر للجميع حتى يُصنَّف. */
+const PO_VIEW_ROLES = ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind'];
+const PO_WRITE_ROLES = ['manager', 'accountant', 'logistics'];
+const PO_STATUS_LBL = { ordered: '📝 مطلوب / قيد التجهيز', shipped: '🚢 تم الشحن — في الطريق', arrived: '✅ وصلت / استُلمت', cancelled: '🚫 ملغي' };
+const PO_BUCKET_LBL = { overdue: '⚠️ فات موعد وصولها', soon7: '📅 واصلة خلال 7 أيام', soon30: '🗓️ واصلة خلال 30 يوماً', later: '⏳ لاحقاً / بلا موعد', arrived: '✅ وصلت' };
+const PO_FIELDS = {
+  po_no: ['رقم أمر الشراء', 'رقم الامر', 'أمر الشراء', 'رقم الطلب', 'po no', 'po number', 'purchase order', 'po_no', 'order no'],
+  supplier_name: ['المورد', 'اسم المورد', 'المورّد', 'supplier', 'supplier name', 'vendor'],
+  sector: ['القطاع', 'قطاع', 'sector'],
+  item_code: ['كود الصنف', 'الكود', 'sku', 'item code', 'code', 'part no', 'part number'],
+  item_name: ['الصنف', 'اسم الصنف', 'الوصف', 'البيان', 'item', 'item name', 'description', 'product'],
+  qty: ['الكمية', 'كمية', 'الكمية المطلوبة', 'qty', 'quantity', 'ordered qty'],
+  received_qty: ['الكمية المستلمة', 'المستلم', 'كمية مستلمة', 'received qty', 'received', 'delivered qty'],
+  unit: ['الوحدة', 'وحدة', 'unit', 'uom'],
+  unit_price: ['سعر الوحدة', 'السعر', 'unit price', 'price'],
+  amount: ['المبلغ', 'الإجمالي', 'القيمة', 'إجمالي البند', 'amount', 'total', 'line total', 'value'],
+  currency: ['العملة', 'عملة', 'currency', 'ccy'],
+  order_date: ['تاريخ أمر الشراء', 'تاريخ الطلب', 'التاريخ', 'order date', 'po date', 'date'],
+  eta: ['موعد الوصول', 'تاريخ الوصول المتوقع', 'الوصول المتوقع', 'eta', 'expected arrival', 'arrival date', 'delivery date'],
+  arrival_date: ['تاريخ الوصول الفعلي', 'الوصول الفعلي', 'actual arrival', 'received date'],
+  vessel: ['السفينة', 'اسم السفينة', 'وسيلة الشحن', 'vessel', 'ship', 'carrier'],
+  bl_no: ['البوليصة', 'رقم البوليصة', 'بوليصة الشحن', 'bl no', 'b/l', 'bill of lading', 'bl_no'],
+  status: ['الحالة', 'حالة الشحنة', 'status', 'shipment status'],
+  lc_number: ['رقم الاعتماد', 'الاعتماد', 'lc no', 'lc number', 'lc_number', 'lc'],
+  invoice_no: ['رقم الفاتورة', 'الفاتورة', 'invoice no', 'invoice_no'],
+  notes: ['ملاحظات', 'notes', 'remarks']
+};
+const PO_TEMPLATE_COLS = ['رقم أمر الشراء', 'المورد', 'القطاع', 'كود الصنف', 'الصنف', 'الكمية', 'الكمية المستلمة', 'الوحدة', 'سعر الوحدة', 'المبلغ', 'العملة', 'تاريخ أمر الشراء', 'موعد الوصول', 'تاريخ الوصول الفعلي', 'السفينة', 'رقم البوليصة', 'الحالة', 'رقم الاعتماد', 'رقم الفاتورة', 'ملاحظات'];
+state.foreignPOs = []; state.poReady = true; state._poShips = [];
+function poRole() { return (state.viewAs && state.viewAs.role) || state.role; }
+function canSeePO() { return state.demo && !state.viewAs ? true : PO_VIEW_ROLES.includes(poRole()); }
+function canWritePO() { return !state.viewAs && (state.demo || (state.roleReady && PO_WRITE_ROLES.includes(state.role))); }
+function poItemKey(r) {
+  return String(r.item_code || '').trim().toLowerCase() || String(r.item_name || '').trim().toLowerCase();
+}
+function poKey(r) { return String(r.po_no || '').trim().toLowerCase() + '|' + poItemKey(r); }
+function poParseStatus(v) {
+  const s = String(v ?? '').trim().toLowerCase();
+  if (/ملغ|cancel/.test(s)) return 'cancelled';
+  if (/وصل|استلم|arrived|received|delivered|released|مفرج/.test(s)) return 'arrived';
+  if (/شحن|طريق|shipped|transit|on board|sailing/.test(s)) return 'shipped';
+  return 'ordered';
+}
+function poSectorOf(r) {
+  if (r && (r.sector === 'eng' || r.sector === 'ind')) return r.sector;
+  const sup = r && (r.supplier_id
+    ? (state.suppliers || []).find(x => String(x.id) === String(r.supplier_id))
+    : supplierByName(r.supplier_name));
+  return supplierSector(sup);
+}
+function poVisibleForRole(r, role) {
+  role = role || poRole();
+  if (!PO_VIEW_ROLES.includes(role)) return false;
+  const sec = roleSector(role);
+  if (!sec) return true;
+  const s = poSectorOf(r);
+  return s === null || s === sec; /* غير المصنّف يظهر حتى يُصنَّف — كالاعتمادات */
+}
+function visiblePOs() { return (state.foreignPOs || []).filter(r => poVisibleForRole(r)); }
+function parseForeignPOs(rows, keyOf) {
+  const map = new Map(); let skipped = 0, dupes = 0;
+  const txt = (r, f) => keyOf[f] ? String(r[keyOf[f]] ?? '').trim() : '';
+  const numOrNull = (r, f) => {
+    if (!keyOf[f]) return null;
+    const v = r[keyOf[f]];
+    return (v === null || v === undefined || String(v).trim() === '') ? null : achMoney(v);
+  };
+  (rows || []).forEach(r => {
+    const po = txt(r, 'po_no'), itemName = txt(r, 'item_name'), itemCode = txt(r, 'item_code');
+    if (!po || (!itemName && !itemCode) || /احذف هذا الصف/.test(itemName + po)) { skipped++; return; }
+    const qty = numOrNull(r, 'qty'), unitPrice = numOrNull(r, 'unit_price');
+    let amount = numOrNull(r, 'amount');
+    if ((amount === null || amount === 0) && qty !== null && unitPrice !== null) amount = Math.round(qty * unitPrice * 100) / 100;
+    const supplierName = txt(r, 'supplier_name');
+    const sup = supplierByName(supplierName);
+    const rec = {
+      po_no: po, supplier_name: supplierName || null,
+      supplier_id: sup ? sup.id : null,
+      sector: parseSupplierSectorVal(txt(r, 'sector')) || supplierSector(sup),
+      item_code: itemCode || null, item_name: itemName || itemCode,
+      qty, received_qty: numOrNull(r, 'received_qty'), unit: txt(r, 'unit') || null,
+      unit_price: unitPrice, amount, currency: (txt(r, 'currency') || 'USD').toUpperCase(),
+      order_date: keyOf.order_date ? achDate(r[keyOf.order_date]) : null,
+      eta: keyOf.eta ? achDate(r[keyOf.eta]) : null,
+      arrival_date: keyOf.arrival_date ? achDate(r[keyOf.arrival_date]) : null,
+      vessel: txt(r, 'vessel') || null, bl_no: txt(r, 'bl_no') || null,
+      status: poParseStatus(txt(r, 'status')),
+      lc_number: txt(r, 'lc_number') || null, invoice_no: txt(r, 'invoice_no') || null,
+      transfer_id: null, notes: txt(r, 'notes') || null
+    };
+    rec.item_key = poItemKey(rec);
+    const k = poKey(rec);
+    if (map.has(k)) dupes++;
+    map.set(k, rec); /* المكرر داخل الملف: الأخير يفوز */
+  });
+  return { list: [...map.values()], skipped, dupes };
+}
+const PO_MERGE_FIELDS = ['supplier_name', 'supplier_id', 'sector', 'item_code', 'item_name', 'qty', 'received_qty',
+  'unit', 'unit_price', 'amount', 'currency', 'order_date', 'eta', 'arrival_date', 'vessel', 'bl_no',
+  'status', 'lc_number', 'invoice_no', 'notes'];
+function poMergePlan(current, list) {
+  const byKey = new Map((current || []).map(r => [poKey(r), r]));
+  const inserts = [], updates = []; let unchanged = 0;
+  (list || []).forEach(rec => {
+    const old = byKey.get(poKey(rec));
+    if (!old) { inserts.push(rec); return; }
+    const merged = { ...old };
+    let changed = false;
+    PO_MERGE_FIELDS.forEach(f => {
+      const v = rec[f];
+      if (v === null || v === undefined || v === '') return; /* الفارغ لا يمسح القديم */
+      if (String(merged[f] ?? '') !== String(v)) { merged[f] = v; changed = true; }
+    });
+    if (changed) updates.push({ old, rec: merged }); else unchanged++;
+  });
+  return { inserts, updates, unchanged };
+}
+function poLineReceivedValue(r) {
+  const rq = num(r.received_qty);
+  if (!(rq > 0)) return 0;
+  if (num(r.unit_price) > 0) return Math.round(rq * num(r.unit_price) * 100) / 100;
+  return num(r.qty) > 0 ? Math.round(num(r.amount) * rq / num(r.qty) * 100) / 100 : 0;
+}
+function poShipments(rows, todayStr) {
+  const td = todayStr || today();
+  const groups = new Map();
+  (rows || []).forEach(r => {
+    const key = String(r.bl_no || '').trim() ? 'bl:' + String(r.bl_no).trim().toLowerCase()
+      : 'po:' + String(r.po_no || '').trim().toLowerCase();
+    if (!groups.has(key)) groups.set(key, { key, lines: [], poNos: new Set(), suppliers: new Set() });
+    const g = groups.get(key);
+    g.lines.push(r); g.poNos.add(r.po_no);
+    if (r.supplier_name) g.suppliers.add(r.supplier_name);
+  });
+  const ships = [...groups.values()].map(g => {
+    const lines = g.lines;
+    const totals = {}, receivedTotals = {};
+    lines.forEach(r => {
+      const c = r.currency || 'USD';
+      totals[c] = (totals[c] || 0) + num(r.amount);
+      receivedTotals[c] = (receivedTotals[c] || 0) + poLineReceivedValue(r);
+    });
+    const etas = lines.map(r => r.eta).filter(Boolean).sort();
+    const arrivals = lines.map(r => r.arrival_date).filter(Boolean).sort();
+    const allReceived = lines.length > 0 && lines.every(r => num(r.qty) > 0 && num(r.received_qty) >= num(r.qty));
+    const arrived = arrivals.length > 0 || lines.every(r => r.status === 'arrived') || allReceived;
+    const cancelled = lines.every(r => r.status === 'cancelled');
+    const eta = etas[0] || null;
+    let bucket = 'later';
+    if (arrived) bucket = 'arrived';
+    else if (eta && eta < td) bucket = 'overdue';
+    else if (eta && eta <= addDaysStr(td, 7)) bucket = 'soon7';
+    else if (eta && eta <= addDaysStr(td, 30)) bucket = 'soon30';
+    return { ...g, poNos: [...g.poNos], suppliers: [...g.suppliers], totals, receivedTotals,
+      eta, arrival: arrivals[arrivals.length - 1] || null, arrived, cancelled, bucket,
+      vessel: (lines.find(r => r.vessel) || {}).vessel || '',
+      blNo: (lines.find(r => r.bl_no) || {}).bl_no || '',
+      lcNumbers: [...new Set(lines.map(r => r.lc_number).filter(Boolean))],
+      qty: lines.reduce((s, r) => s + num(r.qty), 0),
+      receivedQty: lines.reduce((s, r) => s + num(r.received_qty), 0) };
+  }).filter(s => !s.cancelled);
+  const order = { overdue: 0, soon7: 1, soon30: 2, later: 3, arrived: 4 };
+  return ships.sort((a, b) => (order[a.bucket] - order[b.bucket])
+    || String(a.eta || a.arrival || '9999').localeCompare(String(b.eta || b.arrival || '9999')));
+}
+function poTotalsText(totals) {
+  const e = Object.entries(totals || {}).filter(([, v]) => Math.abs(v) > 0.005);
+  return e.length ? e.map(([c, v]) => fmt(v) + ' ' + esc(c)).join(' + ') : '—';
+}
+function poSuggestLinks(ship) {
+  const out = { lc: [], transfer: [], supplier: [] };
+  if (!ship) return out;
+  const supName = ship.suppliers[0] || '';
+  const sup = supplierByName(supName);
+  if (sup && ship.lines.some(r => !r.supplier_id))
+    out.supplier.push({ id: sup.id, label: sup.name, reason: 'اسم المورّد مطابق لمورّد مسجل' });
+  const shipTotal = Object.values(ship.totals).reduce((s, v) => s + v, 0);
+  const lcNums = [...new Set((state.lcs || []).map(r => r.lc_number).filter(Boolean))];
+  lcNums.forEach(n => {
+    if (ship.lcNumbers.includes(n)) return;
+    const rows = (state.lcs || []).filter(r => r.lc_number === n);
+    let score = 0; const reasons = [];
+    if (supName && rows.some(r => String(r.supplier || '').trim() === supName)) { score += 50; reasons.push('نفس المورّد'); }
+    const fx = rows.reduce((s, r) => s + num(r.foreign_amount), 0);
+    if (shipTotal > 0 && fx > 0 && Math.abs(fx - shipTotal) / shipTotal <= 0.02) { score += 40; reasons.push('القيمة الأجنبية قريبة من إجمالي الشحنة'); }
+    if (score >= 50) out.lc.push({ id: n, label: n, score, reason: reasons.join(' — ') });
+  });
+  out.lc.sort((a, b) => b.score - a.score); out.lc = out.lc.slice(0, 3);
+  (state.transfers || []).forEach(t => {
+    if (ship.lines.some(r => r.transfer_id && String(r.transfer_id) === String(t.id))) return;
+    let score = 0; const reasons = [];
+    if (ship.blNo && t.bl_no && String(t.bl_no).trim().toLowerCase() === String(ship.blNo).trim().toLowerCase()) { score += 60; reasons.push('نفس رقم البوليصة'); }
+    if (supName && String(t.supplier_name || '').trim() === supName) { score += 30; reasons.push('نفس المورّد'); }
+    if (shipTotal > 0 && num(t.amount) > 0 && Math.abs(num(t.amount) - shipTotal) / shipTotal <= 0.02) { score += 30; reasons.push('المبلغ قريب من إجمالي الشحنة'); }
+    if (ship.eta && t.eta && ship.eta === t.eta) { score += 20; reasons.push('نفس موعد الوصول'); }
+    if (score >= 50) out.transfer.push({ id: t.id, label: (t.supplier_name || '') + ' — ' + fmt(t.amount) + ' ' + (t.currency || ''), score, reason: reasons.join(' — ') });
+  });
+  out.transfer.sort((a, b) => b.score - a.score); out.transfer = out.transfer.slice(0, 3);
+  return out;
+}
+async function loadForeignPOs() {
+  if (!state.org || state.demo || !canSeePO()) return;
+  try {
+    state.foreignPOs = await bkFetchAll('foreign_purchase_orders');
+    state.poReady = true;
+  } catch (e) {
+    logErr('loadForeignPOs', e);
+    state.foreignPOs = []; state.poReady = false;
+  }
+}
+function downloadForeignPoTemplate() {
+  if (!window.XLSX) { setMsg('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.'); return; }
+  const wb = XLSX.utils.book_new();
+  const sample = ['PO-2026-001', 'مورد مثال (احذف هذا الصف)', 'هندسي', 'SKU-001', 'صنف مثال', 100, 0, 'قطعة', 25.5, 2550, 'USD', '2026-12-01', '2027-01-20', '', 'MV EXAMPLE', 'BL-EXAMPLE-1', 'تم الشحن', '', '', ''];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([PO_TEMPLATE_COLS, sample]), 'أوامر الشراء الخارجية');
+  wb.Workbook = { Views: [{ RTL: true }] };
+  XLSX.writeFile(wb, 'قالب_أوامر_الشراء_الخارجية.xlsx');
+}
+async function importForeignPOs(e) {
+  const inp = e.target, file = inp.files && inp.files[0]; if (!file) return;
+  try {
+    if (state.viewAs) { toast('👁️ معاينة فقط — الرفع متوقف أثناء المشاهدة كدور/عضو.'); return; }
+    if (!canWritePO()) { toast('رفع أوامر الشراء للمشرف والمحاسب واللوجستيكس فقط.'); return; }
+    if (!state.demo && !state.poReady) { toast('قسم أوامر الشراء غير مفعّل بعد — يحتاج ترحيل v5.65 على قاعدة البيانات.', 5000); return; }
+    const { rows, head } = await custReadSheet(file, ['أوامر', 'شراء', 'purchase', 'po']);
+    const keyOf = headerMap(head, PO_FIELDS);
+    if (!keyOf.po_no || (!keyOf.item_name && !keyOf.item_code)) {
+      setMsg('لم أجد أعمدة «رقم أمر الشراء» و«الصنف» — نزّل القالب وقارن العناوين.'); return;
+    }
+    const parsed = parseForeignPOs(rows, keyOf);
+    if (!parsed.list.length) { setMsg('لا بنود أوامر شراء صالحة في الملف.'); return; }
+    const current = state.demo ? (state.foreignPOs || []).map(r => ({ ...r })) : await bkFetchAll('foreign_purchase_orders');
+    const plan = poMergePlan(current, parsed.list);
+    const strip = r => ({ po_no: r.po_no, item_key: r.item_key || poItemKey(r), supplier_name: r.supplier_name,
+      supplier_id: r.supplier_id || null, sector: r.sector || null, item_code: r.item_code, item_name: r.item_name,
+      qty: r.qty, received_qty: r.received_qty, unit: r.unit, unit_price: r.unit_price, amount: r.amount,
+      currency: r.currency, order_date: r.order_date, eta: r.eta, arrival_date: r.arrival_date,
+      vessel: r.vessel, bl_no: r.bl_no, status: r.status, lc_number: r.lc_number,
+      invoice_no: r.invoice_no, transfer_id: r.transfer_id || null, notes: r.notes });
+    const applied = await bkGate({
+      title: 'رفع أوامر الشراء الخارجية', fileName: file.name,
+      groups: [{ section: 'foreignpo', title: 'أوامر الشراء الخارجية وبنودها', mode: 'merge',
+        oldRows: current, newRows: parsed.list, keyFn: poKey,
+        labelFn: r => r.po_no + ' — ' + (r.item_name || r.item_code || '') + ' — ' + fmt(r.amount) + ' ' + (r.currency || '') + (r.eta ? ' — وصول ' + r.eta : ''),
+        fields: [{ k: 'supplier_name', label: 'المورد' }, { k: 'qty', label: 'الكمية', num: 1 },
+          { k: 'received_qty', label: 'المستلم', num: 1 }, { k: 'unit_price', label: 'سعر الوحدة', num: 1 },
+          { k: 'amount', label: 'المبلغ', num: 1 }, { k: 'eta', label: 'موعد الوصول' },
+          { k: 'arrival_date', label: 'الوصول الفعلي' }, { k: 'bl_no', label: 'البوليصة' }, { k: 'status', label: 'الحالة' }],
+        backupCols: [{ k: 'po_no', label: 'رقم أمر الشراء', w: 150 }, { k: 'supplier_name', label: 'المورد', w: 200 },
+          { k: 'item_code', label: 'كود الصنف', w: 130 }, { k: 'item_name', label: 'الصنف', w: 240 },
+          { k: 'qty', label: 'الكمية', w: 110, num: 1 }, { k: 'received_qty', label: 'المستلم', w: 110, num: 1 },
+          { k: 'unit_price', label: 'سعر الوحدة', w: 130, num: 1 }, { k: 'amount', label: 'المبلغ', w: 150, num: 1 },
+          { k: 'currency', label: 'العملة', w: 90 }, { k: 'eta', label: 'موعد الوصول', w: 130 },
+          { k: 'bl_no', label: 'البوليصة', w: 150 }, { k: 'status', label: 'الحالة', w: 140 }],
+        missingLabel: 'غير موجود في الشيت الجديد — يبقى كما هو',
+        note: 'دمج تراكمي برقم الأمر + الصنف: الجديد يُضاف والمعدّل يُحدَّث في مكانه، والخانة الفارغة لا تمسح القديمة، والغائب يبقى — لا يُحذف شيء ولا تُصفَّر البيانات.'
+          + (parsed.skipped ? ' تخطي ' + parsed.skipped + ' صف بلا رقم أمر/صنف.' : '')
+          + (parsed.dupes ? ' مكرر داخل الملف ' + parsed.dupes + ' (الأخير يفوز).' : '')
+      }],
+      apply: async () => {
+        if (state.demo) {
+          plan.inserts.forEach(rec => state.foreignPOs.push({ id: 'd-po-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), ...strip(rec) }));
+          plan.updates.forEach(u => { const ex = state.foreignPOs.find(r => String(r.id) === String(u.old.id)); if (ex) Object.assign(ex, strip(u.rec)); });
+          setMsg('تم دمج أوامر الشراء (تجريبي): جديد ' + plan.inserts.length + ' — معدّل ' + plan.updates.length + ' — مكرر بلا تغيير ' + plan.unchanged + '.');
+        } else {
+          let ok = 0, bad = 0;
+          if (plan.inserts.length) {
+            const r = await insertBatches('foreign_purchase_orders',
+              plan.inserts.map(rec => ({ org_id: state.org, created_by: state.myId || null, ...strip(rec) })), 200);
+            ok += r.ok; bad += plan.inserts.length - r.ok;
+          }
+          for (let i = 0; i < plan.updates.length; i += 200) {
+            const chunk = plan.updates.slice(i, i + 200).map(u => ({ id: u.old.id, org_id: state.org, ...strip(u.rec) }));
+            const { error } = await db.from('foreign_purchase_orders').upsert(chunk, { onConflict: 'id' });
+            if (error) { logErr('poUpd', error); bad += chunk.length; } else ok += chunk.length;
+          }
+          setMsg('تم دمج أوامر الشراء: جديد ' + plan.inserts.length + ' — معدّل ' + plan.updates.length
+            + ' — مكرر بلا تغيير ' + plan.unchanged + (bad ? ' — تعذّر حفظ ' + bad : ' ✅'));
+          await loadForeignPOs();
+        }
+        renderForeignPOs(); renderDash();
+        notifyPoArrivals();
+      }
+    });
+    if (!applied) setMsg('تم إلغاء رفع أوامر الشراء — لم يتغير شيء.');
+  } catch (err) {
+    logErr('importForeignPOs', err);
+    setMsg('خطأ أثناء رفع أوامر الشراء' + (safeErr(err) ? ' — ' + safeErr(err) : ' — تأكد من صيغة الملف.'));
+  } finally { inp.value = ''; }
+}
+async function notifyPoArrivals() {
+  const ships = poShipments(visiblePOs());
+  const soon = ships.filter(s => s.bucket === 'soon7').length;
+  const late = ships.filter(s => s.bucket === 'overdue').length;
+  if (!soon && !late) return;
+  const title = '🚢 وصول شحنات أوامر الشراء';
+  const body = (late ? 'فات موعد وصول ' + late + ' شحنة. ' : '')
+    + (soon ? soon + ' شحنة واصلة خلال 7 أيام — راجع لوحة وصول الشحنات في متابعة الاعتمادات.' : '');
+  try {
+    if (state.demo) { await insertNotifications([{ receiver_id: null, title, body, kind: 'work' }]); return; }
+    const targets = (state.users || []).filter(u => u.is_active !== false && u.user_id
+      && String(u.user_id) !== String(state.myId)
+      && ['manager', 'accountant', 'logistics'].includes(u.role));
+    if (targets.length && typeof insertNotifications === 'function')
+      await insertNotifications(targets.map(u => ({ receiver_id: u.user_id, title, body, kind: 'work' })));
+  } catch (e) { logErr('notifyPoArrivals', e); }
+}
+function poAlerts() {
+  if (!canSeePO()) return [];
+  return poShipments(visiblePOs())
+    .filter(s => s.bucket === 'overdue' || s.bucket === 'soon7')
+    .map(s => ({
+      key: 'po-arrival:' + s.key, kind: 'po-arrival', type: 'shipping',
+      pri: s.bucket === 'overdue' ? 'high' : 'med',
+      title: (s.bucket === 'overdue' ? '⚠️ شحنة فات موعد وصولها: ' : '🚢 شحنة واصلة قريباً: ')
+        + s.poNos.join('، ') + (s.suppliers.length ? ' — ' + s.suppliers.join('، ') : ''),
+      problem: 'موعد الوصول ' + (s.eta || '—') + ' — ' + s.lines.length + ' صنف — الإجمالي '
+        + Object.entries(s.totals).map(([c, v]) => fmt(v) + ' ' + c).join(' + '),
+      num: '', save: 0,
+      text: 'شحنة ' + s.poNos.join('، ') + ' — وصول ' + (s.eta || '—'),
+      action: "switchTab('lctrack');setTimeout(()=>{const el=document.getElementById('poCard');if(el)el.scrollIntoView({behavior:'smooth'})},80)",
+      actionLabel: 'لوحة وصول الشحنات'
+    }));
+}
+function renderForeignPOs() {
+  const card = $('poCard'); if (!card) return;
+  if (!canSeePO()) { card.classList.add('hide'); return; }
+  card.classList.remove('hide');
+  const ships = poShipments(visiblePOs());
+  state._poShips = ships;
+  const bucket = $('poBucketFilter') ? $('poBucketFilter').value : '';
+  const q = ($('poSearch') ? $('poSearch').value : '').trim().toLowerCase();
+  const shown = ships.filter(s => (!bucket || s.bucket === bucket)
+    && (!q || [s.poNos.join(' '), s.suppliers.join(' '), s.blNo, s.vessel,
+      s.lines.map(r => (r.item_code || '') + ' ' + (r.item_name || '')).join(' ')]
+      .some(v => String(v || '').toLowerCase().includes(q))));
+  const cnt = b => ships.filter(s => s.bucket === b).length;
+  const upcoming = {};
+  ships.filter(s => !s.arrived).forEach(s => Object.entries(s.totals)
+    .forEach(([c, v]) => { upcoming[c] = (upcoming[c] || 0) + v; }));
+  const k = $('poKpis');
+  if (k) k.innerHTML =
+    '<div class="kpi' + (cnt('overdue') ? ' bad' : ' ok') + '"><div class="l">⚠️ فات موعد وصولها</div><div class="v">' + fmt(cnt('overdue'), 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">📅 واصلة خلال 7 أيام</div><div class="v">' + fmt(cnt('soon7'), 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">🗓️ واصلة خلال 30 يوماً</div><div class="v">' + fmt(cnt('soon7') + cnt('soon30'), 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">✅ وصلت</div><div class="v">' + fmt(cnt('arrived'), 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">💰 قيمة القادم (لم يصل)</div><div class="v" style="font-size:16px">' + poTotalsText(upcoming) + '</div></div>';
+  const msg = $('poMsg');
+  if (msg) msg.innerHTML = (!state.poReady && !state.demo)
+    ? '<div class="msg" style="background:#fffbeb">قسم أوامر الشراء الخارجية يُفعَّل بعد ترحيل v5.65 على قاعدة البيانات — الرفع متوقف حتى النشر.</div>' : '';
+  const up = $('poUploadLbl'); if (up) up.style.display = canWritePO() ? '' : 'none';
+  const body = $('poBody'); if (!body) return;
+  if (!ships.length) {
+    body.innerHTML = '<div class="muted">لا أوامر شراء خارجية بعد — ارفع شيت أوامر الشراء (أو نزّل القالب) وستظهر هنا الشحنات بأصنافها ومبالغها ومواعيد وصولها.</div>';
+    return;
+  }
+  body.innerHTML = shown.length ? '<div class="mini-list">' + shown.map(s => {
+    const i = ships.indexOf(s);
+    const recvPct = s.qty > 0 ? Math.min(100, s.receivedQty / s.qty * 100) : 0;
+    return '<div class="mini-row clickable" onclick="openPoShipment(' + i + ')"><span>'
+      + '<b>' + esc(PO_BUCKET_LBL[s.bucket]) + ' — ' + esc(s.poNos.join('، ')) + '</b>'
+      + (s.suppliers.length ? ' — ' + esc(s.suppliers.join('، ')) : '')
+      + '<div class="muted" style="font-size:12px">'
+      + (s.eta ? 'وصول متوقع ' + esc(s.eta) + ' • ' : '') + (s.arrival ? 'وصلت ' + esc(s.arrival) + ' • ' : '')
+      + fmt(s.lines.length, 0) + ' صنف • كمية ' + fmt(s.receivedQty, 0) + '/' + fmt(s.qty, 0)
+      + ' (' + fmt(recvPct, 0) + '٪ مستلم)'
+      + (s.blNo ? ' • بوليصة ' + esc(s.blNo) : '') + (s.vessel ? ' • ' + esc(s.vessel) : '')
+      + (s.lcNumbers.length ? ' • اعتماد ' + esc(s.lcNumbers.join('، ')) : '')
+      + '</div></span><b>' + poTotalsText(s.totals) + '</b></div>';
+  }).join('') + '</div>'
+    : '<div class="muted">لا شحنات مطابقة للفلتر/البحث.</div>';
+}
+function openPoShipment(i) {
+  const s = (state._poShips || [])[i]; if (!s) return;
+  state._poDetailIdx = i;
+  const sug = poSuggestLinks(s);
+  const linkBtns = [];
+  sug.supplier.forEach(x => linkBtns.push('<button class="sm sec" onclick="confirmPoLink(\'supplier\',\'' + esc(x.id) + '\')">🤝 ربط بالمورّد: ' + esc(x.label) + '</button> <span class="muted">' + esc(x.reason) + '</span>'));
+  sug.lc.forEach(x => linkBtns.push('<button class="sm sec" onclick="confirmPoLink(\'lc\',\'' + esc(x.id) + '\')">📑 ربط بالاعتماد: ' + esc(x.label) + '</button> <span class="muted">' + esc(x.reason) + '</span>'));
+  sug.transfer.forEach(x => linkBtns.push('<button class="sm sec" onclick="confirmPoLink(\'transfer\',\'' + esc(x.id) + '\')">💸 ربط بالتحويل: ' + esc(x.label) + '</button> <span class="muted">' + esc(x.reason) + '</span>'));
+  const rows = s.lines.map(r => {
+    const varQty = num(r.qty) - num(r.received_qty);
+    const varVal = num(r.amount) - poLineReceivedValue(r);
+    return '<tr><td>' + esc(r.po_no) + '</td><td>' + esc(r.item_code || '—') + '</td><td>' + esc(r.item_name || '—') + '</td>'
+      + '<td>' + fmt(r.qty) + ' ' + esc(r.unit || '') + '</td><td>' + fmt(r.received_qty) + '</td>'
+      + '<td class="' + (varQty > 0.005 ? 'low' : '') + '">' + fmt(varQty) + '</td>'
+      + '<td>' + fmt(r.unit_price) + '</td><td>' + fmt(r.amount) + ' ' + esc(r.currency || '') + '</td>'
+      + '<td>' + fmt(poLineReceivedValue(r)) + '</td><td class="' + (varVal > 0.005 ? 'low' : '') + '">' + fmt(varVal) + '</td>'
+      + '<td>' + esc(PO_STATUS_LBL[r.status] || r.status || '') + '</td></tr>';
+  }).join('');
+  $('poDetailTitle').textContent = '🚢 شحنة ' + s.poNos.join('، ') + ' — ' + PO_BUCKET_LBL[s.bucket];
+  $('poDetailBody').innerHTML =
+    '<div class="muted">' + (s.suppliers.length ? 'المورّد: ' + esc(s.suppliers.join('، ')) + ' • ' : '')
+    + (s.eta ? 'وصول متوقع ' + esc(s.eta) + ' • ' : '') + (s.arrival ? 'وصلت ' + esc(s.arrival) + ' • ' : '')
+    + (s.blNo ? 'بوليصة ' + esc(s.blNo) + ' • ' : '') + (s.vessel ? esc(s.vessel) + ' • ' : '')
+    + 'الإجمالي <b>' + poTotalsText(s.totals) + '</b> — قيمة المستلم <b>' + poTotalsText(s.receivedTotals) + '</b></div>'
+    + '<div class="tblwrap" style="margin-top:10px;max-height:380px"><table><thead><tr><th>أمر الشراء</th><th>الكود</th><th>الصنف</th><th>مطلوب</th><th>مستلم</th><th>فرق كمية</th><th>سعر الوحدة</th><th>المبلغ</th><th>قيمة المستلم</th><th>فرق قيمة</th><th>الحالة</th></tr></thead><tbody>'
+    + rows + '</tbody></table></div>'
+    + (linkBtns.length && canWritePO()
+      ? '<h3 style="margin:14px 0 6px">🔗 ربط مقترح — لا يتم إلا بتأكيدك</h3><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">'
+        + linkBtns.join('') + '</div>'
+      : '<div class="muted" style="margin-top:10px">لا اقتراحات ربط جديدة لهذه الشحنة.</div>');
+  openV5Modal('poDetailModal');
+}
+async function confirmPoLink(kind, id) {
+  const s = (state._poShips || [])[state._poDetailIdx]; if (!s) return;
+  if (!canWritePO()) { toast('الربط للمشرف والمحاسب واللوجستيكس فقط.'); return; }
+  const patch = kind === 'lc' ? { lc_number: id } : kind === 'transfer' ? { transfer_id: id } : { supplier_id: id };
+  if (state.demo) {
+    s.lines.forEach(r => { const ex = state.foreignPOs.find(x => String(x.id) === String(r.id)); if (ex) Object.assign(ex, patch); });
+    toast('تم الربط (تجريبي) ✅');
+  } else {
+    let bad = 0;
+    for (const r of s.lines) {
+      const { error } = await db.from('foreign_purchase_orders').update(patch).eq('id', r.id).eq('org_id', state.org);
+      if (error) { logErr('confirmPoLink', error); bad++; }
+    }
+    if (bad) { toast('تعذّر ربط ' + bad + ' بند — حاول مجدداً.', 5000); return; }
+    toast('تم الربط ✅');
+    await loadForeignPOs();
+  }
+  closeV5Modal('poDetailModal');
+  renderForeignPOs(); renderDash();
+}
+function exportForeignPOs() {
+  if (!canSeePO()) { toast('أوامر الشراء غير متاحة لدورك.'); return; }
+  const rows = visiblePOs().map(r => ({
+    'رقم أمر الشراء': r.po_no || '', 'المورد': r.supplier_name || '',
+    'القطاع': SECTOR_LBL[poSectorOf(r)] || 'غير مصنّف',
+    'كود الصنف': r.item_code || '', 'الصنف': r.item_name || '',
+    'الكمية': num(r.qty), 'الكمية المستلمة': num(r.received_qty),
+    'فرق الكمية': num(r.qty) - num(r.received_qty), 'الوحدة': r.unit || '',
+    'سعر الوحدة': num(r.unit_price), 'المبلغ': num(r.amount), 'العملة': r.currency || '',
+    'قيمة المستلم': poLineReceivedValue(r), 'فرق القيمة': num(r.amount) - poLineReceivedValue(r),
+    'تاريخ أمر الشراء': r.order_date || '', 'موعد الوصول': r.eta || '',
+    'تاريخ الوصول الفعلي': r.arrival_date || '', 'السفينة': r.vessel || '',
+    'رقم البوليصة': r.bl_no || '', 'الحالة': PO_STATUS_LBL[r.status] || r.status || '',
+    'رقم الاعتماد': r.lc_number || '', 'رقم الفاتورة': r.invoice_no || '', 'ملاحظات': r.notes || ''
+  }));
+  downloadXlsx(rows, 'أوامر الشراء الخارجية', 'foreign-purchase-orders.xlsx');
+}
+function renderDashPO() {
+  const sec = $('dashSecPo'); if (!sec) return;
+  if (!canSeePO()) { sec.style.display = 'none'; return; }
+  const ships = poShipments(visiblePOs());
+  const cnt = b => ships.filter(s => s.bucket === b).length;
+  const upcoming = {};
+  ships.filter(s => !s.arrived).forEach(s => Object.entries(s.totals)
+    .forEach(([c, v]) => { upcoming[c] = (upcoming[c] || 0) + v; }));
+  const k = $('dashPoKpis');
+  if (k) k.innerHTML =
+    '<div class="kpi' + (cnt('overdue') ? ' bad' : ' ok') + ' clickable" onclick="goPoBoard()"><div class="l">⚠️ شحنات فات وصولها</div><div class="v">' + fmt(cnt('overdue'), 0) + '</div></div>'
+    + '<div class="kpi clickable" onclick="goPoBoard()"><div class="l">📅 واصلة خلال 7 أيام</div><div class="v">' + fmt(cnt('soon7'), 0) + '</div></div>'
+    + '<div class="kpi clickable" onclick="goPoBoard()"><div class="l">🗓️ واصلة خلال 30 يوماً</div><div class="v">' + fmt(cnt('soon7') + cnt('soon30'), 0) + '</div></div>'
+    + '<div class="kpi"><div class="l">💰 قيمة القادم</div><div class="v" style="font-size:16px">' + poTotalsText(upcoming) + '</div></div>';
+  const b = $('dashPoBody');
+  if (b) {
+    const near = ships.filter(s => s.bucket === 'overdue' || s.bucket === 'soon7' || s.bucket === 'soon30').slice(0, 5);
+    b.innerHTML = near.length
+      ? '<div class="mini-list">' + near.map(s => '<div class="mini-row clickable" onclick="goPoBoard()"><span>'
+        + esc(PO_BUCKET_LBL[s.bucket]) + ' — <b>' + esc(s.poNos.join('، ')) + '</b>'
+        + (s.suppliers.length ? ' — ' + esc(s.suppliers.join('، ')) : '')
+        + '<div class="muted" style="font-size:12px">وصول ' + esc(s.eta || '—') + ' • ' + fmt(s.lines.length, 0) + ' صنف</div></span>'
+        + '<b>' + poTotalsText(s.totals) + '</b></div>').join('') + '</div>'
+      : '<div class="muted">' + (ships.length ? 'لا شحنات واصلة خلال 30 يوماً.' : 'لا أوامر شراء خارجية بعد — ارفع الشيت من متابعة الاعتمادات.') + '</div>';
+  }
+}
+function goPoBoard() {
+  switchTab('lctrack');
+  setTimeout(() => { const el = $('poCard'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+}
+function seedDemoForeignPOs(dOff) {
+  const L = (id, po, sup, sector, code, name, qty, recv, price, ccy, eta, status, extra) => ({
+    id, po_no: po, supplier_name: sup, supplier_id: null, sector, item_code: code, item_name: name,
+    item_key: code.toLowerCase(), qty, received_qty: recv, unit: 'قطعة', unit_price: price,
+    amount: Math.round(qty * price * 100) / 100, currency: ccy, order_date: dOff(-40), eta,
+    arrival_date: null, vessel: '', bl_no: '', status, lc_number: null, invoice_no: null,
+    transfer_id: null, notes: '', ...(extra || {}) });
+  state.foreignPOs = [
+    L('d-po-1', 'PO-2026-101', 'مورد تجريبي', 'eng', 'SKU-101', 'لوحة تحكم', 100, 0, 250, 'USD', dOff(5), 'shipped', { bl_no: 'BL-99120', vessel: 'MV NILE STAR' }),
+    L('d-po-2', 'PO-2026-101', 'مورد تجريبي', 'eng', 'SKU-102', 'حساس حرارة', 200, 0, 40, 'USD', dOff(5), 'shipped', { bl_no: 'BL-99120', vessel: 'MV NILE STAR' }),
+    L('d-po-3', 'PO-2026-102', 'مورد صناعي تجريبي', 'ind', 'SKU-201', 'محرك', 20, 5, 1600, 'EUR', dOff(-3), 'shipped', { bl_no: 'BL-88410' }),
+    L('d-po-4', 'PO-2026-103', 'مورد تجريبي', 'eng', 'SKU-103', 'كابلات', 500, 500, 12, 'USD', dOff(-10), 'arrived', { arrival_date: dOff(-8), bl_no: 'BL-77001', lc_number: 'LC-2026-001' }),
+    L('d-po-5', 'PO-2026-104', 'مورد صناعي تجريبي', 'ind', 'SKU-202', 'محول', 10, 0, 1900, 'EUR', dOff(25), 'ordered', {})
+  ];
+  state.poReady = true;
+}
+const _enterDemo_v565 = enterDemo;
+enterDemo = function () {
+  _enterDemo_v565();
+  const dOff = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+  seedDemoForeignPOs(dOff);
+  renderForeignPOs(); renderDashPO();
+};
 
 (async function init() {
   applyTheme(); initHeaderScene(); initHeaderClock(); if (typeof initWorkHours === 'function') initWorkHours(); initWeather(); initQrCards(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); if (typeof initWorkEmailAlert === 'function') initWorkEmailAlert(); initBackNav(); /* v5.58 */ initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
