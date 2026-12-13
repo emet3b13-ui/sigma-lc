@@ -1059,6 +1059,57 @@
   .rg-mission{font-size:14px;line-height:1.9}
   .rg-out{border-color:#19d9a655;background:#19d9a614}
   .rg-warn{border-color:#f0a93c66;background:#f0a93c14}
+
+  /* ===== v5.75: ثيمات مريحة للعين + حجم خط — كلام واضح وتباين WCAG ===== */
+  body{--fs:14px;--lh:1.55;--card-border:1px;font-size:var(--fs);line-height:var(--lh)}
+  body[data-font-size="large"]{--fs:16px;--lh:1.75}
+  body[data-font-size="xlarge"]{--fs:18px;--lh:1.85}
+  body[data-font-size] input,body[data-font-size] select,body[data-font-size] button,body[data-font-size] textarea{font-size:var(--fs)}
+  body[data-font-size] table{font-size:calc(var(--fs) - 1px);line-height:var(--lh)}
+  body[data-font-size] .muted{font-size:calc(var(--fs) - 2px);line-height:var(--lh)}
+  body[data-font-size] .card h2{font-size:calc(var(--fs) + 2px)}
+  body[data-font-size] .kpi .v{font-size:calc(var(--fs) + 7px)}
+  body[data-eye-theme="comfort"]{--bg:#f6f1e7;--card:#fffaf0;--card2:#f3ead9;--ink:#2b2118;--mut:#5f4f3d;--line:#d8c7ab;--pri:#5b3a1a;--acc:#8a4b12;--on-acc:#ffffff;--acc2:#a35c17;--acc3:#7c3aed;--ok:#176b35;--warn:#8a5200;--bad:#b42318;--lh:1.7;--card-border:1px}
+  body[data-eye-theme="contrast"]{--bg:#ffffff;--card:#ffffff;--card2:#f2f2f2;--ink:#000000;--mut:#333333;--line:#595959;--pri:#000000;--acc:#003fa3;--on-acc:#ffffff;--acc2:#003fa3;--acc3:#5b21b6;--ok:#006b2f;--warn:#8a4d00;--bad:#b00020;--lh:1.7;--card-border:2px}
+  body[data-eye-theme="night"]{--bg:#1b1f26;--card:#242a33;--card2:#2c333e;--ink:#f2f4f7;--mut:#c3cad4;--line:#4b5563;--pri:#242a33;--acc:#7cc4ff;--on-acc:#0b2239;--acc2:#7cc4ff;--acc3:#c4b5fd;--ok:#5fd68b;--warn:#ffc46b;--bad:#ff9a94;--lh:1.7;--card-border:1px}
+  body[data-eye-theme="comfort"],body[data-eye-theme="contrast"],body[data-eye-theme="night"]{background:var(--bg);color:var(--ink)}
+  body[data-eye-theme="comfort"] .card,body[data-eye-theme="contrast"] .card,body[data-eye-theme="night"] .card,
+  body[data-eye-theme="comfort"] .kpi,body[data-eye-theme="contrast"] .kpi,body[data-eye-theme="night"] .kpi,
+  body[data-eye-theme="comfort"] .modal .box,body[data-eye-theme="contrast"] .modal .box,body[data-eye-theme="night"] .modal .box{background:var(--card);color:var(--ink);border:var(--card-border) solid var(--line)}
+  body[data-eye-theme="comfort"] input,body[data-eye-theme="contrast"] input,body[data-eye-theme="night"] input,
+  body[data-eye-theme="comfort"] select,body[data-eye-theme="contrast"] select,body[data-eye-theme="night"] select,
+  body[data-eye-theme="comfort"] textarea,body[data-eye-theme="contrast"] textarea,body[data-eye-theme="night"] textarea{background:var(--card2);color:var(--ink);border:var(--card-border) solid var(--line)}
+  body[data-eye-theme="comfort"] th,body[data-eye-theme="contrast"] th,body[data-eye-theme="night"] th{background:var(--card2);color:var(--ink);font-weight:bold}
+  body[data-eye-theme="comfort"] tbody tr:hover,body[data-eye-theme="contrast"] tbody tr:hover,body[data-eye-theme="night"] tbody tr:hover{background:var(--card2)}
+  body[data-eye-theme="comfort"] .msg,body[data-eye-theme="contrast"] .msg,body[data-eye-theme="night"] .msg,
+  body[data-eye-theme="comfort"] .tab,body[data-eye-theme="contrast"] .tab,body[data-eye-theme="night"] .tab,
+  body[data-eye-theme="comfort"] button.sec,body[data-eye-theme="contrast"] button.sec,body[data-eye-theme="night"] button.sec,
+  body[data-eye-theme="comfort"] button.ghost,body[data-eye-theme="contrast"] button.ghost,body[data-eye-theme="night"] button.ghost{background:var(--card2);color:var(--ink);border:var(--card-border) solid var(--line)}
+  body[data-eye-theme="comfort"] #unifiedBar,body[data-eye-theme="contrast"] #unifiedBar,body[data-eye-theme="night"] #unifiedBar,
+  body[data-eye-theme="comfort"] #profileMenu,body[data-eye-theme="contrast"] #profileMenu,body[data-eye-theme="night"] #profileMenu,
+  body[data-eye-theme="comfort"] #notifPanel,body[data-eye-theme="contrast"] #notifPanel,body[data-eye-theme="night"] #notifPanel{background:var(--card);color:var(--ink);border-color:var(--line)}
+  body[data-eye-theme="comfort"] .ubar-item,body[data-eye-theme="contrast"] .ubar-item,body[data-eye-theme="night"] .ubar-item{color:var(--mut)}
+  body[data-eye-theme="comfort"] .ubar-item.active,body[data-eye-theme="contrast"] .ubar-item.active,body[data-eye-theme="night"] .ubar-item.active{background:var(--card2);color:var(--ink);outline:2px solid var(--acc);outline-offset:-2px}
+  body[data-eye-theme] :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+  .eye-theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+  .eye-theme-btn{min-height:64px;border:2px solid var(--line);border-radius:14px;padding:9px 10px;cursor:pointer;text-align:start;font-family:inherit;display:flex;flex-direction:column;gap:6px;justify-content:center}
+  .eye-theme-btn .et-name{font-weight:800;font-size:14px;line-height:1.4}
+  .eye-theme-btn .et-desc{font-size:11.5px;line-height:1.5;opacity:.85}
+  .eye-theme-btn .et-sw{display:flex;gap:4px}
+  .eye-theme-btn .et-sw i{width:20px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.25);display:block}
+  .eye-theme-btn.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+  .eye-theme-btn[data-eye-theme-btn="comfort"]{background:#fffaf0;color:#2b2118}
+  .eye-theme-btn[data-eye-theme-btn="contrast"]{background:#ffffff;color:#000000}
+  .eye-theme-btn[data-eye-theme-btn="night"]{background:#242a33;color:#f2f4f7}
+  .eye-theme-btn[data-eye-theme-btn="sigma"]{background:#eef2f7;color:#0f3560}
+  .font-size-btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+  .font-size-btns button{min-height:44px;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:99px;padding:7px 16px;cursor:pointer;font-family:inherit}
+  .font-size-btns button.on{border-color:var(--acc);color:var(--acc);font-weight:800;box-shadow:0 0 0 1px var(--acc) inset}
+  @media print{
+    body[data-eye-theme]{--bg:#ffffff;--card:#ffffff;--card2:#ffffff;--ink:#000000;--mut:#333333;--line:#999999;background:#ffffff!important;color:#000000!important}
+    body[data-eye-theme] .card,body[data-eye-theme] .kpi,body[data-eye-theme] .modal .box{background:#ffffff!important;color:#000000!important;border:1px solid #999}
+    body[data-eye-theme] th,body[data-eye-theme] td{background:#ffffff!important;color:#000000!important}
+  }
 </style>
 </head>
 <body>
@@ -1145,6 +1196,22 @@
   <b>👤 الملف الشخصي</b>
   <button class="ok" style="width:100%;margin:10px 0 4px;min-height:44px" onclick="openRoleGuide()">📖 دليل دوري — مهامي ونتائجي</button>
   <div id="hdrUtilitySlot"></div>
+  <div style="margin:12px 0;border-top:1px solid var(--line);padding-top:12px">
+    <h3 style="margin:0 0 6px;font-size:14px">👁️ ثيمات مريحة للعين</h3>
+    <div class="muted" style="margin-bottom:4px">اختار شكل يخلي الكلام واضح ومريح — يتحفظ على الجهاز ويتطبق على كل الشاشات.</div>
+    <div class="eye-theme-grid" id="eyeThemeGrid">
+      <button type="button" class="eye-theme-btn" data-eye-theme-btn="comfort" onclick="setEyeTheme('comfort')"><span class="et-sw"><i style="background:#f6f1e7"></i><i style="background:#fffaf0"></i><i style="background:#8a4b12"></i></span><span class="et-name">🌤️ مريح للعين</span><span class="et-desc">فاتح دافئ هادئ للشغل الطويل</span></button>
+      <button type="button" class="eye-theme-btn" data-eye-theme-btn="contrast" onclick="setEyeTheme('contrast')"><span class="et-sw"><i style="background:#ffffff"></i><i style="background:#000000"></i><i style="background:#003fa3"></i></span><span class="et-name">🔆 تباين عالي واضح</span><span class="et-desc">أوضح كلام وحدود قوية</span></button>
+      <button type="button" class="eye-theme-btn" data-eye-theme-btn="night" onclick="setEyeTheme('night')"><span class="et-sw"><i style="background:#1b1f26"></i><i style="background:#242a33"></i><i style="background:#7cc4ff"></i></span><span class="et-name">🌙 ليلي مريح</span><span class="et-desc">غامق ناعم مش أسود صريح</span></button>
+      <button type="button" class="eye-theme-btn" data-eye-theme-btn="sigma" onclick="setEyeTheme('sigma')"><span class="et-sw"><i style="background:#eef2f7"></i><i style="background:#17569f"></i><i style="background:#1e9bd7"></i></span><span class="et-name">🔵 أزرق سيجما</span><span class="et-desc">الشكل الحالي فاتح/غامق/تلقائي</span></button>
+    </div>
+    <h3 style="margin:12px 0 6px;font-size:14px">🔠 حجم الخط</h3>
+    <div class="font-size-btns" id="fontSizeBtns">
+      <button type="button" data-font-size-btn="normal" onclick="setFontSizePref('normal')">عادي</button>
+      <button type="button" data-font-size-btn="large" onclick="setFontSizePref('large')" style="font-size:16px">كبير</button>
+      <button type="button" data-font-size-btn="xlarge" onclick="setFontSizePref('xlarge')" style="font-size:18px">أكبر</button>
+    </div>
+  </div>
   <div style="margin:12px 0;border-top:1px solid var(--line);padding-top:12px">
     <h3 style="margin:0 0 6px;font-size:14px">🎨 شكل الشاشة الرئيسية</h3>
     <div class="home-theme-btns" id="homeThemeBtns">
@@ -2680,7 +2747,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.74</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.75</span></footer>
 </div>
 </div>
 
@@ -3216,7 +3283,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.74'; /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.75'; /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -8665,12 +8732,60 @@ function applyTheme() {
     b.title = mode === 'auto' ? 'الوضع التلقائي حسب الوقت — اضغط للغامق' : (mode === 'dark' ? 'الوضع الغامق — اضغط للفاتح' : 'الوضع الفاتح — اضغط للتلقائي');
   }
   applyHeaderScene();
+  if (typeof applyEyeTheme === 'function') applyEyeTheme();
 }
-function toggleTheme() { /* دورة: تلقائي ← غامق ← فاتح ← تلقائي */
+function toggleTheme() { /* دورة: تلقائي ← غامق ← فاتح ← تلقائي — ويرجع لثيم أزرق سيجما */
+  lsSet('sigma-eye-theme', 'sigma');
   const next = themeMode() === 'auto' ? 'dark' : (themeMode() === 'dark' ? 'light' : 'auto');
   lsSet('sigma-lc-theme-mode', next);
   applyTheme();
   toast(next === 'auto' ? '🌗 الوضع التلقائي — الهيدر يتغير حسب وقت اليوم' : (next === 'dark' ? '🌙 الوضع الغامق — سفينة الليل بأنوارها' : '☀️ الوضع الفاتح — نهار صافٍ'));
+}
+
+/* ===== v5.75: ثيمات مريحة للعين + حجم خط ===== */
+const EYE_THEMES = ['comfort', 'contrast', 'night', 'sigma'];
+const EYE_THEME_PALETTES = {
+  comfort: { bg:'#f6f1e7', card:'#fffaf0', card2:'#f3ead9', ink:'#2b2118', mut:'#5f4f3d', line:'#d8c7ab', acc:'#8a4b12', onAcc:'#ffffff', ok:'#176b35', warn:'#8a5200', bad:'#b42318' },
+  contrast: { bg:'#ffffff', card:'#ffffff', card2:'#f2f2f2', ink:'#000000', mut:'#333333', line:'#595959', acc:'#003fa3', onAcc:'#ffffff', ok:'#006b2f', warn:'#8a4d00', bad:'#b00020' },
+  night: { bg:'#1b1f26', card:'#242a33', card2:'#2c333e', ink:'#f2f4f7', mut:'#c3cad4', line:'#4b5563', acc:'#7cc4ff', onAcc:'#0b2239', ok:'#5fd68b', warn:'#ffc46b', bad:'#ff9a94' },
+  sigma: { bg:'#eef2f7', card:'#ffffff', card2:'#f8fafc', ink:'#0f172a', mut:'#64748b', line:'#e2e8f0', acc:'#1d4ed8', onAcc:'#ffffff', ok:'#16a34a', warn:'#d97706', bad:'#dc2626' }
+};
+const FONT_SIZES = ['normal', 'large', 'xlarge'];
+function eyeTheme() { const t = lsGet('sigma-eye-theme'); return EYE_THEMES.includes(t) ? t : 'sigma'; }
+function applyEyeTheme() {
+  const t = eyeTheme();
+  document.body.dataset.eyeTheme = t;
+  if (t === 'night') { document.body.classList.add('dark'); document.body.classList.remove('light'); }
+  else if (t === 'comfort' || t === 'contrast') { document.body.classList.add('light'); document.body.classList.remove('dark'); }
+  /* sigma: كلاسات فاتح/غامق من applyTheme كما هي */
+  document.querySelectorAll('[data-eye-theme-btn]').forEach(b => {
+    const on = b.dataset.eyeThemeBtn === t;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', t === 'night' ? '#1b1f26' : (t === 'comfort' ? '#f6f1e7' : (t === 'contrast' ? '#ffffff' : '#0F3560')));
+}
+function setEyeTheme(t) {
+  if (!EYE_THEMES.includes(t)) return;
+  lsSet('sigma-eye-theme', t);
+  if (t === 'sigma') applyTheme(); else applyEyeTheme();
+  const names = { comfort:'🌤️ مريح للعين', contrast:'🔆 تباين عالي واضح', night:'🌙 ليلي مريح', sigma:'🔵 أزرق سيجما' };
+  toast('الثيم: ' + names[t]);
+}
+function fontSizePref() { const f = lsGet('sigma-font-size'); return FONT_SIZES.includes(f) ? f : 'normal'; }
+function applyFontSize() {
+  const f = fontSizePref();
+  document.body.dataset.fontSize = f;
+  document.querySelectorAll('[data-font-size-btn]').forEach(b => {
+    const on = b.dataset.fontSizeBtn === f;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function setFontSizePref(f) {
+  if (!FONT_SIZES.includes(f)) return;
+  lsSet('sigma-font-size', f);
+  applyFontSize();
+  toast('حجم الخط: ' + ({ normal:'عادي', large:'كبير', xlarge:'أكبر' })[f]);
 }
 let hdrSceneTimer = null;
 function initHeaderScene() { /* فحص كل دقيقة: انتقال المرحلة بلا إعادة تحميل */
@@ -21518,7 +21633,8 @@ function applyHomeTheme() {
   const t = homeTheme();
   document.body.dataset.homeTheme = t;
   document.querySelectorAll('[data-home-theme-btn]').forEach(b => b.classList.toggle('on', b.dataset.homeThemeBtn === t));
-  if (t === 'light') { document.body.classList.add('light'); document.body.classList.remove('dark'); }
+  if (typeof eyeTheme === 'function' && eyeTheme() !== 'sigma') { /* ثيم العين يفوز على فاتح/غامق كارت النهاردة */ }
+  else if (t === 'light') { document.body.classList.add('light'); document.body.classList.remove('dark'); }
   else if (t === 'teal' || t === 'red') { document.body.classList.add('dark'); document.body.classList.remove('light'); }
   /* الأزرق: يتبع ثيم التطبيق الحالي فاتح/غامق/تلقائي */
 }
@@ -21699,7 +21815,7 @@ function relocateHeaderUtility() {
   const slot = $('hdrUtilitySlot'), row = document.querySelector('header .hdr-top-row');
   if (slot && row && row.parentNode !== slot) { row.style.display = 'flex'; row.style.flexWrap = 'wrap'; row.style.gap = '8px'; row.style.margin = '10px 0'; slot.appendChild(row); }
 }
-document.addEventListener('DOMContentLoaded', () => { relocateHeaderUtility(); applyHomeTheme(); document.body.dataset.tab = document.body.dataset.tab || 'dash'; });
+document.addEventListener('DOMContentLoaded', () => { relocateHeaderUtility(); applyEyeTheme(); applyFontSize(); applyHomeTheme(); document.body.dataset.tab = document.body.dataset.tab || 'dash'; });
 
 
 initDashCollapse();
