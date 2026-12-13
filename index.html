@@ -403,6 +403,23 @@
   body.nav-right[data-tab="dash"] #supportDock{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
   body.nav-right #chatPanel{bottom:20px}
   @media print{body.nav-right .shell-main{padding-right:0}}
+  /* v5.64: شريط مختصر + «المزيد» + تثبيت شاشات (حد أقصى 8) */
+  .ubar-item.ubar-more{font-weight:bold}
+  .ubar-item .pin-dot{font-size:9px;line-height:1;color:#19D9A6}
+  #navMoreModal .box{max-width:640px}
+  .nav-more-search{width:100%;box-sizing:border-box;margin:8px 0 4px}
+  .nav-more-sec{margin:14px 0 8px;font-size:14px}
+  .nav-more-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+  .nav-more-tile{position:relative;border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:14px;padding:16px 8px 12px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-align:center;cursor:pointer;font-family:inherit;box-sizing:border-box;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .nav-more-tile:hover{border-color:#19D9A6}
+  .nav-more-tile.active{background:#dbeafe;color:#1d4ed8;border-color:#1d4ed8;font-weight:bold}
+  body.dark .nav-more-tile.active{background:#14332e;color:#5eead4;border-color:#5eead4}
+  .nav-more-tile .ic{font-size:28px;line-height:1}
+  .nav-more-tile .lbl{font-size:13px;line-height:1.35}
+  .nav-more-pin{position:absolute;top:6px;inset-inline-end:6px;width:34px;height:34px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;font-size:16px;line-height:1;padding:0}
+  .nav-more-pin.on{background:#19D9A6;border-color:#19D9A6;color:#0F3560}
+  .nav-more-empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:18px}
+  @media(max-width:560px){.nav-more-grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}}
 
   /* v5.62: الحزمة الإبداعية */
   .creative-dash{border:2px solid #0e7490}
@@ -2489,7 +2506,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.63</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.64</span></footer>
 </div>
 </div>
 
@@ -2914,6 +2931,16 @@
     <div id="analysisPopBody"></div>
   </div>
 </div>
+<div class="modal" id="navMoreModal" onclick="if(event.target===this)closeV5Modal('navMoreModal')">
+  <div class="box">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('navMoreModal')">✕</button>
+    <h2 style="margin-top:0">⋯ المزيد — كل الشاشات</h2>
+    <div class="muted">دوس على الشاشة لفتحها. 📌 أو دوسة طويلة لتثبيتها في الشريط أو إلغاء تثبيتها — الشريط 8 شاشات كحد أقصى، واختيارك محفوظ على الجهاز.</div>
+    <input id="navMoreSearch" class="nav-more-search" type="search" placeholder="🔍 ابحث عن شاشة…" oninput="renderNavMoreGrid(this.value)" />
+    <div id="navMoreBody"></div>
+    <div class="row" style="margin-top:14px"><button class="sm ghost" onclick="resetNavPins()">↩️ رجوع للشريط الافتراضي</button></div>
+  </div>
+</div>
 <div id="toast"></div>
 
 <script>
@@ -2978,7 +3005,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.63'; /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/شذوذ/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.64'; /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/شذوذ/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -4279,12 +4306,12 @@ async function loadRole() {
   try {
     const { data: { user } } = await db.auth.getUser();
     if (!user || !state.org) return;
-    let { data, error } = await db.from('org_members').select('id,role,custom_role_key,is_active,avatar_url').eq('org_id', state.org).eq('user_id', user.id).maybeSingle();
-    if (error && /custom_role_key|column/i.test(error.message || '')) /* قبل ترحيل v5.54 */
+    let { data, error } = await db.from('org_members').select('id,role,custom_role_key,is_active,avatar_url,screen_overrides').eq('org_id', state.org).eq('user_id', user.id).maybeSingle();
+    if (error && /custom_role_key|screen_overrides|column/i.test(error.message || '')) /* قبل ترحيل v5.54/v5.64 */
       ({ data, error } = await db.from('org_members').select('id,role,is_active,avatar_url').eq('org_id', state.org).eq('user_id', user.id).maybeSingle());
     if (error || !data || !data.role) { state.role = 'viewer'; state.baseRole = 'viewer'; state.roleReady = true; return; }
     if (data.is_active === false) { state.pending = true; state.role = 'viewer'; state.baseRole = data.role; state.roleReady = true; return; }
-    state.baseRole = data.role; state.role = data.custom_role_key || data.role; state.roleReady = true; state.myAvatar = data.avatar_url || null; state.myMemberId = data.id || null; renderUserChip();
+    state.baseRole = data.role; state.role = data.custom_role_key || data.role; state.roleReady = true; state.myAvatar = data.avatar_url || null; state.myMemberId = data.id || null; state.myScreenOverrides = cleanScreenOverrides(data.screen_overrides); renderUserChip(); /* v5.64 */
   } catch (e) { state.role = 'viewer'; state.roleReady = true; }
 }
 
@@ -4302,8 +4329,8 @@ function forgotPassword() {
 async function loadUsers() {
   const tb = $('usBody'); if (!tb) return;
   if (state.demo) { renderUsersTable(); renderPendingUsers(); if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); if (typeof renderWorkDash === 'function') renderWorkDash(); return; } /* v5.43 */
-  let { data, error } = await db.from('org_members').select('id,user_id,role,custom_role_key,created_at,is_active,display_name,avatar_url,email,work_hours').eq('org_id', state.org).order('created_at');
-  if (error && /custom_role_key|email|work_hours|column/i.test(error.message || '')) {
+  let { data, error } = await db.from('org_members').select('id,user_id,role,custom_role_key,created_at,is_active,display_name,avatar_url,email,work_hours,screen_overrides').eq('org_id', state.org).order('created_at');
+  if (error && /custom_role_key|email|work_hours|screen_overrides|column/i.test(error.message || '')) {
     /* قبل ترحيل v5.27: لا عمود بريد بعد — الدليل يعمل والبريد يظهر بعد الترحيل */
     ({ data, error } = await db.from('org_members').select('id,user_id,role,created_at,is_active,display_name,avatar_url').eq('org_id', state.org).order('created_at'));
   }
@@ -4400,6 +4427,7 @@ function switchTab(name, opts) {
   document.body.dataset.tab = name; /* v5.50 */
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
   document.querySelectorAll('.ubar-item').forEach(x => x.classList.toggle('active', x.dataset.tab === name));
+  if (typeof renderCompactNav === 'function') renderCompactNav(); /* v5.64: حالة «المزيد» إن كانت الشاشة الحالية داخله */
   document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
   const p = $('p-' + name); if (p) p.classList.add('active');
   if (name === 'dash') renderDash();
@@ -5166,7 +5194,21 @@ function roleDashSections(role) {
   return (ROLE_DASH_SECTIONS[role] || ROLE_DASH_SECTIONS.viewer).slice();
 }
 function roleDashVisibleSections(role) {
-  return roleDashSections(role).filter(k => DASH_SEC_META[k] && canView(DASH_SEC_META[k].gate));
+  const out = roleDashSections(role).filter(k => DASH_SEC_META[k] && canView(DASH_SEC_META[k].gate));
+  /* v5.64: شاشة اتفتحت للعضو بالتجاوز تجيب قسمها في الداشبورد،
+     والمقفولة عنه يختفي قسمها (بوابة القسم في canView) */
+  const ov = (typeof currentScreenOverrides === 'function') ? currentScreenOverrides() : {};
+  if (Object.keys(ov).length) {
+    const map = { customers: 'cust', lctrack: 'lc', partners: 'sup', stock: 'wh', moves: 'act',
+      items: 'wh', transfers: 'transfers', bankrec: 'banks', finstmt: 'finance',
+      control: 'team', audit: 'act', wipreview: 'wip' };
+    SCREENS.forEach(([k]) => {
+      if (ov[k] !== true || !canView(k)) return;
+      const sec = map[k];
+      if (sec && DASH_SEC_META[sec] && !out.includes(sec)) out.push(sec);
+    });
+  }
+  return out;
 }
 function applyRoleDashLayout() {
   const panel = $('p-dash'); if (!panel) return [];
@@ -10655,6 +10697,11 @@ const PERM_DEFAULTS = {
   logistics: { view: true, write: false, del: false, exp: true },
   viewer: { view: false, write: false, del: false, exp: false }
 };
+/* v5.64: الأساسي المالي للمديرين الماليين — بلا شاشات تشغيل مخازن
+   (أرصدة/حركات/أصناف/استيراد/سجل) وبلا أدمن (للمشرف فقط).
+   المشرف يقدر يعيد فتح أي شاشة من مصفوفة الصلاحيات. */
+const FINANCE_CORE_SCREENS = ['dash', 'lctrack', 'customers', 'partners', 'transfers', 'bankrec', 'finstmt', 'analysis', 'archive', 'emailinbox', 'wipreview'];
+const FINANCE_TRIMMED_SCREENS = ['stock', 'moves', 'items', 'import', 'audit', 'control'];
 function permFor(role, screen) {
   const p = (state.pagePerms || {})[role + '|' + screen];
   if (p) return { view: !!p.can_view, write: !!p.can_write, del: !!p.can_delete, exp: !!p.can_export };
@@ -10676,18 +10723,24 @@ function permFor(role, screen) {
   }
   if (role === 'accountant' && screen === 'control') return { view: false, write: false, del: false, exp: false };
   if (role === 'accountant' && screen === 'archive') return { view: true, write: false, del: false, exp: true }; /* v5.14: الأرشيف عرض وتنزيل — الحذف للمشرف فقط */
-  if (role === 'cfo') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'audit', 'analysis', 'finstmt', 'bankrec', 'archive'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
-  if (role === 'finance_manager') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'analysis', 'finstmt', 'bankrec', 'archive'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
+  if (role === 'cfo') { const ok = FINANCE_CORE_SCREENS.includes(screen); return { view: ok, write: false, del: false, exp: ok }; } /* v5.64 */
+  if (role === 'finance_manager') { const ok = FINANCE_CORE_SCREENS.includes(screen); return { view: ok, write: false, del: false, exp: ok }; } /* v5.64 */
   if (role === 'logistics') { const ok = ['dash', 'lctrack', 'moves', 'stock', 'partners', 'analysis'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
   if (role === 'cust_accountant') { const ok = ['dash', 'lctrack', 'finstmt', 'bankrec', 'archive', 'customers'].includes(screen); return { view: ok, write: screen === 'customers', del: false, exp: ['finstmt', 'bankrec', 'archive', 'customers'].includes(screen) }; }
-  if (role === 'accounts_manager') { const ok = ['dash', 'lctrack', 'stock', 'moves', 'items', 'partners', 'analysis', 'finstmt', 'bankrec', 'audit', 'archive'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; }
+  if (role === 'accounts_manager') { const ok = FINANCE_CORE_SCREENS.includes(screen); return { view: ok, write: false, del: false, exp: ok }; } /* v5.64 */
   if (role === 'ext_sup_eng' || role === 'ext_sup_ind') { const ok = ['dash', 'lctrack', 'partners'].includes(screen); /* v5.61: داشبورد قطاعه */ return { view: ok, write: false, del: false, exp: ok }; }
   if (role === 'local_sup_accountant') { const ok = ['dash', 'partners', 'stock'].includes(screen); return { view: ok, write: false, del: false, exp: ok }; } /* v5.30: افتراضي قراءة+تصدير: مراقبة/موردون/أرصدة — الكتابة من المصفوفة */
   if (role === 'viewer') return { view: ['dash', 'lctrack', 'stock', 'moves', 'items'].includes(screen), write: false, del: false, exp: false };
   if (isCustomRoleKey(role)) return { view: false, write: false, del: false, exp: false }; /* v5.54: المخصص بلا صف صلاحية = لا شيء */
   return PERM_DEFAULTS[role] || PERM_DEFAULTS.viewer;
 }
-function canView(screen) { if (state.viewAs) return permFor(state.viewAs.role, screen).view; /* v5.47 */ if (state.demo) return true; return permFor(state.role, screen).view; }
+function canView(screen) {
+  const ov = (typeof currentScreenOverrides === 'function') ? currentScreenOverrides() : {}; /* v5.64 */
+  if (Object.prototype.hasOwnProperty.call(ov, screen)) return ov[screen];
+  if (state.viewAs) return permFor(state.viewAs.role, screen).view; /* v5.47 */
+  if (state.demo) return true;
+  return permFor(state.role, screen).view;
+}
 function canExport(screen) { if (state.viewAs) return permFor(state.viewAs.role, screen).exp; if (state.demo) return true; if (!state.roleReady) return false; return permFor(state.role, screen).exp; }
 async function loadPagePerms() {
   state.pagePerms = {}; state.pagePermsLoaded = false;
@@ -10700,18 +10753,18 @@ async function loadPagePerms() {
   } catch (e) { /* fallback to defaults */ }
 }
 function applyPagePerms() {
-  if (state.demo && !state.viewAs) { /* v5.47: خروج من المعاينة في التجريبي يعيد كل التبويبات */
-    document.querySelectorAll('.tab,.ubar-item').forEach(t => { t.style.display = ''; });
-    if (typeof ubarSyncLayout === 'function') ubarSyncLayout();
+  if (state.demo && !state.viewAs) { /* v5.64: التجريبي مشرف — شريط مختصر + المزيد */
+    document.querySelectorAll('.tab').forEach(t => { t.style.display = ''; });
+    renderCompactNav();
     return;
   }
-  if (!state.roleReady) return;
+  if (!state.roleReady) { renderCompactNav(); return; }
   document.querySelectorAll('.tab').forEach(t => {
     const ok = canView(t.dataset.tab);
     t.style.display = ok ? '' : 'none';
     const p = $('p-' + t.dataset.tab); if (p && !ok) p.classList.remove('active');
   });
-  document.querySelectorAll('.ubar-item').forEach(t => { t.style.display = canView(t.dataset.tab) ? '' : 'none'; });
+  renderCompactNav(); /* v5.64: الأساسي + المثبتة + المزيد حسب الدور */
   ubarSyncLayout(); /* v5.3: أعد توسيط الأيقونات بعد إخفاء/إظهار التبويبات حسب الدور */
   const active = document.querySelector('.tab.active');
   if (active && active.style.display === 'none') {
@@ -20163,7 +20216,7 @@ function enterViewAs(memberId) {
   if (!isAllowedRole(effRole)) { toast('دور العضو غير معروف: ' + (effRole || '—')); return false; }
   const curTab = (document.querySelector('.tab.active') || {}).dataset;
   state.viewAs = { kind: 'member', memberId: u.id, userId: u.user_id, name: vaMemberName(u), role: effRole, baseRole: u.role,
-    work_hours: u.work_hours || null, prevRole: state.role, prevTab: curTab ? curTab.tab : 'control' };
+    work_hours: u.work_hours || null, screenOverrides: cleanScreenOverrides(u.screen_overrides), prevRole: state.role, prevTab: curTab ? curTab.tab : 'control' }; /* v5.64 */
   state.role = effRole; /* الواجهة كلها تطبق دور العضو الفعلي (مخصص أو أساسي) */
   document.body.classList.add('view-as');
   const b = $('viewAsBanner'), t = $('viewAsTxt');
@@ -20350,7 +20403,7 @@ function openMemberControl(memberId) {
   const em = (typeof memberEmail === 'function') ? memberEmail(u) : (u.email || '');
   const slice = roleSupplierSlice(effectiveMemberRole(u));
   const resp = (state.suppliers || []).filter(x => supplierRespId(x) === String(u.id));
-  const screens = SCREENS.filter(([k]) => permFor(effectiveMemberRole(u), k).view).map(([, l]) => l);
+  const screens = SCREENS.filter(([k]) => memberCanView(u, k)).map(([, l]) => l); /* v5.64 */
   const wh = (typeof whScheduleLabel === 'function') ? whScheduleLabel((typeof whEffective === 'function') ? whEffective(companyWorkHours(), u.work_hours) : u.work_hours) : '—';
   body.innerHTML =
     '<div style="font-size:17px"><b>' + esc(vaMemberName(u)) + '</b> — ' + esc(roleLabel(effectiveMemberRole(u)))
@@ -20369,6 +20422,7 @@ function openMemberControl(memberId) {
     + '<div class="muted" style="margin-top:4px">الشاشات الظاهرة له (' + screens.length + '): ' + esc(screens.join(' · ') || 'لا شاشات') + '</div>'
     + '<div class="row" style="margin-top:8px"><button class="sm sec" onclick="closeV5Modal(\'memberControlModal\');switchTab(\'control\');switchAdminSection(\'perms\')">🧩 مصفوفة صلاحيات الشاشات</button>'
     + '<button class="sm sec" onclick="closeV5Modal(\'memberControlModal\');switchTab(\'partners\')">🏭 الموردون ومسؤولياتهم</button></div>'
+    + memberScreensHtml(u) /* v5.64 */
     + '<h3 style="margin:16px 0 6px;font-size:14px">مواعيد عمله</h3>'
     + '<div class="muted">' + esc(wh) + (u.work_hours ? ' (مواعيد خاصة)' : ' (مواعيد الشركة العامة)') + '</div>'
     + '<div class="row" style="margin-top:8px"><button class="sm sec" onclick="mcWorkHours(\'' + u.id + '\')">⏰ تعديل مواعيده الخاصة</button></div>'
@@ -21820,6 +21874,251 @@ setTimeout(initAnalysisPopup, 800);
 
 
 
+/* ============ v5.64: شريط مختصر + «المزيد» + تثبيت شاشات + شاشات العضو ============
+   الشريط: الأساسي (مراقبة/اعتمادات/عملاء/موردون/تسوية بنكية/أدمن)
+   مقيداً بالدور + ما يثبّته المستخدم، بحد أقصى 8 شاشات، والباقي في
+   «⋯ المزيد» شبكة ببحث. دور شاشاته 7 أو أقل تظهر كلها بلا «المزيد».
+   التثبيت محفوظ على الجهاز. وضع اليمين نفس المنطق.
+   وشاشات العضو: تجاوز فردي inherit/open/closed فوق صلاحية الدور. */
+const NAV_PRIMARY = ['dash', 'lctrack', 'customers', 'partners', 'bankrec', 'control'];
+const NAV_PINS_KEY = 'sigma-nav-pins-v1';
+const NAV_MAX_BAR = 8;
+let _navLongTimer = null, _navSuppressClickUntil = 0;
+function navScreenMeta(key) {
+  const btn = document.querySelector('#ubarScroll .ubar-item[data-tab="' + key + '"]');
+  const scr = (typeof SCREENS !== 'undefined' ? SCREENS : []).find(x => x[0] === key);
+  const icon = btn && btn.querySelector('.ic') ? btn.querySelector('.ic').textContent.trim() : '▦';
+  let label = btn ? btn.textContent.replace(icon, '').trim() : (scr ? scr[1] : key);
+  return { key, icon, label, full: scr ? scr[1] : label };
+}
+function navPermittedScreens() {
+  const keys = (typeof SCREENS !== 'undefined' ? SCREENS : []).map(x => x[0]);
+  if (!state.roleReady && !state.demo && !state.viewAs) return keys.slice();
+  return keys.filter(k => canView(k));
+}
+function navStoredPins() {
+  try {
+    const v = JSON.parse(localStorage.getItem(NAV_PINS_KEY) || 'null');
+    if (!Array.isArray(v)) return null;
+    const valid = (typeof SCREENS !== 'undefined' ? SCREENS : []).map(x => x[0]);
+    return [...new Set(v.filter(k => valid.includes(k)))].slice(0, NAV_MAX_BAR);
+  } catch (e) { return null; }
+}
+function navBarKeys() {
+  const permitted = navPermittedScreens();
+  if (permitted.length <= 7) return permitted.slice(); /* دور صغير: الكل بلا المزيد */
+  const stored = navStoredPins();
+  const wanted = stored === null ? NAV_PRIMARY.slice() : stored.slice();
+  let bar = wanted.filter(k => permitted.includes(k)).slice(0, NAV_MAX_BAR);
+  if (!bar.length) bar = NAV_PRIMARY.filter(k => permitted.includes(k)).slice(0, NAV_MAX_BAR);
+  if (!bar.length) bar = permitted.slice(0, NAV_MAX_BAR);
+  return bar;
+}
+function navMoreKeys() {
+  const permitted = navPermittedScreens();
+  if (permitted.length <= 7) return [];
+  const bar = navBarKeys();
+  return permitted.filter(k => !bar.includes(k));
+}
+function ensureNavMoreBtn() {
+  const scroll = $('ubarScroll'); if (!scroll) return null;
+  let btn = $('ubarMoreBtn');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.type = 'button'; btn.id = 'ubarMoreBtn';
+    btn.className = 'ubar-item ubar-more'; btn.dataset.tab = '__more';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.innerHTML = '<span class="ic">⋯</span>المزيد';
+    btn.onclick = () => openNavMore();
+    scroll.appendChild(btn);
+  }
+  return btn;
+}
+function renderCompactNav() {
+  const scroll = $('ubarScroll'); if (!scroll) return false;
+  const permitted = navPermittedScreens();
+  const bar = navBarKeys();
+  const more = navMoreKeys();
+  const current = document.body.dataset.tab || 'dash';
+  const items = {};
+  scroll.querySelectorAll('.ubar-item[data-tab]').forEach(it => { if (it.dataset.tab !== '__more') items[it.dataset.tab] = it; });
+  /* ترتيب الشريط: الأساسي/المثبت بترتيبه، ثم المخفي (يبقى في DOM) */
+  bar.forEach(k => { if (items[k]) scroll.appendChild(items[k]); });
+  Object.keys(items).forEach(k => { if (!bar.includes(k)) scroll.appendChild(items[k]); });
+  Object.entries(items).forEach(([k, it]) => {
+    it.style.display = bar.includes(k) ? '' : 'none';
+    it.classList.toggle('active', k === current && bar.includes(k));
+    it.classList.toggle('nav-pinned', bar.includes(k) && permitted.length > 7);
+    if (k === current && bar.includes(k)) it.setAttribute('aria-current', 'page'); else it.removeAttribute('aria-current');
+  });
+  const moreBtn = ensureNavMoreBtn();
+  if (moreBtn) {
+    scroll.appendChild(moreBtn);
+    moreBtn.style.display = more.length ? '' : 'none';
+    const curInMore = more.includes(current);
+    moreBtn.classList.toggle('active', curInMore);
+    moreBtn.setAttribute('aria-label', curInMore ? 'المزيد — الشاشة الحالية: ' + navScreenMeta(current).label : 'المزيد — باقي الشاشات');
+    if (curInMore) moreBtn.setAttribute('aria-current', 'page'); else moreBtn.removeAttribute('aria-current');
+    moreBtn.innerHTML = '<span class="ic">⋯</span>المزيد' + (curInMore ? '<span class="pin-dot">●</span>' : '');
+  }
+  document.body.dataset.navBarCount = String(bar.length);
+  document.body.dataset.navMoreCount = String(more.length);
+  if (typeof ubarSyncLayout === 'function') ubarSyncLayout();
+  return true;
+}
+function openNavMore() {
+  renderCompactNav();
+  const search = $('navMoreSearch'); if (search) search.value = '';
+  renderNavMoreGrid('');
+  openV5Modal('navMoreModal');
+  setTimeout(() => { const s = $('navMoreSearch'); if (s && window.innerWidth > 700) s.focus(); }, 80);
+  return true;
+}
+function navTileHtml(key, pinned) {
+  const m = navScreenMeta(key);
+  const current = document.body.dataset.tab || 'dash';
+  return '<div class="nav-more-tile' + (key === current ? ' active' : '') + '" role="button" tabindex="0" data-nav-tile="' + key + '"'
+    + ' title="' + esc(m.full) + ' — دوسة طويلة للتثبيت/الإلغاء"'
+    + ' onclick="navMoreTileClick(event,\'' + key + '\')"'
+    + ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();navMoreTileClick(event,\'' + key + '\')}"'
+    + ' onpointerdown="navTileLongStart(event,\'' + key + '\')" onpointerup="navTileLongEnd()"'
+    + ' onpointerleave="navTileLongEnd()" onpointercancel="navTileLongEnd()" oncontextmenu="event.preventDefault()">'
+    + '<button type="button" class="nav-more-pin' + (pinned ? ' on' : '') + '" data-nav-pin="' + key + '"'
+    + ' aria-pressed="' + (pinned ? 'true' : 'false') + '" title="' + (pinned ? 'إلغاء التثبيت من الشريط' : 'تثبيت في الشريط') + '"'
+    + ' onclick="event.stopPropagation();toggleNavPin(\'' + key + '\')">' + (pinned ? '📌' : '📍') + '</button>'
+    + '<span class="ic">' + esc(m.icon) + '</span><span class="lbl">' + esc(m.label) + '</span></div>';
+}
+function renderNavMoreGrid(q) {
+  const body = $('navMoreBody'); if (!body) return false;
+  q = String(q || '').trim().toLowerCase();
+  const permitted = navPermittedScreens();
+  const bar = navBarKeys();
+  const match = k => { const m = navScreenMeta(k); return !q || (m.label + ' ' + m.full + ' ' + k).toLowerCase().includes(q); };
+  const pinned = bar.filter(match);
+  const rest = permitted.filter(k => !bar.includes(k)).filter(match);
+  body.innerHTML =
+    '<h3 class="nav-more-sec">📌 في الشريط (' + bar.length + '/' + NAV_MAX_BAR + ')</h3>'
+    + '<div class="nav-more-grid">' + (pinned.length ? pinned.map(k => navTileHtml(k, true)).join('') : '<div class="nav-more-empty">لا نتائج في الشريط</div>') + '</div>'
+    + '<h3 class="nav-more-sec">باقي الشاشات (' + navMoreKeys().length + ')</h3>'
+    + '<div class="nav-more-grid">' + (rest.length ? rest.map(k => navTileHtml(k, false)).join('') : '<div class="nav-more-empty">' + (q ? 'لا شاشة مطابقة لبحثك' : 'كل شاشاتك في الشريط') + '</div>') + '</div>';
+  return true;
+}
+function navMoreTileClick(ev, key) {
+  if (Date.now() < _navSuppressClickUntil) return false; /* كانت دوسة طويلة للتثبيت */
+  closeV5Modal('navMoreModal');
+  return switchTab(key);
+}
+function navTileLongStart(ev, key) {
+  if (ev && ev.target && ev.target.closest && ev.target.closest('.nav-more-pin')) return;
+  navTileLongEnd();
+  _navLongTimer = setTimeout(() => {
+    _navSuppressClickUntil = Date.now() + 700;
+    toggleNavPin(key);
+    try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {}
+  }, 550);
+}
+function navTileLongEnd() { if (_navLongTimer) { clearTimeout(_navLongTimer); _navLongTimer = null; } }
+function toggleNavPin(key) {
+  const permitted = navPermittedScreens();
+  if (!permitted.includes(key)) { toast('الشاشة دي مش متاحة لدورك.'); return false; }
+  if (permitted.length <= 7) { toast('شاشاتك كلها ظاهرة في الشريط أصلاً.'); return false; }
+  let bar = navBarKeys();
+  if (bar.includes(key)) {
+    if (bar.length <= 1) { toast('لازم شاشة واحدة على الأقل في الشريط.'); return false; }
+    bar = bar.filter(k => k !== key);
+    toast('📍 اتشالت «' + navScreenMeta(key).label + '» من الشريط — هتلاقيها في المزيد');
+  } else {
+    if (bar.length >= NAV_MAX_BAR) { toast('الشريط وصل الحد الأقصى (' + NAV_MAX_BAR + ' شاشات) — شيل واحدة الأول.', 4000); return false; }
+    bar.push(key);
+    toast('📌 اتثبتت «' + navScreenMeta(key).label + '» في الشريط');
+  }
+  try { localStorage.setItem(NAV_PINS_KEY, JSON.stringify(bar)); } catch (e) {}
+  renderCompactNav();
+  const search = $('navMoreSearch');
+  renderNavMoreGrid(search ? search.value : '');
+  return true;
+}
+function resetNavPins() {
+  try { localStorage.removeItem(NAV_PINS_KEY); } catch (e) {}
+  renderCompactNav(); renderNavMoreGrid('');
+  const search = $('navMoreSearch'); if (search) search.value = '';
+  toast('↩️ رجع الشريط الافتراضي');
+  return true;
+}
+
+/* v5.64: شاشات العضو — تجاوز فردي فوق الدور */
+function cleanScreenOverrides(v) {
+  const out = {};
+  if (v && typeof v === 'object' && !Array.isArray(v)) {
+    const valid = (typeof SCREENS !== 'undefined' ? SCREENS : []).map(x => x[0]);
+    Object.entries(v).forEach(([k, val]) => { if (valid.includes(k) && (val === true || val === false)) out[k] = val; });
+  }
+  return out;
+}
+function currentScreenOverrides() {
+  if (state.viewAs && state.viewAs.kind === 'member') return cleanScreenOverrides(state.viewAs.screenOverrides);
+  if (state.viewAs) return {};
+  return cleanScreenOverrides(state.myScreenOverrides);
+}
+function memberCanView(u, screen) {
+  const ov = cleanScreenOverrides(u && u.screen_overrides);
+  if (Object.prototype.hasOwnProperty.call(ov, screen)) return ov[screen];
+  return permFor(effectiveMemberRole(u), screen).view;
+}
+function memberScreensHtml(u) {
+  const ov = cleanScreenOverrides(u.screen_overrides);
+  const role = effectiveMemberRole(u);
+  const seg = (k, mode, lbl) => {
+    const cur = !Object.prototype.hasOwnProperty.call(ov, k) ? 'inherit' : (ov[k] ? 'open' : 'closed');
+    return '<button type="button" class="sm ' + (cur === mode ? 'ok' : 'ghost') + '" data-member-screen="' + k + '" data-member-screen-mode="' + mode + '"'
+      + ' aria-pressed="' + (cur === mode ? 'true' : 'false') + '" style="min-height:40px"'
+      + ' onclick="setMemberScreenOverride(\'' + u.id + '\',\'' + k + '\',\'' + mode + '\')">' + lbl + '</button>';
+  };
+  return '<h3 style="margin:16px 0 6px;font-size:14px">🖥️ شاشات العضو</h3>'
+    + '<div class="muted">لكل شاشة: <b>وراثة</b> من الدور، أو <b>مفتوحة</b> له هو بس، أو <b>مقفولة</b> عنه هو بس. التعديل يطبق فوراً على الشريط والمزيد والداشبورد والمعاينة'
+    + (state.demo ? ' (تجريبي — محلي)' : ' ويُحفظ على الخادم') + '.</div>'
+    + '<div style="display:grid;gap:8px;margin-top:10px">'
+    + SCREENS.map(([k, label]) => {
+        const eff = memberCanView(u, k);
+        const roleView = permFor(role, k).view;
+        return '<div class="row" style="justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0">'
+          + '<span><b>' + esc(navScreenMeta(k).icon + ' ' + navScreenMeta(k).label) + '</b>'
+          + ' <span class="muted">(' + esc(label) + ' · الدور: ' + (roleView ? 'مفتوحة' : 'مقفولة') + ' · فعلياً: ' + (eff ? '✅ ظاهرة' : '⛔ مخفية') + ')</span></span>'
+          + '<span class="row" style="margin:0;flex-wrap:nowrap">' + seg(k, 'inherit', 'وراثة') + seg(k, 'open', 'مفتوحة') + seg(k, 'closed', 'مقفولة') + '</span></div>';
+      }).join('')
+    + '</div>';
+}
+async function setMemberScreenOverride(memberId, screen, mode) {
+  if (state.viewAs || !(state.demo || (state.baseRole || state.role) === 'manager')) { toast('شاشات العضو للمشرف فقط.'); return false; }
+  const u = (state.users || []).find(x => String(x.id) === String(memberId));
+  if (!u || !SCREENS.some(x => x[0] === screen) || !['inherit', 'open', 'closed'].includes(mode)) return false;
+  if (mode === 'closed' && screen === 'control' && (u.role === 'manager')) { toast('🛡️ مينفعش تقفل الأدمن عن مشرف — عشان ميتقفلش بره التحكم.', 4500); return false; }
+  const prev = cleanScreenOverrides(u.screen_overrides);
+  const next = { ...prev };
+  if (mode === 'inherit') delete next[screen]; else next[screen] = (mode === 'open');
+  u.screen_overrides = next;
+  const isSelf = String(state.myMemberId || '') === String(u.id);
+  if (!state.demo) {
+    const { data, error } = await db.from('org_members').update({ screen_overrides: next })
+      .eq('id', u.id).eq('org_id', state.org).select('id,screen_overrides').maybeSingle();
+    if (error || !data) {
+      u.screen_overrides = prev;
+      logErr('setMemberScreenOverride', error || 'no row');
+      toast('تعذّر حفظ شاشات العضو — تأكد أن ترحيل v5.64 منفّذ على قاعدة البيانات.', 5000);
+      openMemberControl(u.id);
+      return false;
+    }
+    u.screen_overrides = cleanScreenOverrides(data.screen_overrides);
+  }
+  if (isSelf) { state.myScreenOverrides = cleanScreenOverrides(u.screen_overrides); applyPagePerms(); if (document.body.dataset.tab === 'dash') renderDash(); }
+  openMemberControl(u.id); /* إعادة رسم الأزرار والحالة الفعلية فوراً */
+  toast('🖥️ «' + navScreenMeta(screen).label + '» ' + (mode === 'inherit' ? 'رجعت لوراثة الدور' : mode === 'open' ? 'اتفتحت للعضو ده بس' : 'اتقفلت عن العضو ده بس') + ' ✅');
+  return true;
+}
+document.addEventListener('DOMContentLoaded', () => renderCompactNav());
+setTimeout(() => renderCompactNav(), 350);
+
+
 /* v5.59: 📍 مكان شريط الشاشات — تحت / على اليمين (محفوظ على الجهاز) */
 const NAV_POS_KEY = 'sigma-nav-pos';
 function navPos() { try { return localStorage.getItem(NAV_POS_KEY) === 'right' ? 'right' : 'bottom'; } catch (e) { return 'bottom'; } }
@@ -21832,6 +22131,7 @@ function setNavPos(pos, quiet) {
     const on = b.dataset.navPosBtn === pos;
     b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
+  if (typeof renderCompactNav === 'function') renderCompactNav(); /* v5.64: نفس الشريط المختصر يمين/تحت */
   if (typeof ubarSyncLayout === 'function') setTimeout(ubarSyncLayout, 60);
   if (!quiet && typeof toast === 'function') toast(pos === 'right' ? '📍 شريط الشاشات بقى على اليمين' : '📍 شريط الشاشات رجع تحت');
   return pos;
