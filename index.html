@@ -1131,6 +1131,67 @@
   header .brand .logo{width:56px;height:56px;max-width:56px;flex:none;object-fit:contain;background:#fff;border:1px solid rgba(255,255,255,.75);border-radius:12px;padding:3px;box-sizing:border-box;box-shadow:0 2px 10px rgba(3,20,45,.28)}
   .login-brand-icon{width:56px;height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:14px;padding:3px;box-sizing:border-box}
   @media(max-width:640px){header .brand .logo{width:48px;height:48px;max-width:48px}}
+
+  /* ===== v5.82: مراجعة تباين شاملة — لا خلفية فاتحة بنص فاتح في أي ثيم =====
+     السبب: صناديق حالة بخلفية فاتحة ثابتة inline (#f0fdf4…) ونص موروث فاتح في الغامق.
+     الحل: ألوان دلالية لكل ثيم + تجاوز !important للخلفيات الفاتحة الثابتة أينما ظهرت. */
+  body{--mut:#475569;--ok-bg:#dcfce7;--ok-ink:#14532d;--warn-bg:#fef3c7;--warn-ink:#78350f;--bad-bg:#fee2e2;--bad-ink:#7f1d1d;--info-bg:#dbeafe;--info-ink:#1e3a8a;--neu-bg:#e2e8f0;--neu-ink:#0f172a}
+  body.dark{--mut:#aeb8c6;--ok-bg:#12291a;--ok-ink:#bbf7d0;--warn-bg:#3a2c10;--warn-ink:#fde68a;--bad-bg:#3a1414;--bad-ink:#fecaca;--info-bg:#17233a;--info-ink:#bfdbfe;--neu-bg:#232a38;--neu-ink:#e8ecf3}
+  body[data-eye-theme="comfort"]{--mut:#5f4f3d;--ok-bg:#e3efd9;--ok-ink:#1d4423;--warn-bg:#f7e3b8;--warn-ink:#5f3a08;--bad-bg:#f6d9d4;--bad-ink:#6d1a12;--info-bg:#d9e6f2;--info-ink:#173a5e;--neu-bg:#eadfc9;--neu-ink:#2b2118}
+  body[data-eye-theme="contrast"]{--mut:#333333;--ok-bg:#e6f4ea;--ok-ink:#003d1a;--warn-bg:#fff3cd;--warn-ink:#5c3d00;--bad-bg:#fde8e8;--bad-ink:#6b0000;--info-bg:#e1ecfd;--info-ink:#002a6b;--neu-bg:#e8e8e8;--neu-ink:#000000}
+  body[data-eye-theme="night"]{--mut:#c3cad4;--ok-bg:#17301f;--ok-ink:#c8f2d4;--warn-bg:#3d3013;--warn-ink:#ffe1a1;--bad-bg:#3d1a1a;--bad-ink:#ffd2cd;--info-bg:#1c2c47;--info-ink:#cfe6ff;--neu-bg:#2c333e;--neu-ink:#f2f4f7}
+  /* نصوص حالة ملوّنة inline في الغامق/الليلي: نسخ أفتح تقرأ على البطاقة الغامقة */
+  body.dark [style*="color:#16a34a"],body.dark [style*="color:#15803d"]{color:#4ade80!important}
+  body.dark [style*="color:#dc2626"],body.dark [style*="color:#b91c1c"]{color:#fca5a5!important}
+  body.dark [style*="color:#d97706"],body.dark [style*="color:#b45309"],body.dark [style*="color:#92400e"]{color:#fbbf24!important}
+  body.dark [style*="color:#1d4ed8"],body.dark [style*="color:#17569"],body.dark [style*="color:#0f3560"],body.dark [style*="color:#0F3560"],body.dark [style*="color:#1e40af"]{color:#93c5fd!important}
+  body.dark [style*="color:#64748b"],body.dark [style*="color:#475569"],body.dark [style*="color:#334155"]{color:#c3cad4!important}
+  body.dark [style*="color:#7c3aed"]{color:#c4b5fd!important}
+  /* خلفيات فاتحة ثابتة inline → دلالية حسب الثيم (نصها معها دائماً) */
+  [style*="background:#f0fdf4"],[style*="background:#dcfce7"]{background:var(--ok-bg)!important;color:var(--ok-ink)!important}
+  [style*="background:#fffbeb"],[style*="background:#fef3c7"],[style*="background:#ffedd5"]{background:var(--warn-bg)!important;color:var(--warn-ink)!important}
+  [style*="background:#fef2f2"],[style*="background:#fee2e2"]{background:var(--bad-bg)!important;color:var(--bad-ink)!important}
+  [style*="background:#eff6ff"],[style*="background:#dbeafe"],[style*="background:#ede9fe"]{background:var(--info-bg)!important;color:var(--info-ink)!important}
+  [style*="background:#f1f5f9"],[style*="background:#f8fafc"],[style*="background:#e2e8f0"],[style*="background:#e5e7eb"],[style*="background:#eef2f7"],[style*="background:#E5EAF0"]{background:var(--neu-bg)!important;color:var(--neu-ink)!important}
+  /* بادجات/أزرار حالة بخلفية متوسطة ونص أبيض كان تباينها < 4.5 */
+  [style*="background:#16a34a"]{background:#15803d!important;color:#ffffff!important}
+  [style*="background:#d97706"]{background:#b45309!important;color:#ffffff!important}
+  [style*="background:#dc2626"]{background:#b91c1c!important;color:#ffffff!important}
+  [style*="background:#0284c7"],[style*="background:#1e9bd7"],[style*="background:#1E9BD7"]{background:#0369a1!important;color:#ffffff!important}
+  [style*="background:#64748b"]{background:#475569!important;color:#ffffff!important}
+  /* كلاسات: صناديق/بادجات/أزرار/جداول/نوافذ/مدخلات */
+  .msg,.customs,.scan-bar,.tr-card.stuck,.tr-step.done,.modal .box,tfoot td{color:var(--ink)}
+  .customs{background:var(--warn-bg);color:var(--warn-ink)}
+  .scan-bar{background:var(--warn-bg);color:var(--warn-ink)}
+  .tr-card.stuck{background:var(--bad-bg);color:var(--bad-ink)}
+  .tr-step.done{background:var(--ok-bg);color:var(--ok-ink)}
+  button.ok,label.ok{background:#15803d;color:#ffffff}
+  button.bad{background:#b91c1c;color:#ffffff}
+  .pri-high .pri-tag,.b-out{background:#b91c1c;color:#ffffff}
+  .pri-med .pri-tag,.b-adj{background:#b45309;color:#ffffff}
+  .pri-low .pri-tag,.b-in{background:#15803d;color:#ffffff}
+  .b-open{background:#0369a1;color:#ffffff}
+  .sector-none{background:var(--neu-bg);color:var(--neu-ink)}
+  body.dark .sector-eng{background:#1e3a5f;color:#bfdbfe}
+  body.dark .sector-ind{background:#4a2c14;color:#fed7aa}
+  .creative-chip{background:var(--ok-bg);color:var(--ok-ink)}
+  .creative-chip.bad{background:var(--bad-bg);color:var(--bad-ink)}
+  .dash-chip.alert{background:var(--bad-bg);color:var(--bad-ink)}
+  #demoBanner{background:var(--warn-bg);color:var(--warn-ink)}
+  #viewAsBanner{background:var(--info-bg);color:var(--info-ink)}
+  .mv-banner{background:var(--info-bg);color:var(--info-ink)}
+  .wip-total-row{background:var(--info-bg);color:var(--info-ink)}
+  input::placeholder,textarea::placeholder{color:var(--mut);opacity:1}
+  th{color:var(--ink)}
+  body.light th{color:#334155}
+  @media print{
+    [style*="background:#f0fdf4"],[style*="background:#dcfce7"]{background:#dcfce7!important;color:#14532d!important}
+    [style*="background:#fffbeb"],[style*="background:#fef3c7"],[style*="background:#ffedd5"]{background:#fef3c7!important;color:#78350f!important}
+    [style*="background:#fef2f2"],[style*="background:#fee2e2"]{background:#fee2e2!important;color:#7f1d1d!important}
+    [style*="background:#eff6ff"],[style*="background:#dbeafe"],[style*="background:#ede9fe"]{background:#dbeafe!important;color:#1e3a8a!important}
+    [style*="background:#f1f5f9"],[style*="background:#f8fafc"],[style*="background:#e2e8f0"],[style*="background:#e5e7eb"],[style*="background:#eef2f7"]{background:#e2e8f0!important;color:#0f172a!important}
+    .msg,.customs,.scan-bar{background:#ffffff!important;color:#000000!important}
+  }
 </style>
 </head>
 <body>
@@ -1257,6 +1318,17 @@
     <img id="profilePhoto" class="hide avatar-img" alt="صورتك" style="width:84px;height:84px;border-radius:50%;border:2px solid var(--line)" />
     <span id="profilePhotoInit" class="avatar-init" style="width:84px;height:84px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:32px">؟</span>
     <div id="profileName" class="muted" style="margin-top:6px"></div>
+  </div>
+  <div style="margin:12px 0;border-top:1px solid var(--line);padding-top:12px">
+    <h3 style="margin:0 0 6px;font-size:14px">🗣️ اسمي ومساعد الصباح</h3>
+    <div class="muted" style="margin-bottom:8px">اكتب الاسم الأول والتاني منفصلين — عربي أو إنجليزي — عشان يظهر ويتقرأ صح ومش لازق في بعضه. واسم النطق اختياري: اكتبه بالعربي زي ما تحب المساعد ينطقه بالظبط.</div>
+    <div class="row" style="gap:8px">
+      <label style="flex:1">الاسم الأول<input id="nameFirst" placeholder="مثال: محمود / Mahmoud" autocomplete="given-name" style="width:100%" oninput="updateNamePreview()" /></label>
+      <label style="flex:1">الاسم الثاني<input id="nameSecond" placeholder="مثال: الألفي / Elalfy" autocomplete="family-name" style="width:100%" oninput="updateNamePreview()" /></label>
+    </div>
+    <div class="row"><label style="flex:1">اسم النطق للمساعد (اختياري)<input id="namePron" placeholder="مثال: محمود الألفي" style="width:100%" oninput="updateNamePreview()" /></label></div>
+    <div class="muted" id="namePreview" style="margin:6px 0"></div>
+    <div class="row"><button class="ok" onclick="saveNameParts()">💾 حفظ الاسم</button><button class="sm sec" onclick="testMorningVoice()">▶️ سماع النطق</button><span class="muted" id="nameMsg"></span></div>
   </div>
   <div class="row" style="justify-content:center">
     <button class="sm ok" onclick="document.getElementById('avatarFile').click()">تغيير الصورة</button>
@@ -2769,7 +2841,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.80</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.82</span></footer>
 </div>
 </div>
 
@@ -3299,7 +3371,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.80'; /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.82'; /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -5247,7 +5319,13 @@ async function afterLogin(explicitLogin) {
     state.myId = user ? user.id : null;
     $('userBadge').textContent = user?.email || '';
     state._userEmail = user?.email || '';
-    state._userName = (user?.email || '').split('@')[0];
+    const _md = (user && user.user_metadata) || {}; /* v5.81 */
+    state._rawUserName = _md.display_name || _md.full_name || [_md.first_name, _md.last_name].filter(Boolean).join(' ') || (user?.email || '').split('@')[0];
+    state._nameParts = null;
+    if (_md.first_name || _md.last_name || _md.pronunciation_name) {
+      try { if (!localStorage.getItem('sigma_name_parts_' + (user ? user.id : ''))) localStorage.setItem('sigma_name_parts_' + (user ? user.id : ''), JSON.stringify({ first: _md.first_name || '', second: _md.last_name || '', pron: _md.pronunciation_name || '' })); } catch (e) {}
+    }
+    state._userName = (typeof displayNameSpaced === 'function' ? displayNameSpaced() : '') || state._rawUserName;
     renderUserChip();
     updateGreeting();
     await ensureOrg();
@@ -5887,7 +5965,7 @@ function testMorningVoice() {
   }
   try {
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance('صباح الخير يا محمود... ده اختبار صوت مساعد الصباح، وإن شاء الله يومك يبقى تمام.');
+    const sn = speechName(); const u = new SpeechSynthesisUtterance('صباح الخير' + (sn ? ' يا ' + sn : '') + '... ده اختبار صوت مساعد الصباح، وإن شاء الله يومك يبقى تمام.'); /* v5.81 */
     const v = pickMorningVoice(null, morningSavedVoice());
     u.lang = v ? v.lang : 'ar-EG'; if (v) u.voice = v;
     u.pitch = 0.9; u.rate = 0.95;
@@ -5941,11 +6019,120 @@ function arabicNumberWords(n) {
   return parts.join(' و');
 }
 
-function morningSummaryText() {
+/* ===== v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح ===== */
+const NAME_SPLIT_EN = ['mahmoud','mohamed','mohammed','muhammad','ahmed','awad','elalfy','alalfy','ali','hassan','hussein','ibrahim','khaled','mostafa','mustafa','amr','omar','youssef','yousef','karim','tarek','samir','adel','wessam','maged','sabry','hamada','saeed','elsherif','elsayed','abdelrahman','abdulrahman','abdel','abdul','rahman','eldeen','eldin','hossam','sherif','sayed','nasser','fathy','gamal','sameh','wael','hany','ashraf','emad','essam','medhat','tamer','basem','hazem','samer','ramy','mina','george','peter','john','michael','david','sara','sarah','mona','nour','huda','rania','dina','reem','layla','fatma','fatima','mariam','maryam','khalil','salem','farouk','mansour','osman','othman','yasser','hesham','shady','waleed','ziad','omar'];
+const NAME_SPLIT_AR = ['محمود','محمد','أحمد','احمد','عوض','الألفي','الالفي','علي','حسن','حسين','إبراهيم','ابراهيم','خالد','مصطفى','عمرو','عمر','يوسف','كريم','طارق','سامر','عادل','وسام','ماجد','صبري','حمادة','سعيد','الشريف','السيد','عبد الرحمن','عبدالرحمن','عبد','الرحمن','الدين','حسام','شريف','سيد','ناصر','فتحي','جمال','سامح','وائل','هاني','أشرف','عماد','عصام','مدحت','تامر','باسم','حازم','رامي','مينا','سارة','منى','نور','هدى','رانيا','دينا','ريم','ليلى','فاطمة','مريم','خليل','سالم','فاروق','منصور','عثمان','ياسر','هشام','شادي','وليد','زياد'];
+const NAME_EN_TO_AR = { mahmoud:'محمود', mohamed:'محمد', mohammed:'محمد', muhammad:'محمد', ahmed:'أحمد', awad:'عوض', elalfy:'الألفي', alalfy:'الألفي', ali:'علي', hassan:'حسن', hussein:'حسين', ibrahim:'إبراهيم', khaled:'خالد', mostafa:'مصطفى', mustafa:'مصطفى', amr:'عمرو', omar:'عمر', youssef:'يوسف', yousef:'يوسف', karim:'كريم', tarek:'طارق', samir:'سمير', adel:'عادل', wessam:'وسام', maged:'ماجد', sabry:'صبري', hamada:'حمادة', saeed:'سعيد', elsherif:'الشريف', elsayed:'السيد', abdelrahman:'عبد الرحمن', abdulrahman:'عبد الرحمن', abdel:'عبد', abdul:'عبد', rahman:'الرحمن', hossam:'حسام', sherif:'شريف', sayed:'سيد', nasser:'ناصر', fathy:'فتحي', gamal:'جمال', sameh:'سامح', wael:'وائل', hany:'هاني', ashraf:'أشرف', emad:'عماد', essam:'عصام', medhat:'مدحت', tamer:'تامر', basem:'باسم', hazem:'حازم', ramy:'رامي', mina:'مينا', sara:'سارة', sarah:'سارة', mona:'منى', nour:'نور', huda:'هدى', rania:'رانيا', dina:'دينا', reem:'ريم', layla:'ليلى', fatma:'فاطمة', fatima:'فاطمة', mariam:'مريم', maryam:'مريم', khalil:'خليل', salem:'سالم', farouk:'فاروق', mansour:'منصور', osman:'عثمان', othman:'عثمان', yasser:'ياسر', hesham:'هشام', shady:'شادي', waleed:'وليد', ziad:'زياد' };
+function cleanNamePart(v) { return String(v || '').replace(/\s+/g, ' ').trim(); }
+function splitStuckName(raw) {
+  let t = cleanNamePart(raw);
+  if (!t || t === 'ضيف') return [];
+  t = t.replace(/[._\-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2');
+  t = cleanNamePart(t);
+  if (t.includes(' ')) return t.split(' ');
+  const dict = /[\u0600-\u06FF]/.test(t) ? NAME_SPLIT_AR : NAME_SPLIT_EN;
+  const low = t.toLowerCase();
+  const parts = []; let i = 0;
+  while (i < low.length) {
+    let best = '';
+    for (const w of dict) { const wl = w.toLowerCase(); if (low.startsWith(wl, i) && wl.length > best.length) best = w; }
+    if (!best) return [t];
+    parts.push(/[\u0600-\u06FF]/.test(t) ? best : best.charAt(0).toUpperCase() + best.slice(1));
+    i += best.length;
+  }
+  return parts.length > 1 ? parts : [t];
+}
+function namePartsKey() { return 'sigma_name_parts_' + (state.myId || state._userEmail || (state.demo ? 'demo' : 'guest')); }
+function rawMyName() {
+  return cleanNamePart((state.memberNames && state.myId && state.memberNames[state.myId]) || state._rawUserName || state._userName || '');
+}
+function suggestNameParts() {
+  const parts = splitStuckName(rawMyName());
+  const first = parts[0] || '', second = parts.slice(1).join(' ');
+  let pron = '';
+  if (first && !/[\u0600-\u06FF]/.test(first + second)) {
+    const ar = parts.map(x => NAME_EN_TO_AR[x.toLowerCase()] || '');
+    if (ar.every(Boolean)) pron = ar.join(' ');
+  }
+  return { first, second, pron };
+}
+function loadNameParts() {
+  if (state._nameParts && state._namePartsKey === namePartsKey()) return state._nameParts;
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(namePartsKey()) || 'null'); } catch (e) {} /* localStorage مباشرة: lsGet يُعرَّف لاحقاً في الملف */
+  const sug = suggestNameParts();
+  const np = {
+    first: cleanNamePart(saved && saved.first) || sug.first,
+    second: cleanNamePart(saved && saved.second) || sug.second,
+    pron: cleanNamePart(saved && saved.pron) || sug.pron,
+    saved: !!(saved && (saved.first || saved.second || saved.pron))
+  };
+  state._nameParts = np; state._namePartsKey = namePartsKey();
+  return np;
+}
+function displayNameSpaced() {
+  const np = loadNameParts();
+  const joined = cleanNamePart([np.first, np.second].filter(Boolean).join(' '));
+  if (joined) return joined;
+  const raw = rawMyName();
+  return raw && raw !== 'ضيف' ? splitStuckName(raw).join(' ') : '';
+}
+function speechName() {
+  const np = loadNameParts();
+  if (np.pron) return np.pron;
+  const disp = displayNameSpaced();
+  if (!disp) return '';
+  if (/[\u0600-\u06FF]/.test(disp)) return disp;
+  const ar = disp.split(' ').map(x => NAME_EN_TO_AR[x.toLowerCase()] || '');
+  return ar.every(Boolean) ? ar.join(' ') : disp;
+}
+function updateNamePreview() {
+  const f = cleanNamePart(($('nameFirst') || {}).value), sec = cleanNamePart(($('nameSecond') || {}).value), pr = cleanNamePart(($('namePron') || {}).value);
+  const el = $('namePreview'); if (!el) return;
+  const disp = cleanNamePart([f, sec].filter(Boolean).join(' '));
+  const spoken = pr || disp;
+  el.textContent = disp ? ('هيظهر: «' + disp + '» — والمساعد هينطق: «' + spoken + '»') : 'اكتب الاسم الأول على الأقل.';
+}
+function renderNamePartsForm() {
+  const np = loadNameParts();
+  const f = $('nameFirst'), sec = $('nameSecond'), pr = $('namePron');
+  if (!f) return;
+  if (document.activeElement !== f) f.value = np.first || '';
+  if (document.activeElement !== sec) sec.value = np.second || '';
+  if (document.activeElement !== pr) pr.value = np.pron || '';
+  updateNamePreview();
+}
+async function saveNameParts() {
+  const np = { first: cleanNamePart(($('nameFirst') || {}).value), second: cleanNamePart(($('nameSecond') || {}).value), pron: cleanNamePart(($('namePron') || {}).value) };
+  const msg = $('nameMsg');
+  if (!np.first) { if (msg) msg.textContent = 'اكتب الاسم الأول الأول.'; toast('اكتب الاسم الأول الأول.'); return false; }
+  try { localStorage.setItem(namePartsKey(), JSON.stringify(np)); } catch (e) {}
+  state._nameParts = Object.assign({}, np, { saved: true }); state._namePartsKey = namePartsKey();
+  const disp = displayNameSpaced();
+  state._userName = disp;
+  if (state.myId) { state.memberNames = state.memberNames || {}; state.memberNames[state.myId] = disp; }
+  renderUserChip(); updateGreeting();
+  if (typeof renderHomeTop === 'function') renderHomeTop();
+  if (typeof renderCreativeDash === 'function') { try { renderCreativeDash(); } catch (e) {} }
+  let serverNote = '';
+  if (!state.demo && typeof db !== 'undefined' && db && db.auth && state.myId) {
+    try {
+      const r = await db.auth.updateUser({ data: { first_name: np.first, last_name: np.second, display_name: disp, pronunciation_name: np.pron } });
+      if (r && r.error) throw r.error;
+      if (state.org) await db.from('org_members').update({ display_name: disp }).eq('org_id', state.org).eq('user_id', state.myId);
+      serverNote = ' واتحفظ في حسابك كمان.';
+    } catch (e) { logErr('saveNameParts', e); serverNote = ' (اتحفظ على الجهاز ده — تعذّر حفظه في الحساب دلوقتي.)'; }
+  }
+  if (msg) msg.textContent = '✅ اتحفظ: ' + disp + ' — النطق: ' + speechName() + serverNote;
+  toast('✅ اتحفظ اسمك: ' + disp);
+  return true;
+}
+
+function morningSummaryText(forSpeech) {
   const parts = [];
   const h = new Date().getHours();
   const greet = h < 12 ? 'صباح الخير' : h < 18 ? 'نهارك سعيد' : 'مساء الخير';
-  const name = (state.memberNames && state.myId && state.memberNames[state.myId]) || state._userName || '';
+  const name = forSpeech ? speechName() : displayNameSpaced(); /* v5.81 */
   parts.push(greet + (name && name !== 'ضيف' ? ' يا ' + name : '') + '... ده ملخص ' + roleLabel(creativeRole()) + ' النهاردة، على السريع.');
   let d = null;
   try { d = homeTodayData(); } catch (e) { logErr('morningToday', e); }
@@ -5975,7 +6162,8 @@ function morningSummaryText() {
   return parts.join(' ');
 }
 function speakMorning() {
-  const text = morningSummaryText();
+  const text = morningSummaryText(false);
+  const speechText = morningSummaryText(true); /* v5.81: النطق باسم النطق، والعرض بالاسم المفصول */
   const el = $('morningText'); if (el) el.textContent = text;
   if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
     toast('🔇 النطق غير متاح في هذا المتصفح — الملخص مكتوب أمامك.');
@@ -5983,12 +6171,12 @@ function speakMorning() {
   }
   try {
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(speechText);
     const v = pickMorningVoice(null, morningSavedVoice()); /* v5.63: رجالي مصري مفضّل */
     u.lang = v ? v.lang : 'ar-EG'; if (v) u.voice = v;
     u.pitch = 0.9; u.rate = 0.95;
     window.speechSynthesis.speak(u);
-    state._morningSpoken = text;
+    state._morningSpoken = speechText;
     return true;
   } catch (e) { logErr('speakMorning', e); toast('تعذّر النطق — الملخص مكتوب أمامك.'); return false; }
 }
@@ -11381,7 +11569,7 @@ function enterDemo() {
   ].map(b => ({ ...b, _blob: bkExcelBlob({ company: 'اعتمادات 2026 (تجريبي)', title: 'نسخة احتياطية — ' + (BK_SECTIONS[b.section] || {}).label, subtitle: 'نسخة تجريبية للعرض', meta: 'عدد الصفوف: ' + b.rows_count, sheetName: 'باكب', cols: [{ k: 'lc_number', label: 'الاعتماد', w: 160 }, { k: 'amount_egp', label: 'القيمة بالجنيه', w: 160, num: 1 }], rows: b._demoRows || [] }) }));
   $('loginCard').classList.add('hide'); $('app').classList.remove('hide'); $('logoutBtn').classList.remove('hide'); document.body.classList.add('auth-ok');
   $('demoBanner').classList.remove('hide'); $('userBadge').textContent = 'وضع تجريبي';
-  state._userName = 'ضيف'; updateGreeting();
+  state._userName = 'ضيف'; state._rawUserName = 'ضيف'; state._nameParts = null; updateGreeting(); /* v5.81 */
   renderRoleUI(); renderAll(); initSlideshow();
   state.orgInfo = { name: 'اعتمادات 2026 (تجريبي)', name_en: 'Sigma Demo Co.', currency: 'ج.م', main_address: 'القاهرة — المنطقة الصناعية', tax_registration_no: '123-456-789', commercial_register_no: '98765', import_card_no: '555001', phone: '01000000000', email: 'demo@sigma.example', authorized_person: 'مدير تجريبي', authorized_title: 'رئيس مجلس الإدارة' };
   state.news = [{ id: 'd-news-1', title: 'خبر تجريبي: تأخير متوقع في ميناء الإسكندرية بسبب ازدحام الحاويات — راجع مواعيد الشحنات القادمة.', created_at: '2026-12-06', is_active: true }];
@@ -12314,7 +12502,7 @@ function estimateShipment() {
 function updateGreeting() {
   const h = new Date().getHours();
   const g = h < 12 ? 'صباح الخير' : 'مساء الخير';
-  const name = (state._userName || '').trim();
+  const name = (typeof displayNameSpaced === 'function' ? displayNameSpaced() : (state._userName || '')).trim(); /* v5.81 */
   const el = $('greetTxt'); if (el) el.textContent = name ? g + '، ' + name : g;
 }
 function globalSearchGo() {
@@ -13690,11 +13878,11 @@ function renderFsAccount() {
 /* ================= v5 (r): الملف الشخصي — الصورة وكلمة المرور ================= */
 function renderUserChip() {
   const img = $('userAvatar'), init = $('userAvatarInit');
-  const name = (state._userName || state._userEmail || '').trim();
+  const name = ((typeof displayNameSpaced === 'function' ? displayNameSpaced() : '') || state._userName || state._userEmail || '').trim(); /* v5.81 */
   const letter = name ? name.charAt(0) : '؟';
   if (state.myAvatar && img) { img.src = state.myAvatar; img.classList.remove('hide'); if (init) init.classList.add('hide'); }
   else { if (img) img.classList.add('hide'); if (init) { init.classList.remove('hide'); init.textContent = letter; } }
-  const pn = $('profileName'); if (pn) pn.textContent = state._userEmail || name || '';
+  const pn = $('profileName'); if (pn) pn.textContent = name && state._userEmail && name !== state._userEmail ? name + ' — ' + state._userEmail : (name || state._userEmail || ''); /* v5.81 */
   const mae = $('menuAccountEmail'); if (mae) mae.textContent = 'الحساب والإيميل: ' + (state._userEmail || name || 'غير مسجّل');
   const meb = $('menuEmailInboxBtn'); if (meb) meb.style.display = canView('emailinbox') ? '' : 'none';
   const pp = $('profilePhoto'), pi = $('profilePhotoInit');
@@ -13705,7 +13893,7 @@ function toggleProfileMenu(e) {
   if (e) e.stopPropagation();
   const m = $('profileMenu'); if (!m) return;
   m.classList.toggle('hide');
-  if (!m.classList.contains('hide')) { if (typeof applyLanguageSide === 'function') applyLanguageSide(); if (typeof applyMenuFolds === 'function') applyMenuFolds(); renderUserChip(); }
+  if (!m.classList.contains('hide')) { if (typeof applyLanguageSide === 'function') applyLanguageSide(); if (typeof applyMenuFolds === 'function') applyMenuFolds(); renderUserChip(); if (typeof renderNamePartsForm === 'function') renderNamePartsForm(); /* v5.81 */ }
 }
 async function uploadAvatarFile(file, userId) {
   const dataUrl = await new Promise((res, rej) => {
@@ -21867,7 +22055,7 @@ function renderHomeTop() {
   const theme = homeTheme();
   const h = new Date().getHours();
   const greet = h < 12 ? 'صباح الخير' : 'مساء الخير';
-  const name = (state._userName || '').trim();
+  const name = (typeof displayNameSpaced === 'function' ? displayNameSpaced() : (state._userName || '')).trim(); /* v5.81 */
   const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
   const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   const now = new Date();
