@@ -1470,6 +1470,7 @@
     <button class="ubar-item" data-tab="bankrec" onclick="switchTab('bankrec')"><span class="ic">🏦</span>التسوية البنكية</button>
     <button class="ubar-item" data-tab="emailinbox" onclick="switchTab('emailinbox')"><span class="ic">📥</span>بريد البنوك</button>
     <button class="ubar-item" data-tab="wipreview" onclick="switchTab('wipreview')"><span class="ic">🏭</span>تحت التشغيل</button>
+    <button class="ubar-item" data-tab="taxready" onclick="switchTab('taxready')"><span class="ic">🧾</span>الجاهزية الضريبية</button>
   </div>
   <button class="ubar-sound" id="ubarSoundBtn" title="صوت تمرير الشريط — تشغيل/كتم" aria-label="كتم أو تشغيل صوت تمرير الشريط" onclick="toggleUbarSound()">🔊</button>
 </nav>
@@ -1608,6 +1609,7 @@
       <div class="tab" data-tab="bankrec">🏦 التسوية البنكية</div>
       <div class="tab" data-tab="emailinbox">📥 بريد الاعتمادات والبنوك</div>
       <div class="tab" data-tab="wipreview">🏭 مراجعة مخزن تحت التشغيل</div>
+      <div class="tab" data-tab="taxready">🧾 الجاهزية الضريبية</div>
     </div>
 
     <!-- ========== لوحة المراقبة ========== -->
@@ -2884,10 +2886,12 @@
     <div id="p-wipreview" class="panel">
       <div id="wipRoot"><div class="card"><div class="muted">🏭 جاري تجهيز مراجعة مخزن تحت التشغيل…</div></div></div>
     </div>
+    <!-- v5.86: الجاهزية الضريبية -->
+    <div id="p-taxready" class="panel"><div id="taxRoot"><div class="card"><div class="muted">🧾 جاري تجهيز الجاهزية الضريبية…</div></div></div></div>
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.85</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.86</span></footer>
 </div>
 </div>
 
@@ -2896,6 +2900,13 @@
     <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('poDetailModal')">✕</button>
     <h2 style="margin-top:0" id="poDetailTitle">🚢 شحنة</h2>
     <div id="poDetailBody"></div>
+  </div>
+</div>
+<div class="modal" id="taxDetailModal" onclick="if(event.target===this)closeV5Modal('taxDetailModal')">
+  <div class="box" style="max-width:760px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="closeV5Modal('taxDetailModal')">✕</button>
+    <h2 style="margin-top:0" id="taxDetailTitle">🧾 فاتورة</h2>
+    <div id="taxDetailBody"></div>
   </div>
 </div>
 <!-- v5.17: نموذج تحويل خارجي -->
@@ -3417,7 +3428,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.85'; /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.86'; /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -4978,6 +4989,7 @@ function switchTab(name, opts) {
   if (name === 'customers') { renderCustomers(); if (!state.demo && canView('customers')) loadCustomers().then(renderCustomers); }
   if (name === 'transfers') { renderTransfers(); if (!state.demo && canView('transfers')) loadTransfers().then(renderTransfers); if (!state.demo && typeof loadForeignPOs === 'function') loadForeignPOs(); } /* v5.65 */
   if (name === 'wipreview') renderWipReview(); /* v5.63 */
+  if (name === 'taxready') { renderTaxReady(); if (!state.demo && canView('taxready')) loadTaxReady().then(renderTaxReady); } /* v5.86 */
   if (name === 'emailinbox') { renderEmailInbox(); if (!state.demo && canView('emailinbox')) loadEmailInbox().then(renderEmailInbox); } /* v5.49 */
   if (typeof initSecFold === 'function') setTimeout(() => initSecFold(name), 60); /* v5.72: طي أقسام الشاشة */
   centerUbarItem(name);
@@ -11829,7 +11841,7 @@ const SCREENS = [
   ['transfers', '💸 التحويلات الخارجية'], ['import', 'استيراد من Excel'], ['audit', 'سجل التعديلات'], ['archive', '🗄️ أرشيف النسخ الاحتياطية'],
   ['control', '🛡️ لوحة الأدمن'],
   ['analysis', 'تحليل وتوصيات'], ['finstmt', 'تحليل القوائم المالية'], ['bankrec', 'التسوية البنكية'], ['emailinbox', '📥 بريد الاعتمادات والبنوك'],
-  ['wipreview', '🏭 مراجعة مخزن تحت التشغيل']
+  ['wipreview', '🏭 مراجعة مخزن تحت التشغيل'], ['taxready', '🧾 الجاهزية الضريبية']
 ];
 const PERM_DEFAULTS = {
   manager: { view: true, write: true, del: true, exp: true },
@@ -11842,11 +11854,15 @@ const PERM_DEFAULTS = {
 /* v5.64: الأساسي المالي للمديرين الماليين — بلا شاشات تشغيل مخازن
    (أرصدة/حركات/أصناف/استيراد/سجل) وبلا أدمن (للمشرف فقط).
    المشرف يقدر يعيد فتح أي شاشة من مصفوفة الصلاحيات. */
-const FINANCE_CORE_SCREENS = ['dash', 'lctrack', 'customers', 'partners', 'transfers', 'bankrec', 'finstmt', 'analysis', 'archive', 'emailinbox', 'wipreview'];
+const FINANCE_CORE_SCREENS = ['dash', 'lctrack', 'customers', 'partners', 'transfers', 'bankrec', 'finstmt', 'analysis', 'archive', 'emailinbox', 'wipreview', 'taxready'];
 const FINANCE_TRIMMED_SCREENS = ['stock', 'moves', 'items', 'import', 'audit', 'control'];
 function permFor(role, screen) {
   const p = (state.pagePerms || {})[role + '|' + screen];
   if (p) return { view: !!p.can_view, write: !!p.can_write, del: !!p.can_delete, exp: !!p.can_export };
+  if (screen === 'taxready') { /* v5.86: الجاهزية الضريبية — مدير/محاسب/مديرون ماليون فقط */
+    const view = ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager'].includes(role);
+    return { view, write: ['manager', 'accountant', 'accounts_manager'].includes(role), del: false, exp: view };
+  }
   if (screen === 'wipreview') { /* v5.63: تحت التشغيل — مالية فقط، محاسبو الموردين الخارجيون أبداً */
     const view = ['manager', 'accountant', 'accounts_manager', 'cfo', 'finance_manager'].includes(role);
     return { view, write: ['manager', 'accountant', 'accounts_manager'].includes(role), del: role === 'manager', exp: view };
@@ -13603,7 +13619,7 @@ function openCompanyModal() {
 }
 
 /* ================= v5 (g): الطباعة ================= */
-const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' , archive: 'أرشيف النسخ الاحتياطية', customers: 'العملاء — الأرصدة والفواتير', transfers: 'التحويلات الخارجية', emailinbox: 'بريد الاعتمادات والبنوك', partners: 'الموردين — ميزان مراجعة المتكودين', wipreview: 'مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011' };
+const PRINT_TITLES = { dash: 'لوحة المراقبة', lctrack: 'متابعة الاعتمادات', stock: 'أرصدة المخازن', analysis: 'تحليل وتوصيات', finstmt: 'تحليل القوائم المالية', bankrec: 'كشف التسوية البنكية' , archive: 'أرشيف النسخ الاحتياطية', customers: 'العملاء — الأرصدة والفواتير', transfers: 'التحويلات الخارجية', emailinbox: 'بريد الاعتمادات والبنوك', partners: 'الموردين — ميزان مراجعة المتكودين', wipreview: 'مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011', taxready: 'الجاهزية الضريبية' };
 function printReport(tab) {
   const t = $('printTitle'); if (t) t.textContent = PRINT_TITLES[tab] || 'تقرير';
   const f = [];
@@ -24937,6 +24953,372 @@ showDetail = function (i) {
   if (r && r.lc_number) { state.lcDrill = 3; try { renderLcCrumbs(); } catch (e) {} return openLcStory(r.lc_number); }
   return _showDetail_v584(i);
 };
+
+/* ===== v5.86: الجاهزية الضريبية =====
+   ملف الشركة صحيح وموثق وجاهز للفحص، والمشكلة تظهر بدري.
+   لا قاعدة ضريبية محسوبة في الكود: النسب والمواعيد إعدادات يدخلها
+   المحاسب ويراجعها المحاسب القانوني. لا مستندات بأثر رجعي: تاريخ
+   رفع المرفق وتاريخ إنشاء الرابط هو التاريخ الفعلي ولا يتعدل،
+   والحذف إلغاء بسبب فقط، وسجل التعديلات في قاعدة البيانات لا يُمسح. */
+state.tax = { invoices: [], links: [], atts: [], lines: [], returns: [], settings: {}, year: '', kind: '', loaded: false, detailId: null };
+const TAX_LINK_LBL = { po: 'أمر شراء', receipt: 'إذن استلام مخزن', service: 'إثبات أداء خدمة', bank_payment: 'سداد بنكي', lc: 'اعتماد', customs_release: 'إفراج جمركي' };
+const TAX_STATUS = { complete: ['✅ مكتملة', '#14532d', '#bbf7d0'], missing: ['⚠️ ناقصة مستند', '#713f12', '#fde68a'], unsupported: ['🔴 غير مدعومة', '#7f1d1d', '#fecaca'], void: ['⛔ ملغاة', '#374151', '#e5e7eb'] };
+function taxLinksOf(id) { return state.tax.links.filter(l => String(l.invoice_id) === String(id)); }
+function taxMissingOf(inv) {
+  const types = taxLinksOf(inv.id).map(l => l.link_type);
+  const miss = [];
+  if (inv.kind === 'purchase') {
+    if (!types.includes('po')) miss.push('po');
+    if (!types.includes('receipt') && !types.includes('service')) miss.push('receipt');
+    if (!types.includes('bank_payment')) miss.push('bank_payment');
+  } else {
+    if (!inv.uuid_electronic) miss.push('uuid');
+    if (!types.includes('bank_payment')) miss.push('bank_payment');
+  }
+  return miss;
+}
+function taxStatusOf(inv) {
+  if (inv.voided) return 'void';
+  const links = taxLinksOf(inv.id);
+  if (!links.length && !inv.uuid_electronic) return 'unsupported';
+  return taxMissingOf(inv).length ? 'missing' : 'complete';
+}
+function taxIncluded(inv) { /* غير المدعومة مستبعدة من المقترح حتى مراجعة المحاسب */
+  if (inv.voided) return false;
+  return taxStatusOf(inv) !== 'unsupported' || !!inv.reviewed_override;
+}
+function taxFiltered() {
+  return state.tax.invoices.filter(i =>
+    (!state.tax.year || String(i.invoice_date || '').slice(0, 4) === state.tax.year) &&
+    (!state.tax.kind || i.kind === state.tax.kind));
+}
+function taxSummary(list) {
+  const s = { complete: { n: 0, v: 0 }, missing: { n: 0, v: 0 }, unsupported: { n: 0, v: 0 }, void: { n: 0, v: 0 },
+    proposedInputVat: 0, proposedExpense: 0, excludedVat: 0 };
+  (list || taxFiltered()).forEach(i => {
+    const st = taxStatusOf(i); s[st].n++; s[st].v += num(i.total);
+    if (i.kind === 'purchase') {
+      if (taxIncluded(i)) { s.proposedInputVat += num(i.vat); s.proposedExpense += num(i.value); }
+      else if (!i.voided) s.excludedVat += num(i.vat);
+    }
+  });
+  return s;
+}
+function taxDemoSeed() {
+  if (state.tax.invoices.length) return;
+  const y = new Date().getFullYear();
+  state.tax.invoices = [
+    { id: 'demo-t1', kind: 'purchase', invoice_no: 'INV-101', invoice_date: y + '-02-10', party_name: 'مورد تجريبي أ', party_tax_no: '100-200-300', value: 100000, vat: 14000, total: 114000, currency: 'EGP', uuid_electronic: 'demo-uuid-1' },
+    { id: 'demo-t2', kind: 'purchase', invoice_no: 'INV-102', invoice_date: y + '-03-05', party_name: 'مورد تجريبي ب', party_tax_no: '100-200-301', value: 50000, vat: 7000, total: 57000, currency: 'EGP', uuid_electronic: 'demo-uuid-2' },
+    { id: 'demo-t3', kind: 'purchase', invoice_no: 'INV-103', invoice_date: y + '-03-20', party_name: 'مورد تجريبي ج', party_tax_no: '', value: 80000, vat: 11200, total: 91200, currency: 'EGP', uuid_electronic: '' },
+    { id: 'demo-t4', kind: 'sale', invoice_no: 'S-201', invoice_date: y + '-02-15', party_name: 'عميل تجريبي أ', party_tax_no: '200-300-400', value: 200000, vat: 28000, total: 228000, currency: 'EGP', uuid_electronic: 'demo-uuid-4' },
+    { id: 'demo-t5', kind: 'sale', invoice_no: 'S-202', invoice_date: (y - 1) + '-11-01', party_name: 'عميل تجريبي ب', party_tax_no: '', value: 30000, vat: 4200, total: 34200, currency: 'EGP', uuid_electronic: '' }
+  ];
+  state.tax.links = [
+    { id: 'dl1', invoice_id: 'demo-t1', link_type: 'po', ref_label: 'PO-55', doc_date: y + '-02-01' },
+    { id: 'dl2', invoice_id: 'demo-t1', link_type: 'receipt', ref_label: 'إذن استلام 12', doc_date: y + '-02-09' },
+    { id: 'dl3', invoice_id: 'demo-t1', link_type: 'bank_payment', ref_label: 'تحويل بنكي', doc_date: y + '-02-12' },
+    { id: 'dl4', invoice_id: 'demo-t2', link_type: 'po', ref_label: 'PO-56', doc_date: y + '-03-01' },
+    { id: 'dl5', invoice_id: 'demo-t4', link_type: 'bank_payment', ref_label: 'ACH', doc_date: y + '-02-20' }
+  ];
+  state.tax.returns = [{ id: 'dr1', period_year: y, period_month: 2, sales_declared: 200000, purchases_declared: 100000, output_vat: 28000, input_vat: 14000, customs_vat: 0, status: 'تجريبي' }];
+  state.tax.loaded = true;
+}
+async function loadTaxReady() {
+  if (state.demo) { taxDemoSeed(); return; }
+  if (!state.org || !canView('taxready')) return;
+  const q = async (t, ord) => { const r = await db.from(t).select('*').eq('org_id', state.org).order(ord || 'created_at', { ascending: false }).limit(2000); return r.error ? [] : (r.data || []); };
+  const [inv, links, atts, lines, rets, sets] = await Promise.all([
+    q('tax_invoices', 'invoice_date'), q('tax_invoice_links'), q('tax_attachments', 'uploaded_at'),
+    q('einvoice_import_lines'), q('vat_returns'), q('tax_settings', 'updated_at')]);
+  state.tax.invoices = inv; state.tax.links = links; state.tax.atts = atts;
+  state.tax.lines = lines; state.tax.returns = rets;
+  state.tax.settings = {}; sets.forEach(s => { state.tax.settings[s.key] = s.value; });
+  state.tax.loaded = true;
+}
+function taxBadge(inv) {
+  const st = taxStatusOf(inv), b = TAX_STATUS[st];
+  return '<span style="background:' + b[1] + ';color:' + b[2] + ';padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700">' + b[0] + '</span>';
+}
+function taxActionItems() {
+  const items = [];
+  taxFiltered().filter(i => !i.voided).forEach(i => {
+    const st = taxStatusOf(i);
+    if (st === 'unsupported') items.push({ w: 3, v: num(i.total), inv: i, txt: 'فاتورة غير مدعومة — مستبعدة من ضريبة المدخلات والمصروفات المقترحة حتى مراجعة المحاسب' });
+    else if (st === 'missing') items.push({ w: 2, v: num(i.total), inv: i, txt: 'ناقص: ' + taxMissingOf(i).map(m => m === 'uuid' ? 'الرقم الإلكتروني UUID' : TAX_LINK_LBL[m]).join(' + ') });
+    if (!i.party_tax_no) items.push({ w: 1, v: num(i.total), inv: i, txt: 'رقم التسجيل الضريبي للطرف غير مسجل' });
+  });
+  state.tax.lines.filter(l => l.match_status !== 'matched').forEach(l =>
+    items.push({ w: 2, v: num(l.total), inv: null, txt: 'فرق منظومة فاتورة إلكترونية: ' + ({ missing_here: 'في المنظومة وناقصة عندنا', extra_here: 'عندنا وزايدة عن المنظومة', different: 'مختلفة القيمة أو الضريبة' }[l.match_status] || l.match_status) + ' — ' + (l.invoice_no || l.uuid_electronic || '') }));
+  return items.sort((a, b) => b.w - a.w || b.v - a.v).slice(0, 15);
+}
+function renderTaxReady() {
+  const root = $('taxRoot'); if (!root) return;
+  if (state.demo) taxDemoSeed();
+  const list = taxFiltered(), s = taxSummary(list);
+  const years = uniq(state.tax.invoices.map(i => String(i.invoice_date || '').slice(0, 4)));
+  const dl = state.tax.settings.deadlines || {};
+  const kpi = (st) => '<div class="kpi clickable" onclick="taxFilterStatus(\'' + st + '\')"><div class="l">' + TAX_STATUS[st][0] + '</div><div class="v">' + s[st].n + '</div><div class="muted">' + fmt(s[st].v, 0) + ' ج.م</div></div>';
+  root.innerHTML =
+    '<div class="card"><h2>🧾 الجاهزية الضريبية</h2>'
+    + '<div class="muted">ملف الشركة صحيح وموثق وجاهز للفحص، وأي مشكلة تظهر بدري. الفاتورة غير المدعومة بالأحمر ومستبعدة من ضريبة المدخلات والمصروفات المقترحة حتى يراجعها المحاسب. لا مستندات بأثر رجعي، ولا حذف — الإلغاء بسبب فقط. النسب والمواعيد إعدادات يراجعها المحاسب القانوني، والشاشة أداة تجهيز لا استشارة ضريبية.' + (state.demo ? ' <b>بيانات تجريبية</b>' : '') + '</div>'
+    + '<div class="row no-print" style="margin-top:10px;flex-wrap:wrap"><select onchange="state.tax.year=this.value;renderTaxReady()"><option value="">كل السنين</option>'
+    + years.map(y => '<option ' + (state.tax.year === y ? 'selected' : '') + '>' + y + '</option>').join('') + '</select>'
+    + '<select onchange="state.tax.kind=this.value;renderTaxReady()"><option value="">شراء وبيع</option><option value="purchase" ' + (state.tax.kind === 'purchase' ? 'selected' : '') + '>شراء</option><option value="sale" ' + (state.tax.kind === 'sale' ? 'selected' : '') + '>بيع</option></select>'
+    + '<button class="sec sm" onclick="loadTaxReady().then(renderTaxReady)">🔄 تحديث</button>'
+    + '<button class="ok sm" onclick="taxExportYear()">📤 تصدير ملف الفحص للسنة</button></div>'
+    + '<div class="kpis" style="margin-top:10px">' + kpi('complete') + kpi('missing') + kpi('unsupported')
+    + '<div class="kpi"><div class="l">ضريبة مدخلات مقترحة</div><div class="v">' + fmt(s.proposedInputVat, 0) + '</div><div class="muted">مصروفات مقترحة ' + fmt(s.proposedExpense, 0) + ' ج.م</div></div>'
+    + '<div class="kpi"><div class="l">مستبعد حتى المراجعة</div><div class="v" style="color:#f87171">' + fmt(s.excludedVat, 0) + '</div><div class="muted">ضريبة فواتير غير مدعومة</div></div></div></div>'
+    + '<div class="card"><h2>🚨 محتاج تصرف</h2>'
+    + (taxActionItems().length ? taxActionItems().map(a => '<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span>' + esc(a.txt) + (a.inv ? ' — <b>' + esc(a.inv.invoice_no) + '</b> ' + esc(a.inv.party_name) + ' (' + fmt(a.inv.total, 0) + ' ج.م)' : '') + '</span>'
+      + (a.inv ? '<button class="sm sec" onclick="openTaxInvoice(\'' + a.inv.id + '\')">فتح الفاتورة ←</button>' : '') + '</div>').join('')
+      : '<div class="muted">✅ مفيش مشاكل ظاهرة في النطاق المعروض.</div>') + '</div>'
+    + '<div class="card"><h2>🧾 الفواتير</h2><div class="tblwrap"><table><thead><tr><th>النوع</th><th>الرقم</th><th>التاريخ</th><th>الطرف / تسجيله الضريبي</th><th>القيمة</th><th>الضريبة</th><th>UUID</th><th>الحالة</th><th></th></tr></thead><tbody>'
+    + (list.length ? list.map(i => '<tr' + (taxStatusOf(i) === 'unsupported' ? ' style="background:rgba(127,29,29,.25)"' : '') + '><td>' + (i.kind === 'purchase' ? 'شراء' : 'بيع') + '</td><td><b>' + esc(i.invoice_no) + '</b></td><td>' + esc(i.invoice_date) + '</td><td>' + esc(i.party_name) + '<br><span class="muted">' + esc(i.party_tax_no || '⚠️ بلا رقم تسجيل') + '</span></td><td>' + fmt(i.value, 0) + '</td><td>' + fmt(i.vat, 0) + '</td><td class="muted" dir="ltr">' + esc(i.uuid_electronic || '—') + '</td><td>' + taxBadge(i) + (i.voided ? '<br><span class="muted">' + esc(i.void_reason || '') + '</span>' : '') + '</td><td><button class="sm sec" onclick="openTaxInvoice(\'' + i.id + '\')">التفاصيل</button></td></tr>').join('')
+      : '<tr><td colspan="9" class="muted">لا فواتير مسجلة في النطاق ده — سجّل أول فاتورة من النموذج تحت.</td></tr>')
+    + '</tbody></table></div></div>'
+    + '<div class="card no-print"><h2>➕ تسجيل فاتورة</h2><div class="grid2">'
+    + '<div><label>النوع</label><select id="txKind" style="width:100%"><option value="purchase">شراء</option><option value="sale">بيع</option></select></div>'
+    + '<div><label>رقم الفاتورة *</label><input id="txNo" style="width:100%"></div>'
+    + '<div><label>التاريخ *</label><input id="txDate" type="date" style="width:100%"></div>'
+    + '<div><label>المورد / العميل *</label><input id="txParty" style="width:100%"></div>'
+    + '<div><label>رقم تسجيله الضريبي</label><input id="txPartyTax" style="width:100%"></div>'
+    + '<div><label>القيمة قبل الضريبة</label><input id="txValue" type="number" step="0.01" style="width:100%"></div>'
+    + '<div><label>الضريبة كما في الفاتورة</label><input id="txVat" type="number" step="0.01" style="width:100%"></div>'
+    + '<div><label>الرقم الإلكتروني UUID</label><input id="txUuid" dir="ltr" style="width:100%"></div></div>'
+    + '<div class="row" style="margin-top:8px"><button class="ok" onclick="taxAddInvoice()">حفظ الفاتورة</button><span class="muted">الإجمالي = القيمة + الضريبة كما أدخلتهما — لا نسبة محسوبة في الكود.</span></div></div>'
+    + '<div class="card no-print"><h2>🔗 مطابقة منظومة الفاتورة الإلكترونية</h2>'
+    + '<div class="muted">ارفع ملف Excel/CSV مصدّر من المنظومة — المطابقة بالـUUID أولاً ثم الرقم+القيمة. النتيجة: مطابق / ناقص عندنا / زايد عندنا / مختلف.</div>'
+    + '<div class="row" style="margin-top:8px"><label class="sm sec" style="cursor:pointer;padding:6px 12px;border-radius:6px">📎 رفع ملف المنظومة<input type="file" accept=".xlsx,.xls,.csv" class="hide" onchange="taxImportEInvoice(this)"></label><span class="muted" id="txEiMsg"></span></div>'
+    + taxEiSummaryHtml() + '</div>'
+    + '<div class="card"><h2>📋 إقرارات القيمة المضافة — مطابقة</h2>' + taxVatHtml()
+    + '<div class="grid2 no-print" style="margin-top:10px">'
+    + '<div><label>السنة</label><input id="txVy" type="number" value="' + new Date().getFullYear() + '" style="width:100%"></div>'
+    + '<div><label>الشهر</label><input id="txVm" type="number" min="1" max="12" style="width:100%"></div>'
+    + '<div><label>مبيعات مُقرّة</label><input id="txVs" type="number" step="0.01" style="width:100%"></div>'
+    + '<div><label>مشتريات مُقرّة</label><input id="txVp" type="number" step="0.01" style="width:100%"></div>'
+    + '<div><label>ضريبة مخرجات مُقرّة</label><input id="txVo" type="number" step="0.01" style="width:100%"></div>'
+    + '<div><label>ضريبة مدخلات مُقرّة</label><input id="txVi" type="number" step="0.01" style="width:100%"></div>'
+    + '<div><label>ضريبة جمركية مُقرّة</label><input id="txVc" type="number" step="0.01" style="width:100%"></div></div>'
+    + '<div class="row no-print" style="margin-top:8px"><button class="ok sm" onclick="taxAddReturn()">حفظ الإقرار</button></div></div>'
+    + '<div class="card no-print"><h2>⏰ مواعيد الإقرارات والسداد — إعدادات المحاسب</h2>'
+    + '<div class="muted">التواريخ والنسب هنا إدخال محاسب يراجعه المحاسب القانوني — التطبيق لا يفترض أي ميعاد أو نسبة.</div>'
+    + '<div class="grid2" style="margin-top:8px"><div><label>ميعاد الإقرار القادم</label><input id="txDlFiling" type="date" value="' + esc(dl.filing || '') + '" style="width:100%"></div>'
+    + '<div><label>ميعاد السداد القادم</label><input id="txDlPay" type="date" value="' + esc(dl.payment || '') + '" style="width:100%"></div>'
+    + '<div><label>ملاحظة النسب/الإعدادات</label><input id="txDlNote" value="' + esc(dl.note || '') + '" placeholder="كما راجعها المحاسب القانوني" style="width:100%"></div></div>'
+    + '<div class="row" style="margin-top:8px"><button class="ok sm" onclick="taxSaveDeadlines()">حفظ المواعيد</button>'
+    + (dl.filing ? '<span class="muted">الإقرار القادم: <b>' + esc(dl.filing) + '</b>' + (dl.payment ? ' — السداد: <b>' + esc(dl.payment) + '</b>' : '') + '</span>' : '') + '</div></div>';
+}
+function taxFilterStatus(st) {
+  const list = taxFiltered().filter(i => taxStatusOf(i) === st);
+  toast(TAX_STATUS[st][0] + ': ' + list.length + ' فاتورة بقيمة ' + fmt(list.reduce((a, i) => a + num(i.total), 0), 0) + ' ج.م');
+}
+function taxEiSummaryHtml() {
+  if (!state.tax.lines.length) return '';
+  const g = st => state.tax.lines.filter(l => l.match_status === st);
+  const row = (st, lbl) => '<div class="row" style="justify-content:space-between"><span>' + lbl + '</span><b>' + g(st).length + '</b></div>'
+    + g(st).slice(0, 10).map(l => '<div class="muted">• ' + esc(l.invoice_no || '') + ' ' + esc(l.party_name || '') + ' ' + fmt(l.total, 0) + ' ' + esc(l.diff_note || '') + '</div>').join('');
+  return '<div style="margin-top:10px">' + row('matched', '✅ مطابق') + row('missing_here', '⚠️ في المنظومة وناقص عندنا')
+    + row('different', '🔴 مختلف القيمة أو الضريبة') + row('extra_here', '⚠️ عندنا وزايد عن المنظومة') + '</div>';
+}
+function taxVatHtml() {
+  if (!state.tax.returns.length) return '<div class="muted">لا إقرارات مسجلة بعد — سجّل إقرار الفترة من النموذج تحت وقارنه بالمبيعات والمشتريات المسجلة والإفراجات الجمركية من الاعتمادات.</div>';
+  return '<div class="tblwrap"><table><thead><tr><th>الفترة</th><th>مبيعات مُقرّة / مسجلة</th><th>مشتريات مُقرّة / مسجلة</th><th>فرق المبيعات</th><th>فرق المشتريات</th><th>جمارك مُقرّة / اعتمادات</th></tr></thead><tbody>'
+    + state.tax.returns.map(r => {
+      const inPeriod = i => String(i.invoice_date || '').slice(0, 7) === r.period_year + '-' + String(r.period_month).padStart(2, '0') && !i.voided;
+      const sales = state.tax.invoices.filter(i => i.kind === 'sale' && inPeriod(i)).reduce((a, i) => a + num(i.value), 0);
+      const purch = state.tax.invoices.filter(i => i.kind === 'purchase' && inPeriod(i) && taxIncluded(i)).reduce((a, i) => a + num(i.value), 0);
+      const customs = (state.lcs || []).filter(l => String(l.invoice_date || '').slice(0, 7) === r.period_year + '-' + String(r.period_month).padStart(2, '0'))
+        .reduce((a, l) => a + num(l.customs_egp || l.customs), 0);
+      const diff = (a, b) => '<b style="color:' + (Math.abs(a - b) < 0.01 ? '#4ade80' : '#f87171') + '">' + fmt(a - b, 0) + '</b>';
+      return '<tr><td>' + r.period_year + '/' + r.period_month + '</td><td>' + fmt(r.sales_declared, 0) + ' / ' + fmt(sales, 0) + '</td><td>'
+        + fmt(r.purchases_declared, 0) + ' / ' + fmt(purch, 0) + '</td><td>' + diff(num(r.sales_declared), sales) + '</td><td>' + diff(num(r.purchases_declared), purch)
+        + '</td><td>' + fmt(r.customs_vat, 0) + ' / ' + fmt(customs, 0) + '</td></tr>';
+    }).join('') + '</tbody></table></div><div class="muted">الفروق معروضة للمراجعة بأسبابها المحتملة (توقيت تسجيل/فاتورة ناقصة/غير مدعومة مستبعدة) — بلا حكم ضريبي من التطبيق.</div>';
+}
+async function taxAddInvoice() {
+  const rec = { kind: $('txKind').value, invoice_no: $('txNo').value.trim(), invoice_date: $('txDate').value,
+    party_name: $('txParty').value.trim(), party_tax_no: $('txPartyTax').value.trim(),
+    value: num($('txValue').value), vat: num($('txVat').value), uuid_electronic: $('txUuid').value.trim(), currency: 'EGP', source: 'manual' };
+  rec.total = rec.value + rec.vat;
+  if (!rec.invoice_no || !rec.invoice_date || !rec.party_name) { toast('رقم الفاتورة والتاريخ والطرف مطلوبين.'); return; }
+  if (state.demo) { rec.id = 'demo-' + Date.now(); state.tax.invoices.unshift(rec); renderTaxReady(); toast('اتسجلت تجريبياً ✅'); return; }
+  const { data, error } = await db.from('tax_invoices').insert({ ...rec, org_id: state.org, created_by: state.myId }).select().single();
+  if (error || !data) { logErr('taxAdd', error); toast('تعذّر الحفظ — تأكد من الصلاحية وحاول مجدداً.'); return; }
+  state.tax.invoices.unshift(data); renderTaxReady(); toast('اتسجلت الفاتورة ✅');
+}
+function openTaxInvoice(id) {
+  const inv = state.tax.invoices.find(i => String(i.id) === String(id)); if (!inv) return;
+  state.tax.detailId = id;
+  const links = taxLinksOf(id), atts = state.tax.atts.filter(a => String(a.invoice_id) === String(id));
+  const miss = taxMissingOf(inv);
+  $('taxDetailTitle').textContent = '🧾 فاتورة ' + inv.invoice_no + ' — ' + (inv.kind === 'purchase' ? 'شراء' : 'بيع');
+  $('taxDetailBody').innerHTML =
+    '<div class="row" style="gap:8px;flex-wrap:wrap">' + taxBadge(inv)
+    + (taxStatusOf(inv) === 'unsupported' && !inv.reviewed_override ? '<span style="color:#f87171;font-weight:700">مستبعدة من ضريبة المدخلات والمصروفات المقترحة</span>' : '')
+    + (inv.reviewed_override ? '<span class="muted">اعتمدها المحاسب بعد مراجعة</span>' : '') + '</div>'
+    + '<p>' + esc(inv.party_name) + ' — تسجيل ضريبي: ' + esc(inv.party_tax_no || '⚠️ غير مسجل') + '<br>التاريخ: ' + esc(inv.invoice_date)
+    + ' — القيمة: ' + fmt(inv.value, 0) + ' — الضريبة: ' + fmt(inv.vat, 0) + ' — الإجمالي: <b>' + fmt(inv.total, 0) + ' ج.م</b>'
+    + '<br>UUID: <span dir="ltr">' + esc(inv.uuid_electronic || '—') + '</span></p>'
+    + (miss.length ? '<div style="background:#713f12;color:#fde68a;padding:8px 12px;border-radius:8px">المستند الناقص: <b>' + miss.map(m => m === 'uuid' ? 'الرقم الإلكتروني UUID' : TAX_LINK_LBL[m]).join(' + ') + '</b> — اربط المستند الموجود فعلاً من تحت؛ ممنوع إنشاء مستند بأثر رجعي.</div>' : '')
+    + '<h3>روابط الدعم</h3>' + (links.length ? links.map(l => '<div class="row" style="justify-content:space-between"><span>' + TAX_LINK_LBL[l.link_type] + ': <b>' + esc(l.ref_label || l.ref_id || '') + '</b></span><span class="muted">' + esc(l.doc_date || '') + '</span></div>').join('') : '<div class="muted">لا روابط دعم بعد.</div>')
+    + '<div class="grid2 no-print" style="margin-top:10px"><div><label>نوع الرابط</label><select id="txLinkType" style="width:100%">'
+    + Object.entries(TAX_LINK_LBL).map(([k, v]) => '<option value="' + k + '">' + v + '</option>').join('') + '</select></div>'
+    + '<div><label>مرجع المستند</label><input id="txLinkRef" placeholder="رقم الأمر/الإذن/التحويل" style="width:100%"></div>'
+    + '<div><label>تاريخ المستند الأصلي</label><input id="txLinkDate" type="date" style="width:100%"></div></div>'
+    + '<div class="row no-print" style="margin-top:8px"><button class="ok sm" onclick="taxAddLink()">ربط وتأكيد</button></div>'
+    + '<h3>المرفقات</h3>' + (atts.length ? atts.map(a => '<div class="row" style="justify-content:space-between"><span>📎 ' + esc(a.original_name) + '</span><span class="muted">رُفع ' + esc(String(a.uploaded_at || '').slice(0, 16).replace('T', ' ')) + ' بواسطة ' + esc(a.uploaded_by_name || '') + '</span></div>').join('') : '<div class="muted">لا مرفقات.</div>')
+    + '<div class="row no-print" style="margin-top:8px"><label class="sm sec" style="cursor:pointer;padding:6px 12px;border-radius:6px">📎 رفع مرفق<input type="file" class="hide" onchange="taxUploadAtt(this)"></label>'
+    + '<span class="muted">تاريخ الرفع واسم الرافع يتسجلا تلقائياً ولا يتعدلا.</span></div>'
+    + '<div class="row no-print" style="margin-top:14px;gap:8px;flex-wrap:wrap">'
+    + (taxStatusOf(inv) === 'unsupported' && !inv.reviewed_override ? '<button class="sec sm" onclick="taxReviewOverride()">اعتماد بعد مراجعة المحاسب</button>' : '')
+    + (!inv.voided ? '<button class="sm" style="background:#7f1d1d;color:#fecaca" onclick="taxVoidInvoice()">إلغاء الفاتورة بسبب</button>' : '<span class="muted">ملغاة: ' + esc(inv.void_reason || '') + '</span>')
+    + '</div>';
+  openV5Modal('taxDetailModal');
+}
+async function taxAddLink() {
+  const id = state.tax.detailId;
+  const rec = { invoice_id: id, link_type: $('txLinkType').value, ref_label: $('txLinkRef').value.trim(), doc_date: $('txLinkDate').value || null };
+  if (!rec.ref_label) { toast('اكتب مرجع المستند.'); return; }
+  if (state.demo) { rec.id = 'dl-' + Date.now(); state.tax.links.push(rec); }
+  else {
+    const { data, error } = await db.from('tax_invoice_links').insert({ ...rec, org_id: state.org, confirmed_by: state.myId }).select().single();
+    if (error || !data) { logErr('taxLink', error); toast('تعذّر الربط.'); return; }
+    state.tax.links.push(data);
+  }
+  renderTaxReady(); openTaxInvoice(id); toast('اتربط المستند ✅');
+}
+async function taxUploadAtt(input) {
+  const f = input.files && input.files[0]; if (!f) return;
+  const id = state.tax.detailId;
+  const meta = { invoice_id: id, original_name: f.name, uploaded_by_name: (typeof bkMyName==='function'?bkMyName():''), uploaded_at: new Date().toISOString() };
+  if (state.demo) { meta.id = 'da-' + Date.now(); meta.file_path = 'demo/' + f.name; state.tax.atts.push(meta); }
+  else {
+    const path = state.org + '/' + id + '/' + Date.now() + '-' + f.name.replace(/[^\w.\-]+/g, '_');
+    const up = await db.storage.from('tax-docs').upload(path, f);
+    if (up.error) { logErr('taxAtt', up.error); toast('تعذّر رفع المرفق.'); return; }
+    const { data, error } = await db.from('tax_attachments').insert({ ...meta, org_id: state.org, file_path: path, uploaded_by: state.myId }).select().single();
+    if (error || !data) { logErr('taxAttMeta', error); toast('الملف اترفع لكن تسجيله تعذّر — راجع المحاسب.'); return; }
+    state.tax.atts.push(data);
+  }
+  renderTaxReady(); openTaxInvoice(id); toast('اترفع المرفق واتسجل تاريخه ورافعه ✅');
+}
+async function taxReviewOverride() {
+  const inv = state.tax.invoices.find(i => String(i.id) === String(state.tax.detailId)); if (!inv) return;
+  if (!confirm('اعتماد الفاتورة غير المدعومة بعد مراجعة المحاسب؟ هتدخل في ضريبة المدخلات والمصروفات المقترحة ويتسجل الاعتماد في سجل التعديلات.')) return;
+  if (state.demo) { inv.reviewed_override = true; }
+  else {
+    const { data, error } = await db.from('tax_invoices').update({ reviewed_override: true, reviewed_by: state.myId, reviewed_at: new Date().toISOString() }).eq('id', inv.id).select().single();
+    if (error || !data) { toast('تعذّر الاعتماد.'); return; }
+    Object.assign(inv, data);
+  }
+  renderTaxReady(); openTaxInvoice(inv.id); toast('اتعتمدت بعد المراجعة ✅');
+}
+async function taxVoidInvoice() {
+  const inv = state.tax.invoices.find(i => String(i.id) === String(state.tax.detailId)); if (!inv) return;
+  const reason = prompt('سبب إلغاء الفاتورة (مطلوب — الحذف ممنوع):'); if (!reason || !reason.trim()) { toast('الإلغاء لازم له سبب.'); return; }
+  if (state.demo) { inv.voided = true; inv.void_reason = reason.trim(); }
+  else {
+    const { data, error } = await db.from('tax_invoices').update({ voided: true, void_reason: reason.trim() }).eq('id', inv.id).select().single();
+    if (error || !data) { toast('تعذّر الإلغاء.'); return; }
+    Object.assign(inv, data);
+  }
+  renderTaxReady(); openTaxInvoice(inv.id); toast('اتلغت الفاتورة بالسبب المسجل.');
+}
+function taxMatchEInvoice(rows) { /* rows: {uuid,invoice_no,party_name,value,vat,total} */
+  const lines = [], used = new Set();
+  rows.forEach(r => {
+    let inv = r.uuid && state.tax.invoices.find(i => i.uuid_electronic && i.uuid_electronic === r.uuid && !used.has(i.id));
+    if (!inv) inv = state.tax.invoices.find(i => !used.has(i.id) && String(i.invoice_no) === String(r.invoice_no) && Math.abs(num(i.total) - num(r.total)) < 0.01);
+    if (!inv) { lines.push({ ...r, match_status: 'missing_here', diff_note: 'في المنظومة وناقصة عندنا' }); return; }
+    used.add(inv.id);
+    const diff = Math.abs(num(inv.value) - num(r.value)) > 0.01 || Math.abs(num(inv.vat) - num(r.vat)) > 0.01;
+    lines.push({ ...r, match_status: diff ? 'different' : 'matched', matched_invoice_id: inv.id,
+      diff_note: diff ? 'عندنا قيمة ' + fmt(inv.value, 0) + ' وضريبة ' + fmt(inv.vat, 0) : '' });
+  });
+  state.tax.invoices.filter(i => !i.voided && !used.has(i.id)).forEach(i =>
+    lines.push({ uuid_electronic: i.uuid_electronic, invoice_no: i.invoice_no, party_name: i.party_name, value: i.value, vat: i.vat, total: i.total, match_status: 'extra_here', matched_invoice_id: i.id, diff_note: 'عندنا وزايدة عن المنظومة' }));
+  return lines;
+}
+async function taxImportEInvoice(input) {
+  const f = input.files && input.files[0]; if (!f) return;
+  if (typeof XLSX === 'undefined') { toast('مكتبة Excel لم تُحمَّل بعد.'); return; }
+  try {
+    const buf = await f.arrayBuffer();
+    const wb = XLSX.read(buf, { type: 'array' });
+    const raw = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+    const pick = (r, keys) => { const k = Object.keys(r).find(x => keys.some(t => x.toLowerCase().includes(t))); return k ? r[k] : ''; };
+    const rows = raw.map(r => ({ uuid_electronic: String(pick(r, ['uuid', 'الرقم الإلكتروني', 'الكود']) || '').trim(),
+      invoice_no: String(pick(r, ['invoice', 'فاتورة', 'رقم']) || '').trim(),
+      party_name: String(pick(r, ['party', 'customer', 'supplier', 'الطرف', 'العميل', 'المورد', 'الاسم']) || '').trim(),
+      value: num(pick(r, ['value', 'net', 'القيمة', 'الصافي'])), vat: num(pick(r, ['vat', 'tax', 'الضريبة'])),
+      total: num(pick(r, ['total', 'الإجمالي', 'الاجمالي'])) })).filter(r => r.uuid_electronic || r.invoice_no);
+    rows.forEach(r => { if (!r.total) r.total = r.value + r.vat; });
+    const lines = taxMatchEInvoice(rows.map(r => ({ ...r, uuid: r.uuid_electronic })));
+    if (state.demo) { state.tax.lines = lines; }
+    else {
+      const imp = await db.from('einvoice_imports').insert({ org_id: state.org, file_name: f.name, imported_by: state.myId,
+        summary: { total: lines.length } }).select().single();
+      if (imp.error) { toast('تعذّر حفظ الاستيراد.'); return; }
+      const payload = lines.map(l => ({ org_id: state.org, import_id: imp.data.id, uuid_electronic: l.uuid_electronic || '',
+        invoice_no: l.invoice_no || '', party_name: l.party_name || '', value: l.value, vat: l.vat, total: l.total,
+        match_status: l.match_status, matched_invoice_id: l.matched_invoice_id || null, diff_note: l.diff_note || '' }));
+      const ins = await db.from('einvoice_import_lines').insert(payload).select();
+      if (ins.error) { logErr('taxEi', ins.error); toast('تعذّر حفظ سطور المطابقة.'); return; }
+      state.tax.lines = ins.data;
+    }
+    renderTaxReady();
+    toast('المطابقة خلصت: ' + lines.filter(l => l.match_status === 'matched').length + ' مطابق من ' + lines.length);
+  } catch (e) { logErr('taxEiRead', e); toast('تعذّرت قراءة ملف المنظومة — تأكد إنه Excel/CSV مصدّر.'); }
+}
+async function taxAddReturn() {
+  const rec = { period_year: num($('txVy').value), period_month: num($('txVm').value),
+    sales_declared: num($('txVs').value), purchases_declared: num($('txVp').value),
+    output_vat: num($('txVo').value), input_vat: num($('txVi').value), customs_vat: num($('txVc').value), status: 'مسجل' };
+  if (!rec.period_year || rec.period_month < 1 || rec.period_month > 12) { toast('السنة والشهر مطلوبين صح.'); return; }
+  if (state.demo) { rec.id = 'dr-' + Date.now(); state.tax.returns.push(rec); }
+  else {
+    const { data, error } = await db.from('vat_returns').upsert({ ...rec, org_id: state.org, created_by: state.myId }, { onConflict: 'org_id,period_year,period_month' }).select().single();
+    if (error || !data) { toast('تعذّر حفظ الإقرار.'); return; }
+    state.tax.returns = state.tax.returns.filter(r => !(r.period_year === rec.period_year && r.period_month === rec.period_month)).concat(data);
+  }
+  renderTaxReady(); toast('اتحفظ الإقرار واتقارن بالمسجل ✅');
+}
+async function taxSaveDeadlines() {
+  const value = { filing: $('txDlFiling').value, payment: $('txDlPay').value, note: $('txDlNote').value.trim() };
+  state.tax.settings.deadlines = value;
+  if (!state.demo) {
+    const { error } = await db.from('tax_settings').upsert({ org_id: state.org, key: 'deadlines', value, updated_by: state.myId, updated_at: new Date().toISOString() }, { onConflict: 'org_id,key' });
+    if (error) { toast('تعذّر حفظ المواعيد على السيرفر.'); return; }
+  }
+  renderTaxReady(); toast('اتحفظت المواعيد كما أدخلها المحاسب ✅');
+}
+function taxExportRows(year) {
+  const list = state.tax.invoices.filter(i => !year || String(i.invoice_date || '').slice(0, 4) === String(year));
+  const inv = [['النوع', 'رقم الفاتورة', 'التاريخ', 'الطرف', 'رقم التسجيل الضريبي', 'القيمة', 'الضريبة', 'الإجمالي', 'UUID', 'الحالة الحقيقية', 'المستند الناقص', 'سبب الإلغاء', 'اعتماد بعد مراجعة']];
+  list.forEach(i => inv.push([i.kind === 'purchase' ? 'شراء' : 'بيع', i.invoice_no, i.invoice_date, i.party_name, i.party_tax_no,
+    num(i.value), num(i.vat), num(i.total), i.uuid_electronic, TAX_STATUS[taxStatusOf(i)][0].replace(/^[^\u0600-\u06FF]+/, ''),
+    taxMissingOf(i).map(m => m === 'uuid' ? 'UUID' : TAX_LINK_LBL[m]).join(' + '), i.void_reason || '', i.reviewed_override ? 'نعم' : '']));
+  const links = [['رقم الفاتورة', 'نوع الرابط', 'المرجع', 'تاريخ المستند']];
+  state.tax.links.forEach(l => { const i = state.tax.invoices.find(x => String(x.id) === String(l.invoice_id)); if (i && list.includes(i)) links.push([i.invoice_no, TAX_LINK_LBL[l.link_type], l.ref_label, l.doc_date || '']); });
+  const atts = [['رقم الفاتورة', 'اسم المرفق', 'مسار الملف', 'الرافع', 'تاريخ الرفع الفعلي']];
+  state.tax.atts.forEach(a => { const i = state.tax.invoices.find(x => String(x.id) === String(a.invoice_id)); if (i && list.includes(i)) atts.push([i.invoice_no, a.original_name, a.file_path, a.uploaded_by_name || '', a.uploaded_at || '']); });
+  const rets = [['السنة', 'الشهر', 'مبيعات مُقرّة', 'مشتريات مُقرّة', 'مخرجات', 'مدخلات', 'جمارك']];
+  state.tax.returns.filter(r => !year || String(r.period_year) === String(year)).forEach(r => rets.push([r.period_year, r.period_month, num(r.sales_declared), num(r.purchases_declared), num(r.output_vat), num(r.input_vat), num(r.customs_vat)]));
+  return { inv, links, atts, rets };
+}
+function taxExportYear() {
+  if (typeof XLSX === 'undefined') { toast('مكتبة Excel لم تُحمَّل بعد.'); return; }
+  const year = state.tax.year || new Date().getFullYear();
+  const x = taxExportRows(year), wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(x.inv), 'الفواتير وحالتها');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(x.links), 'روابط الدعم');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(x.atts), 'المرفقات');
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(x.rets), 'الإقرارات');
+  XLSX.writeFile(wb, 'ملف-الفحص-الضريبي-' + year + '.xlsx');
+  toast('نزل ملف الفحص ' + year + ' بحالة كل فاتورة الحقيقية والمشاكل وقائمة المرفقات ✅');
+}
 
 (async function init() {
   applyTheme(); initHeaderScene(); initHeaderClock(); if (typeof initWorkHours === 'function') initWorkHours(); initWeather(); initQrCards(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); if (typeof initWorkEmailAlert === 'function') initWorkEmailAlert(); initBackNav(); /* v5.58 */ initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
