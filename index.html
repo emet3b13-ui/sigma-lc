@@ -1412,7 +1412,7 @@
       <!-- v5.65: أوامر الشراء الخارجية ولوحة وصول الشحنات -->
       <div class="card" id="poCard">
         <h2>🚢 أوامر الشراء الخارجية — وصول الشحنات</h2>
-        <div class="muted">ارفع شيت أوامر الشراء الخارجية فيعرف التطبيق كل شحنة: أصنافها وكمياتها ومبالغها وموعد وصولها وبوليصتها. الرفع <b>تراكمي</b>: باكب وفروق قبل التطبيق، الجديد يُضاف والمعدّل يُحدَّث في مكانه برقم الأمر + الصنف، والغائب من الشيت الجديد يبقى كما هو — لا يُحذف شيء ولا تُصفَّر البيانات. دوس على أي شحنة لترى أصنافها وفرق المستلم عن المطلوب واقتراحات ربطها بالاعتماد/المورّد/التحويل.</div>
+        <div class="muted">ارفع شيت أوامر الشراء الخارجية فيعرف التطبيق كل شحنة: أصنافها وكمياتها ومبالغها وموعد وصولها وبوليصتها. الرفع <b>تراكمي</b>: باكب وفروق قبل التطبيق، الجديد يُضاف والمعدّل يُحدَّث في مكانه برقم الأمر + الصنف، والغائب من الشيت الجديد يبقى كما هو — لا يُحذف شيء ولا تُصفَّر البيانات. دوس على أي شحنة لترى أصنافها وفرق المستلم عن المطلوب واقتراحات ربطها بالاعتماد/المورّد/التحويل. قطاع الشيت <b>SIGMA Trade</b> يُقرأ <b>هندسي</b>، و<b>SIGMA Industrial / Industrial</b> يُقرأ <b>صناعي</b>. شيت السيستم (صف عنوان «امر شراء استيراد» ثم العناوين) مقبول كما هو: على مستوى أمر الشراء من غير سطور أصناف، والهوية رقم الأمر.</div>
         <div id="poMsg" style="margin-top:8px"></div>
         <div class="kpis" id="poKpis" style="margin-top:10px"></div>
         <div class="row no-print" style="margin-top:10px;flex-wrap:wrap;gap:8px">
@@ -1420,7 +1420,8 @@
           <button class="sec sm" onclick="downloadForeignPoTemplate()">⬇️ قالب أوامر الشراء</button>
           <button class="ghost sm" onclick="exportForeignPOs()">⬇️ تصدير Excel</button>
           <button class="ghost sm" onclick="printReport('lctrack')">🖨️ طباعة / PDF</button>
-          <input id="poSearch" placeholder="بحث برقم الأمر أو المورّد أو الصنف أو البوليصة" oninput="renderForeignPOs()" style="min-width:240px" />
+          <input id="poSearch" placeholder="بحث برقم الأمر أو المورّد أو الصنف أو الشحنة أو المخزن" oninput="renderForeignPOs()" style="min-width:240px" />
+          <select id="poSectorFilter" onchange="renderForeignPOs()" title="فلتر القطاع"><option value="">كل القطاعات</option><option value="eng">هندسي — SIGMA Trade</option><option value="ind">صناعي — Industrial</option><option value="none">غير مصنّف</option></select>
           <select id="poBucketFilter" onchange="renderForeignPOs()"><option value="">كل الشحنات</option><option value="overdue">⚠️ فات موعد وصولها</option><option value="soon7">📅 واصلة خلال 7 أيام</option><option value="soon30">🗓️ واصلة خلال 30 يوماً</option><option value="later">⏳ لاحقاً / بلا موعد</option><option value="arrived">✅ وصلت</option></select>
         </div>
         <div id="poBody" style="margin-top:10px"></div>
@@ -2528,7 +2529,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.65</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.67</span></footer>
 </div>
 </div>
 
@@ -3034,7 +3035,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.65'; /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/شذوذ/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.67'; /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/شذوذ/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -3049,9 +3050,10 @@ function canDelete() { if (state.viewAs) return false; if (state.demo) return fa
 
 /* v5.11: نطاق القطاع لدوري مورّدي الخارجيين — القطاع على المورّد، والاعتماد يرث قطاع مورّده (supplier_id أو اسم المورّد)؛ غير المصنّف يظهر للجميع حتى تُصنَّف البيانات التاريخية. */
 const SECTOR_LBL = { eng: 'هندسي', ind: 'صناعي' };
+const SECTOR_ALIAS_LBL = { eng: 'هندسي — SIGMA Trade', ind: 'صناعي — Industrial' }; /* v5.66: أسماء القطاعات كما تظهر في شيت السيستم */
 const ROLE_SECTOR = { ext_sup_eng: 'eng', ext_sup_ind: 'ind' };
 function roleSector(role) { return ROLE_SECTOR[role] || null; }
-function supplierSector(s) { return (s && (s.sector === 'eng' || s.sector === 'ind')) ? s.sector : null; }
+function supplierSector(s) { return s ? parseSupplierSectorVal(s.sector) : null; } /* v5.66: يرث القطاع حتى لو محفوظاً باسم SIGMA Trade/Industrial */
 /* v5.30: نوع المورّد محلي/خارجي — التاريخي بلا kind يُعامل خارجياً؛ محاسب الموردين المحليين يرى المحلي فقط */
 const KIND_LBL = { local: 'محلي', foreign: 'خارجي' };
 function supplierKind(s) { return (s && s.kind === 'local') ? 'local' : 'foreign'; }
@@ -3093,9 +3095,20 @@ function parseSupplierKindVal(v, role) {
   return role === 'local_sup_accountant' ? 'local' : null; /* بلا نوع في الملف: محاسب المحليين محلي، وغيره يُبقي الحالي/خارجي للجديد */
 }
 function parseSupplierSectorVal(v) {
-  const t = String(v ?? '').trim().toLowerCase();
-  if (['هندسي', 'eng', 'engineering'].includes(t)) return 'eng';
-  if (['صناعي', 'ind', 'industrial'].includes(t)) return 'ind';
+  /* v5.66: شيت السيستم يسمي القطاع الهندسي «SIGMA Trade» والصناعي
+     «Industrial» — نقبل الاسمين ومتغيراتهما العربية/الإنجليزية، مع
+     تجاهل حالة الأحرف والشرطات والمسافات الزائدة وعلامات الترقيم. */
+  const t = String(v ?? '').trim().toLowerCase()
+    .replace(/[\u064B-\u065F\u0640]/g, '')
+    .replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+    .replace(/[_\-./\\|()]+/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  if (!t) return null;
+  if (['هندسي', 'الهندسي', 'القطاع الهندسي', 'eng', 'engineering', 'sigma trade',
+       'sigma trading', 'sigmatrade', 'سيجما تريد', 'سيجما للتجاره', 'سيجما التجاريه'].includes(t)
+      || /(^| )sigma trade( |$)/.test(t) || t.includes('سيجما تريد')) return 'eng';
+  if (['صناعي', 'الصناعي', 'القطاع الصناعي', 'ind', 'industrial', 'industry', 'اندستريال'].includes(t)
+      || /(^| )industrial( |$)/.test(t)) return 'ind';
   return null;
 }
 const SUP_UPLOAD_FIELDS = {
@@ -7891,7 +7904,12 @@ function downloadCustomsTemplate() {
 }
 function headerMap(head, spec) {
   const keyOf = {};
-  for (const [f, al] of Object.entries(spec)) { const a = al.map(normH); keyOf[f] = head.find(h => a.includes(normH(h))); }
+  /* v5.66: أولوية لترتيب المرادفات — العنوان الأخص (مثل «القطاع»)
+     يفوز على العام (مثل «النوع») مهما كان ترتيب الأعمدة في الشيت. */
+  for (const [f, al] of Object.entries(spec)) {
+    keyOf[f] = undefined;
+    for (const a of al) { const hit = head.find(h => normH(h) === normH(a)); if (hit) { keyOf[f] = hit; break; } }
+  }
   return keyOf;
 }
 async function readObjects(file, spec) {
@@ -22186,26 +22204,49 @@ const PO_WRITE_ROLES = ['manager', 'accountant', 'logistics'];
 const PO_STATUS_LBL = { ordered: '📝 مطلوب / قيد التجهيز', shipped: '🚢 تم الشحن — في الطريق', arrived: '✅ وصلت / استُلمت', cancelled: '🚫 ملغي' };
 const PO_BUCKET_LBL = { overdue: '⚠️ فات موعد وصولها', soon7: '📅 واصلة خلال 7 أيام', soon30: '🗓️ واصلة خلال 30 يوماً', later: '⏳ لاحقاً / بلا موعد', arrived: '✅ وصلت' };
 const PO_FIELDS = {
-  po_no: ['رقم أمر الشراء', 'رقم الامر', 'أمر الشراء', 'رقم الطلب', 'po no', 'po number', 'purchase order', 'po_no', 'order no'],
-  supplier_name: ['المورد', 'اسم المورد', 'المورّد', 'supplier', 'supplier name', 'vendor'],
-  sector: ['القطاع', 'قطاع', 'sector'],
-  item_code: ['كود الصنف', 'الكود', 'sku', 'item code', 'code', 'part no', 'part number'],
-  item_name: ['الصنف', 'اسم الصنف', 'الوصف', 'البيان', 'item', 'item name', 'description', 'product'],
-  qty: ['الكمية', 'كمية', 'الكمية المطلوبة', 'qty', 'quantity', 'ordered qty'],
-  received_qty: ['الكمية المستلمة', 'المستلم', 'كمية مستلمة', 'received qty', 'received', 'delivered qty'],
-  unit: ['الوحدة', 'وحدة', 'unit', 'uom'],
-  unit_price: ['سعر الوحدة', 'السعر', 'unit price', 'price'],
-  amount: ['المبلغ', 'الإجمالي', 'القيمة', 'إجمالي البند', 'amount', 'total', 'line total', 'value'],
-  currency: ['العملة', 'عملة', 'currency', 'ccy'],
-  order_date: ['تاريخ أمر الشراء', 'تاريخ الطلب', 'التاريخ', 'order date', 'po date', 'date'],
-  eta: ['موعد الوصول', 'تاريخ الوصول المتوقع', 'الوصول المتوقع', 'eta', 'expected arrival', 'arrival date', 'delivery date'],
-  arrival_date: ['تاريخ الوصول الفعلي', 'الوصول الفعلي', 'actual arrival', 'received date'],
-  vessel: ['السفينة', 'اسم السفينة', 'وسيلة الشحن', 'vessel', 'ship', 'carrier'],
-  bl_no: ['البوليصة', 'رقم البوليصة', 'بوليصة الشحن', 'bl no', 'b/l', 'bill of lading', 'bl_no'],
-  status: ['الحالة', 'حالة الشحنة', 'status', 'shipment status'],
+  /* v5.66: مرادفات عربية أوسع لعناوين شيت السيستم (الصورة منخفضة
+     الدقة — تُضبط نهائياً على ملف xlsx الأصلي عند وصوله). الأخص أولاً. */
+  po_no: ['رقم أمر الشراء', 'رقم امر الشراء', 'رقم أمر شراء', 'كود أمر الشراء', 'مسلسل أمر الشراء', 'أمر الشراء الخارجي', 'رقم الامر', 'أمر الشراء', 'امر الشراء', 'رقم الطلب', 'رقم الأوردر', 'رقم الاوردر', 'po no', 'po number', 'purchase order no', 'purchase order', 'po_no', 'order no', 'order number', 'po'],
+  supplier_name: ['اسم المورد الخارجي', 'المورد الخارجي', 'اسم المورد', 'الشركة الموردة', 'الجهة الموردة', 'المورد', 'المورّد', 'supplier name', 'supplier', 'vendor name', 'vendor'],
+  sector: ['الوحدة التجارية', 'القطاع', 'قطاع', 'نوع القطاع', 'القطاع/النوع', 'التصنيف', 'القسم', 'قسم', 'النوع', 'نوع', 'sector', 'division', 'department', 'business unit', 'segment', 'type'],
+  item_code: ['كود الصنف', 'رقم الصنف', 'كود المنتج', 'كود المادة', 'كود الخامة', 'الكود', 'sku', 'item code', 'item no', 'part no', 'part number', 'code'],
+  item_name: ['اسم الصنف', 'وصف الصنف', 'بيان الصنف', 'اسم المنتج', 'اسم البند', 'وصف البند', 'الصنف', 'المنتج', 'المادة', 'الخامة', 'البند', 'البيان', 'item name', 'item', 'description', 'product'],
+  qty: ['الكمية المطلوبة', 'كمية الطلب', 'الكمية', 'كمية', 'العدد', 'ordered qty', 'order qty', 'qty', 'quantity'],
+  received_qty: ['الكمية المستلمة', 'كمية مستلمة', 'كمية الاستلام', 'الكمية الواردة', 'المستلم', 'الوارد', 'received qty', 'delivered qty', 'received'],
+  unit: ['وحدة القياس', 'الوحدة', 'وحدة', 'unit', 'uom'],
+  unit_price: ['سعر الوحدة', 'سعر الشراء', 'تكلفة الوحدة', 'السعر', 'سعر', 'unit price', 'unit cost', 'price'],
+  amount: ['الإجمالى العام', 'الإجمالي العام', 'اجمالى عام', 'إجمالي البند', 'اجمالي البند', 'مبلغ البند', 'قيمة البند', 'إجمالي المبلغ', 'اجمالي المبلغ', 'المبلغ', 'مبلغ', 'الإجمالي', 'الاجمالي', 'إجمالي', 'اجمالي', 'القيمة', 'قيمة', 'line total', 'total amount', 'amount', 'total', 'value'],
+  currency: ['عملة الشراء', 'العملة', 'عملة', 'currency', 'ccy'],
+  order_date: ['تاريخ أمر الشراء', 'تاريخ امر الشراء', 'تاريخ الطلب', 'تاريخ الشراء', 'تاريخ الإصدار', 'تاريخ الاصدار', 'التاريخ', 'تاريخ', 'order date', 'po date', 'date'],
+  eta: ['تاريخ التسليم المطلوب', 'تاريخ الوصول المتوقع', 'موعد الوصول المتوقع', 'الوصول المتوقع', 'موعد الوصول', 'ميعاد الوصول', 'تاريخ التسليم المتوقع', 'موعد التسليم', 'تاريخ الوصول', 'الوصول', 'expected arrival', 'arrival date', 'expected delivery', 'delivery date', 'eta'],
+  arrival_date: ['تاريخ الوصول الفعلي', 'الوصول الفعلي', 'تاريخ التسليم الفعلي', 'تاريخ الاستلام', 'actual arrival', 'received date'],
+  vessel: ['اسم السفينة', 'وسيلة الشحن', 'السفينة', 'vessel', 'ship', 'carrier'],
+  bl_no: ['رقم البوليصة', 'بوليصة الشحن', 'البوليصة', 'bl no', 'b/l', 'bill of lading', 'bl_no'],
+  status: ['حالة أمر الشراء', 'حالة امر الشراء', 'حالة الشحنة', 'حالة الطلب', 'موقف الشحنة', 'الحالة', 'حالة', 'الموقف', 'shipment status', 'status'],
   lc_number: ['رقم الاعتماد', 'الاعتماد', 'lc no', 'lc number', 'lc_number', 'lc'],
   invoice_no: ['رقم الفاتورة', 'الفاتورة', 'invoice no', 'invoice_no'],
-  notes: ['ملاحظات', 'notes', 'remarks']
+  notes: ['ملاحظات', 'ملاحظة', 'notes', 'remarks'],
+  /* v5.67: أعمدة شيت السيستم الحقيقي (Data، صف عنوان ثم 27 عنواناً)
+     على مستوى أمر الشراء — لا سطور أصناف فيه. */
+  po_type: ['نوع أمر الشراء', 'نوع امر الشراء'],
+  supplier_address: ['عنوان المورد', 'عنوان المورّد'],
+  warehouse: ['المخزن', 'مخزن التسليم', 'warehouse'],
+  payment_terms: ['شروط الدفع', 'payment terms'],
+  purchaser: ['ممثل المشتريات', 'مسؤول المشتريات', 'purchaser'],
+  price_list: ['قائمة الأسعار', 'قائمة الاسعار', 'price list'],
+  exchange_rate: ['معدل التحويل', 'سعر التحويل', 'exchange rate'],
+  discount_amount: ['مبلغ الخصم', 'الخصم', 'discount'],
+  lines_total: ['إجمالى السطور', 'إجمالي السطور', 'اجمالى السطور'],
+  product_type: ['نوع المنتجات', 'نوع المنتج', 'product type'],
+  quality: ['الجودة', 'quality'],
+  delivery_via: ['تسليم من خلال', 'طريقة التسليم', 'delivery via', 'incoterm'],
+  shipment_no: ['رقم الشحنة', 'الشحنة', 'shipment no', 'shipment number'],
+  bank_account: ['الحساب البنكى', 'الحساب البنكي', 'bank account'],
+  shipping_amount: ['مصاريف الشحن', 'تكلفة الشحن', 'shipping cost', 'freight'],
+  create_message: ['انشاء رسالة', 'إنشاء رسالة'],
+  customs_amount: ['قيمة الجمارك', 'الجمارك', 'customs value', 'customs'],
+  payment_method: ['طريقة الدفع', 'وسيلة الدفع', 'payment method'],
+  description: ['الوصف', 'description']
 };
 const PO_TEMPLATE_COLS = ['رقم أمر الشراء', 'المورد', 'القطاع', 'كود الصنف', 'الصنف', 'الكمية', 'الكمية المستلمة', 'الوحدة', 'سعر الوحدة', 'المبلغ', 'العملة', 'تاريخ أمر الشراء', 'موعد الوصول', 'تاريخ الوصول الفعلي', 'السفينة', 'رقم البوليصة', 'الحالة', 'رقم الاعتماد', 'رقم الفاتورة', 'ملاحظات'];
 state.foreignPOs = []; state.poReady = true; state._poShips = [];
@@ -22218,18 +22259,90 @@ function poItemKey(r) {
 function poKey(r) { return String(r.po_no || '').trim().toLowerCase() + '|' + poItemKey(r); }
 function poParseStatus(v) {
   const s = String(v ?? '').trim().toLowerCase();
-  if (/ملغ|cancel/.test(s)) return 'cancelled';
-  if (/وصل|استلم|arrived|received|delivered|released|مفرج/.test(s)) return 'arrived';
+  if (!s) return null; /* فارغ: لا يمسح حالة محفوظة عند الدمج */
+  /* v5.67: حالات شيت السيستم — مكتملة وصلت، غير موافق عليها مستبعدة،
+     مسودة/تحت المعالجة قيد التجهيز (والنص الأصلي محفوظ في التفاصيل). */
+  if (/ملغ|غير موافق|cancel|rejected/.test(s)) return 'cancelled';
+  if (/مكتمل|وصل|استلم|arrived|received|delivered|released|مفرج|completed|complete|done/.test(s)) return 'arrived';
   if (/شحن|طريق|shipped|transit|on board|sailing/.test(s)) return 'shipped';
   return 'ordered';
 }
+function poParseCurrency(v) {
+  /* v5.67: عملة شيت السيستم بالعربية */
+  const s = String(v ?? '').trim().toLowerCase()
+    .replace(/[إأآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+  if (!s) return null;
+  if (/دولار|usd|\$/.test(s)) return 'USD';
+  if (/يورو|eur|€/.test(s)) return 'EUR';
+  if (/استرليني|جنيه استرليني|gbp|£/.test(s)) return 'GBP';
+  if (/درهم|aed/.test(s)) return 'AED';
+  if (/ريال سعودي|sar/.test(s)) return 'SAR';
+  if (/جنيه مصري|مصري|egp/.test(s)) return 'EGP';
+  if (/يوان|cny|rmb/.test(s)) return 'CNY';
+  if (/ين|jpy/.test(s)) return 'JPY';
+  return s.toUpperCase().slice(0, 12);
+}
+/* v5.67: بيانات رأس أمر الشراء الزائدة عن أعمدة الجدول تُحفظ منظمة في
+   notes (سطر «عنوان: قيمة» لكل حقل) فتظهر كاملة في التفاصيل والتصدير
+   بلا ترحيل جديد، والدمج يحفظ القديم عند فراغ الجديد. */
+const PO_EXTRA_FIELDS = [
+  ['po_type', 'نوع أمر الشراء'], ['status_raw', 'حالة أمر الشراء (كما في الشيت)'],
+  ['supplier_address', 'عنوان المورد'], ['warehouse', 'المخزن'],
+  ['payment_terms', 'شروط الدفع'], ['payment_method', 'طريقة الدفع'],
+  ['purchaser', 'ممثل المشتريات'], ['price_list', 'قائمة الأسعار'],
+  ['exchange_rate', 'معدل التحويل'], ['discount_amount', 'مبلغ الخصم'],
+  ['lines_total', 'إجمالى السطور'], ['product_type', 'نوع المنتجات'],
+  ['quality', 'الجودة'], ['delivery_via', 'تسليم من خلال'],
+  ['shipment_no', 'رقم الشحنة'], ['bank_account', 'الحساب البنكى'],
+  ['shipping_amount', 'مصاريف الشحن'], ['customs_amount', 'قيمة الجمارك'],
+  ['create_message', 'انشاء رسالة'], ['description', 'الوصف']
+];
+const PO_NOTES_HEAD = '[بيانات أمر الشراء — شيت السيستم]';
+function poPackNotes(extra, plainNotes) {
+  const lines = [];
+  PO_EXTRA_FIELDS.forEach(([f, label]) => {
+    const v = extra ? extra[f] : null;
+    if (v === null || v === undefined || String(v).trim() === '') return;
+    lines.push(label + ': ' + String(v).trim());
+  });
+  const plain = String(plainNotes || '').trim();
+  if (!lines.length) return plain || null;
+  return PO_NOTES_HEAD + '\n' + lines.join('\n') + (plain ? '\nملاحظات: ' + plain : '');
+}
+function poExtraOf(r) {
+  const out = {};
+  if (!r) return out;
+  PO_EXTRA_FIELDS.forEach(([f]) => { if (r[f] !== null && r[f] !== undefined && String(r[f]).trim() !== '') out[f] = r[f]; });
+  String(r.notes || '').split(/\r?\n/).forEach(line => {
+    const t = line.trim();
+    PO_EXTRA_FIELDS.forEach(([f, label]) => {
+      if (t.startsWith(label + ':')) out[f] = t.slice(label.length + 1).trim();
+    });
+    if (t.startsWith('ملاحظات:')) out.plain_notes = t.slice('ملاحظات:'.length).trim();
+  });
+  return out;
+}
+function poIsHeaderLevel(r) {
+  return !!r && (r.header_level === true || String(r.item_key || '') === '__po_header__'
+    || (!String(r.item_code || '').trim() && !String(r.item_name || '').trim()));
+}
+function poMergeNotes(oldNotes, newNotes) {
+  const oldEx = poExtraOf({ notes: oldNotes }), newEx = poExtraOf({ notes: newNotes });
+  const merged = { ...oldEx };
+  Object.entries(newEx).forEach(([k, v]) => { if (String(v ?? '').trim() !== '') merged[k] = v; });
+  const plain = merged.plain_notes; delete merged.plain_notes;
+  return poPackNotes(merged, plain);
+}
 function poSectorOf(r) {
-  if (r && (r.sector === 'eng' || r.sector === 'ind')) return r.sector;
+  const own = r ? parseSupplierSectorVal(r.sector) : null; /* v5.66: SIGMA Trade/Industrial */
+  if (own) return own;
   const sup = r && (r.supplier_id
     ? (state.suppliers || []).find(x => String(x.id) === String(r.supplier_id))
     : supplierByName(r.supplier_name));
   return supplierSector(sup);
 }
+function poSectorLabel(r) { const sec = poSectorOf(r); return sec ? SECTOR_ALIAS_LBL[sec] : 'غير مصنّف'; }
+function poShipmentSectors(s) { return [...new Set((s.lines || []).map(r => poSectorOf(r) || 'none'))]; }
 function poVisibleForRole(r, role) {
   role = role || poRole();
   if (!PO_VIEW_ROLES.includes(role)) return false;
@@ -22249,33 +22362,84 @@ function parseForeignPOs(rows, keyOf) {
   };
   (rows || []).forEach(r => {
     const po = txt(r, 'po_no'), itemName = txt(r, 'item_name'), itemCode = txt(r, 'item_code');
-    if (!po || (!itemName && !itemCode) || /احذف هذا الصف/.test(itemName + po)) { skipped++; return; }
+    /* v5.67: شيت السيستم على مستوى أمر الشراء بلا سطور أصناف —
+       الهوية رقم الأمر وحده، والصنف اختياري. */
+    if (!po || /احذف هذا الصف/.test(itemName + po)) { skipped++; return; }
+    const headerLevel = !itemName && !itemCode;
     const qty = numOrNull(r, 'qty'), unitPrice = numOrNull(r, 'unit_price');
-    let amount = numOrNull(r, 'amount');
+    let amount = numOrNull(r, 'amount'); /* الإجمالى العام في شيت السيستم */
+    if (amount === null) amount = numOrNull(r, 'lines_total');
     if ((amount === null || amount === 0) && qty !== null && unitPrice !== null) amount = Math.round(qty * unitPrice * 100) / 100;
     const supplierName = txt(r, 'supplier_name');
     const sup = supplierByName(supplierName);
+    const extra = {};
+    PO_EXTRA_FIELDS.forEach(([f]) => {
+      if (f === 'status_raw') return;
+      extra[f] = ['exchange_rate', 'discount_amount', 'lines_total', 'shipping_amount', 'customs_amount'].includes(f)
+        ? numOrNull(r, f) : (txt(r, f) || null);
+    });
+    extra.status_raw = txt(r, 'status') || null;
+    const shipmentNo = extra.shipment_no || null;
     const rec = {
       po_no: po, supplier_name: supplierName || null,
       supplier_id: sup ? sup.id : null,
+      /* الوحدة التجارية: SIGMA Trade هندسي، SIGMA Industrial/Industrial صناعي */
       sector: parseSupplierSectorVal(txt(r, 'sector')) || supplierSector(sup),
-      item_code: itemCode || null, item_name: itemName || itemCode,
+      item_code: itemCode || null, item_name: headerLevel ? '' : (itemName || itemCode),
+      header_level: headerLevel,
       qty, received_qty: numOrNull(r, 'received_qty'), unit: txt(r, 'unit') || null,
-      unit_price: unitPrice, amount, currency: (txt(r, 'currency') || 'USD').toUpperCase(),
+      unit_price: unitPrice, amount, currency: poParseCurrency(txt(r, 'currency')),
       order_date: keyOf.order_date ? achDate(r[keyOf.order_date]) : null,
-      eta: keyOf.eta ? achDate(r[keyOf.eta]) : null,
+      eta: keyOf.eta ? achDate(r[keyOf.eta]) : null, /* تاريخ التسليم المطلوب */
       arrival_date: keyOf.arrival_date ? achDate(r[keyOf.arrival_date]) : null,
-      vessel: txt(r, 'vessel') || null, bl_no: txt(r, 'bl_no') || null,
+      vessel: txt(r, 'vessel') || null,
+      bl_no: txt(r, 'bl_no') || shipmentNo, /* رقم الشحنة يجمع الشحنة كالبوليصة */
       status: poParseStatus(txt(r, 'status')),
       lc_number: txt(r, 'lc_number') || null, invoice_no: txt(r, 'invoice_no') || null,
-      transfer_id: null, notes: txt(r, 'notes') || null
+      transfer_id: null, notes: poPackNotes(extra, txt(r, 'notes')),
+      ...extra
     };
-    rec.item_key = poItemKey(rec);
+    rec.item_key = headerLevel ? '__po_header__' : poItemKey(rec);
     const k = poKey(rec);
     if (map.has(k)) dupes++;
     map.set(k, rec); /* المكرر داخل الملف: الأخير يفوز */
   });
   return { list: [...map.values()], skipped, dupes };
+}
+/* v5.67: قراءة شيت السيستم كما هو — صف عنوان («امر شراء استيراد»)
+   ثم صف العناوين، وصفوف فارغة في الذيل. نبحث عن صف فيه «رقم أمر
+   الشراء» ضمن أول 10 صفوف، وما بعده بيانات. القالب العادي (عناوين في
+   أول صف) يعمل كما هو. */
+function poRowsFromAoa(aoa) {
+  const rows = Array.isArray(aoa) ? aoa : [];
+  let hr = -1;
+  for (let i = 0; i < Math.min(rows.length, 10); i++) {
+    const cells = (rows[i] || []).map(c => normH(c));
+    if (cells.includes('رقم أمر الشراء') || cells.includes('رقم امر الشراء')
+      || cells.includes('po no') || cells.includes('purchase order')) { hr = i; break; }
+  }
+  if (hr < 0) return null;
+  const head = (rows[hr] || []).map(c => String(c ?? '').trim());
+  const objs = [];
+  rows.slice(hr + 1).forEach(r => {
+    if (!r || !r.some(c => c !== null && c !== undefined && String(c).trim() !== '')) return;
+    const o = {};
+    head.forEach((h, i) => { if (h) o[h] = r[i] === undefined ? '' : r[i]; });
+    objs.push(o);
+  });
+  return { rows: objs, head, headerRow: hr };
+}
+async function readForeignPoSheet(file) {
+  if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
+  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
+  const names = [...wb.SheetNames].sort((a, b) =>
+    (/^data$/i.test(b) ? 1 : 0) - (/^data$/i.test(a) ? 1 : 0));
+  for (const sn of names) {
+    const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '' });
+    const got = poRowsFromAoa(aoa);
+    if (got) return { ...got, sheetName: sn };
+  }
+  throw new Error('لم أجد صف عناوين فيه «رقم أمر الشراء» — قارن بملف السيستم أو نزّل القالب.');
 }
 const PO_MERGE_FIELDS = ['supplier_name', 'supplier_id', 'sector', 'item_code', 'item_name', 'qty', 'received_qty',
   'unit', 'unit_price', 'amount', 'currency', 'order_date', 'eta', 'arrival_date', 'vessel', 'bl_no',
@@ -22289,7 +22453,8 @@ function poMergePlan(current, list) {
     const merged = { ...old };
     let changed = false;
     PO_MERGE_FIELDS.forEach(f => {
-      const v = rec[f];
+      let v = rec[f];
+      if (f === 'notes' && v) v = poMergeNotes(merged.notes, v); /* v5.67: بيانات الرأس تندمج حقلاً حقلاً */
       if (v === null || v === undefined || v === '') return; /* الفارغ لا يمسح القديم */
       if (String(merged[f] ?? '') !== String(v)) { merged[f] = v; changed = true; }
     });
@@ -22324,7 +22489,8 @@ function poShipments(rows, todayStr) {
     });
     const etas = lines.map(r => r.eta).filter(Boolean).sort();
     const arrivals = lines.map(r => r.arrival_date).filter(Boolean).sort();
-    const allReceived = lines.length > 0 && lines.every(r => num(r.qty) > 0 && num(r.received_qty) >= num(r.qty));
+    const itemLines = lines.filter(r => !poIsHeaderLevel(r));
+    const allReceived = itemLines.length > 0 && itemLines.every(r => num(r.qty) > 0 && num(r.received_qty) >= num(r.qty));
     const arrived = arrivals.length > 0 || lines.every(r => r.status === 'arrived') || allReceived;
     const cancelled = lines.every(r => r.status === 'cancelled');
     const eta = etas[0] || null;
@@ -22338,6 +22504,11 @@ function poShipments(rows, todayStr) {
       vessel: (lines.find(r => r.vessel) || {}).vessel || '',
       blNo: (lines.find(r => r.bl_no) || {}).bl_no || '',
       lcNumbers: [...new Set(lines.map(r => r.lc_number).filter(Boolean))],
+      headerCount: lines.filter(r => poIsHeaderLevel(r)).length,
+      itemCount: itemLines.length,
+      statuses: [...new Set(lines.map(r => poExtraOf(r).status_raw || PO_STATUS_LBL[r.status] || r.status).filter(Boolean))],
+      warehouses: [...new Set(lines.map(r => poExtraOf(r).warehouse).filter(Boolean))],
+      shipmentNos: [...new Set(lines.map(r => poExtraOf(r).shipment_no).filter(Boolean))],
       qty: lines.reduce((s, r) => s + num(r.qty), 0),
       receivedQty: lines.reduce((s, r) => s + num(r.received_qty), 0) };
   }).filter(s => !s.cancelled);
@@ -22393,7 +22564,7 @@ async function loadForeignPOs() {
 function downloadForeignPoTemplate() {
   if (!window.XLSX) { setMsg('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.'); return; }
   const wb = XLSX.utils.book_new();
-  const sample = ['PO-2026-001', 'مورد مثال (احذف هذا الصف)', 'هندسي', 'SKU-001', 'صنف مثال', 100, 0, 'قطعة', 25.5, 2550, 'USD', '2026-12-01', '2027-01-20', '', 'MV EXAMPLE', 'BL-EXAMPLE-1', 'تم الشحن', '', '', ''];
+  const sample = ['PO-2026-001', 'مورد مثال (احذف هذا الصف)', 'SIGMA Trade', 'SKU-001', 'صنف مثال', 100, 0, 'قطعة', 25.5, 2550, 'USD', '2026-12-01', '2027-01-20', '', 'MV EXAMPLE', 'BL-EXAMPLE-1', 'تم الشحن', '', '', ''];
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([PO_TEMPLATE_COLS, sample]), 'أوامر الشراء الخارجية');
   wb.Workbook = { Views: [{ RTL: true }] };
   XLSX.writeFile(wb, 'قالب_أوامر_الشراء_الخارجية.xlsx');
@@ -22404,10 +22575,10 @@ async function importForeignPOs(e) {
     if (state.viewAs) { toast('👁️ معاينة فقط — الرفع متوقف أثناء المشاهدة كدور/عضو.'); return; }
     if (!canWritePO()) { toast('رفع أوامر الشراء للمشرف والمحاسب واللوجستيكس فقط.'); return; }
     if (!state.demo && !state.poReady) { toast('قسم أوامر الشراء غير مفعّل بعد — يحتاج ترحيل v5.65 على قاعدة البيانات.', 5000); return; }
-    const { rows, head } = await custReadSheet(file, ['أوامر', 'شراء', 'purchase', 'po']);
+    const { rows, head } = await readForeignPoSheet(file); /* v5.67: يتخطى صف عنوان شيت السيستم */
     const keyOf = headerMap(head, PO_FIELDS);
-    if (!keyOf.po_no || (!keyOf.item_name && !keyOf.item_code)) {
-      setMsg('لم أجد أعمدة «رقم أمر الشراء» و«الصنف» — نزّل القالب وقارن العناوين.'); return;
+    if (!keyOf.po_no) {
+      setMsg('لم أجد عمود «رقم أمر الشراء» — نزّل القالب وقارن العناوين.'); return;
     }
     const parsed = parseForeignPOs(rows, keyOf);
     if (!parsed.list.length) { setMsg('لا بنود أوامر شراء صالحة في الملف.'); return; }
@@ -22416,27 +22587,31 @@ async function importForeignPOs(e) {
     const strip = r => ({ po_no: r.po_no, item_key: r.item_key || poItemKey(r), supplier_name: r.supplier_name,
       supplier_id: r.supplier_id || null, sector: r.sector || null, item_code: r.item_code, item_name: r.item_name,
       qty: r.qty, received_qty: r.received_qty, unit: r.unit, unit_price: r.unit_price, amount: r.amount,
-      currency: r.currency, order_date: r.order_date, eta: r.eta, arrival_date: r.arrival_date,
-      vessel: r.vessel, bl_no: r.bl_no, status: r.status, lc_number: r.lc_number,
+      currency: r.currency || 'USD', order_date: r.order_date, eta: r.eta, arrival_date: r.arrival_date,
+      vessel: r.vessel, bl_no: r.bl_no, status: r.status || 'ordered', lc_number: r.lc_number,
       invoice_no: r.invoice_no, transfer_id: r.transfer_id || null, notes: r.notes });
     const applied = await bkGate({
       title: 'رفع أوامر الشراء الخارجية', fileName: file.name,
       groups: [{ section: 'foreignpo', title: 'أوامر الشراء الخارجية وبنودها', mode: 'merge',
         oldRows: current, newRows: parsed.list, keyFn: poKey,
-        labelFn: r => r.po_no + ' — ' + (r.item_name || r.item_code || '') + ' — ' + fmt(r.amount) + ' ' + (r.currency || '') + (r.eta ? ' — وصول ' + r.eta : ''),
-        fields: [{ k: 'supplier_name', label: 'المورد' }, { k: 'qty', label: 'الكمية', num: 1 },
+        labelFn: r => r.po_no + ' — ' + poSectorLabel(r) + ' — ' + (poIsHeaderLevel(r) ? 'أمر شراء بلا سطور أصناف' : (r.item_name || r.item_code || '')) + ' — ' + fmt(r.amount) + ' ' + (r.currency || '') + (r.eta ? ' — تسليم مطلوب ' + r.eta : ''),
+        fields: [{ k: 'supplier_name', label: 'المورد' }, { k: 'sector', label: 'القطاع' }, { k: 'qty', label: 'الكمية', num: 1 },
           { k: 'received_qty', label: 'المستلم', num: 1 }, { k: 'unit_price', label: 'سعر الوحدة', num: 1 },
-          { k: 'amount', label: 'المبلغ', num: 1 }, { k: 'eta', label: 'موعد الوصول' },
-          { k: 'arrival_date', label: 'الوصول الفعلي' }, { k: 'bl_no', label: 'البوليصة' }, { k: 'status', label: 'الحالة' }],
-        backupCols: [{ k: 'po_no', label: 'رقم أمر الشراء', w: 150 }, { k: 'supplier_name', label: 'المورد', w: 200 },
+          { k: 'amount', label: 'الإجمالى العام', num: 1 }, { k: 'currency', label: 'العملة' },
+          { k: 'eta', label: 'تاريخ التسليم المطلوب' },
+          { k: 'arrival_date', label: 'الوصول الفعلي' }, { k: 'bl_no', label: 'رقم الشحنة/البوليصة' },
+          { k: 'status', label: 'الحالة' }, { k: 'notes', label: 'بيانات أمر الشراء' }],
+        backupCols: [{ k: 'po_no', label: 'رقم أمر الشراء', w: 150 }, { k: 'supplier_name', label: 'المورد', w: 200 }, { k: 'sector', label: 'القطاع', w: 130 },
           { k: 'item_code', label: 'كود الصنف', w: 130 }, { k: 'item_name', label: 'الصنف', w: 240 },
           { k: 'qty', label: 'الكمية', w: 110, num: 1 }, { k: 'received_qty', label: 'المستلم', w: 110, num: 1 },
           { k: 'unit_price', label: 'سعر الوحدة', w: 130, num: 1 }, { k: 'amount', label: 'المبلغ', w: 150, num: 1 },
-          { k: 'currency', label: 'العملة', w: 90 }, { k: 'eta', label: 'موعد الوصول', w: 130 },
-          { k: 'bl_no', label: 'البوليصة', w: 150 }, { k: 'status', label: 'الحالة', w: 140 }],
+          { k: 'currency', label: 'العملة', w: 90 }, { k: 'order_date', label: 'تاريخ أمر الشراء', w: 130 },
+          { k: 'eta', label: 'تاريخ التسليم المطلوب', w: 150 },
+          { k: 'bl_no', label: 'رقم الشحنة/البوليصة', w: 170 }, { k: 'status', label: 'الحالة', w: 140 },
+          { k: 'notes', label: 'بيانات أمر الشراء (شيت السيستم)', w: 420 }],
         missingLabel: 'غير موجود في الشيت الجديد — يبقى كما هو',
-        note: 'دمج تراكمي برقم الأمر + الصنف: الجديد يُضاف والمعدّل يُحدَّث في مكانه، والخانة الفارغة لا تمسح القديمة، والغائب يبقى — لا يُحذف شيء ولا تُصفَّر البيانات.'
-          + (parsed.skipped ? ' تخطي ' + parsed.skipped + ' صف بلا رقم أمر/صنف.' : '')
+        note: 'دمج تراكمي برقم الأمر (وبالصنف إن وُجدت سطور أصناف): الجديد يُضاف والمعدّل يُحدَّث في مكانه، والخانة الفارغة لا تمسح القديمة، والغائب يبقى — لا يُحذف شيء ولا تُصفَّر البيانات.'
+          + (parsed.skipped ? ' تخطي ' + parsed.skipped + ' صف بلا رقم أمر.' : '')
           + (parsed.dupes ? ' مكرر داخل الملف ' + parsed.dupes + ' (الأخير يفوز).' : '')
       }],
       apply: async () => {
@@ -22496,7 +22671,7 @@ function poAlerts() {
       pri: s.bucket === 'overdue' ? 'high' : 'med',
       title: (s.bucket === 'overdue' ? '⚠️ شحنة فات موعد وصولها: ' : '🚢 شحنة واصلة قريباً: ')
         + s.poNos.join('، ') + (s.suppliers.length ? ' — ' + s.suppliers.join('، ') : ''),
-      problem: 'موعد الوصول ' + (s.eta || '—') + ' — ' + s.lines.length + ' صنف — الإجمالي '
+      problem: 'تاريخ التسليم المطلوب ' + (s.eta || '—') + ' — ' + (s.itemCount ? s.itemCount + ' صنف' : s.lines.length + ' أمر شراء بلا سطور أصناف') + ' — الإجمالي '
         + Object.entries(s.totals).map(([c, v]) => fmt(v) + ' ' + c).join(' + '),
       num: '', save: 0,
       text: 'شحنة ' + s.poNos.join('، ') + ' — وصول ' + (s.eta || '—'),
@@ -22511,10 +22686,13 @@ function renderForeignPOs() {
   const ships = poShipments(visiblePOs());
   state._poShips = ships;
   const bucket = $('poBucketFilter') ? $('poBucketFilter').value : '';
+  const sectorF = $('poSectorFilter') ? $('poSectorFilter').value : ''; /* v5.66 */
   const q = ($('poSearch') ? $('poSearch').value : '').trim().toLowerCase();
   const shown = ships.filter(s => (!bucket || s.bucket === bucket)
+    && (!sectorF || poShipmentSectors(s).includes(sectorF))
     && (!q || [s.poNos.join(' '), s.suppliers.join(' '), s.blNo, s.vessel,
-      s.lines.map(r => (r.item_code || '') + ' ' + (r.item_name || '')).join(' ')]
+      s.warehouses.join(' '), s.shipmentNos.join(' '), s.statuses.join(' '),
+      s.lines.map(r => (r.item_code || '') + ' ' + (r.item_name || '') + ' ' + poSectorLabel(r) + ' ' + (r.notes || '')).join(' ')]
       .some(v => String(v || '').toLowerCase().includes(q))));
   const cnt = b => ships.filter(s => s.bucket === b).length;
   const upcoming = {};
@@ -22541,12 +22719,16 @@ function renderForeignPOs() {
     const recvPct = s.qty > 0 ? Math.min(100, s.receivedQty / s.qty * 100) : 0;
     return '<div class="mini-row clickable" onclick="openPoShipment(' + i + ')"><span>'
       + '<b>' + esc(PO_BUCKET_LBL[s.bucket]) + ' — ' + esc(s.poNos.join('، ')) + '</b>'
+      + poShipmentSectors(s).map(sec => '<span class="sector-badge ' + (sec === 'none' ? 'sector-none' : 'sector-' + sec) + '">' + esc(sec === 'none' ? 'غير مصنّف' : SECTOR_ALIAS_LBL[sec]) + '</span>').join('')
       + (s.suppliers.length ? ' — ' + esc(s.suppliers.join('، ')) : '')
       + '<div class="muted" style="font-size:12px">'
-      + (s.eta ? 'وصول متوقع ' + esc(s.eta) + ' • ' : '') + (s.arrival ? 'وصلت ' + esc(s.arrival) + ' • ' : '')
-      + fmt(s.lines.length, 0) + ' صنف • كمية ' + fmt(s.receivedQty, 0) + '/' + fmt(s.qty, 0)
-      + ' (' + fmt(recvPct, 0) + '٪ مستلم)'
-      + (s.blNo ? ' • بوليصة ' + esc(s.blNo) : '') + (s.vessel ? ' • ' + esc(s.vessel) : '')
+      + (s.statuses.length ? esc(s.statuses.join('، ')) + ' • ' : '')
+      + (s.eta ? 'تسليم مطلوب ' + esc(s.eta) + ' • ' : '') + (s.arrival ? 'وصلت ' + esc(s.arrival) + ' • ' : '')
+      + (s.itemCount ? fmt(s.itemCount, 0) + ' صنف • كمية ' + fmt(s.receivedQty, 0) + '/' + fmt(s.qty, 0)
+          + ' (' + fmt(recvPct, 0) + '٪ مستلم)'
+        : 'أمر شراء بلا سطور أصناف')
+      + (s.warehouses.length ? ' • مخزن ' + esc(s.warehouses.join('، ')) : '')
+      + (s.blNo ? ' • شحنة/بوليصة ' + esc(s.blNo) : '') + (s.vessel ? ' • ' + esc(s.vessel) : '')
       + (s.lcNumbers.length ? ' • اعتماد ' + esc(s.lcNumbers.join('، ')) : '')
       + '</div></span><b>' + poTotalsText(s.totals) + '</b></div>';
   }).join('') + '</div>'
@@ -22560,7 +22742,8 @@ function openPoShipment(i) {
   sug.supplier.forEach(x => linkBtns.push('<button class="sm sec" onclick="confirmPoLink(\'supplier\',\'' + esc(x.id) + '\')">🤝 ربط بالمورّد: ' + esc(x.label) + '</button> <span class="muted">' + esc(x.reason) + '</span>'));
   sug.lc.forEach(x => linkBtns.push('<button class="sm sec" onclick="confirmPoLink(\'lc\',\'' + esc(x.id) + '\')">📑 ربط بالاعتماد: ' + esc(x.label) + '</button> <span class="muted">' + esc(x.reason) + '</span>'));
   sug.transfer.forEach(x => linkBtns.push('<button class="sm sec" onclick="confirmPoLink(\'transfer\',\'' + esc(x.id) + '\')">💸 ربط بالتحويل: ' + esc(x.label) + '</button> <span class="muted">' + esc(x.reason) + '</span>'));
-  const rows = s.lines.map(r => {
+  const itemLines = s.lines.filter(r => !poIsHeaderLevel(r));
+  const rows = itemLines.map(r => {
     const varQty = num(r.qty) - num(r.received_qty);
     const varVal = num(r.amount) - poLineReceivedValue(r);
     return '<tr><td>' + esc(r.po_no) + '</td><td>' + esc(r.item_code || '—') + '</td><td>' + esc(r.item_name || '—') + '</td>'
@@ -22570,14 +22753,60 @@ function openPoShipment(i) {
       + '<td>' + fmt(poLineReceivedValue(r)) + '</td><td class="' + (varVal > 0.005 ? 'low' : '') + '">' + fmt(varVal) + '</td>'
       + '<td>' + esc(PO_STATUS_LBL[r.status] || r.status || '') + '</td></tr>';
   }).join('');
+  /* v5.67: كل حقول رأس أمر الشراء من شيت السيستم */
+  const detailRows = s.lines.map(r => {
+    const ex = poExtraOf(r);
+    const cell = (label, v) => (v === null || v === undefined || String(v).trim() === '') ? ''
+      : '<tr><td><b>' + esc(label) + '</b></td><td>' + esc(v) + '</td></tr>';
+    return '<h3 style="margin:14px 0 6px">🧾 أمر الشراء ' + esc(r.po_no) + '</h3>'
+      + '<div class="tblwrap"><table><tbody>'
+      + cell('رقم أمر الشراء', r.po_no)
+      + cell('نوع أمر الشراء', ex.po_type)
+      + cell('حالة أمر الشراء', ex.status_raw || PO_STATUS_LBL[r.status] || r.status)
+      + cell('الوحدة التجارية / القطاع', poSectorLabel(r))
+      + cell('تاريخ أمر الشراء', r.order_date)
+      + cell('تاريخ التسليم المطلوب', r.eta)
+      + cell('المورد', r.supplier_name)
+      + cell('عنوان المورد', ex.supplier_address)
+      + cell('المخزن', ex.warehouse)
+      + cell('شروط الدفع', ex.payment_terms)
+      + cell('طريقة الدفع', ex.payment_method)
+      + cell('ممثل المشتريات', ex.purchaser)
+      + cell('قائمة الأسعار', ex.price_list)
+      + cell('معدل التحويل', ex.exchange_rate)
+      + cell('مبلغ الخصم', ex.discount_amount)
+      + cell('إجمالى السطور', ex.lines_total)
+      + cell('الإجمالى العام', fmt(r.amount) + ' ' + (r.currency || ''))
+      + cell('نوع المنتجات', ex.product_type)
+      + cell('الجودة', ex.quality)
+      + cell('تسليم من خلال', ex.delivery_via)
+      + cell('رقم الشحنة', ex.shipment_no || r.bl_no)
+      + cell('الحساب البنكى', ex.bank_account)
+      + cell('مصاريف الشحن', ex.shipping_amount)
+      + cell('قيمة الجمارك', ex.customs_amount)
+      + cell('انشاء رسالة', ex.create_message)
+      + cell('العملة', r.currency)
+      + cell('رقم الاعتماد', r.lc_number)
+      + cell('رقم الفاتورة', r.invoice_no)
+      + cell('الوصف', ex.description)
+      + cell('ملاحظات', ex.plain_notes)
+      + '</tbody></table></div>';
+  }).join('');
   $('poDetailTitle').textContent = '🚢 شحنة ' + s.poNos.join('، ') + ' — ' + PO_BUCKET_LBL[s.bucket];
   $('poDetailBody').innerHTML =
-    '<div class="muted">' + (s.suppliers.length ? 'المورّد: ' + esc(s.suppliers.join('، ')) + ' • ' : '')
-    + (s.eta ? 'وصول متوقع ' + esc(s.eta) + ' • ' : '') + (s.arrival ? 'وصلت ' + esc(s.arrival) + ' • ' : '')
-    + (s.blNo ? 'بوليصة ' + esc(s.blNo) + ' • ' : '') + (s.vessel ? esc(s.vessel) + ' • ' : '')
-    + 'الإجمالي <b>' + poTotalsText(s.totals) + '</b> — قيمة المستلم <b>' + poTotalsText(s.receivedTotals) + '</b></div>'
-    + '<div class="tblwrap" style="margin-top:10px;max-height:380px"><table><thead><tr><th>أمر الشراء</th><th>الكود</th><th>الصنف</th><th>مطلوب</th><th>مستلم</th><th>فرق كمية</th><th>سعر الوحدة</th><th>المبلغ</th><th>قيمة المستلم</th><th>فرق قيمة</th><th>الحالة</th></tr></thead><tbody>'
-    + rows + '</tbody></table></div>'
+    '<div class="muted">القطاع: <b>' + esc(poShipmentSectors(s).map(sec => sec === 'none' ? 'غير مصنّف' : SECTOR_ALIAS_LBL[sec]).join('، ')) + '</b> • '
+    + (s.suppliers.length ? 'المورّد: ' + esc(s.suppliers.join('، ')) + ' • ' : '')
+    + (s.statuses.length ? 'الحالة: ' + esc(s.statuses.join('، ')) + ' • ' : '')
+    + (s.eta ? 'تسليم مطلوب ' + esc(s.eta) + ' • ' : '') + (s.arrival ? 'وصلت ' + esc(s.arrival) + ' • ' : '')
+    + (s.warehouses.length ? 'مخزن ' + esc(s.warehouses.join('، ')) + ' • ' : '')
+    + (s.blNo ? 'شحنة/بوليصة ' + esc(s.blNo) + ' • ' : '') + (s.vessel ? esc(s.vessel) + ' • ' : '')
+    + 'الإجمالى العام <b>' + poTotalsText(s.totals) + '</b>'
+    + (itemLines.length ? ' — قيمة المستلم <b>' + poTotalsText(s.receivedTotals) + '</b>' : '') + '</div>'
+    + (itemLines.length
+      ? '<div class="tblwrap" style="margin-top:10px;max-height:380px"><table><thead><tr><th>أمر الشراء</th><th>الكود</th><th>الصنف</th><th>مطلوب</th><th>مستلم</th><th>فرق كمية</th><th>سعر الوحدة</th><th>المبلغ</th><th>قيمة المستلم</th><th>فرق قيمة</th><th>الحالة</th></tr></thead><tbody>'
+        + rows + '</tbody></table></div>'
+      : '<div class="msg" style="margin-top:10px;background:#fffbeb">الشيت ده على مستوى أمر الشراء من غير سطور أصناف — المبالغ والمواعيد والحالة من رأس الأمر، ولا كميات أصناف فيه.</div>')
+    + detailRows
     + (linkBtns.length && canWritePO()
       ? '<h3 style="margin:14px 0 6px">🔗 ربط مقترح — لا يتم إلا بتأكيدك</h3><div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">'
         + linkBtns.join('') + '</div>'
@@ -22606,19 +22835,38 @@ async function confirmPoLink(kind, id) {
 }
 function exportForeignPOs() {
   if (!canSeePO()) { toast('أوامر الشراء غير متاحة لدورك.'); return; }
-  const rows = visiblePOs().map(r => ({
-    'رقم أمر الشراء': r.po_no || '', 'المورد': r.supplier_name || '',
-    'القطاع': SECTOR_LBL[poSectorOf(r)] || 'غير مصنّف',
+  const rows = visiblePOs().map(r => {
+    const ex = poExtraOf(r);
+    return {
+    'رقم أمر الشراء': r.po_no || '', 'نوع أمر الشراء': ex.po_type || '',
+    'حالة أمر الشراء': ex.status_raw || PO_STATUS_LBL[r.status] || r.status || '',
+    'الوحدة التجارية / القطاع': poSectorLabel(r),
+    'القطاع': poSectorLabel(r),
+    'تاريخ أمر الشراء': r.order_date || '', 'تاريخ التسليم المطلوب': r.eta || '',
+    'المورد': r.supplier_name || '', 'عنوان المورد': ex.supplier_address || '',
+    'المخزن': ex.warehouse || '', 'شروط الدفع': ex.payment_terms || '',
+    'طريقة الدفع': ex.payment_method || '', 'ممثل المشتريات': ex.purchaser || '',
+    'قائمة الأسعار': ex.price_list || '', 'معدل التحويل': ex.exchange_rate ?? '',
+    'مبلغ الخصم': ex.discount_amount ?? '', 'إجمالى السطور': ex.lines_total ?? '',
+    'الإجمالى العام': num(r.amount), 'نوع المنتجات': ex.product_type || '',
+    'الجودة': ex.quality || '', 'تسليم من خلال': ex.delivery_via || '',
+    'رقم الشحنة': ex.shipment_no || r.bl_no || '', 'الحساب البنكى': ex.bank_account || '',
+    'مصاريف الشحن': ex.shipping_amount ?? '', 'قيمة الجمارك': ex.customs_amount ?? '',
+    'انشاء رسالة': ex.create_message || '', 'العملة': r.currency || '',
+    'الوصف': ex.description || '',
     'كود الصنف': r.item_code || '', 'الصنف': r.item_name || '',
-    'الكمية': num(r.qty), 'الكمية المستلمة': num(r.received_qty),
-    'فرق الكمية': num(r.qty) - num(r.received_qty), 'الوحدة': r.unit || '',
-    'سعر الوحدة': num(r.unit_price), 'المبلغ': num(r.amount), 'العملة': r.currency || '',
-    'قيمة المستلم': poLineReceivedValue(r), 'فرق القيمة': num(r.amount) - poLineReceivedValue(r),
-    'تاريخ أمر الشراء': r.order_date || '', 'موعد الوصول': r.eta || '',
+    'الكمية': poIsHeaderLevel(r) ? '' : num(r.qty),
+    'الكمية المستلمة': poIsHeaderLevel(r) ? '' : num(r.received_qty),
+    'فرق الكمية': poIsHeaderLevel(r) ? '' : num(r.qty) - num(r.received_qty),
+    'الوحدة': r.unit || '', 'سعر الوحدة': poIsHeaderLevel(r) ? '' : num(r.unit_price),
+    'قيمة المستلم': poIsHeaderLevel(r) ? '' : poLineReceivedValue(r),
+    'فرق القيمة': poIsHeaderLevel(r) ? '' : num(r.amount) - poLineReceivedValue(r),
     'تاريخ الوصول الفعلي': r.arrival_date || '', 'السفينة': r.vessel || '',
     'رقم البوليصة': r.bl_no || '', 'الحالة': PO_STATUS_LBL[r.status] || r.status || '',
-    'رقم الاعتماد': r.lc_number || '', 'رقم الفاتورة': r.invoice_no || '', 'ملاحظات': r.notes || ''
-  }));
+    'رقم الاعتماد': r.lc_number || '', 'رقم الفاتورة': r.invoice_no || '',
+    'ملاحظات': ex.plain_notes || ''
+    };
+  });
   downloadXlsx(rows, 'أوامر الشراء الخارجية', 'foreign-purchase-orders.xlsx');
 }
 function renderDashPO() {
@@ -22642,7 +22890,7 @@ function renderDashPO() {
       ? '<div class="mini-list">' + near.map(s => '<div class="mini-row clickable" onclick="goPoBoard()"><span>'
         + esc(PO_BUCKET_LBL[s.bucket]) + ' — <b>' + esc(s.poNos.join('، ')) + '</b>'
         + (s.suppliers.length ? ' — ' + esc(s.suppliers.join('، ')) : '')
-        + '<div class="muted" style="font-size:12px">وصول ' + esc(s.eta || '—') + ' • ' + fmt(s.lines.length, 0) + ' صنف</div></span>'
+        + '<div class="muted" style="font-size:12px">' + esc(poShipmentSectors(s).map(sec => sec === 'none' ? 'غير مصنّف' : SECTOR_ALIAS_LBL[sec]).join('، ')) + ' • تسليم مطلوب ' + esc(s.eta || '—') + ' • ' + (s.itemCount ? fmt(s.itemCount, 0) + ' صنف' : 'بلا سطور أصناف') + '</div></span>'
         + '<b>' + poTotalsText(s.totals) + '</b></div>').join('') + '</div>'
       : '<div class="muted">' + (ships.length ? 'لا شحنات واصلة خلال 30 يوماً.' : 'لا أوامر شراء خارجية بعد — ارفع الشيت من متابعة الاعتمادات.') + '</div>';
   }
