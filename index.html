@@ -381,6 +381,12 @@
   .lc-cost-hbar .val{flex:0 0 auto;font-size:13px;font-weight:bold}
   .lc-cost-svg{width:100%;height:auto;display:block}
   .lc-cost-svg text{fill:var(--muted);font-size:11px}
+  /* v5.79: فلتر فترة الاعتمادات */
+  .dash-lc-filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+  .dash-lc-filter .yr-chip{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:99px;padding:6px 14px;font-weight:bold;cursor:pointer;min-height:36px}
+  .dash-lc-filter .yr-chip.on{background:#17569F;color:#fff;border-color:#17569F}
+  .dash-lc-filter input[type=date]{min-height:36px}
+  .dash-lc-period-lbl{font-weight:bold;color:#17569F}
   .lc-cost-svg .clickable{cursor:pointer}
   .ei-flash{outline:3px solid #f59e0b!important;transition:outline .3s}
 
@@ -1243,7 +1249,7 @@
     <div class="muted" style="margin-top:6px;font-size:12px">يتحفظ على الجهاز ده — بدّل في أي وقت من قائمة ⋮.</div>
     <div class="row" style="margin-top:10px">
       <button class="sm sec" onclick="openHelp()">؟ تعليمات الاستخدام</button>
-      <button class="sm sec" onclick="toggleTheme()">🌗 فاتح / غامق</button>
+      <button class="sm sec" onclick="toggleTheme()">🌙 فاتح / غامق</button>
       <button class="sm ghost" onclick="logout()">خروج</button>
     </div>
   </div>
@@ -1507,6 +1513,7 @@
       <div class="card dept-sec dept-lc" id="dashSecLc">
         <div class="dept-head"><h2>📑 قسم الاعتمادات</h2><button class="sm no-print" onclick="switchTab('lctrack')">عرض الكل ←</button><div class="dept-sub">قيمة البضاعة والتكلفة والتحميل ومراحل الاعتمادات</div></div>
         <div class="dept-body">
+          <div id="dashLcFilterBar"></div>
           <div class="card portfolio-card" id="portfolioCard" style="margin-bottom:12px"></div>
           <div class="kpis" id="dashLcKpis"></div>
           <div id="dashLcBody"></div>
@@ -1516,8 +1523,8 @@
       <div class="card dept-sec dept-lc" id="dashSecLcCost">
         <div class="dept-head"><h2>📊 تحليل تكاليف الاعتمادات</h2><button class="sm no-print" onclick="switchTab('lctrack')">الاعتمادات ←</button><div class="dept-sub">بنود التكلفة والمصاريف ونسبة التحميل — مقارنة بالمورّد والقطاع والشهر</div></div>
         <div class="dept-body">
+          <div id="lcCostFilterBar"></div>
           <div class="row no-print" style="flex-wrap:wrap;gap:8px">
-            <label class="muted">الفترة <select id="lcCostPeriod" onchange="lcCostSetFilter('period',this.value)"><option value="all">كل الفترات</option><option value="3">آخر 3 شهور</option><option value="6">آخر 6 شهور</option><option value="12">آخر 12 شهراً</option><option value="ytd">السنة الحالية</option></select></label>
             <label class="muted">القطاع <select id="lcCostSector" onchange="lcCostSetFilter('sector',this.value)"><option value="all">كل القطاعات</option><option value="eng">هندسي</option><option value="ind">صناعي</option><option value="none">غير مصنّف</option></select></label>
             <label class="muted">المورّد <select id="lcCostSupplier" onchange="lcCostSetFilter('supplier',this.value)"><option value="all">كل الموردين</option></select></label>
             <button class="ok sm" onclick="exportLcCostDash()">تصدير Excel</button>
@@ -2762,7 +2769,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.78</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.80</span></footer>
 </div>
 </div>
 
@@ -3292,7 +3299,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.78'; /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.80'; /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -6666,9 +6673,92 @@ function wipExportPdf() {
 }
 try { const _wipSaved = localStorage.getItem('sigma-wip-upload'); if (_wipSaved) state.wipUpload = JSON.parse(_wipSaved); } catch (e) {}
 
+
+/* ================= v5.79: فلتر فترة الاعتمادات في الداشبورد =================
+   فلتر واحد مشترك بين قسم الاعتمادات وتحليل التكاليف: من تاريخ إلى
+   تاريخ (شامل الطرفين) + شرائح سنوات متاحة مشتقة من البيانات نفسها
+   في نطاق رؤية الدور/القطاع + «كل الفترة». */
+function dashLcDateFilter() {
+  if (!state.dashLcF) state.dashLcF = { from: '', to: '', year: 'all' };
+  return state.dashLcF;
+}
+function dashLcRowDate(r) {
+  const d = String((r && r.invoice_date) || '').slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : '';
+}
+function dashLcAvailableYears(rows) {
+  const ys = new Set();
+  (rows || lcCostBaseRows()).forEach(r => { const d = dashLcRowDate(r); if (d) ys.add(d.slice(0, 4)); });
+  return [...ys].sort().reverse();
+}
+function dashLcFilteredRows(rows) {
+  const f = dashLcDateFilter();
+  if (!f.from && !f.to) return (rows || []).slice();
+  return (rows || []).filter(r => {
+    const d = dashLcRowDate(r);
+    if (!d) return false;
+    if (f.from && d < f.from) return false;
+    if (f.to && d > f.to) return false;
+    return true;
+  });
+}
+function dashLcPeriodLabel() {
+  const f = dashLcDateFilter();
+  if (f.year && f.year !== 'all' && f.year !== 'custom') return 'سنة ' + f.year;
+  if (f.from && f.to) return 'من ' + f.from + ' إلى ' + f.to;
+  if (f.from) return 'من ' + f.from;
+  if (f.to) return 'حتى ' + f.to;
+  return 'كل الفترة';
+}
+function dashLcFilterActive() { const f = dashLcDateFilter(); return !!(f.from || f.to); }
+function dashLcFilterBarHtml(prefix) {
+  const f = dashLcDateFilter();
+  const years = dashLcAvailableYears();
+  const chip = (val, lbl) => '<button type="button" class="yr-chip' + (String(f.year) === String(val) ? ' on' : '')
+    + '" data-yr="' + val + '" onclick="dashLcSetYear(\'' + val + '\')">' + lbl + '</button>';
+  return '<div class="dash-lc-filter no-print" data-dash-lc-filter="' + prefix + '">'
+    + '<b>📅 الفترة:</b>' + chip('all', 'كل الفترة')
+    + years.map(y => chip(y, y)).join('')
+    + '<label class="muted">من <input type="date" id="' + prefix + 'From" value="' + esc(f.from) + '"></label>'
+    + '<label class="muted">إلى <input type="date" id="' + prefix + 'To" value="' + esc(f.to) + '"></label>'
+    + '<button type="button" class="ok sm" onclick="dashLcApplyDates(\'' + prefix + '\')">تطبيق</button>'
+    + '<button type="button" class="ghost sm" onclick="dashLcResetDates()">إعادة</button>'
+    + '<span class="dash-lc-period-lbl">المعروض: ' + esc(dashLcPeriodLabel()) + '</span></div>';
+}
+function renderDashLcFilterBars() {
+  const f = dashLcDateFilter();
+  const sig = [f.from, f.to, f.year, dashLcAvailableYears().join(',')].join('|');
+  if (state._dashLcBarSig === sig && $('dashLcFilterBar') && $('dashLcFilterBar').innerHTML) return;
+  state._dashLcBarSig = sig;
+  const a = $('dashLcFilterBar'); if (a) a.innerHTML = dashLcFilterBarHtml('dashLc');
+  const b = $('lcCostFilterBar'); if (b) b.innerHTML = dashLcFilterBarHtml('lcCost');
+}
+function dashLcRefresh() { state._dashLcBarSig = ''; renderDash(); }
+function dashLcSetYear(y) {
+  const f = dashLcDateFilter();
+  if (y === 'all') { f.from = ''; f.to = ''; f.year = 'all'; }
+  else { f.from = y + '-01-01'; f.to = y + '-12-31'; f.year = String(y); }
+  dashLcRefresh();
+}
+function dashLcApplyDates(prefix) {
+  const fromEl = $(prefix + 'From'), toEl = $(prefix + 'To');
+  const from = fromEl ? fromEl.value : '', to = toEl ? toEl.value : '';
+  if (from && to && from > to) { toast('تاريخ «من» بعد تاريخ «إلى» — راجع الفترة.'); return; }
+  const f = dashLcDateFilter();
+  f.from = from; f.to = to;
+  f.year = (!from && !to) ? 'all'
+    : (from.slice(5) === '01-01' && to === from.slice(0, 4) + '-12-31') ? from.slice(0, 4) : 'custom';
+  dashLcRefresh();
+}
+function dashLcResetDates() {
+  state.dashLcF = { from: '', to: '', year: 'all' };
+  dashLcRefresh();
+}
+
 function renderDash() {
   const d = dashNumbers();
-  const lcs = visibleLcs();
+  const lcsAll = visibleLcs();
+  const lcs = dashLcFilteredRows(lcsAll); /* v5.79: قسم الاعتمادات بالفترة المختارة */
   const bal = d.bal;
   const tn = $('totalsNotice');
   if (tn) tn.classList.toggle('hide', state.demo || !state.totalsEstimated); /* v5.28: يظهر فقط عند فشل حساب السيرفر فعلياً، لا في الديمو */
@@ -6681,14 +6771,19 @@ function renderDash() {
   if (typeof renderWorkDash === 'function') renderWorkDash(); /* v5.40 */
 
   /* ---- قسم الاعتمادات ---- */
-  const overhead = d.totEgp > 0 ? (d.totCost - d.totEgp) / d.totEgp * 100 : 0;
+  renderDashLcFilterBars(); /* v5.79 */
+  const lcFlt = dashLcFilterActive();
+  const lcCountF = new Set(lcs.map(r => r.lc_number)).size;
+  const totEgpF = lcs.reduce((s2, r) => s2 + num(r.amount_egp), 0);
+  const totCostF = lcs.reduce((s2, r) => s2 + num(r.total_cost), 0);
+  const overhead = totEgpF > 0 ? (totCostF - totEgpF) / totEgpF * 100 : 0;
   const noIns = new Set(lcs.filter(r => num(r.total_cost) > 0 && num(r.insurance_cost) === 0).map(r => r.lc_number)).size;
   const trendHtml = (v) => (v === null || v === undefined) ? '<div class="tr flat">لا توجد بيانات للشهر الماضي</div>' : '<div class="tr ' + (v >= 0 ? 'up' : 'dn') + '">' + (v >= 0 ? '▲' : '▼') + ' ' + fmt(Math.abs(v), 1) + '% عن الشهر الماضي</div>';
   const lk = $('dashLcKpis');
   if (lk) lk.innerHTML =
-    '<div class="kpi clickable" onclick="switchTab(\'lctrack\')"><div class="ic teal">📑</div><div class="l">عدد الاعتمادات</div><div class="v">' + fmt(d.lcCount, 0) + '</div><div class="sub">' + fmt(lcs.length, 0) + ' فاتورة</div></div>'
-    + '<div class="kpi"><div class="ic teal">💰</div><div class="l">قيمة البضاعة (ج.م)</div><div class="v">' + fmt(d.totEgp, 0) + '</div>' + trendHtml(d.trendEgp) + '</div>'
-    + '<div class="kpi"><div class="ic blue">🧾</div><div class="l">إجمالي التكلفة (ج.م)</div><div class="v">' + fmt(d.totCost, 0) + '</div>' + trendHtml(d.trendCost) + '</div>'
+    '<div class="kpi clickable" onclick="switchTab(\'lctrack\')"><div class="ic teal">📑</div><div class="l">عدد الاعتمادات</div><div class="v">' + fmt(lcCountF, 0) + '</div><div class="sub">' + fmt(lcs.length, 0) + ' فاتورة — ' + esc(dashLcPeriodLabel()) + '</div></div>'
+    + '<div class="kpi"><div class="ic teal">💰</div><div class="l">قيمة البضاعة (ج.م)</div><div class="v">' + fmt(totEgpF, 0) + '</div>' + (lcFlt ? '<div class="sub">' + esc(dashLcPeriodLabel()) + '</div>' : trendHtml(d.trendEgp)) + '</div>'
+    + '<div class="kpi"><div class="ic blue">🧾</div><div class="l">إجمالي التكلفة (ج.م)</div><div class="v">' + fmt(totCostF, 0) + '</div>' + (lcFlt ? '<div class="sub">' + esc(dashLcPeriodLabel()) + '</div>' : trendHtml(d.trendCost)) + '</div>'
     + '<div class="kpi"><div class="l">متوسط نسبة التحميل</div><div class="v">' + fmt(overhead, 1) + '%</div><div class="sub">التكلفة فوق قيمة البضاعة</div></div>'
     + '<div class="kpi ' + (noIns ? 'bad' : 'ok') + '"><div class="l">اعتمادات بلا تأمين</div><div class="v">' + fmt(noIns, 0) + '</div></div>';
   const lb = $('dashLcBody');
@@ -6700,11 +6795,11 @@ function renderDash() {
     const top3 = groupByLC(lcs).sort((a, b) => b.total_cost - a.total_cost).slice(0, 3);
     lb.innerHTML = '<div class="muted" style="margin-bottom:6px">خط المراحل (حسب الاعتماد):</div>'
       + '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px">'
-      + chip('📑 مسجلة: ' + fmt(d.lcCount, 0)) + '<span>←</span>' + chip('🚚 لها شركة/وسيلة شحن: ' + fmt(withShip, 0)) + '<span>←</span>' + chip('📦 استُلمت منها أصناف: ' + fmt(received, 0)) + '</div>'
+      + chip('📑 مسجلة: ' + fmt(lcCountF, 0)) + '<span>←</span>' + chip('🚚 لها شركة/وسيلة شحن: ' + fmt(withShip, 0)) + '<span>←</span>' + chip('📦 استُلمت منها أصناف: ' + fmt(received, 0)) + '</div>'
       + '<h3 style="margin:8px 0 4px">🏆 أعلى 3 اعتمادات تكلفة</h3>'
       + dashMiniRows(top3.map(g => ({ label: g.lc_number, sub: g.supplier || '', value: g.total_cost, text: fmt(g.total_cost, 0) + ' ج.م' })));
   }
-  renderPortfolio();
+  renderPortfolio(lcs); /* v5.79: المحفظة بنفس الفترة */
   if (typeof renderLcCostDash === 'function') renderLcCostDash(); /* v5.58 */
 
   /* ---- قسم الموردين ---- */
@@ -6713,11 +6808,11 @@ function renderDash() {
   const ind = sups.filter(s => supplierSector(s) === 'ind').length;
   const uncl = sups.length - eng - ind;
   const bySup = {};
-  lcs.forEach(r => { const n = String(r.supplier || '').trim(); if (n) bySup[n] = (bySup[n] || 0) + num(r.amount_egp); });
+  lcsAll.forEach(r => { const n = String(r.supplier || '').trim(); if (n) bySup[n] = (bySup[n] || 0) + num(r.amount_egp); });
   const supEntries = Object.entries(bySup).sort((a, b) => b[1] - a[1]);
   const supTotal = supEntries.reduce((s, [, v]) => s + v, 0);
   const top1Share = supTotal > 0 && supEntries.length ? supEntries[0][1] / supTotal * 100 : 0;
-  const lcNoSup = new Set(lcs.filter(r => !String(r.supplier || '').trim()).map(r => r.lc_number)).size;
+  const lcNoSup = new Set(lcsAll.filter(r => !String(r.supplier || '').trim()).map(r => r.lc_number)).size;
   const sk = $('dashSupKpis');
   const agg = supplierAggNow(); /* v5.32: الداشبورد بالموقف الشامل، والتفصيل بياناتي */
   const mySlice = roleSupplierSlice(state.role);
@@ -6844,21 +6939,14 @@ function lcCostBaseRows() {
   return (state.lcs || []).filter(r => lcVisibleForRole(r, role));
 }
 function lcCostFilter() {
-  if (!state.lcCostF) state.lcCostF = { period: 'all', sector: 'all', supplier: 'all' };
+  if (!state.lcCostF) state.lcCostF = { sector: 'all', supplier: 'all' };
   return state.lcCostF;
 }
 function lcCostSetFilter(k, v) { lcCostFilter()[k] = v; renderLcCostDash(); }
-function lcCostResetFilters() { state.lcCostF = { period: 'all', sector: 'all', supplier: 'all' }; renderLcCostDash(); }
+function lcCostResetFilters() { state.lcCostF = { sector: 'all', supplier: 'all' }; state.dashLcF = { from: '', to: '', year: 'all' }; state._dashLcBarSig = ''; renderDash(); }
 function lcCostFiltered(rows) {
   const f = lcCostFilter();
-  let cutoff = '';
-  if (f.period === 'ytd') cutoff = today().slice(0, 4) + '-01-01';
-  else if (['3', '6', '12'].includes(f.period)) {
-    const d = new Date(); d.setMonth(d.getMonth() - Number(f.period));
-    cutoff = d.toISOString().slice(0, 10);
-  }
-  return (rows || []).filter(r => {
-    if (cutoff && !(r.invoice_date && String(r.invoice_date).slice(0, 10) >= cutoff)) return false;
+  return dashLcFilteredRows(rows || []).filter(r => { /* v5.79: نفس فترة قسم الاعتمادات */
     if (f.sector !== 'all' && (lcSector(r) || 'none') !== f.sector) return false;
     if (f.supplier !== 'all') {
       const n = String(r.supplier || '').trim() || '__none';
@@ -7015,9 +7103,8 @@ function renderLcCostDash() {
     supSel.value = [...supSel.options].some(o => o.value === f.supplier) ? f.supplier : 'all';
     f.supplier = supSel.value;
   }
-  ['lcCostPeriod', 'lcCostSector'].forEach((id, i) => {
-    const el = $(id); if (el) el.value = i === 0 ? f.period : f.sector;
-  });
+  const secEl = $('lcCostSector'); if (secEl) secEl.value = f.sector;
+  renderDashLcFilterBars(); /* v5.79 */
   const rows = lcCostFiltered(base);
   const agg = lcCostAgg(rows);
   state._lcCostAgg = agg;
@@ -7026,7 +7113,7 @@ function renderLcCostDash() {
     return;
   }
   if (!rows.length) {
-    body.innerHTML = '<div class="muted">لا اعتمادات مطابقة للفلاتر الحالية (' + fmt(base.length, 0) + ' فاتورة في نطاقك).</div>'
+    body.innerHTML = '<div class="muted">لا اعتمادات مطابقة للفلاتر الحالية — الفترة: ' + esc(dashLcPeriodLabel()) + ' (' + fmt(base.length, 0) + ' فاتورة في نطاقك).</div>'
       + '<button class="sm sec no-print" style="margin-top:8px" onclick="lcCostResetFilters()">إعادة الفلاتر</button>';
     return;
   }
@@ -7037,7 +7124,7 @@ function renderLcCostDash() {
   const loadedNote = (!state.demo && (state.lcTotal || 0) > (state.lcs || []).length)
     ? ' — من الاعتمادات المحمّلة (' + fmt((state.lcs || []).length, 0) + ' من ' + fmt(state.lcTotal, 0) + ' فاتورة)' : '';
   let h = '<div class="kpis">'
-    + '<div class="kpi"><div class="l">إجمالي التكلفة (ج.م)</div><div class="v">' + fmt(agg.total, 0) + '</div><div class="sub">' + fmt(agg.lcs.length, 0) + ' اعتماد — ' + fmt(rows.length, 0) + ' فاتورة</div></div>'
+    + '<div class="kpi"><div class="l">إجمالي التكلفة (ج.م)</div><div class="v">' + fmt(agg.total, 0) + '</div><div class="sub">' + fmt(agg.lcs.length, 0) + ' اعتماد — ' + fmt(rows.length, 0) + ' فاتورة — ' + esc(dashLcPeriodLabel()) + '</div></div>'
     + '<div class="kpi"><div class="l">قيمة البضاعة (ج.م)</div><div class="v">' + fmt(agg.goods, 0) + '</div><div class="sub">' + fmt(agg.total ? agg.goods / agg.total * 100 : 0, 1) + '% من التكلفة</div></div>'
     + '<div class="kpi"><div class="l">إجمالي المصاريف (ج.م)</div><div class="v">' + fmt(agg.expensesTotal, 0) + '</div><div class="sub">تحميل ' + fmt(agg.overhead, 1) + '% فوق البضاعة</div></div>'
     + '<div class="kpi"><div class="l">متوسط تحميل الاعتماد</div><div class="v">' + fmt(agg.avgLcOverhead, 1) + '%</div><div class="sub">متوسط بسيط لكل اعتماد</div></div>'
@@ -7119,7 +7206,7 @@ function exportLcCostDash() {
   const agg = state._lcCostAgg || lcCostCurrentAgg();
   if (!agg.lcs.length) { toast('لا بيانات تكلفة للتصدير ضمن الفلاتر الحالية.'); return; }
   const rows = agg.lcs.slice().sort((a, b) => b.total - a.total).map(g => ({
-    'الاعتماد': g.lc_number, 'المورّد': g.supplier || 'بلا مورّد',
+    'الفترة': dashLcPeriodLabel(), 'الاعتماد': g.lc_number, 'المورّد': g.supplier || 'بلا مورّد',
     'القطاع': g.sector ? SECTOR_LBL[g.sector] : 'غير مصنّف', 'آخر تاريخ': String(g.date || '').slice(0, 10),
     'قيمة البضاعة (ج.م)': Math.round(g.goods), 'جمارك ورسوم': Math.round(g.parts.duty || 0),
     'شحن': Math.round(g.parts.freight || 0), 'تأمين': Math.round(g.parts.insurance || 0),
@@ -8740,10 +8827,10 @@ function placeHourMinute(now) { /* ساعة المكان: منطقة توقيت 
     return { hour: parts.hour, minute: parts.minute };
   } catch (e) { return { hour: d.getHours(), minute: d.getMinutes() }; }
 }
-function themeMode() { const m = lsGet('sigma-lc-theme-mode'); return (m === 'dark' || m === 'light') ? m : 'auto'; }
-function effectiveHeaderPhase(mode, hour, minute) { /* غامق قسري = ليل، فاتح قسري = نهار، تلقائي = بوقت المكان */
-  if (mode === 'dark') return 'night';
-  if (mode === 'light') return 'day';
+function themeMode() { /* v5.80: لا تلقائي — الافتراضي فاتح ثابت، و«auto» القديم يُعامل فاتحاً حتى يختار المستخدم */
+  const m = lsGet('sigma-lc-theme-mode'); return m === 'dark' ? 'dark' : 'light';
+}
+function effectiveHeaderPhase(mode, hour, minute) { /* v5.80: المشهد وحده بوقت المكان، ألوان الثيم لا تتبعه */
   return headerPhaseForHour(hour, minute);
 }
 function applyHeaderScene(now) {
@@ -8755,27 +8842,25 @@ function applyHeaderScene(now) {
   if (lbl) lbl.textContent = headerPhaseLabel(phase);
   hdr.title = 'مشهد الهيدر الآن: ' + headerPhaseLabel(phase);
 }
-function applyTheme() {
+function applyTheme() { /* v5.80: الثيم المختار ثابت — لا وقت ولا جهاز يغيّره */
   const mode = themeMode();
-  const hm = placeHourMinute();
-  const phase = effectiveHeaderPhase(mode, hm.hour, hm.minute);
-  const dark = mode === 'dark' || (mode === 'auto' && phase === 'night');
+  const dark = mode === 'dark';
   document.body.classList.toggle('dark', dark);
   document.body.classList.toggle('light', !dark);
   const b = $('themeBtn');
   if (b) {
-    b.textContent = mode === 'auto' ? '🌗' : (mode === 'dark' ? '☀️' : '🌙');
-    b.title = mode === 'auto' ? 'الوضع التلقائي حسب الوقت — اضغط للغامق' : (mode === 'dark' ? 'الوضع الغامق — اضغط للفاتح' : 'الوضع الفاتح — اضغط للتلقائي');
+    b.textContent = mode === 'dark' ? '☀️' : '🌙';
+    b.title = mode === 'dark' ? 'الوضع الغامق ثابت — اضغط للفاتح' : 'الوضع الفاتح ثابت — اضغط للغامق';
   }
   applyHeaderScene();
   if (typeof applyEyeTheme === 'function') applyEyeTheme();
 }
-function toggleTheme() { /* دورة: تلقائي ← غامق ← فاتح ← تلقائي — ويرجع لثيم أزرق سيجما */
+function toggleTheme() { /* v5.80: فاتح ⇄ غامق باختيار المستخدم فقط، بلا تلقائي — ويرجع لثيم أزرق سيجما */
   lsSet('sigma-eye-theme', 'sigma');
-  const next = themeMode() === 'auto' ? 'dark' : (themeMode() === 'dark' ? 'light' : 'auto');
+  const next = themeMode() === 'dark' ? 'light' : 'dark';
   lsSet('sigma-lc-theme-mode', next);
   applyTheme();
-  toast(next === 'auto' ? '🌗 الوضع التلقائي — الهيدر يتغير حسب وقت اليوم' : (next === 'dark' ? '🌙 الوضع الغامق — سفينة الليل بأنوارها' : '☀️ الوضع الفاتح — نهار صافٍ'));
+  toast(next === 'dark' ? '🌙 الوضع الغامق ثابت حتى تغيّره' : '☀️ الوضع الفاتح ثابت حتى تغيّره');
 }
 
 /* ===== v5.75: ثيمات مريحة للعين + حجم خط ===== */
@@ -8827,7 +8912,7 @@ let hdrSceneTimer = null;
 function initHeaderScene() { /* فحص كل دقيقة: انتقال المرحلة بلا إعادة تحميل */
   applyTheme();
   if (hdrSceneTimer) clearInterval(hdrSceneTimer);
-  hdrSceneTimer = setInterval(applyTheme, 60000);
+  hdrSceneTimer = setInterval(applyHeaderScene, 60000); /* v5.80: الدقيقة للمشهد فقط، لا للثيم */
 }
 
 
@@ -12266,12 +12351,14 @@ function dashNumbers() {
     trendCost: chg(sumM(curM, 'total_cost'), sumM(prevM, 'total_cost')),
     monMoves: state.moves.filter(m => monthOf(m.movement_date) === curM).length };
 }
-function renderPortfolio() {
+function renderPortfolio(rows) {
   const el = $('portfolioCard'); if (!el) return;
   const d = dashNumbers();
-  const tr = d.trendEgp === null ? '<div class="pf-tr">لا توجد بيانات للشهر الماضي للمقارنة</div>' :
+  const tot = Array.isArray(rows) ? rows.reduce((s2, r) => s2 + num(r.amount_egp), 0) : d.totEgp;
+  const tr = dashLcFilterActive() ? '<div class="pf-tr">الفترة المعروضة: ' + esc(dashLcPeriodLabel()) + '</div>'
+    : d.trendEgp === null ? '<div class="pf-tr">لا توجد بيانات للشهر الماضي للمقارنة</div>' :
     `<div class="pf-tr">نشاط هذا الشهر: ${d.trendEgp >= 0 ? '▲' : '▼'} ${fmt(Math.abs(d.trendEgp), 1)}% عن الشهر الماضي</div>`;
-  el.innerHTML = `<div class="pf-l">💼 محفظة الاعتمادات</div><div class="pf-v">${fmt(d.totEgp, 0)} ج.م</div>${tr}<div class="pf-btns"><button onclick="goNewLC()">+ اعتماد جديد</button><button class="sec" onclick="goLogistics()">📊 تقرير</button></div>`;
+  el.innerHTML = `<div class="pf-l">💼 محفظة الاعتمادات</div><div class="pf-v">${fmt(tot, 0)} ج.م</div>${tr}<div class="pf-btns"><button onclick="goNewLC()">+ اعتماد جديد</button><button class="sec" onclick="goLogistics()">📊 تقرير</button></div>`;
 }
 
 /* التقويم: الشهر الحالي، نقاط على أيام فيها اعتمادات أو حركات، والنقر يعرض أحداث اليوم */
