@@ -38,16 +38,18 @@
   .hdr-sky{transition:filter 1.6s ease}
   .hdr-sky span{opacity:0;transition:opacity 1.6s ease}
   .sky-dawn{background:linear-gradient(180deg,#274b7a 0%,#7a6a9e 38%,#e88ca0 62%,#f7b267 100%)}
+  .sky-morning{background:linear-gradient(180deg,#2f7fc4 0%,#5db2e8 42%,#a5dcf5 72%,#ffe3ae 100%)} /* v5.77: صباح مشرق دافئ */
   .sky-day{background:linear-gradient(180deg,#0b5cad 0%,#1e88d8 45%,#6ec3f2 78%,#a8dcf7 100%)}
   .sky-sunset{background:linear-gradient(180deg,#2e2a5e 0%,#7b3f6e 40%,#d95d5d 66%,#ff9e57 100%)}
   .sky-night{background:linear-gradient(180deg,#030a1e 0%,#081c3f 55%,#0f2f5c 100%)}
-  header[data-phase="dawn"] .sky-dawn,header[data-phase="day"] .sky-day,header[data-phase="sunset"] .sky-sunset,header[data-phase="night"] .sky-night{opacity:1}
+  header[data-phase="dawn"] .sky-dawn,header[data-phase="morning"] .sky-morning,header[data-phase="day"] .sky-day,header[data-phase="sunset"] .sky-sunset,header[data-phase="night"] .sky-night{opacity:1}
   header[data-wx="cloudy"] .hdr-sky,header[data-wx="rain"] .hdr-sky{filter:saturate(.5) brightness(.9)} /* غائم/ممطر: سماء رمادية */
   .hdr-stars{position:absolute;inset:0 0 34% 0;opacity:0;transition:opacity 1.6s ease;background-repeat:no-repeat;background-image:radial-gradient(1.6px 1.6px at 8% 20%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 18% 46%,#dbeafe 50%,transparent 51%),radial-gradient(1.8px 1.8px at 29% 14%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 38% 34%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 47% 18%,#dbeafe 50%,transparent 51%),radial-gradient(1.2px 1.2px at 56% 42%,#fff 50%,transparent 51%),radial-gradient(1.7px 1.7px at 65% 12%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 73% 30%,#dbeafe 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90% 40%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 95% 16%,#fff 50%,transparent 51%)}
   header[data-phase="night"] .hdr-stars{opacity:.95}
   header[data-phase="dawn"] .hdr-stars{opacity:.22}
   .hdr-orb{position:absolute;z-index:1;width:42px;height:42px;border-radius:50%;transition:all 1.6s ease}
   header[data-phase="dawn"] .hdr-orb{left:10%;top:50%;background:radial-gradient(circle at 40% 40%,#fff3d6,#ffb26b 65%,#ff8f4d);box-shadow:0 0 34px 12px rgba(255,170,90,.55)}
+  header[data-phase="morning"] .hdr-orb{left:18%;top:20%;width:40px;height:40px;background:radial-gradient(circle at 40% 40%,#fffbe8,#ffd76a 58%,#ffb84d);box-shadow:0 0 34px 12px rgba(255,205,100,.6)}
   header[data-phase="day"] .hdr-orb{left:6%;top:8px;width:38px;height:38px;background:radial-gradient(circle at 40% 40%,#fffde7,#ffe066 60%,#ffc93c);box-shadow:0 0 30px 10px rgba(255,220,90,.55)}
   header[data-phase="sunset"] .hdr-orb{left:64%;top:44%;width:54px;height:54px;background:radial-gradient(circle at 40% 40%,#ffe3b3,#ff8c42 60%,#f2603c);box-shadow:0 0 38px 14px rgba(255,140,70,.55)}
   header[data-phase="night"] .hdr-orb{left:84%;top:8px;width:32px;height:32px;background:radial-gradient(circle at 38% 36%,#ffffff,#dfe7f5 55%,#b9c6de);box-shadow:0 0 22px 6px rgba(200,220,255,.45),inset -7px 3px 0 rgba(140,160,195,.45)}
@@ -65,10 +67,12 @@
   header[data-wx="cloudy"] .hdr-cloud,header[data-wx="rain"] .hdr-cloud{opacity:1;background:rgba(203,213,225,.92)}
   header[data-phase="sunset"] .hdr-cloud{background:rgba(255,190,160,.75)}
   header[data-phase="dawn"] .hdr-cloud{background:rgba(255,220,205,.8)}
+  header[data-phase="morning"] .hdr-cloud{background:rgba(255,246,230,.9)}
   header[data-phase="night"] .hdr-cloud{background:rgba(160,180,215,.20);opacity:.6}
   @keyframes cloudDrift{from{margin-left:-26px}to{margin-left:34px}}
   .hdr-sea{position:absolute;left:0;right:0;bottom:0;height:36%;overflow:hidden;transition:background 1.6s ease}
   header[data-phase="dawn"] .hdr-sea{background:linear-gradient(180deg,#8a5f74,#24506e 34%,#173f5c)}
+  header[data-phase="morning"] .hdr-sea{background:linear-gradient(180deg,#57b8dd,#1d87c4 42%,#0f5f97)}
   header[data-phase="day"] .hdr-sea{background:linear-gradient(180deg,#2f9fd8,#1273b8 42%,#0b4f86)}
   header[data-phase="sunset"] .hdr-sea{background:linear-gradient(180deg,#8a4a63,#4a3a6e 36%,#24365e)}
   header[data-phase="night"] .hdr-sea{background:linear-gradient(180deg,#0d2c52,#071f3d 46%,#04142a)}
@@ -77,11 +81,15 @@
   @keyframes waveMove{to{transform:translateX(-50%)}}
   .hdr-reflect{position:absolute;bottom:0;height:34%;width:64px;opacity:0;transition:all 1.6s ease;filter:blur(1px);background:repeating-linear-gradient(180deg,rgba(255,205,130,.5) 0 3px,transparent 3px 9px);-webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent)}
   header[data-phase="dawn"] .hdr-reflect{left:calc(10% - 11px);opacity:.6}
+  header[data-phase="morning"] .hdr-reflect{left:calc(18% - 12px);opacity:.45}
   header[data-phase="sunset"] .hdr-reflect{left:calc(64% - 5px);opacity:.78}
   header[data-phase="night"] .hdr-reflect{left:calc(84% - 16px);opacity:.5;background:repeating-linear-gradient(180deg,rgba(200,225,255,.5) 0 3px,transparent 3px 9px)}
   .hdr-rain{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;background-image:repeating-linear-gradient(105deg,transparent 0 9px,rgba(190,220,255,.55) 9px 10px,transparent 10px 18px);background-size:120px 120px;animation:rainFall .55s linear infinite}
   header[data-wx="rain"] .hdr-rain{opacity:.8}
   @keyframes rainFall{to{background-position:-28px 120px}}
+  /* v5.77: اسم مرحلة اليوم صغيراً أسفل المشهد */
+  .hdr-phase-label{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);z-index:2;background:rgba(4,24,52,.55);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:1px 10px;font-size:11px;font-weight:bold;white-space:nowrap;backdrop-filter:blur(3px);transition:opacity 1.6s ease}
+  @media print{.hdr-phase-label{display:none!important}}
   .wx-chip{display:inline-flex;gap:6px;align-items:center;background:rgba(6,30,60,.48);border:1px solid rgba(255,255,255,.38);color:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;backdrop-filter:blur(3px);white-space:nowrap}
   .wx-chip:hover{background:rgba(6,30,60,.65)}
   .wx-chip .wx-temp{font-weight:bold;font-size:14px}
@@ -106,6 +114,7 @@
   header[data-phase="night"] .hdr-ship .ship-body{fill:#0a2440}
   header[data-phase="night"] .hdr-ship .ship-box{fill:#155a80}
   header[data-phase="sunset"] .hdr-ship .ship-body{fill:#3a2c50}
+  header[data-phase="dawn"] .hdr-ship .ship-body{fill:#4a3a63}
   .hdr-ship .ship-light{fill:transparent;transition:fill 1.6s ease}
   header[data-phase="night"] .hdr-ship .ship-light{fill:#ffd76a;filter:drop-shadow(0 0 3px #ffd76a)} /* أنوار السفينة ليلاً */
   .hdr-ship svg{width:100%;height:100%;display:block}
@@ -952,10 +961,12 @@
   header .row>#reloadBtn{background:rgba(4,24,52,.52);border-color:rgba(255,255,255,.34);backdrop-filter:blur(3px)}
   /* الشمس/القمر داخل منطقة المشهد بعيداً عن اللوجو والأزرار */
   header[data-phase="dawn"] .hdr-orb{left:32%;top:46%}
+  header[data-phase="morning"] .hdr-orb{left:25%;top:16%}
   header[data-phase="day"] .hdr-orb{left:28%;top:9px}
   header[data-phase="sunset"] .hdr-orb{left:52%;top:40%;width:48px;height:48px}
   header[data-phase="night"] .hdr-orb{left:66%;top:9px}
   header[data-phase="dawn"] .hdr-reflect{left:calc(32% - 11px)}
+  header[data-phase="morning"] .hdr-reflect{left:calc(25% - 12px)}
   header[data-phase="sunset"] .hdr-reflect{left:calc(52% - 5px)}
   header[data-phase="night"] .hdr-reflect{left:calc(66% - 16px)}
   .hdr-cloud{width:62px;height:17px}
@@ -1110,6 +1121,10 @@
     body[data-eye-theme] .card,body[data-eye-theme] .kpi,body[data-eye-theme] .modal .box{background:#ffffff!important;color:#000000!important;border:1px solid #999}
     body[data-eye-theme] th,body[data-eye-theme] td{background:#ffffff!important;color:#000000!important}
   }
+  /* ===== v5.76: لوجو SIGMA الأصلي فوق — نفس الهاتف والديسكتوب ===== */
+  header .brand .logo{width:56px;height:56px;max-width:56px;flex:none;object-fit:contain;background:#fff;border:1px solid rgba(255,255,255,.75);border-radius:12px;padding:3px;box-sizing:border-box;box-shadow:0 2px 10px rgba(3,20,45,.28)}
+  .login-brand-icon{width:56px;height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:14px;padding:3px;box-sizing:border-box}
+  @media(max-width:640px){header .brand .logo{width:48px;height:48px;max-width:48px}}
 </style>
 </head>
 <body>
@@ -1132,7 +1147,7 @@
   <div class="splash-skip">اضغط للتخطي</div>
 </div>
 <div id="printHeader" class="print-only">
-  <img src="images/sigmaflow-icon.png" alt="SigmaFlow" onerror="this.style.display='none'" />
+  <img id="printLogoImg" src="images/logo.jpg" alt="شعار سيجما" onerror="this.style.display='none'" />
   <div style="flex:1">
     <b style="font-size:16px">سيجما للهندسة المتطورة</b>
     <div id="printTitle" style="font-size:14px">تقرير</div>
@@ -1144,7 +1159,7 @@
 <div id="printFooter" class="print-only">أُعدّ بواسطة نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما<span class="page-num"></span></div>
 
 <header data-phase="day" data-wx="clear">
-  <div class="hdr-scene" aria-hidden="true"><div class="hdr-sky"><span class="sky-dawn"></span><span class="sky-day"></span><span class="sky-sunset"></span><span class="sky-night"></span></div><div class="hdr-stars"></div><div class="hdr-orb"></div><div class="hdr-cloud c1"></div><div class="hdr-cloud c2"></div><div class="hdr-cloud c3"></div><div class="hdr-cloud c4 cloud-extra"></div><div class="hdr-cloud c5 cloud-extra"></div><div class="hdr-sea"><svg class="w1" viewBox="0 0 800 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 30 Q50 12 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 V60 H0 Z" fill="rgba(255,255,255,.20)"/></svg><svg class="w2" viewBox="0 0 800 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 30 Q50 12 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 V60 H0 Z" fill="rgba(255,255,255,.13)"/></svg></div><div class="hdr-reflect"></div><div class="hdr-rain"></div></div>
+  <div class="hdr-scene" aria-hidden="true"><div class="hdr-sky"><span class="sky-dawn"></span><span class="sky-morning"></span><span class="sky-day"></span><span class="sky-sunset"></span><span class="sky-night"></span></div><div class="hdr-stars"></div><div class="hdr-orb"></div><div class="hdr-cloud c1"></div><div class="hdr-cloud c2"></div><div class="hdr-cloud c3"></div><div class="hdr-cloud c4 cloud-extra"></div><div class="hdr-cloud c5 cloud-extra"></div><div class="hdr-sea"><svg class="w1" viewBox="0 0 800 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 30 Q50 12 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 V60 H0 Z" fill="rgba(255,255,255,.20)"/></svg><svg class="w2" viewBox="0 0 800 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 30 Q50 12 100 30 T200 30 T300 30 T400 30 T500 30 T600 30 T700 30 T800 30 V60 H0 Z" fill="rgba(255,255,255,.13)"/></svg></div><div class="hdr-reflect"></div><div class="hdr-rain"></div><div class="hdr-phase-label" id="hdrPhaseLabel">🌞 نهار</div></div>
   <div class="hdr-ship" aria-hidden="true"><svg viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg"><path class="ship-body" d="M6 26h100l-7 8H13z"/><rect class="ship-box" x="20" y="14" width="18" height="11"/><rect class="ship-box" x="42" y="14" width="18" height="11"/><rect class="ship-box" x="64" y="11" width="18" height="14"/><rect class="ship-box" x="86" y="8" width="11" height="17"/><circle class="ship-light" cx="29" cy="19" r="1.9"/><circle class="ship-light" cx="51" cy="19" r="1.9"/><circle class="ship-light" cx="73" cy="17" r="1.9"/><circle class="ship-light" cx="91" cy="6" r="2.1"/><path d="M2 37q10-4 20 0t20 0 20 0 20 0 20 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
   <div class="hdr-top-row">
     <span class="clock-chip" id="clockChip" role="timer" aria-label="الساعة الآن بتوقيت مكانك" title="الساعة الآن بتوقيت مكانك"><svg class="wall-clock" id="wallClock" viewBox="0 0 100 100" role="img" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="48" fill="#0A305E"/><circle cx="50" cy="50" r="44.5" fill="#ffffff"/><line x1="50.0" y1="10.0" x2="50.0" y2="4.0" stroke="#0A305E" stroke-width="3.2" stroke-linecap="round"/><line x1="71.2" y1="13.2" x2="73.0" y2="10.2" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><line x1="86.8" y1="28.7" x2="89.8" y2="27.0" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><line x1="90.0" y1="50.0" x2="96.0" y2="50.0" stroke="#0A305E" stroke-width="3.2" stroke-linecap="round"/><line x1="86.8" y1="71.2" x2="89.8" y2="73.0" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><line x1="71.2" y1="86.8" x2="73.0" y2="89.8" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><line x1="50.0" y1="90.0" x2="50.0" y2="96.0" stroke="#0A305E" stroke-width="3.2" stroke-linecap="round"/><line x1="28.7" y1="86.8" x2="27.0" y2="89.8" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><line x1="13.2" y1="71.3" x2="10.2" y2="73.0" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><line x1="10.0" y1="50.0" x2="4.0" y2="50.0" stroke="#0A305E" stroke-width="3.2" stroke-linecap="round"/><line x1="13.2" y1="28.7" x2="10.2" y2="27.0" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><line x1="28.7" y1="13.2" x2="27.0" y2="10.2" stroke="#0A305E" stroke-width="1.8" stroke-linecap="round"/><text x="50" y="17" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="#0A305E" font-family="Tahoma,Arial,sans-serif">12</text><text x="83" y="51" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="#0A305E" font-family="Tahoma,Arial,sans-serif">3</text><text x="50" y="84" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="#0A305E" font-family="Tahoma,Arial,sans-serif">6</text><text x="17" y="51" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="bold" fill="#0A305E" font-family="Tahoma,Arial,sans-serif">9</text><line id="clockHourHand" x1="50" y1="56" x2="50" y2="30" stroke="#0A305E" stroke-width="5.5" stroke-linecap="round"/><line id="clockMinuteHand" x1="50" y1="58" x2="50" y2="20" stroke="#17569F" stroke-width="3.8" stroke-linecap="round"/><line id="clockSecondHand" x1="50" y1="60" x2="50" y2="15" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="#0A305E"/><circle cx="50" cy="50" r="1.8" fill="#fff"/></svg><span class="clock-text"><span class="clock-place" id="clockPlace">مكانك</span><span class="clock-meta" id="clockMeta">جاري الوقت…</span></span></span>
@@ -1152,7 +1167,7 @@
     <span class="work-chip hide" id="workChip" role="timer" aria-label="المتبقي على انتهاء العمل" title="مواعيد العمل"><span id="workChipTxt">⏰ مواعيد العمل…</span></span>
   </div>
   <div class="brand clickable" onclick="openCompanyModal()" title="بيانات الشركة — اضغط لعرضها">
-    <img id="logoImg" class="logo" src="images/sigmaflow-icon.png" alt="SigmaFlow" onerror="this.classList.add('hide');document.getElementById('logoFallback').classList.remove('hide')" />
+    <img id="logoImg" class="logo" src="images/logo.jpg" alt="شعار سيجما" onerror="this.classList.add('hide');document.getElementById('logoFallback').classList.remove('hide')" />
     <span id="logoFallback" class="hide">سيجما</span>
     <div>
       <h1 class="app-title">SigmaFlow</h1>
@@ -1343,7 +1358,7 @@
   <div class="card" id="loginCard">
     <div class="login-head">
       <div class="login-brand-row">
-        <img src="images/sigmaflow-icon.png" class="login-brand-icon" alt="SigmaFlow" onerror="this.style.display='none'" />
+        <img id="loginLogoImg" src="images/logo.jpg" class="login-brand-icon" alt="شعار سيجما" onerror="this.style.display='none'" />
         <div class="login-brand-text">
           <div class="login-brand-name"><span class="lb-sigma">Sigma</span><span class="lb-flow">Flow</span></div>
           <div class="login-brand-sub">سيجما للهندسة المتطورة</div>
@@ -2408,12 +2423,12 @@
         <div class="row"><button class="ok" onclick="saveOrgSettings()">💾 حفظ بيانات الشركة الثابتة</button><span class="muted" id="orgSaveMsg"></span></div>
         <h3 style="margin:14px 0 6px;font-size:14px">🖼️ شعار الشركة</h3>
         <div class="row">
-          <img id="logoPreview" src="images/sigmaflow-icon.png" alt="الشعار الحالي" style="height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px" onerror="this.style.display='none'" />
+          <img id="logoPreview" src="images/logo.jpg" alt="الشعار الحالي" style="height:56px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px" onerror="this.style.display='none'" />
           <button class="sec" onclick="document.getElementById('logoFile2').click()">تغيير الشعار</button>
           <input type="file" id="logoFile2" accept="image/*" class="hide" onchange="onLogoPick(event)" />
           <button class="ghost" onclick="resetLogo()">استعادة شعار سيجما الأصلي</button>
         </div>
-        <div class="muted">رفع شعار جديد يحفظه على هذا المتصفح فقط (تجاوز محلي)، و«استعادة شعار سيجما الأصلي» يرجع images/logo.jpg.</div>
+        <div class="muted">الافتراضي هو شعار سيجما الأصلي فوق على الهاتف واللاب. رفع شعار جديد يحفظه على هذا المتصفح فقط (تجاوز محلي)، و«استعادة شعار سيجما الأصلي» ترجّعه.</div>
       </div>
       <div class="card" id="workHoursCard">
         <h2>⏰ مواعيد عمل الشركة</h2>
@@ -2747,7 +2762,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.75</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.77</span></footer>
 </div>
 </div>
 
@@ -3283,7 +3298,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.75'; /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.77'; /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -7895,17 +7910,23 @@ function downloadXlsx(rows, sheet, filename) {
 /* ============ الشعار ============ */
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-function initLogo() {
+const SIGMA_LOGO_DEFAULT = 'images/logo.jpg'; // v5.76: لوجو SIGMA الأصلي افتراضياً — الهاتف واللاب زي بعض
+function currentLogoSrc() { return lsGet('sigma_logo') || SIGMA_LOGO_DEFAULT; }
+function applyLogoSrc(src) {
   const img = $('logoImg'), fb = $('logoFallback');
-  img.onload = () => { img.classList.remove('hide'); fb.classList.add('hide'); };
-  img.onerror = () => { img.classList.add('hide'); fb.classList.remove('hide'); };
-  img.src = lsGet('sigma_logo') || 'images/sigmaflow-icon.png'; // شعار SigmaFlow الافتراضي — أو شعار مخصص من المتصفح
+  if (img) {
+    img.onload = () => { img.classList.remove('hide'); if (fb) fb.classList.add('hide'); };
+    img.onerror = () => { img.classList.add('hide'); if (fb) fb.classList.remove('hide'); };
+    img.src = src;
+  }
+  ['loginLogoImg','printLogoImg','logoPreview'].forEach(id => { const el = $(id); if (el) { el.style.display = ''; el.src = src; } });
 }
+function initLogo() { applyLogoSrc(currentLogoSrc()); }
 function onLogoPick(e) {
   const f = e.target.files?.[0]; if (!f) return;
   if (f.size > 700 * 1024) { toast('حجم الصورة كبير (أقل من 700KB)'); return; }
   const rd = new FileReader();
-  rd.onload = () => { lsSet('sigma_logo', rd.result); $('logoImg').src = rd.result; toast('تم حفظ الشعار الجديد على هذا المتصفح'); };
+  rd.onload = () => { lsSet('sigma_logo', rd.result); applyLogoSrc(rd.result); toast('تم حفظ الشعار الجديد على هذا المتصفح'); };
   rd.readAsDataURL(f);
 }
 
@@ -8704,25 +8725,45 @@ function togglePw(id, btn) {
 }
 
 /* (ط) فاتح / غامق / تلقائي — v5.29: مشهد الهيدر حسب وقت اليوم، والافتراضي تلقائي */
-function headerPhaseForHour(h) { /* فجر 5-7، نهار 7-16، غروب 16-19، ليل 19-5 */
-  if (h >= 5 && h < 7) return 'dawn';
-  if (h >= 7 && h < 16) return 'day';
-  if (h >= 16 && h < 19) return 'sunset';
+/* v5.77: خمس مراحل مميزة حسب وقت المكان — شروق 5-7، صباح 7-11، نهار 11-16، غروب 16-19، ليل 19-5 */
+const HEADER_PHASE_LABELS = { dawn: '🌅 شروق', morning: '☀️ صباح', day: '🌞 نهار', sunset: '🌇 غروب', night: '🌙 ليل' };
+function headerPhaseForHour(h, minute) { /* يقبل ساعة كسرية أو ساعة+دقائق */
+  const t = (Number(h) || 0) + ((Number(minute) || 0) / 60);
+  if (t >= 5 && t < 7) return 'dawn';
+  if (t >= 7 && t < 11) return 'morning';
+  if (t >= 11 && t < 16) return 'day';
+  if (t >= 16 && t < 19) return 'sunset';
   return 'night';
 }
+function headerPhaseLabel(phase) { return HEADER_PHASE_LABELS[phase] || HEADER_PHASE_LABELS.day; }
+function placeHourMinute(now) { /* ساعة المكان: منطقة توقيت الطقس/الموقع بعد الإذن، وإلا جهاز المستخدم */
+  const d = now instanceof Date ? now : new Date(now || Date.now());
+  try {
+    const cache = (typeof wxCacheRead === 'function') ? wxCacheRead() : null;
+    const place = (typeof clockPlace === 'function') ? clockPlace(cache, deviceTimeZone()) : null;
+    const parts = clockParts(d, place ? place.timeZone : undefined);
+    return { hour: parts.hour, minute: parts.minute };
+  } catch (e) { return { hour: d.getHours(), minute: d.getMinutes() }; }
+}
 function themeMode() { const m = lsGet('sigma-lc-theme-mode'); return (m === 'dark' || m === 'light') ? m : 'auto'; }
-function effectiveHeaderPhase(mode, hour) { /* غامق قسري = ليل، فاتح قسري = نهار، تلقائي = بالوقت */
+function effectiveHeaderPhase(mode, hour, minute) { /* غامق قسري = ليل، فاتح قسري = نهار، تلقائي = بوقت المكان */
   if (mode === 'dark') return 'night';
   if (mode === 'light') return 'day';
-  return headerPhaseForHour(hour);
+  return headerPhaseForHour(hour, minute);
 }
-function applyHeaderScene() {
+function applyHeaderScene(now) {
   const hdr = document.querySelector('header'); if (!hdr) return;
-  hdr.dataset.phase = effectiveHeaderPhase(themeMode(), new Date().getHours());
+  const hm = placeHourMinute(now);
+  const phase = effectiveHeaderPhase(themeMode(), hm.hour, hm.minute);
+  hdr.dataset.phase = phase;
+  const lbl = document.getElementById('hdrPhaseLabel');
+  if (lbl) lbl.textContent = headerPhaseLabel(phase);
+  hdr.title = 'مشهد الهيدر الآن: ' + headerPhaseLabel(phase);
 }
 function applyTheme() {
   const mode = themeMode();
-  const phase = effectiveHeaderPhase(mode, new Date().getHours());
+  const hm = placeHourMinute();
+  const phase = effectiveHeaderPhase(mode, hm.hour, hm.minute);
   const dark = mode === 'dark' || (mode === 'auto' && phase === 'night');
   document.body.classList.toggle('dark', dark);
   document.body.classList.toggle('light', !dark);
@@ -13091,7 +13132,7 @@ function fillOrgSettings() {
   const prof = companyProfile();
   set('orgNameEnInput', prof['company.name_en']); set('orgPhoneInput', prof['company.phone']); set('orgEmailInput', prof['company.email']);
   set('orgAuthInput', prof['company.authorized']); set('orgAuthTitleInput', prof['company.authorized_title']);
-  const pv = $('logoPreview'); if (pv) pv.src = lsGet('sigma_logo') || 'images/sigmaflow-icon.png';
+  const pv = $('logoPreview'); if (pv) pv.src = currentLogoSrc();
 }
 async function saveOrgSettings() {
   const m = $('orgSaveMsg');
@@ -13104,7 +13145,7 @@ async function saveOrgSettings() {
   const ok = await saveCompanyProfile(patch);
   if (m) m.textContent = ok ? (state.demo ? 'تم الحفظ (تجريبي — لن يُحفظ) ✅' : 'تم الحفظ ✅ — بيانات ثابتة لكل النماذج') : 'تعذّر الحفظ — تحقق من الصلاحيات، التعديل للمشرف فقط.';
 }
-function resetLogo() { try { localStorage.setItem('sigma_logo', 'images/logo.jpg'); } catch (e) {} initLogo(); const pv = $('logoPreview'); if (pv) pv.src = 'images/logo.jpg'; toast('تمت استعادة شعار سيجما الأصلي'); }
+function resetLogo() { try { localStorage.setItem('sigma_logo', SIGMA_LOGO_DEFAULT); } catch (e) {} initLogo(); toast('تمت استعادة شعار سيجما الأصلي'); }
 function openCompanyModal() {
   const o = state.orgInfo;
   const b = $('companyBody');
@@ -13119,7 +13160,7 @@ function openCompanyModal() {
       return;
     }
   } else {
-    const img = lsGet('sigma_logo') || 'images/sigmaflow-icon.png';
+    const img = currentLogoSrc();
     b.innerHTML = `<div style="text-align:center;margin-bottom:10px"><img src="${esc(img)}" alt="شعار الشركة" style="height:72px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px" onerror="this.style.display='none'" /></div><dl>` +
       row('اسم الشركة', o.name) + row('اسم الشركة (إنجليزي)', companyProfile()['company.name_en']) + row('رقم التسجيل الضريبي', o.tax_registration_no) + row('رقم السجل التجاري', o.commercial_register_no) + row('رقم البطاقة الاستيرادية', o.import_card_no) + row('عنوان النشاط الرئيسي', o.main_address) + row('هاتف الشركة', companyProfile()['company.phone']) + row('البريد الإلكتروني', companyProfile()['company.email']) + row('المفوض بالتوقيع', companyProfile()['company.authorized']) + row('صفة المفوض', companyProfile()['company.authorized_title']) + row('العملة', o.currency) + row('تاريخ الإنشاء', (o.created_at || '').slice(0, 10)) + '</dl>';
   }
