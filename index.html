@@ -1426,6 +1426,76 @@
   }
   @media print{.home-top{max-width:none}.today-card,.home-fx,.home-greet{break-inside:avoid;box-shadow:none}}
 
+  /* ===== v5.91: تنسيق موحّد كل الشاشات — كحلي الأدمن/Tahoma بلا تدرجات صارخة =====
+     طبقة أخيرة فوق كل الأقسام القديمة: كروت بيضاء، عناوين كحلية، ملخص
+     مطوي نظيف، أزرار/شيبس/جداول موحدة، ومساحة سفلية محجوزة. الثيمات
+     (غامق/عين) تقرأ من متغيراتها فلا أبيض على أبيض. مشهد الهيدر وحده باقٍ. */
+  body{font-family:Tahoma,Arial,sans-serif}
+  .panel{font-family:Tahoma,Arial,sans-serif;max-width:100%;box-sizing:border-box}
+  .panel .card,.panel .kpi,.modal .box{border-radius:14px;border:1px solid var(--line);box-shadow:0 1px 3px rgba(15,53,96,.07);box-sizing:border-box;max-width:100%}
+  .panel .card{background:var(--card);color:var(--ink);padding:14px;margin-bottom:12px}
+  .panel .card>h2,.panel .card>h3{color:var(--ink);font-size:15px;font-weight:700;line-height:1.55;margin-top:0;overflow-wrap:anywhere}
+  .panel button,.modal button{font-family:Tahoma,Arial,sans-serif;border-radius:10px;min-height:40px}
+  .panel button:not(.sec):not(.ghost):not(.ok):not(.bad):not(.tab):not(.ubar-item):not(.ap587-chip):not(.ap587-row):not(.ap587-role):not(.ap587-toggle):not(.ap587-perm):not(.dept-chev-btn):not(.sec-fold-btn):not(.home-primary):not(.hist-tab):not(.yr-chip){background:#0F3560;color:#fff}
+  body.dark .panel button:not(.sec):not(.ghost):not(.ok):not(.bad):not(.tab):not(.ubar-item):not(.ap587-chip):not(.ap587-row):not(.ap587-role):not(.ap587-toggle):not(.ap587-perm):not(.dept-chev-btn):not(.sec-fold-btn):not(.home-primary):not(.hist-tab):not(.yr-chip),body[data-eye-theme="night"] .panel button:not(.sec):not(.ghost):not(.ok):not(.bad):not(.tab):not(.ubar-item):not(.ap587-chip):not(.ap587-row):not(.ap587-role):not(.ap587-toggle):not(.ap587-perm):not(.dept-chev-btn):not(.sec-fold-btn):not(.home-primary):not(.hist-tab):not(.yr-chip){background:#17569F;color:#fff}
+  .panel button.sec,.panel button.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .panel button.ok{background:#15803D;color:#fff}.panel button.bad{background:#B91C1C;color:#fff}
+  .panel input,.panel select,.panel textarea,.modal input,.modal select,.modal textarea{font-family:Tahoma,Arial,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;box-sizing:border-box;max-width:100%}
+  .panel .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);max-width:100%}
+  .panel table{border-collapse:collapse;width:100%;font-size:12.5px}
+  .panel th{background:var(--card2);color:var(--ink);font-weight:700;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .panel td{padding:8px 10px;border-bottom:1px solid var(--line);color:var(--ink)}
+  .panel .badge,.panel .chip,.panel .dash-chip,.panel .role-dash-chip,.panel .kind-badge{border-radius:99px;font-weight:700}
+  .panel .dash-chip,.panel .role-dash-chip{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+  /* أقسام المراقبة كلها: لا بنفسجي/فيروزي/بني ولا تدرج — أبيض وكحلي */
+  .dept-sec{padding:0!important;overflow:hidden;background:var(--card)}
+  .dept-sec .dept-head,.dept-lc .dept-head,.dept-sup .dept-head,.dept-wh .dept-head,.dept-cust .dept-head,.dept-act .dept-head,.dept-bank .dept-head,.dept-fin .dept-head,.dept-team .dept-head,.dept-wip .dept-head,.dept-tr .dept-head,.dept-po .dept-head,#dashSecRoles .dept-head{background:var(--card);background-image:none;color:var(--ink);border-bottom:1px solid var(--line);padding:12px 14px;gap:8px}
+  .dept-head h2{font-size:15px;font-weight:700;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+  .dept-head .dept-sub{color:var(--mut);opacity:1;font-size:11.5px;line-height:1.65}
+  .dept-head>button:not(.dept-chev-btn){background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:9px;min-height:36px;padding:6px 11px;font-size:12px;font-weight:700}
+  .dept-chev-btn{background:var(--card2)!important;color:var(--ink)!important;border:1px solid var(--line)!important;width:38px;height:38px;min-width:38px;border-radius:10px}
+  .dept-body{padding:12px 14px 4px;background:var(--card)}
+  .dept-kpi-sum{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.7}
+  .dept-body .kpis{gap:8px}.dept-body .kpi{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;box-shadow:none}
+  .dept-body .kpi .l{color:var(--mut);font-size:11px}.dept-body .kpi .v{color:var(--ink);font-size:19px;font-variant-numeric:tabular-nums}
+  .role-dash-head,.creative-dash{border:1px solid var(--line)!important;background:var(--card)}
+  .role-mgr-badge{background:#0F3560;color:#fff}
+  .portfolio-card,body.dark .portfolio-card,body.light .portfolio-card{background:#0F3560;background-image:none;color:#fff;border:0;border-radius:12px}
+  .wip-asof{background:#0F3560;background-image:none}
+  .usage-bar .ub,.act-bar i,body.dark .act-bar i{background:#17569F;background-image:none}
+  .enter-role-btn,#roleControlBtn{background:#0F3560;border-color:#0F3560;box-shadow:0 6px 18px rgba(15,53,96,.25)}
+  #viewAsBanner{border-color:#17569F}
+  #uploadFab{background:#0F3560;color:#fff;box-shadow:0 6px 18px rgba(15,53,96,.28)}
+  .upload-item.primary{background:#0F3560;background-image:none}
+  .lc-upload-card{border:1px solid var(--line)!important;background:var(--card2);background-image:none}
+  .lc-upload-big{background:#0F3560;color:#fff;box-shadow:none}
+  .analysis-bar-row .abt i,.lc-exp-track i{background:#17569F;background-image:none}
+  .bank-init{background:#0F3560;background-image:none}
+  .lm-hero{background:#0F3560;background-image:none;box-shadow:none}
+  #loginCard::before{background:#0F3560;animation:none}
+  .kind-advance,.kind-insurance{background:#17569F}.kind-dummy{background:#B91C1C}
+  .slide-card img{border-radius:12px;max-width:100%}
+  #dashWorkCard .work-summary{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  #dashWorkCard .work-summary span{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:4px 10px;font-size:11.5px;font-weight:700}
+  #dashWorkCard .work-state{font-size:17px;font-weight:700;line-height:1.6;color:var(--ink)}
+  /* شريط سفلي محجوز في كل الشاشات: المحتوى لا يمر تحت التنقل/العائم */
+  body.auth-ok:not(.nav-right):not(.nav-left) .shell-main{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+  body.auth-ok:not(.nav-right):not(.nav-left) #uploadFabWrap{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  body.auth-ok:not(.nav-right):not(.nav-left) #supportDock{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+  @media(max-width:600px){
+    .panel .card{padding:12px;border-radius:14px}
+    .dept-head{padding:11px 12px}.dept-body{padding:11px 12px 3px}
+    .dept-body .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .panel .row{flex-wrap:wrap;gap:7px}
+    .panel button{max-width:100%}
+  }
+  .view-as-btn,#adminChipViewAs.on{background:#0F3560;color:#fff;border-color:#0F3560}
+  #adminChipViewAs{border-color:#17569F;color:#17569F}
+  #enterRoleCard,#viewAsExplainCard{border:1px solid var(--line)!important}
+  .kpi .ic.purple{background:#EEF2F7;color:#0F3560}
+  [style*="background:#7c3aed"]{background:#0F3560!important;color:#fff!important}
+  @media print{.dept-head{background:#fff!important;color:#000!important}.dept-kpi-sum{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -3082,7 +3152,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.90</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.91</span></footer>
 </div>
 </div>
 
@@ -3619,10 +3689,28 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.90'; /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.91'; /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
+/* v5.91: اسم العضو للعرض — الاسم المسجل، فاسم الحساب الحالي، فالبريد،
+   فالدور. لا يظهر كود/معرّف أبداً مكان الاسم (لقطة محمود ad3d25be). */
+function memberDisplayName(u) {
+  if (!u) return 'عضو';
+  const clean = v => String(v || '').replace(/\s+/g, ' ').trim();
+  let n = clean(u.display_name || u._name || u.name);
+  if (n) return n;
+  if (u.user_id && state.memberNames && clean(state.memberNames[u.user_id])) return clean(state.memberNames[u.user_id]);
+  if (u.user_id && state.myId && String(u.user_id) === String(state.myId)) {
+    n = clean((typeof displayNameSpaced === 'function' ? displayNameSpaced() : '') || state._userName || state._rawUserName);
+    if (n && n !== 'ضيف') return n;
+  }
+  const em = clean(u.email || (u.user_id && state.myId && String(u.user_id) === String(state.myId) ? state._userEmail : ''));
+  if (em) { const local = em.split('@')[0].replace(/[._-]+/g, ' ').trim(); if (local) return local; }
+  const role = (typeof effectiveMemberRole === 'function' ? effectiveMemberRole(u) : u.role);
+  return (role ? roleLabel(role) : 'عضو') + ' — الاسم غير مسجل';
+}
+
 function allRoleKeys(){ return ALL_ROLES.concat((state.customRoles || []).map(r => r.role_key)); }
 function effectiveMemberRole(u){ return (u && (u.custom_role_key || u.role)) || ''; }
 function isAllowedRole(role){ return ALL_ROLES.includes(role) || !!customRoleByKey(role); } /* v5.54: الأحد عشر + المخصصة المعرفة في المنشأة */
@@ -4998,7 +5086,7 @@ function renderPendingUsers() {
   renderOnboarding();
   const pb = $('pendingBody'); if (!pb) return;
   const pend = (state.users || []).filter(u => u.is_active === false);
-  pb.innerHTML = pend.length ? pend.map(u => `<tr><td>${esc(u.display_name || String(u.user_id || '').slice(0, 8))}</td><td>${esc(roleLabel(effectiveMemberRole(u)))}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>⏳ بانتظار الموافقة</td></tr>`).join('') : '<tr><td colspan="4" class="muted">لا يوجد أعضاء بانتظار الموافقة.</td></tr>';
+  pb.innerHTML = pend.length ? pend.map(u => `<tr><td>${esc(memberDisplayName(u))}</td><td>${esc(roleLabel(effectiveMemberRole(u)))}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>⏳ بانتظار الموافقة</td></tr>`).join('') : '<tr><td colspan="4" class="muted">لا يوجد أعضاء بانتظار الموافقة.</td></tr>';
 }
 function renderUsersTable() {
   if (typeof renderAdminPerms587 === 'function') renderAdminPerms587();
@@ -5006,7 +5094,7 @@ function renderUsersTable() {
   tb.innerHTML = state.users.map(u => {
     const em = memberEmail(u);
     const mgr = (state.baseRole || state.role) === 'manager' || state.demo; /* v5.54 */
-    return `<tr><td><label title="تحديد للبريد"><input type="checkbox" ${state._emailSelected[u.id] ? 'checked' : ''} onchange="toggleEmailSelect('${u.id}',this.checked)" /></label> <span style="display:inline-flex;align-items:center;gap:6px">${u.avatar_url ? `<img class="avatar-img" src="${esc(u.avatar_url)}" alt="" style="width:28px;height:28px;border-radius:50%" />` : `<span class="avatar-init" style="width:28px;height:28px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold">${esc((u.display_name || u.user_id || '?').trim().charAt(0))}</span>`}<span>${esc(u.display_name || String(u.user_id || '').slice(0, 8) + '…')}</span></span>`
+    return `<tr><td><label title="تحديد للبريد"><input type="checkbox" ${state._emailSelected[u.id] ? 'checked' : ''} onchange="toggleEmailSelect('${u.id}',this.checked)" /></label> <span style="display:inline-flex;align-items:center;gap:6px">${u.avatar_url ? `<img class="avatar-img" src="${esc(u.avatar_url)}" alt="" style="width:28px;height:28px;border-radius:50%" />` : `<span class="avatar-init" style="width:28px;height:28px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold">${esc(memberDisplayName(u).trim().charAt(0) || '?')}</span>`}<span>${esc(memberDisplayName(u))}</span></span>`
       + (mgr
         ? `<div style="margin-top:4px"><input type="email" dir="ltr" value="${esc(em)}" placeholder="بريد العضو — member@email.com" style="min-width:210px" onchange="saveMemberEmail('${u.id}',this.value)" title="بريد العضو — يُحفظ عند الخروج من الخانة" /></div>`
         : (em ? `<div class="muted" dir="ltr" style="font-size:12px">${esc(em)}</div>` : '<div class="muted" style="font-size:12px">لا بريد مسجل</div>'))
@@ -12905,7 +12993,7 @@ async function renderNotifyAdmin() {
   if (roleSel) { const cur = roleSel.value; roleSel.innerHTML = allRoleKeys().map(r => `<option value="${r}">${esc(roleLabel(r))}</option>`).join(''); if (cur) roleSel.value = cur; } /* v5.54 */
   if (!state.demo && (!state.users || !state.users.length)) { try { await loadUsers(); } catch (e) {} }
   if (userSel) userSel.innerHTML = (state.users || []).filter(u => u.user_id !== state.myId)
-    .map(u => `<option value="${u.user_id}">${esc(u.display_name || String(u.user_id).slice(0, 8))} — ${esc(roleLabel(effectiveMemberRole(u)))}</option>`).join('') || '<option value="">لا يوجد مستخدمون آخرون</option>';
+    .map(u => `<option value="${u.user_id}">${esc(memberDisplayName(u))} — ${esc(roleLabel(effectiveMemberRole(u)))}</option>`).join('') || '<option value="">لا يوجد مستخدمون آخرون</option>';
   ntTargetChange();
   renderSentNotifs();
 }
@@ -12966,7 +13054,7 @@ async function fillBellSendUsers() {
   let users = state.demo ? (state.users || []) : (state.chatUsers && state.chatUsers.length ? state.chatUsers : state.users || []);
   if (!state.demo && !users.length) { await loadChatUsers().catch(() => {}); users = state.chatUsers || []; }
   sel.innerHTML = users.filter(u => u.user_id !== state.myId && u.is_active !== false)
-    .map(u => `<option value="${u.user_id}">${esc(u.display_name || String(u.user_id).slice(0, 8))} — ${esc(roleLabel(effectiveMemberRole(u)))}</option>`).join('') || '<option value="">لا يوجد زملاء بعد</option>';
+    .map(u => `<option value="${u.user_id}">${esc(memberDisplayName(u))} — ${esc(roleLabel(effectiveMemberRole(u)))}</option>`).join('') || '<option value="">لا يوجد زملاء بعد</option>';
   bellSendTargetChange();
 }
 function bellSendTargetChange() {
@@ -13153,7 +13241,7 @@ async function loadChatUsers() {
   }
   const { data: { user } } = await db.auth.getUser().catch(() => ({ data: {} }));
   state.chatUsers = (data || []).filter(u => user && u.user_id !== user.id);
-  el.innerHTML = state.chatUsers.length ? state.chatUsers.map(u => `<div class="cu ${state.chatWith === u.user_id ? 'on' : ''}" onclick="selectChatUser('${u.user_id}')">${u.avatar_url ? `<img class="avatar-img" src="${esc(u.avatar_url)}" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle" />` : `<span class="avatar-init" style="width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:11px;vertical-align:middle">${esc((u.display_name || u.user_id || '?').trim().charAt(0))}</span>`} ${esc(u.display_name || String(u.user_id || '').slice(0, 8))}<div class="muted">${esc(roleLabel(effectiveMemberRole(u)))}${u.is_active === false ? ' — معطّل' : ''}</div></div>`).join('') : '<div class="muted" style="padding:10px">لا يوجد مستخدمون آخرون بعد.</div>';
+  el.innerHTML = state.chatUsers.length ? state.chatUsers.map(u => `<div class="cu ${state.chatWith === u.user_id ? 'on' : ''}" onclick="selectChatUser('${u.user_id}')">${u.avatar_url ? `<img class="avatar-img" src="${esc(u.avatar_url)}" alt="" style="width:22px;height:22px;border-radius:50%;vertical-align:middle" />` : `<span class="avatar-init" style="width:22px;height:22px;border-radius:50%;background:#1d4ed8;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:bold;font-size:11px;vertical-align:middle">${esc(memberDisplayName(u).trim().charAt(0) || '?')}</span>`} ${esc(memberDisplayName(u))}<div class="muted">${esc(roleLabel(effectiveMemberRole(u)))}${u.is_active === false ? ' — معطّل' : ''}</div></div>`).join('') : '<div class="muted" style="padding:10px">لا يوجد مستخدمون آخرون بعد.</div>';
 }
 async function selectChatUser(userId) {
   state.chatWith = userId; loadChatUsers(); await loadChatMessages();
@@ -20639,7 +20727,7 @@ function renderUsageStats() {
     : '<div class="muted">لا توجد مشاهدات شاشات مسجلة في الفترة بعد.</div>';
   const stLbl = { today: '<span class="st-on">🟢 نشط اليوم</span>', week: '<span class="st-week">🟡 هذا الأسبوع</span>', idle: '<span class="st-idle">⚪ خامل</span>' };
   $('usageBody').innerHTML = a.people.map(p => `<tr>
-    <td><b>${esc(p.name || p.email || String(p.user_id).slice(0, 8))}</b>${p.email && p.name ? '<br><span class="muted" dir="ltr">' + esc(p.email) + '</span>' : ''}${p.is_active ? '' : '<br><span class="muted">⏳ غير مفعّل</span>'}</td>
+    <td><b>${esc(memberDisplayName(p))}</b>${p.email && p.name ? '<br><span class="muted" dir="ltr">' + esc(p.email) + '</span>' : ''}${p.is_active ? '' : '<br><span class="muted">⏳ غير مفعّل</span>'}</td>
     <td>${esc(roleLabel(p.role) || '—')}</td>
     <td>${p.installed ? '📲 مثبّت' : '—'}</td>
     <td style="white-space:nowrap">${esc(usageFmtWhen(p.first))}</td>
@@ -21891,7 +21979,7 @@ function renderWorkDash(now) {
   const stateLbl = { working: '🟢 أثناء العمل', break: '☕ استراحة', before: '🕘 قبل بدء العمل', ended: '✅ انتهى العمل', off: '🌴 اليوم إجازة' };
   let html = '<h2>⏰ مواعيد العمل</h2>'
     + (st.state === 'off' ? '<div style="background:#dcfce7;border:1px solid #4ade80;border-radius:10px;padding:10px 14px;font-size:18px;font-weight:bold;margin:6px 0">🌴 اليوم إجازة — لا عمل اليوم، العمل القادم ' + esc(WH_DAY_LBL[st.nextWorkDay]) + ' ' + esc(st.schedule.start) + '</div>' : '')
-    + '<div style="font-size:20px;font-weight:bold;margin:6px 0">' + esc(whCountdownText(st)) + '</div>'
+    + '<div class="work-state">' + esc(whCountdownText(st)) + '</div>'
     + '<div class="muted">' + esc(stateLbl[st.state]) + ' — مواعيدك: ' + esc(whScheduleLabel(st.schedule))
     + (whNormalize(state._myWorkHours) ? ' (مواعيد خاصة بك)' : ' (مواعيد الشركة العامة)')
     + ' · تنبيه قبل الانتهاء بساعة وبنصف ساعة داخل التطبيق أثناء فتحه.</div>';
@@ -21905,9 +21993,9 @@ function renderWorkDash(now) {
     const working = rows.filter(r => r.s2.state === 'working' || r.s2.state === 'break');
     const soon = working.filter(r => r.s2.minsLeft <= 60);
     html += '<h3 style="margin:14px 0 6px;font-size:14px">👥 مين لسه شغال ومين قرب يخلص</h3>'
-      + '<div class="muted" style="margin-bottom:6px">شغال الآن: ' + working.length + ' · ينتهي عملهم خلال ساعة: ' + soon.length + ' · إجمالي الأعضاء المفعّلين: ' + rows.length + '</div>'
+      + '<div class="work-summary"><span>شغال الآن: ' + working.length + '</span><span>ينتهي عملهم خلال ساعة: ' + soon.length + '</span><span>إجمالي الأعضاء المفعّلين: ' + rows.length + '</span></div>'
       + (rows.length ? '<div class="tblwrap"><table><thead><tr><th>الموظف</th><th>الحالة</th><th>فاضل على الانتهاء</th><th>مواعيده</th></tr></thead><tbody>'
-        + rows.map(r => '<tr><td><b>' + esc(r.u.display_name || String(r.u.user_id || '').slice(0, 8)) + '</b>' + (r.custom ? ' <span class="muted">(خاصة)</span>' : '') + '</td>'
+        + rows.map(r => '<tr><td><b>' + esc(memberDisplayName(r.u)) + '</b>' + (r.custom ? ' <span class="muted">(خاصة)</span>' : '') + '</td>'
           + '<td>' + esc(stateLbl[r.s2.state]) + '</td>'
           + '<td>' + ((r.s2.state === 'working' || r.s2.state === 'break') ? esc(whFmtDuration(r.s2.minsLeft)) + (r.s2.minsLeft <= 60 ? ' ⚠️' : '') : '—') + '</td>'
           + '<td>' + esc(whScheduleLabel(r.sch)) + '</td></tr>').join('')
@@ -22005,7 +22093,7 @@ function renderMemberWorkCard() {
   if (state.demo && !(state.users || []).length && typeof DEMO_DATA !== 'undefined' && DEMO_DATA.users) state.users = DEMO_DATA.users.map(x => ({ ...x })); /* v5.43 */
   const users = (state.users || []).filter(u => u.is_active !== false);
   const cur = sel.value;
-  sel.innerHTML = users.map(u => '<option value="' + esc(u.id) + '">' + esc(u.display_name || String(u.user_id || '').slice(0, 8)) + ' — ' + esc(roleLabel(effectiveMemberRole(u))) + (whNormalize(u.work_hours) ? ' (مواعيد خاصة)' : '') + '</option>').join('')
+  sel.innerHTML = users.map(u => '<option value="' + esc(u.id) + '">' + esc(memberDisplayName(u)) + ' — ' + esc(roleLabel(effectiveMemberRole(u))) + (whNormalize(u.work_hours) ? ' (مواعيد خاصة)' : '') + '</option>').join('')
     || '<option value="">' + (state._mwUsersLoading ? 'جاري تحميل الأعضاء…' : 'لا أعضاء — حدّث الصفحة') + '</option>';
   if (cur && users.some(u => String(u.id) === cur)) sel.value = cur;
   fillMemberWorkForm();
@@ -22364,7 +22452,7 @@ function initQrCards() {
    + مسؤولية الموردين + مواعيد عمله)، والبيانات المعروضة من جلسة المشرف
    مفلترة بقطاع/نوع العضو. كل الكتابة متوقفة في المعاينة. الدوال عالمية
    خارج init عمداً (درس v5.44). */
-function vaMemberName(u) { return (u && (u.display_name || u.email)) || String((u && u.user_id) || '').slice(0, 8); }
+function vaMemberName(u) { return memberDisplayName(u); }
 function enterViewAs(memberId) {
   if (state.viewAs) { toast('أنت في معاينة بالفعل — اخرج منها أولاً.'); return false; }
   if (!(state.demo || state.role === 'manager')) { toast('المعاينة كعضو للمشرف فقط.'); return false; }
