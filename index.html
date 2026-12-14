@@ -1337,6 +1337,95 @@
     img,svg{max-width:100%;break-inside:avoid}
     a{color:#000!important;text-decoration:none}
   }
+
+  /* ===== v5.89: شاشة المراقبة منسقة 390px — لوحة الأدمن palette/Tahoma =====
+     التحية كاملة بلا قص، أرقام النهاردة خلايا متوازنة، العملات 3+2 بلا
+     خلية فاضية، وشريط إجراءات سفلي محجوز (رسائل/تنبيهات/رفع) فوق
+     التنقل فلا يغطي أي زر عائم المحتوى. الثيمات والبيانات كما هي. */
+  .home-top{font-family:Tahoma,Arial,sans-serif;max-width:760px;margin:0 auto;overflow:visible}
+  .home-top .analysis-hint{display:none!important}
+  .home-greet{height:auto;min-height:58px;display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin:0 0 10px;box-sizing:border-box}
+  .home-greet .hg-name{display:block;font-size:18.5px;font-weight:700;line-height:1.45;color:var(--ink);overflow-wrap:anywhere;white-space:normal}
+  .home-greet .hg-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px}
+  .home-greet .hg-date{margin:0;font-size:11.5px;color:var(--mut);line-height:1.5}
+  .home-greet .hg-role{font-size:10.5px;font-weight:700;color:#0F3560;background:#EEF2F7;border:1px solid #CBD8E8;border-radius:99px;padding:2px 9px;line-height:1.5}
+  body.dark .home-greet .hg-role,body[data-eye-theme="night"] .home-greet .hg-role{color:#CFE6FF;background:#1C2C47;border-color:#35507A}
+  body[data-eye-theme="contrast"] .home-greet .hg-role{color:#000;background:#fff;border-color:#000}
+  .today-card{background:#0F3560;border:1px solid #0F3560;border-radius:14px;padding:13px;color:#fff;margin-bottom:10px;box-shadow:0 6px 18px rgba(15,53,96,.16)}
+  body[data-home-theme="light"] .today-card{background:#EAF2FA;border-color:#CBD8E8;color:#0F3560;box-shadow:none}
+  .today-head{gap:8px}
+  .today-title{font-size:14.5px;font-weight:700;line-height:1.5}
+  .today-count{font-size:10.5px;font-weight:700;color:#DCE9F7;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:2px 9px;white-space:nowrap}
+  body[data-home-theme="light"] .today-count{color:#0F3560;background:#fff;border-color:#CBD8E8}
+  .today-nums{gap:8px;margin-top:11px}
+  .today-num{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16)!important;border-radius:12px;padding:10px 5px 8px;min-height:92px;box-sizing:border-box}
+  body[data-home-theme="light"] .today-num{background:#fff;border-color:#D8E4F2!important}
+  .today-num+.today-num{border-inline-start:1px solid rgba(255,255,255,.16)}
+  .today-num .n{font-size:34px;line-height:1.15;font-variant-numeric:tabular-nums}
+  .today-num .n.urgent{color:#FBBF24}
+  body[data-home-theme="light"] .today-num .n.urgent{color:#B45309}
+  .today-num .l{font-size:11px;line-height:1.55;min-height:34px;color:#DCE9F7}
+  body[data-home-theme="light"] .today-num .l{color:#40586E}
+  .today-nearest{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px;padding:10px 2px 0;border-top:1px solid rgba(255,255,255,.18);font-size:12px;line-height:1.7;min-height:44px;box-sizing:border-box}
+  body[data-home-theme="light"] .today-nearest{border-top-color:#CBD8E8}
+  .today-nearest .tn-lbl{font-weight:700;white-space:nowrap}
+  .today-nearest .tn-val{overflow-wrap:anywhere}
+  .home-sec-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 2px 7px}
+  .home-sec-head h3{font-size:13px;font-weight:700;margin:0;color:var(--ink)}
+  .home-sec-head .hs-hint{font-size:10.5px;color:var(--mut)}
+  .home-fx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;box-sizing:border-box}
+  .fx-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;border:0;border-radius:0;overflow:visible;background:transparent}
+  .fx-cell{grid-column:span 2;min-width:0;min-height:78px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:9px 10px;box-sizing:border-box}
+  .fx-cell:nth-child(4),.fx-cell:nth-child(5){grid-column:span 3}
+  .fx-cell .fl{font-size:10.5px;color:var(--mut);line-height:1.5;overflow-wrap:anywhere}
+  .fx-cell .fv{font-size:17px;font-weight:700;line-height:1.4;color:var(--ink);direction:ltr;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .fx-cell .fv.na{font-size:13px;direction:rtl;color:var(--mut)}
+  .fx-cell .fc{display:block;font-size:10.5px;line-height:1.5;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+  .fx-cell .fc.up{color:#166534}.fx-cell .fc.dn{color:#B91C1C}
+  body.dark .fx-cell .fc.up,body[data-eye-theme="night"] .fx-cell .fc.up{color:#5FD68B}
+  body.dark .fx-cell .fc.dn,body[data-eye-theme="night"] .fx-cell .fc.dn{color:#FF9A94}
+  .fx-cell .fna{display:block;font-size:10px;color:var(--mut);line-height:1.5}
+  .home-last{border-radius:14px;padding:11px 12px;margin-bottom:10px;gap:10px;box-sizing:border-box}
+  .home-last .li{width:40px;height:40px;border-radius:11px;background:#EEF2F7;font-size:18px}
+  body.dark .home-last .li,body[data-eye-theme="night"] .home-last .li{background:#1C2C47}
+  .home-last .lm-main{min-width:0;flex:1}
+  .home-last .ld{display:block;font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}
+  .home-last .ls{font-size:10.5px;line-height:1.6;overflow-wrap:anywhere}
+  .home-primary{width:calc(100% - 120px);height:48px;min-height:48px;margin:0 auto 10px;border-radius:12px;background:#0F3560;color:#fff;font-family:Tahoma,Arial,sans-serif;font-size:13.5px;box-shadow:0 6px 18px rgba(15,53,96,.28)}
+  body[data-home-theme="red"] .home-primary{background:#B91C1C;color:#fff}
+  .home-primary .pb{background:#fff;color:#0F3560;padding:1px 9px;font-size:12px;font-variant-numeric:tabular-nums}
+  body:not(.nav-right):not(.nav-left) .home-primary{bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:40}
+  body.auth-ok[data-tab="dash"]:not(.nav-right):not(.nav-left)::after{content:"";position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom,0px));height:64px;background:var(--bg);border-top:1px solid var(--line);z-index:29;pointer-events:none}
+  body[data-tab="dash"]:not(.nav-right):not(.nav-left) .shell-main{padding-bottom:calc(138px + env(safe-area-inset-bottom,0px))}
+  .home-primary-spacer{height:64px}
+  /* الرسائل والرفع في الشريط المحجوز نفسه — موضع محفوظ قديم لا يقص التحية */
+  body[data-tab="dash"]:not(.nav-right):not(.nav-left) #supportDock{left:12px!important;top:auto!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;z-index:45}
+  body[data-tab="dash"]:not(.nav-right):not(.nav-left) #floatMsgBtn{width:48px;height:48px;border-radius:12px;background:#0F3560;font-size:21px;box-shadow:0 6px 18px rgba(15,53,96,.28)}
+  body[data-tab="dash"]:not(.nav-right):not(.nav-left) #supportDock.min #floatMsgBtn{width:48px;height:48px;font-size:0;background:#64748B}
+  body[data-tab="dash"]:not(.nav-right):not(.nav-left) #uploadFabWrap{right:12px;left:auto;bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:45}
+  html[dir="ltr"] body[data-tab="dash"]:not(.nav-right):not(.nav-left) #uploadFabWrap{left:12px;right:auto}
+  body[data-tab="dash"]:not(.nav-right):not(.nav-left) #uploadFab{width:48px;height:48px;min-height:48px;padding:0;justify-content:center;border-radius:12px;background:#0F3560;color:#fff;font-size:20px;box-shadow:0 6px 18px rgba(15,53,96,.28)}
+  body[data-tab="dash"]:not(.nav-right):not(.nav-left) #uploadFab .uf-lbl,body[data-tab="dash"]:not(.nav-right):not(.nav-left) #uploadFabMin{display:none}
+  body[data-tab="dash"]:not(.nav-right):not(.nav-left) #uploadPop{width:min(360px,calc(100vw - 24px));max-height:min(62vh,520px)}
+  body[data-tab="dash"]:not(.nav-right):not(.nav-left) #chatPanel{left:12px;bottom:calc(124px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100vw - 24px))}
+  @media(max-width:600px){
+    body:not(.nav-right):not(.nav-left) #unifiedBar{padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));gap:2px;box-sizing:border-box}
+    body:not(.nav-right):not(.nav-left) .ubar-scroll{gap:2px;padding:0;scroll-padding-inline:4px}
+    body:not(.nav-right):not(.nav-left) .ubar-item{flex:1 0 54px;min-width:54px;min-height:52px;padding:5px 3px;font-size:10px;line-height:1.2;white-space:normal;border-radius:11px;gap:2px}
+    body:not(.nav-right):not(.nav-left) .ubar-item .ic{font-size:18px}
+    body:not(.nav-right):not(.nav-left) .ubar-item.active{background:#0F3560;color:#fff}
+    body:not(.nav-right):not(.nav-left) .ubar-sound{width:32px;border-radius:11px}
+  }
+  @media(max-width:430px){
+    .home-greet .hg-name{font-size:17.5px;white-space:normal}
+    .today-card{padding:12px}
+    .today-num{min-height:88px;padding:9px 3px 7px}
+    .today-num .n{font-size:31px}
+    .fx-cell{padding:8px;min-height:74px}
+    .fx-cell .fv{font-size:15.5px}
+  }
+  @media print{.home-top{max-width:none}.today-card,.home-fx,.home-greet{break-inside:avoid;box-shadow:none}}
+
 </style>
 </head>
 <body>
@@ -2993,7 +3082,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.88</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.89</span></footer>
 </div>
 </div>
 
@@ -3530,7 +3619,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.88'; /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.89'; /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -22857,8 +22946,11 @@ function homeFxCell(code, name) {
   const pr = state.fx && state.fx.prev ? state.fx.prev[code] : null;
   let ch = '';
   if (v && pr && Math.abs(v - pr) > 1e-9) ch = '<span class="fc ' + (v > pr ? 'up' : 'dn') + '">' + (v > pr ? '▲' : '▼') + ' ' + fmt(Math.abs(v - pr), 4) + '</span>';
-  return '<div class="fx-cell" data-fx-code="' + code + '" title="اضغط لتحليل سعر الصرف خلال فترة"><div class="fl">' + esc(name) + ' ' + code + '</div><div class="fv">' + (v ? fmt(v, 4) : '—') + '</div>' + ch + '</div>';
+  return '<div class="fx-cell" data-fx-code="' + code + '" title="اضغط لتحليل سعر الصرف خلال فترة"><div class="fl">' + esc(name) + ' ' + code + '</div>'
+    + (v ? '<div class="fv">' + fmt(v, 4) + '</div>' + (ch || '<span class="fc">&nbsp;</span>')
+         : '<div class="fv na">غير متاح</div><span class="fna">لسه ما اتسجلش سعر</span>') + '</div>'; /* v5.89 */
 }
+function homeThingsLbl(n) { return n === 0 ? 'لا حاجة' : n === 1 ? 'حاجة واحدة' : n === 2 ? 'حاجتان' : n <= 10 ? fmt(n, 0) + ' حاجات' : fmt(n, 0) + ' حاجة'; } /* v5.89 */
 function renderHomeTop() {
   const el = $('homeTop'); if (!el) return;
   applyHomeTheme();
@@ -22871,8 +22963,8 @@ function renderHomeTop() {
   const now = new Date();
   const dateTxt = days[now.getDay()] + ' ' + now.getDate() + ' ' + months[now.getMonth()];
   const greetHtml = '<div class="home-greet"><span class="hg-name">' + greet + (name ? '، ' + esc(name) : '') + '</span>'
-    + (state.role ? '<span class="hg-role">' + esc(roleLabel(state.role)) + '</span>' : '')
-    + '<span class="hg-date">' + dateTxt + '</span></div>';
+    + '<span class="hg-meta"><span class="hg-date">' + dateTxt + '</span>'
+    + (state.role ? '<span class="hg-role">' + esc(roleLabel(state.role)) + '</span>' : '') + '</span></div>'; /* v5.89: الاسم سطر كامل والتاريخ/الدور تحته — لا قص */
   if (state._homeLoading) {
     el.innerHTML = greetHtml + '<div class="home-state" aria-busy="true"><b>جاري تحميل بيانات النهاردة…</b><div class="home-skel"></div><div class="home-skel" style="width:72%"></div><div class="home-skel" style="width:48%"></div></div>';
     return;
@@ -22894,8 +22986,8 @@ function renderHomeTop() {
   let nearestHtml;
   if (d.nearestDue) {
     const x = d.nearestDue;
-    nearestHtml = 'أقرب حاجة: <b>' + esc(x.type) + ' ' + esc(x.number) + '</b> — <b>' + fmt(x.amount, 0) + ' ' + esc(x.currency || '') + '</b> — تستحق <b>' + esc(x.due) + '</b>';
-  } else nearestHtml = 'أقرب حاجة: <b>مفيش حاجة محتاجاك النهاردة</b>';
+    nearestHtml = '<span class="tn-lbl">أقرب حاجة:</span><span class="tn-val"><b>' + esc(x.type) + ' ' + esc(x.number) + '</b> — <b>' + fmt(x.amount, 0) + ' ' + esc(x.currency || '') + '</b> — تستحق <b>' + esc(x.due) + '</b></span>';
+  } else nearestHtml = '<span class="tn-lbl">أقرب حاجة:</span><span class="tn-val"><b>مفيش حاجة محتاجاك النهاردة</b></span>'; /* v5.89 */
   const cu = (state.customs || [])[0], cup = (state.customs || [])[1];
   let cuCh = '';
   if (cu && cup && Math.abs(num(cu.usd_rate) - num(cup.usd_rate)) > 1e-9)
@@ -22907,14 +22999,14 @@ function renderHomeTop() {
   const actor = lm ? (lm.created_by_name || lm.actor_name || lm.user_name || '') : '';
   const when = lm ? (lm.created_at ? bkWhen(lm.created_at) : (lm.movement_date || '')) : '';
   const lastHtml = lm
-    ? '<button type="button" class="home-last" onclick="switchTab(\'moves\')"><span class="li">📦</span><span><span class="ld">' + esc((TYPE_LBL[lm.movement_type] || ['حركة'])[0]) + ' ' + fmt(lm.qty, 3) + (itemName ? ' — ' + esc(itemName) : '') + (lm.warehouse ? ' — ' + esc(lm.warehouse) : '') + '</span><div class="ls">حركة مخزن · ' + esc(when) + (actor ? ' · بواسطة ' + esc(actor) : '') + demoTag + '</div></span><span class="chev">‹</span></button>'
-    : '<div class="home-last"><span class="li">📦</span><span><span class="ld">لا حركات بعد</span><div class="ls">آخر حركة ستظهر هنا</div></span></div>';
+    ? '<button type="button" class="home-last" onclick="switchTab(\'moves\')"><span class="li">📦</span><span class="lm-main"><span class="ld">' + esc((TYPE_LBL[lm.movement_type] || ['حركة'])[0]) + ' ' + fmt(lm.qty, 3) + (itemName ? ' — ' + esc(itemName) : '') + (lm.warehouse ? ' — ' + esc(lm.warehouse) : '') + '</span><div class="ls">حركة مخزن · ' + esc(when) + (actor ? ' · بواسطة ' + esc(actor) : '') + demoTag + '</div></span><span class="chev">‹</span></button>'
+    : '<div class="home-last"><span class="li">📦</span><span class="lm-main"><span class="ld">لا حركات بعد</span><div class="ls">آخر حركة ستظهر هنا</div></span></div>';
   const offline = (typeof navigator !== 'undefined' && navigator.onLine === false)
     ? '<div class="home-state" role="status">📴 غير متصل — آخر تحديث: ' + esc(state._homeUpdatedAt ? bkWhen(state._homeUpdatedAt) : 'غير متاح') + '</div>' : '';
   const empty = d.empty ? '<div class="home-state">✅ مفيش حاجة محتاجاك النهاردة</div>' : '';
   el.innerHTML = greetHtml + offline
     + '<div class="today-card"><div class="today-head"><span class="today-title">' + title + '</span>' + chip
-    + '<span class="today-count">' + fmt(things, 0) + ' حاجات</span></div>'
+    + '<span class="today-count">' + homeThingsLbl(things) + '</span></div>'
     + '<div class="today-nums">'
     + numCell(d.lcDue, 'اعتمادات مستحقة خلال 7 أيام', false, 'lc', d.canLc)
     + numCell(d.overdueCount, 'بنود متأخرة', true, 'overdue', d.canOverdue)
@@ -22922,13 +23014,15 @@ function renderHomeTop() {
     + '</div>'
     + '<button type="button" class="today-nearest" onclick="homeOpenNearest()"' + (d.nearestDue ? '' : ' disabled') + '>' + nearestHtml + '</button></div>'
     + empty
-    + '<div class="home-fx"><h3>أسعار الصرف (ج.م)</h3><div class="fx-grid">'
+    + '<div class="home-fx"><div class="home-sec-head"><h3>أسعار الصرف (ج.م)</h3><span class="hs-hint">اضغط أي عملة لتحليلها خلال فترة</span></div><div class="fx-grid">'
     + homeFxCell('USD', 'دولار أمريكي') + homeFxCell('EUR', 'يورو') + homeFxCell('GBP', 'إسترليني')
     + homeFxCell('AED', 'درهم إماراتي')
-    + '<div class="fx-cell" data-fx-code="CUSTOMS" title="اضغط لتحليل الدولار الجمركي خلال فترة"><div class="fl">الدولار الجمركي</div><div class="fv">' + (cu ? fmt(cu.usd_rate, 4) : '—') + '</div>' + cuCh + '</div>'
+    + '<div class="fx-cell" data-fx-code="CUSTOMS" title="اضغط لتحليل الدولار الجمركي خلال فترة"><div class="fl">الدولار الجمركي</div>'
+    + (cu ? '<div class="fv">' + fmt(cu.usd_rate, 4) + '</div>' + (cuCh || '<span class="fc">&nbsp;</span>')
+          : '<div class="fv na">غير متاح</div><span class="fna">لسه ما اتسجلش سعر جمركي</span>') + '</div>'
     + '</div></div>'
-    + '<h3 style="font-size:13px;margin:0 0 8px">آخر حركة</h3>' + lastHtml
-    + '<button type="button" class="home-primary" onclick="openAllAlerts()">🔔 عرض كل التنبيهات <span class="pb">' + fmt(d.uni.length, 0) + '</span></button>'
+    + '<div class="home-sec-head"><h3>آخر حركة</h3></div>' + lastHtml
+    + '<button type="button" class="home-primary" onclick="openAllAlerts()">عرض كل التنبيهات <span class="pb">' + fmt(d.uni.length, 0) + '</span></button>'
     + '<div class="home-primary-spacer" aria-hidden="true"></div>'; /* v5.52: spacer يمنع تغطية آخر حركة */
 }
 /* نقل ساعة الحائط والطقس ومواعيد العمل لقائمة ⋮ — الهيدر يبقى 60px نظيفاً */
