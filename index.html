@@ -243,6 +243,7 @@
   .rolechip{background:#1d4ed8;color:#fff;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:bold}
   body.role-viewer .w-only{display:none!important}
   body.role-cfo .w-only,body.role-finance_manager .w-only,body.role-logistics .w-only{display:none!important}
+  body.perm-can-write .w-only{display:revert!important} /* v5.87: كتابة فعلية للعضو */
   body.role-viewer .tab[data-tab="import"],body.role-viewer #p-import{display:none!important}
   body:not(.role-manager) .tab[data-tab="control"],body:not(.role-manager) #p-control{display:none!important} /* v5.13: لوحة الأدمن للمشرف فقط (المستخدمون داخلها) */
   body.role-viewer .tab[data-tab="bankrec"],body.role-viewer #p-bankrec{display:none!important}
@@ -1238,6 +1239,66 @@
     [style*="background:#f1f5f9"],[style*="background:#f8fafc"],[style*="background:#e2e8f0"],[style*="background:#e5e7eb"],[style*="background:#eef2f7"]{background:#e2e8f0!important;color:#0f172a!important}
     .msg,.customs,.scan-bar{background:#ffffff!important;color:#000000!important}
   }
+
+  /* ===== v5.87: لوحة الأدمن — الصلاحيات والشاشات (390px) ===== */
+  .ap587{font-family:Tahoma,Arial,sans-serif;background:#EEF2F7;color:#0F3560;border-radius:14px;overflow:hidden;border:1px solid #E2E8F0}
+  .ap587 *{box-sizing:border-box}
+  .ap587-appbar{height:52px;background:#0F3560;color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px}
+  .ap587-appbar .ttl{font-size:15.5px;font-weight:700;flex:1}
+  .ap587-back{width:34px;height:34px;border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
+  .ap587-body{padding:10px 10px 12px}
+  .ap587-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+  .ap587-chip{height:31px;border:1px solid #E2E8F0;background:#fff;color:#0F3560;border-radius:9px;padding:0 12px;font:700 11.5px Tahoma,Arial,sans-serif;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .ap587-chip.on{background:#0F3560;color:#fff;border-color:#0F3560}
+  .ap587-badge{background:#DC2626;color:#fff;border-radius:99px;min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;padding:0 5px}
+  .ap587-search{height:40px;width:100%;border:1px solid #E2E8F0;border-radius:11px;background:#fff;padding:0 12px;font:12px Tahoma,Arial,sans-serif;color:#0F3560;margin-top:8px}
+  .ap587-req{height:50px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;margin-top:8px;padding:0 12px;display:flex;align-items:center;gap:8px}
+  .ap587-req b{font-size:12.5px}.ap587-req small{display:block;color:#B45309;font-size:10.5px}
+  .ap587-link{color:#1D4ED8;font-size:11.5px;font-weight:700;background:none;border:0;cursor:pointer;font-family:Tahoma,Arial,sans-serif}
+  .ap587-list{background:#fff;border:1px solid #E2E8F0;border-radius:14px;margin-top:8px;overflow:hidden}
+  .ap587-row{height:60px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #EEF2F7;cursor:pointer;background:#fff;width:100%;text-align:right;font-family:Tahoma,Arial,sans-serif;color:#0F3560}
+  .ap587-row:last-child{border-bottom:0}
+  .ap587-ava{width:34px;height:34px;border-radius:50%;background:#E8EFF8;color:#0F3560;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;overflow:hidden}
+  .ap587-ava.me{background:#0F3560;color:#fff}.ap587-ava img{width:100%;height:100%;object-fit:cover}
+  .ap587-name{font-size:12.5px;font-weight:700}.ap587-sub{font-size:10.5px;color:#64748B}.ap587-sub.mod{color:#B45309;font-weight:700}
+  .ap587-job{font-size:9.5px;font-weight:700;background:#EEF2F7;border-radius:99px;padding:4px 8px;white-space:nowrap}
+  .ap587-arrow{color:#94A3B8;font-size:18px}
+  .ap587-invite{height:48px;width:100%;background:#0F3560;color:#fff;border:0;border-radius:12px;font:700 13px Tahoma,Arial,sans-serif;margin-top:10px;cursor:pointer}
+  .ap587-head{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:10px;display:flex;align-items:center;gap:10px}
+  .ap587-head .ap587-ava{width:44px;height:44px;background:#0F3560;color:#fff;font-size:17px}
+  .ap587-head .nm{font-size:14.5px;font-weight:700}.ap587-head .em{font-size:10.5px;color:#64748B;direction:ltr;text-align:right}
+  .ap587-warn{background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;border-radius:12px;padding:9px 11px;font-size:11.5px;margin-top:8px;line-height:1.7}
+  .ap587-group{font-size:10.5px;font-weight:700;color:#64748B;margin:12px 2px 5px}
+  .ap587-screens{background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden}
+  .ap587-srow{min-height:41px;display:flex;align-items:center;gap:8px;padding:5px 12px;border-bottom:1px solid #EEF2F7}
+  .ap587-srow:last-child{border-bottom:0}
+  .ap587-sname{font-size:12px;font-weight:600}.ap587-ssub{font-size:9.5px;color:#64748B}.ap587-ssub.mod{color:#B45309;font-weight:700}
+  .ap587-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#B45309;margin-left:4px}
+  .ap587-toggle{width:40px;height:24px;border-radius:99px;border:0;background:#E2E8F0;position:relative;cursor:pointer;flex:none;padding:0}
+  .ap587-toggle::after{content:"";position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.18s;box-shadow:0 1px 3px rgba(15,53,96,.25)}
+  .ap587-toggle.on{background:#0F3560}.ap587-toggle.on::after{transform:translateX(-16px)}
+  .ap587-lock{width:40px;text-align:center;color:#94A3B8;font-size:15px;flex:none}
+  .ap587-perms{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+  .ap587-perm{border:1px solid #E2E8F0;background:#EEF2F7;color:#64748B;border-radius:99px;font:700 9px Tahoma,Arial,sans-serif;padding:2px 7px;cursor:pointer}
+  .ap587-perm.on{background:#0F3560;color:#fff;border-color:#0F3560}
+  .ap587-perm.warn{border-color:#FED7AA;color:#B45309;background:#FFF7ED}
+  .ap587-perm:disabled{opacity:.45;cursor:not-allowed}
+  .ap587-foot{display:flex;gap:8px;margin-top:10px}
+  .ap587-foot button{height:48px;border-radius:12px;font:700 12.5px Tahoma,Arial,sans-serif;cursor:pointer;flex:1}
+  .ap587-reset{background:#fff;border:1px solid #E2E8F0;color:#0F3560}
+  .ap587-save{background:#0F3560;border:0;color:#fff}.ap587-save:disabled{opacity:.45;cursor:not-allowed}
+  .ap587-field{height:52px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:7px 12px;margin-top:8px}
+  .ap587-field label{display:block;font-size:9.5px;color:#64748B}
+  .ap587-field input{width:100%;border:0;outline:0;background:transparent;font:600 13px Tahoma,Arial,sans-serif;color:#0F3560;padding:2px 0}
+  .ap587-roles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+  .ap587-role{height:34px;border:1px solid #E2E8F0;background:#fff;color:#0F3560;border-radius:10px;font:10.5px Tahoma,Arial,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:0 10px}
+  .ap587-role.on{background:#0F3560;color:#fff;border-color:#0F3560;font-weight:700}
+  .ap587-sum{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:11px 12px;margin-top:10px}
+  .ap587-sumrow{height:28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #EEF2F7;font-size:11.5px}
+  .ap587-count{background:#EEF2F7;border-radius:99px;padding:3px 9px;font-size:10.5px;font-weight:700}
+  .ap587-note{font-size:10.5px;color:#64748B;line-height:1.8;margin-top:7px}
+  .ap587-audit{background:#fff;border:1px solid #E2E8F0;border-radius:14px;margin-top:8px;padding:10px 12px;font-size:11px;line-height:1.8}
+  body.dark .ap587{background:#EEF2F7;color:#0F3560}
 </style>
 </head>
 <body>
@@ -2295,6 +2356,7 @@
       </div>
       <div class="card" id="onboardCard"></div>
       <div class="admin-sec" id="adminSec-users">
+      <div class="card" id="adminPerms587Card" style="padding:0;overflow:hidden"><div id="adminPerms587"></div></div>
       <div class="card" id="enterRoleCard">
         <h2>🎭 ادخل كدور — تحكم كامل زي ما الدور شايف</h2>
         <div class="muted">دوس «ادخل كالدور ده» فتدخل التطبيق كله بصلاحيات الدور: الشريط السفلي بشاشاته بس، والمراقبة ودليله ونطاق قطاعه/نوعه، وتتنقل بين شاشاته. دي <b>معاينة واجهة وصلاحيات فقط — مش انتحال على الخادم</b>: جلستك مشرف، البيانات مفلترة بنطاق الدور، و<b>الكتابة متوقفة</b> طول ما انت جوه. وانت داخل هتلاقي زرار عائم <b>«🎛️ تحكم في الدور»</b> تعدّل منه شاشات الدور وصلاحياتها وتتطبق فوراً، وشريط بنفسجي فوق للخروج والرجوع كمشرف. ولو عايز شخص بعينه، «👁️ شوفها زي ما هو شايفها» جنب كل عضو في جدول المستخدمين.</div>
@@ -2429,7 +2491,7 @@
       <div class="card">
         <h2>🔐 صلاحيات الشاشات — من يرى ماذا</h2>
         <div class="muted">مصفوفة «شاشات كل دور»: تحكم في كل صفحة في التطبيق — من يراها، ومن يكتب فيها، ومن يحذف، ومن يصدّر. تُحفظ في جدول page_permissions (المشرف فقط) وتُطبَّق فوراً. الأدوار العشرة: المشرف (كل شيء)، المحاسب (كتابة بلا حذف وبلا لوحة أدمن)، مدير الحسابات (عرض وتصدير لكل شاشات المحاسبة والمالية والتقارير)، محاسب العملاء (عرض لوحة/اعتمادات/قوائم مالية/تسوية بنكية + تصدير التقارير)، المدير المالي ومدير القطاع المالي (عرض وتصدير فقط)، مسؤولة اللوجستيكس (عرض وتصدير + تعديل حقول الشحن فقط)، محاسبا المورّدين الخارجيين (موردو قطاعهما واعتماداته فقط)، المشاهد (عرض فقط).</div>
-        <div class="tblwrap" style="margin-top:12px"><table class="perm-tbl"><thead><tr><th>الشاشة</th><th>مشرف</th><th>محاسب</th><th>مدير حسابات</th><th>محاسب عملاء</th><th>المدير المالي</th><th>مدير القطاع المالي</th><th>مسؤولة اللوجستيكس</th><th>محاسب موردين (هندسي)</th><th>محاسب موردين (صناعي)</th><th>مشاهد</th></tr></thead><tbody id="permBody"><tr><td colspan="11" class="muted">جاري التحميل...</td></tr></tbody></table></div>
+        <div class="row" style="margin-top:10px"><button type="button" class="sm sec" id="oldPermMatrixBtn" onclick="toggleOldPermMatrix()">إظهار المصفوفة القديمة</button><span class="muted">المصفوفة القديمة ورا فلاج لحد ما تتأكد من شاشات العضو الجديدة.</span></div><div class="tblwrap hide" id="oldPermMatrixWrap" style="margin-top:12px"><table class="perm-tbl"><thead><tr><th>الشاشة</th><th>مشرف</th><th>محاسب</th><th>مدير حسابات</th><th>محاسب عملاء</th><th>المدير المالي</th><th>مدير القطاع المالي</th><th>مسؤولة اللوجستيكس</th><th>محاسب موردين (هندسي)</th><th>محاسب موردين (صناعي)</th><th>مشاهد</th></tr></thead><tbody id="permBody"><tr><td colspan="11" class="muted">جاري التحميل...</td></tr></tbody></table></div>
       </div>
       </div>
       <div class="admin-sec hide" id="adminSec-slides">
@@ -2891,7 +2953,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.86</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.87</span></footer>
 </div>
 </div>
 
@@ -3379,7 +3441,7 @@ const state = { org: '', lcs: [], items: [], moves: [], stockReady: true, sort: 
   /* v5.16 العملاء */
   customers: [], customerInvoices: [], customerPayments: [], paymentAllocations: [], allocReady: true, achEntries: [], achReady: true, salesOrders: [], guaranteeLetters: [], soReady: true, _soDetailId: null, customersReady: true, custDetailId: null, custShowSpecial: false, periodSnapshots: [], periodRows: [], periodsReady: true, custReportExport: null,
   /* v5.24 إحصائيات الاستخدام */
-  usagePeriod: 30, usageEvents: null, usageAgg: null, customRoles: [], baseRole: null }; /* v5.54 أدوار مخصصة */
+  usagePeriod: 30, usageEvents: null, usageAgg: null, customRoles: [], baseRole: null, myScreenOverrides: {}, myPermOverrides: {}, _ap587: { view: 'users', q: '', memberId: null, draft: null, invite: null, audit: null } }; /* v5.54 أدوار مخصصة */
 
 /* v5.4: رسائل الخطأ للمستخدم عربية ومفهومة فقط — التفاصيل التقنية (الإنجليزية) تُسجَّل في الكونسول ولا تظهر للمستخدم */
 function safeErr(e) { const m = (e && e.message) || (typeof e === 'string' ? e : ''); return /[A-Za-z]/.test(m) ? '' : m; }
@@ -3428,7 +3490,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.86'; /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.87'; /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -3437,9 +3499,9 @@ function effectiveMemberRole(u){ return (u && (u.custom_role_key || u.role)) || 
 function isAllowedRole(role){ return ALL_ROLES.includes(role) || !!customRoleByKey(role); } /* v5.54: الأحد عشر + المخصصة المعرفة في المنشأة */
 state.role = null;          // أحد الأدوار الأحد عشر (انظر ROLE_LBL)
 state.roleReady = false;    // false = الدور غير معروف بعد — الصلاحيات مغلقة حتى يُعرف الدور (fail-closed)
-function canWrite() { if (state.viewAs) return false; if (state.demo) return false; const b = state.baseRole || state.role; return state.roleReady && (b === 'manager' || b === 'accountant'); } /* v5.54: كتابة الخادم حسب الدور الأساسي */ // can_write = مدير/محاسب فقط
-function canEditShipping() { if (state.viewAs) return false; return state.role === 'manager' || state.role === 'accountant' || state.role === 'logistics'; } // تعديل حقول الشحن فقط
-function canDelete() { if (state.viewAs) return false; if (state.demo) return false; return state.roleReady && (state.baseRole || state.role) === 'manager'; }
+function canWrite(screen) { if (state.viewAs) return false; if (state.demo) return false; if (!state.roleReady) return false; const scr = screen || (document.body && document.body.dataset.tab) || 'dash'; return !!(typeof effectivePerms === 'function' && effectivePerms(currentPermMember(), scr).w); } /* v5.54: كتابة الخادم حسب الدور الأساسي */ // can_write = مدير/محاسب فقط
+function canEditShipping() { if (state.viewAs) return false; return !!(typeof effectivePerms === 'function' && effectivePerms(currentPermMember(), 'lctrack').w) || state.role === 'logistics'; } // تعديل حقول الشحن فقط
+function canDelete(screen) { if (state.viewAs) return false; if (state.demo) return false; if (!state.roleReady || (state.baseRole || state.role) !== 'manager') return false; const scr = screen || (document.body && document.body.dataset.tab) || 'dash'; return !!(typeof effectivePerms === 'function' && effectivePerms(currentPermMember(), scr).d); }
 
 /* v5.11: نطاق القطاع لدوري مورّدي الخارجيين — القطاع على المورّد، والاعتماد يرث قطاع مورّده (supplier_id أو اسم المورّد)؛ غير المصنّف يظهر للجميع حتى تُصنَّف البيانات التاريخية. */
 const SECTOR_LBL = { eng: 'هندسي', ind: 'صناعي' };
@@ -4592,7 +4654,7 @@ function canUploadSuppliers() {
   if (state.demo) return true;
   if (!state.roleReady) return false;
   return ['manager', 'accountant', 'accounts_manager', 'local_sup_accountant', 'ext_sup_eng', 'ext_sup_ind'].includes(state.role)
-    || permFor(state.role, 'partners').write;
+    || effectivePerms(currentPermMember(), 'partners').w;
 }
 function canCodeSupplier(s) {
   if (state.demo) return true;
@@ -4769,12 +4831,12 @@ async function loadRole() {
   try {
     const { data: { user } } = await db.auth.getUser();
     if (!user || !state.org) return;
-    let { data, error } = await db.from('org_members').select('id,role,custom_role_key,is_active,avatar_url,screen_overrides').eq('org_id', state.org).eq('user_id', user.id).maybeSingle();
-    if (error && /custom_role_key|screen_overrides|column/i.test(error.message || '')) /* قبل ترحيل v5.54/v5.64 */
+    let { data, error } = await db.from('org_members').select('id,role,custom_role_key,is_active,avatar_url,screen_overrides,perm_overrides').eq('org_id', state.org).eq('user_id', user.id).maybeSingle();
+    if (error && /custom_role_key|screen_overrides|perm_overrides|column/i.test(error.message || '')) /* قبل ترحيل v5.54/v5.64/v5.87 */
       ({ data, error } = await db.from('org_members').select('id,role,is_active,avatar_url').eq('org_id', state.org).eq('user_id', user.id).maybeSingle());
     if (error || !data || !data.role) { state.role = 'viewer'; state.baseRole = 'viewer'; state.roleReady = true; return; }
     if (data.is_active === false) { state.pending = true; state.role = 'viewer'; state.baseRole = data.role; state.roleReady = true; return; }
-    state.baseRole = data.role; state.role = data.custom_role_key || data.role; state.roleReady = true; state.myAvatar = data.avatar_url || null; state.myMemberId = data.id || null; state.myScreenOverrides = cleanScreenOverrides(data.screen_overrides); renderUserChip(); /* v5.64 */
+    state.baseRole = data.role; state.role = data.custom_role_key || data.role; state.roleReady = true; state.myAvatar = data.avatar_url || null; state.myMemberId = data.id || null; state.myScreenOverrides = cleanScreenOverrides(data.screen_overrides); state.myPermOverrides = cleanPermOverrides(data.perm_overrides); renderUserChip(); /* v5.64+v5.87 */
   } catch (e) { state.role = 'viewer'; state.roleReady = true; }
 }
 
@@ -4792,8 +4854,8 @@ function forgotPassword() {
 async function loadUsers() {
   const tb = $('usBody'); if (!tb) return;
   if (state.demo) { renderUsersTable(); renderPendingUsers(); if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); if (typeof renderWorkDash === 'function') renderWorkDash(); return; } /* v5.43 */
-  let { data, error } = await db.from('org_members').select('id,user_id,role,custom_role_key,created_at,is_active,display_name,avatar_url,email,work_hours,screen_overrides').eq('org_id', state.org).order('created_at');
-  if (error && /custom_role_key|email|work_hours|screen_overrides|column/i.test(error.message || '')) {
+  let { data, error } = await db.from('org_members').select('id,user_id,role,custom_role_key,created_at,is_active,display_name,avatar_url,email,work_hours,screen_overrides,perm_overrides').eq('org_id', state.org).order('created_at');
+  if (error && /custom_role_key|email|work_hours|screen_overrides|perm_overrides|column/i.test(error.message || '')) {
     /* قبل ترحيل v5.27: لا عمود بريد بعد — الدليل يعمل والبريد يظهر بعد الترحيل */
     ({ data, error } = await db.from('org_members').select('id,user_id,role,created_at,is_active,display_name,avatar_url').eq('org_id', state.org).order('created_at'));
   }
@@ -4803,12 +4865,14 @@ async function loadUsers() {
   renderUsersTable(); renderPendingUsers(); renderMemberEmailCard(); if (typeof renderViewAsSoloHint === 'function') renderViewAsSoloHint(); /* v5.55 */ if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); if (typeof renderWorkDash === 'function') renderWorkDash();
 }
 function renderPendingUsers() {
+  if (typeof renderAdminPerms587 === 'function') renderAdminPerms587();
   renderOnboarding();
   const pb = $('pendingBody'); if (!pb) return;
   const pend = (state.users || []).filter(u => u.is_active === false);
   pb.innerHTML = pend.length ? pend.map(u => `<tr><td>${esc(u.display_name || String(u.user_id || '').slice(0, 8))}</td><td>${esc(roleLabel(effectiveMemberRole(u)))}</td><td>${esc((u.created_at || '').slice(0, 10))}</td><td>⏳ بانتظار الموافقة</td></tr>`).join('') : '<tr><td colspan="4" class="muted">لا يوجد أعضاء بانتظار الموافقة.</td></tr>';
 }
 function renderUsersTable() {
+  if (typeof renderAdminPerms587 === 'function') renderAdminPerms587();
   const tb = $('usBody'); if (!tb) return;
   tb.innerHTML = state.users.map(u => {
     const em = memberEmail(u);
@@ -4895,7 +4959,7 @@ const UPLOAD_FAB_MIN_KEY = 'sigma-upload-fab-min';
 function uploadFabItems() {
   const demo = !!state.demo;
   const wr = () => demo || canWrite();
-  const scrWr = (scr) => demo || (state.roleReady && canView(scr) && permFor(state.role, scr).write);
+  const scrWr = (scr) => demo || (state.roleReady && canView(scr) && effectivePerms(currentPermMember(), scr).w);
   const items = [
     { id:'lc', ic:'📑', t:'شيت الاعتمادات', d:'شيت السيستم SalesOrderFollows-Up أو الشيت القديم — تراكمي برقم الاعتماد', screen:'lctrack', input:'excelFile', primary:true, can:wr },
     { id:'po', ic:'🚢', t:'أوامر الشراء الخارجية', d:'وصول الشحنات وأصنافها ومبالغها', screen:'lctrack', input:'poImportFile', can:() => demo || (typeof canWritePO === 'function' && canWritePO()) },
@@ -6776,7 +6840,7 @@ function renderWipReview() {
   const root = $('wipRoot'); if (!root) return;
   const d = wipData();
   const rows = wipLedgerRows(d);
-  const canWrite = permFor(effectiveDashRole(), 'wipreview').write || state.demo;
+  const canWrite = effectivePerms(currentPermMember(), 'wipreview').w || state.demo;
   const maxLedger = Math.max.apply(null, rows.map(r => Math.abs(r.debit - r.credit)));
   const maxPlan = Math.max.apply(null, d.plans.map(p => Math.abs(p[1])));
   const maxMonth = Math.max.apply(null, d.monthly.map(m => m[2]));
@@ -9463,8 +9527,8 @@ function wxChipTap() { /* الموقع الحقيقي بإذن صريح عند �
    الرصيد = الافتتاحي + الفواتير − التحصيلات. المتأخر: التحصيلات تُوزَّع FIFO
    (الافتتاحي أولاً ثم الفواتير الأقدم استحقاقاً)، والمتأخر هو غير المسدد من
    فواتير فات تاريخ استحقاقها. الافتتاحي نفسه بلا تاريخ استحقاق فلا يدخل المتأخر. */
-function canCustWrite() { return state.demo || (state.roleReady && permFor(state.role, 'customers').write); }
-function canCustDelete() { return state.demo || (state.roleReady && permFor(state.role, 'customers').del); }
+function canCustWrite() { return state.demo || (state.roleReady && effectivePerms(currentPermMember(), 'customers').w); }
+function canCustDelete() { return state.demo || (state.roleReady && effectivePerms(currentPermMember(), 'customers').d); }
 function guardCustWrite() {
   if (canCustWrite()) return true;
   toast('صلاحيتك لا تسمح بتعديل بيانات العملاء — راجع المدير.'); return false;
@@ -11619,7 +11683,7 @@ const DEMO_DATA = {
   /* v5.13: مستخدمون تجريبيون للوحة الأدمن والمحادثات والإشعارات في الوضع التجريبي */
   users: [
     { id: 'd-mem-1', user_id: 'd-user-me', display_name: 'أنت (مشرف تجريبي)', email: 'manager@demo.example', role: 'manager', is_active: true, created_at: '2026-01-01', avatar_url: null },
-    { id: 'd-mem-2', user_id: 'd-user-acc', display_name: 'أحمد المحاسب', email: 'ahmed@demo.example', role: 'accountant', is_active: true, created_at: '2026-01-05', avatar_url: null, work_hours: { start: '10:00', end: '18:00', days: [6,0,1,2,3,4], breakStart: '14:00', breakEnd: '15:00' } },
+    { id: 'd-mem-2', user_id: 'd-user-acc', display_name: 'أحمد المحاسب', email: 'ahmed@demo.example', role: 'accountant', is_active: true, created_at: '2026-01-05', avatar_url: null, screen_overrides: { transfers: false, emailinbox: false }, perm_overrides: { stock: { w: false }, transfers: { v: false, w: false, x: false }, emailinbox: { v: false, w: false, x: false } }, work_hours: { start: '10:00', end: '18:00', days: [6,0,1,2,3,4], breakStart: '14:00', breakEnd: '15:00' } },
     { id: 'd-mem-3', user_id: 'd-user-cfo', display_name: 'سارة المدير المالي', email: 'sara@demo.example', role: 'cfo', is_active: true, created_at: '2026-01-10', avatar_url: null },
     { id: 'd-mem-4', user_id: 'd-user-log', display_name: 'منى اللوجستيكس', email: 'mona@demo.example', role: 'logistics', is_active: true, created_at: '2026-02-01', avatar_url: null },
     { id: 'd-mem-5', user_id: 'd-user-new', display_name: 'كريم جديد', email: 'karim@demo.example', role: 'viewer', is_active: false, created_at: '2026-12-10', avatar_url: null },
@@ -11727,7 +11791,7 @@ function enterDemo() {
   if (typeof seedDemoEmailInbox === 'function') seedDemoEmailInbox(dOff); /* v5.49: بريد تجريبي */
   state.lcTotal = state.lcs.length; state.movesTotal = state.moves.length;
   state.serverTotals = null; state.totalsEstimated = false; /* v5.28: الديمو بأرقام الديمو — لا شريط تقديري */
-  state.users = DEMO_DATA.users.map(x => ({ ...x })); state.baseRole = 'manager'; if (typeof renderCustomRoles === 'function') renderCustomRoles(); /* v5.54 */
+  state.users = DEMO_DATA.users.map(x => ({ ...x, screen_overrides: { ...(x.screen_overrides || {}) }, perm_overrides: JSON.parse(JSON.stringify(x.perm_overrides || {})) })); state.baseRole = 'manager'; state.myId = 'd-user-me'; state.myMemberId = 'd-mem-1'; if (typeof renderCustomRoles === 'function') renderCustomRoles(); /* v5.54 */
   state.memberNames = {}; state.users.forEach(u => { state.memberNames[u.user_id] = u.display_name; });
   if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); /* v5.43 */
   state._demoChat = {}; state.chatWith = null; state.chatMsgs = [];
@@ -11856,7 +11920,521 @@ const PERM_DEFAULTS = {
    المشرف يقدر يعيد فتح أي شاشة من مصفوفة الصلاحيات. */
 const FINANCE_CORE_SCREENS = ['dash', 'lctrack', 'customers', 'partners', 'transfers', 'bankrec', 'finstmt', 'analysis', 'archive', 'emailinbox', 'wipreview', 'taxready'];
 const FINANCE_TRIMMED_SCREENS = ['stock', 'moves', 'items', 'import', 'audit', 'control'];
+/* ===== v5.87: لوحة الأدمن — الصلاحيات والشاشات من مصفوفة إلى عضو واحد =====
+   JOB_PRESETS هي قوالب الوظائف الـ11 على الشاشات الـ17 بالنص من ملحق
+   برومبت محمود. الحذف للمشرف فقط. شاشة الجاهزية الضريبية (v5.86) خارج
+   الـ17 وتبقى بقاعدتها الخاصة في permForLegacy. */
+const JOB_SCREENS = ['dash','lctrack','stock','moves','items','partners','customers','transfers','import','audit','archive','control','analysis','finstmt','bankrec','emailinbox','wipreview'];
+const JOB_SCREEN_LBL = { dash:'لوحة المراقبة', lctrack:'متابعة الاعتمادات', stock:'أرصدة المخازن', moves:'حركة الأصناف', items:'دليل الأصناف', partners:'الموردين والمخازن', customers:'العملاء', transfers:'التحويلات الخارجية', import:'استيراد من Excel', audit:'سجل التعديلات', archive:'أرشيف النسخ الاحتياطية', control:'لوحة الأدمن', analysis:'تحليل وتوصيات', finstmt:'تحليل القوائم المالية', bankrec:'التسوية البنكية', emailinbox:'بريد الاعتمادات والبنوك', wipreview:'مراجعة مخزن تحت التشغيل', taxready:'الجاهزية الضريبية' };
+const JOB_GROUPS = [
+  ['المالية', ['dash','finstmt','bankrec','audit','analysis']],
+  ['الاعتمادات والموردون', ['lctrack','transfers','emailinbox','partners','customers']],
+  ['المخازن', ['stock','moves','items','import','wipreview']],
+  ['الأدمن والتقارير', ['control','archive']]
+];
+function _jobPreset(spec) {
+  const out = {};
+  JOB_SCREENS.forEach(k => { out[k] = { v:false, w:false, d:false, x:false }; });
+  Object.entries(spec || {}).forEach(([k, letters]) => {
+    if (!out[k]) return;
+    String(letters).split('').forEach(ch => { if ('vwdx'.includes(ch)) out[k][ch] = true; });
+  });
+  return out;
+}
+const JOB_PRESETS = {
+  manager: _jobPreset(Object.fromEntries(JOB_SCREENS.map(k => [k, 'vwdx']))),
+  accountant: _jobPreset({ dash:'vwx', lctrack:'vwx', stock:'vwx', moves:'vwx', items:'vwx', partners:'vwx', customers:'vwx', transfers:'vwx', import:'vwx', audit:'vwx', archive:'vx', analysis:'vwx', finstmt:'vwx', bankrec:'vwx', emailinbox:'vwx', wipreview:'vwx' }),
+  accounts_manager: _jobPreset({ dash:'vx', lctrack:'vx', partners:'vx', customers:'vx', transfers:'vx', archive:'vx', analysis:'vx', finstmt:'vx', bankrec:'vx', emailinbox:'vwx', wipreview:'vwx' }),
+  cust_accountant: _jobPreset({ dash:'v', lctrack:'v', customers:'vwx', archive:'vx', finstmt:'vx', bankrec:'vx' }),
+  cfo: _jobPreset({ dash:'vx', lctrack:'vx', partners:'vx', customers:'vx', transfers:'vx', archive:'vx', analysis:'vx', finstmt:'vx', bankrec:'vx', emailinbox:'vx', wipreview:'vx' }),
+  finance_manager: _jobPreset({ dash:'vx', lctrack:'vx', partners:'vx', customers:'vx', transfers:'vx', archive:'vx', analysis:'vx', finstmt:'vx', bankrec:'vx', emailinbox:'vx', wipreview:'vx' }),
+  logistics: _jobPreset({ dash:'vx', lctrack:'vx', stock:'vx', moves:'vx', partners:'vx', transfers:'vwx', analysis:'vx' }),
+  ext_sup_eng: _jobPreset({ dash:'vx', lctrack:'vx', partners:'vx' }),
+  ext_sup_ind: _jobPreset({ dash:'vx', lctrack:'vx', partners:'vx' }),
+  local_sup_accountant: _jobPreset({ dash:'vx', stock:'vx', partners:'vx' }),
+  viewer: _jobPreset({ dash:'v', lctrack:'v', stock:'v', moves:'v', items:'v' })
+};
+const OLD_PERM_MATRIX_KEY = 'sigma-old-perm-matrix';
+function oldPermMatrixOn() { try { return localStorage.getItem(OLD_PERM_MATRIX_KEY) === '1'; } catch (e) { return false; } }
+function toggleOldPermMatrix() {
+  try { localStorage.setItem(OLD_PERM_MATRIX_KEY, oldPermMatrixOn() ? '0' : '1'); } catch (e) {}
+  applyOldPermMatrixFlag(); renderControl();
+  return oldPermMatrixOn();
+}
+function applyOldPermMatrixFlag() {
+  const on = oldPermMatrixOn(), wrap = $('oldPermMatrixWrap'), btn = $('oldPermMatrixBtn');
+  if (wrap) wrap.classList.toggle('hide', !on);
+  if (btn) btn.textContent = on ? 'إخفاء المصفوفة القديمة' : 'إظهار المصفوفة القديمة';
+  return on;
+}
+function cleanPermOverrides(v) {
+  const out = {};
+  if (v && typeof v === 'object' && !Array.isArray(v)) {
+    Object.entries(v).forEach(([k, val]) => {
+      if (!JOB_SCREENS.includes(k) && k !== 'taxready') return;
+      if (!val || typeof val !== 'object' || Array.isArray(val)) return;
+      const o = {};
+      ['v','w','d','x'].forEach(f => { if (val[f] === true || val[f] === false) o[f] = val[f]; });
+      if (Object.keys(o).length) out[k] = o;
+    });
+  }
+  return out;
+}
+function memberRoles(member) {
+  if (!member) return [];
+  if (typeof member === 'string') return [member];
+  if (Array.isArray(member.roles) && member.roles.length) return member.roles.slice();
+  const r = effectiveMemberRole(member) || member.role || '';
+  return r ? [r] : [];
+}
+function roleMatrixEdited(role, screen) {
+  try { return JSON.parse(localStorage.getItem('sigma-role-matrix-edits') || '[]').includes(role + '|' + screen); } catch (e) { return false; }
+}
+function markRoleMatrixEdited(role, screen) {
+  try {
+    const a = JSON.parse(localStorage.getItem('sigma-role-matrix-edits') || '[]');
+    if (!a.includes(role + '|' + screen)) a.push(role + '|' + screen);
+    localStorage.setItem('sigma-role-matrix-edits', JSON.stringify(a));
+  } catch (e) {}
+}
 function permFor(role, screen) {
+  const p = (state.pagePerms || {})[role + '|' + screen];
+  if (p && (oldPermMatrixOn() || roleMatrixEdited(role, screen) || isCustomRoleKey(role) || !JOB_PRESETS[role])) {
+    const out = { v: !!p.can_view, w: !!p.can_write, d: role === 'manager' && !!p.can_delete, x: !!p.can_export };
+    return { ...out, view: out.v, write: out.w, del: out.d, exp: out.x };
+  }
+  if (JOB_PRESETS[role] && JOB_PRESETS[role][screen]) {
+    const b = JOB_PRESETS[role][screen];
+    const out = { v: !!b.v, w: !!b.w, d: role === 'manager' && !!b.d, x: !!b.x };
+    return { ...out, view: out.v, write: out.w, del: out.d, exp: out.x };
+  }
+  const l = permForLegacy(role, screen);
+  const out = { v: !!l.view, w: !!l.write, d: role === 'manager' && !!l.del, x: !!l.exp };
+  return { ...out, view: out.v, write: out.w, del: out.d, exp: out.x };
+}
+function effectivePerms(member, screen) {
+  const roles = memberRoles(member);
+  const out = { v: false, w: false, d: false, x: false };
+  roles.forEach(r => { const p = permFor(r, screen); out.v = out.v || p.v; out.w = out.w || p.w; out.d = out.d || p.d; out.x = out.x || p.x; });
+  const m = (member && typeof member === 'object') ? member : {};
+  const so = cleanScreenOverrides(m.screen_overrides || m.screenOverrides);
+  if (Object.prototype.hasOwnProperty.call(so, screen)) out.v = so[screen];
+  const po = cleanPermOverrides(m.perm_overrides || m.permOverrides);
+  if (po[screen]) ['v','w','d','x'].forEach(f => { if (Object.prototype.hasOwnProperty.call(po[screen], f)) out[f] = po[screen][f]; });
+  /* قواعد مقفولة */
+  if (screen === 'control' && !roles.includes('manager') && !m.managePermissions) { out.v = false; out.w = false; out.d = false; out.x = false; }
+  if (!roles.includes('manager')) out.d = false; /* الحذف للمشرف فقط */
+  if (!out.v) { out.w = false; out.d = false; out.x = false; }
+  return { ...out, view: out.v, write: out.w, del: out.d, exp: out.x };
+}
+function currentPermMember() {
+  if (state.viewAs && state.viewAs.kind === 'member') return { role: state.viewAs.role, baseRole: state.viewAs.baseRole, screen_overrides: state.viewAs.screenOverrides || {}, perm_overrides: state.viewAs.permOverrides || {} };
+  if (state.viewAs) return { role: state.viewAs.role };
+  if (state.demo) return { role: 'manager', screen_overrides: state.myScreenOverrides || {}, perm_overrides: state.myPermOverrides || {} };
+  return { role: state.role, custom_role_key: isCustomRoleKey(state.role) ? state.role : null, baseRole: state.baseRole, screen_overrides: state.myScreenOverrides || {}, perm_overrides: state.myPermOverrides || {} };
+}
+function canPerm(screen, field) { return !!effectivePerms(currentPermMember(), screen)[field]; }
+function memberHasManagePermissions(member) {
+  return memberRoles(member).includes('manager') || !!(member && member.managePermissions);
+}
+function ap587Managers() { return (state.users || []).filter(u => u.is_active !== false && memberHasManagePermissions(u)); }
+function ap587IsLastManager(u) {
+  const mgrs = ap587Managers();
+  return memberHasManagePermissions(u) && mgrs.length <= 1 && (!mgrs.length || String(mgrs[0].id) === String(u.id));
+}
+function ap587OverrideCount(u) {
+  const role = effectiveMemberRole(u), so = cleanScreenOverrides(u.screen_overrides), po = cleanPermOverrides(u.perm_overrides);
+  return JOB_SCREENS.filter(k => {
+    const base = permFor(role, k), eff = effectivePerms(u, k);
+    return base.v !== eff.v || base.w !== eff.w || base.d !== eff.d || base.x !== eff.x
+      || Object.prototype.hasOwnProperty.call(so, k) || !!po[k];
+  }).length;
+}
+function ap587OpenCount(member) { return JOB_SCREENS.filter(k => effectivePerms(member, k).v).length; }
+function ap587AuditLocal(u, screen, field, from, to) {
+  if (!state._ap587) state._ap587 = { view: 'users', q: '', audit: [] };
+  if (!Array.isArray(state._ap587.audit)) state._ap587.audit = [];
+  state._ap587.audit.unshift({ changed_at: new Date().toISOString(), changed_by_email: 'أنت (تجريبي)',
+    old_data: { member_id: u && u.id, member_name: u && (u.display_name || u.email), screen, field, from: from === undefined ? null : from },
+    new_data: { member_id: u && u.id, member_name: u && (u.display_name || u.email), screen, field, to: to === undefined ? null : to } });
+}
+function ap587DraftFromMember(u) {
+  const screens = {};
+  JOB_SCREENS.forEach(k => { const e = effectivePerms(u, k); screens[k] = { v: e.v, w: e.w, d: e.d, x: e.x }; });
+  return { memberId: u.id, role: effectiveMemberRole(u), screens, expanded: null, roleSelect: false };
+}
+function ap587DraftFromRole(role) {
+  const screens = {};
+  JOB_SCREENS.forEach(k => { const e = effectivePerms({ role }, k); screens[k] = { v: e.v, w: e.w, d: e.d, x: e.x }; });
+  return { memberId: null, role, screens, expanded: null, editScreens: false };
+}
+function ap587DraftChanges(u, draft) {
+  if (!u || !draft) return 0;
+  let n = draft.role !== effectiveMemberRole(u) ? 1 : 0;
+  JOB_SCREENS.forEach(k => {
+    const e = effectivePerms(u, k), d = draft.screens[k];
+    if (e.v !== d.v || e.w !== d.w || e.d !== d.d || e.x !== d.x) n++;
+  });
+  return n;
+}
+function ap587OverridesFromDraft(role, screens) {
+  const so = {}, po = {};
+  JOB_SCREENS.forEach(k => {
+    const base = permFor(role, k), d = screens[k], o = {};
+    if (d.v !== base.v) { so[k] = d.v; o.v = d.v; }
+    ['w','d','x'].forEach(f => { if (d[f] !== base[f]) o[f] = d[f]; });
+    if (Object.keys(o).length) po[k] = o;
+  });
+  return { screen_overrides: so, perm_overrides: po };
+}
+function ap587ActorCan(screen, field) {
+  if (state.demo || (state.baseRole || state.role) === 'manager') return true;
+  return canPerm(screen, field);
+}
+function ap587ToggleLock(member, screen, field, draftRole) {
+  const role = draftRole || effectiveMemberRole(member);
+  if (field === 'd' && role !== 'manager') return 'الحذف مقفول — للمشرف فقط';
+  if (screen === 'control' && role !== 'manager') return 'مقفول — إدارة الصلاحيات للمديرين بس';
+  if (member && ap587IsLastManager(member) && (screen === 'control') && field === 'v') return 'انت آخر واحد — رشّح حد تاني الأول';
+  if (!ap587ActorCan(screen, field)) return 'مقفول — إدارة الصلاحيات للمديرين بس';
+  return '';
+}
+function ap587SetView(view) {
+  if (!state._ap587) state._ap587 = { view: 'users', q: '', audit: [] };
+  state._ap587.view = view;
+  if (view === 'audit') ap587LoadAudit();
+  renderAdminPerms587();
+  return true;
+}
+function ap587Search(q) { state._ap587.q = q || ''; renderAdminPerms587(true); }
+function ap587OpenMember(id) {
+  const u = (state.users || []).find(x => String(x.id) === String(id));
+  if (!u) return false;
+  state._ap587.view = 'member'; state._ap587.memberId = u.id; state._ap587.draft = ap587DraftFromMember(u);
+  renderAdminPerms587();
+  const card = $('adminPerms587Card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return true;
+}
+function ap587Back() { state._ap587.view = 'users'; state._ap587.draft = null; state._ap587.invite = null; renderAdminPerms587(); }
+function ap587ToggleScreen(screen) {
+  const d = state._ap587.draft; if (!d || !d.screens[screen]) return false;
+  const u = (state.users || []).find(x => String(x.id) === String(d.memberId));
+  const lock = ap587ToggleLock(u, screen, 'v', d.role);
+  if (lock) { toast(lock, 4500); return false; }
+  d.screens[screen].v = !d.screens[screen].v;
+  if (!d.screens[screen].v) { d.screens[screen].w = false; d.screens[screen].d = false; d.screens[screen].x = false; }
+  renderAdminPerms587(); return true;
+}
+function ap587TogglePerm(screen, field) {
+  const d = state._ap587.draft || (state._ap587.invite && state._ap587.invite.draft);
+  if (!d || !d.screens[screen]) return false;
+  const u = (state.users || []).find(x => String(x.id) === String(d.memberId));
+  const lock = ap587ToggleLock(u, screen, field, d.role);
+  if (lock) { toast(lock, 4500); renderAdminPerms587(); return false; }
+  d.screens[screen][field] = !d.screens[screen][field];
+  if (field !== 'v' && d.screens[screen][field]) d.screens[screen].v = true;
+  if (field === 'v' && !d.screens[screen].v) { d.screens[screen].w = false; d.screens[screen].d = false; d.screens[screen].x = false; }
+  renderAdminPerms587(); return true;
+}
+function ap587Expand(screen) {
+  const d = state._ap587.draft || (state._ap587.invite && state._ap587.invite.draft);
+  if (!d) return false;
+  d.expanded = d.expanded === screen ? null : screen;
+  renderAdminPerms587(); return true;
+}
+function ap587ChangeDraftRole(role) {
+  const d = state._ap587.draft; if (!d || !ALL_ROLES.includes(role)) return false;
+  const u = (state.users || []).find(x => String(x.id) === String(d.memberId));
+  if (u && ap587IsLastManager(u) && role !== 'manager') { toast('انت آخر واحد — رشّح حد تاني الأول', 5000); renderAdminPerms587(); return false; }
+  const ov = ap587OverridesFromDraft(d.role, d.screens);
+  d.role = role; d.roleSelect = false;
+  JOB_SCREENS.forEach(k => { const e = effectivePerms({ role, ...ov }, k); d.screens[k] = { v: e.v, w: e.w, d: e.d, x: e.x }; });
+  renderAdminPerms587(); return true;
+}
+async function ap587SaveMember() {
+  const d = state._ap587.draft;
+  const u = (state.users || []).find(x => String(x.id) === String(d && d.memberId));
+  if (!u || !d) return false;
+  if (state.viewAs || !(state.demo || (state.baseRole || state.role) === 'manager')) { toast('مقفول — إدارة الصلاحيات للمديرين بس', 4500); return false; }
+  const open = JOB_SCREENS.filter(k => d.screens[k].v).length;
+  if (!open) { toast('العضو لازم يفتح شاشة واحدة على الأقل', 5000); return false; }
+  if (ap587IsLastManager(u) && d.role !== 'manager') { toast('انت آخر واحد — رشّح حد تاني الأول', 5000); return false; }
+  if (d.role !== 'manager' && JOB_SCREENS.some(k => d.screens[k].d)) { toast('الحذف مقفول لأي دور غير المشرف', 5000); return false; }
+  const ov = ap587OverridesFromDraft(d.role, d.screens);
+  const prev = { role: u.role, custom_role_key: u.custom_role_key || null, screen_overrides: cleanScreenOverrides(u.screen_overrides), perm_overrides: cleanPermOverrides(u.perm_overrides) };
+  const patch = { screen_overrides: ov.screen_overrides, perm_overrides: ov.perm_overrides };
+  if (d.role !== effectiveMemberRole(u)) { patch.role = d.role; patch.custom_role_key = null; }
+  if (!state.demo) {
+    const { data, error } = await db.from('org_members').update(patch).eq('id', u.id).eq('org_id', state.org)
+      .select('id,role,custom_role_key,screen_overrides,perm_overrides').maybeSingle();
+    if (error || !data) { logErr('ap587SaveMember', error || 'no row'); toast('تعذّر حفظ تعديلات العضو — تأكد أن ترحيل v5.87 منفّذ وحاول مجدداً.', 5500); return false; }
+    Object.assign(u, data);
+  } else {
+    JOB_SCREENS.forEach(k => {
+      const before = effectivePerms({ ...u, ...prev }, k), after = d.screens[k];
+      ['v','w','d','x'].forEach(f => { if (before[f] !== after[f]) ap587AuditLocal(u, k, f, before[f], after[f]); });
+    });
+    Object.assign(u, patch);
+  }
+  u.screen_overrides = cleanScreenOverrides(u.screen_overrides); u.perm_overrides = cleanPermOverrides(u.perm_overrides);
+  if (String(state.myMemberId || '') === String(u.id)) { state.myScreenOverrides = u.screen_overrides; state.myPermOverrides = u.perm_overrides; applyPagePerms(); }
+  state._ap587.draft = ap587DraftFromMember(u);
+  renderUsersTable(); renderAdminPerms587();
+  toast('اتحفظت تعديلات «' + vaMemberName(u) + '»' + (state.demo ? ' (تجريبي)' : ''));
+  return true;
+}
+async function ap587ResetMember() {
+  const d = state._ap587.draft;
+  const u = (state.users || []).find(x => String(x.id) === String(d && d.memberId));
+  if (!u) return false;
+  if (!confirm('إعادة «' + vaMemberName(u) + '» لوظيفة «' + roleLabel(effectiveMemberRole(u)) + '» ومسح كل تعديلاته الشخصية؟')) return false;
+  const prev = { screen_overrides: cleanScreenOverrides(u.screen_overrides), perm_overrides: cleanPermOverrides(u.perm_overrides) };
+  if (!state.demo) {
+    const { data, error } = await db.from('org_members').update({ screen_overrides: {}, perm_overrides: {} })
+      .eq('id', u.id).eq('org_id', state.org).select('id,screen_overrides,perm_overrides').maybeSingle();
+    if (error || !data) { logErr('ap587ResetMember', error || 'no row'); toast('تعذّر الرجوع للوظيفة — حاول مجدداً.', 5000); return false; }
+    Object.assign(u, data);
+  } else {
+    JOB_SCREENS.forEach(k => {
+      const before = effectivePerms(u, k), after = effectivePerms({ role: effectiveMemberRole(u) }, k);
+      ['v','w','d','x'].forEach(f => { if (before[f] !== after[f]) ap587AuditLocal(u, k, f, before[f], after[f]); });
+    });
+    u.screen_overrides = {}; u.perm_overrides = {};
+  }
+  if (String(state.myMemberId || '') === String(u.id)) { state.myScreenOverrides = {}; state.myPermOverrides = {}; applyPagePerms(); }
+  state._ap587.draft = ap587DraftFromMember(u);
+  renderUsersTable(); renderAdminPerms587();
+  toast('رجع «' + vaMemberName(u) + '» لقالب وظيفته');
+  return true;
+}
+function ap587OpenInvite(acceptId) {
+  const u = acceptId ? (state.users || []).find(x => String(x.id) === String(acceptId)) : null;
+  let role = u ? effectiveMemberRole(u) : 'accountant';
+  if (!ALL_ROLES.includes(role)) role = 'accountant';
+  const draft = u ? ap587DraftFromMember(u) : ap587DraftFromRole(role);
+  draft.role = role;
+  if (u && !state.demo && !state.leads && typeof loadLeads === 'function') loadLeads().then(() => { if (state._ap587.view === 'invite') ap587OpenInvite(u.id); });
+  if (u) {
+    const lead = (state.leads || []).find(l => String(l.email || '').toLowerCase() === String(memberEmail(u) || '').toLowerCase());
+    try {
+      const meta = lead ? JSON.parse(lead.role_interest || '{}') : null;
+      if (meta && meta.invite && ALL_ROLES.includes(meta.role)) {
+        role = meta.role; draft.role = role;
+        JOB_SCREENS.forEach(k => { const e = effectivePerms({ role, screen_overrides: meta.screen_overrides || {}, perm_overrides: meta.perm_overrides || {} }, k); draft.screens[k] = { v: e.v, w: e.w, d: e.d, x: e.x }; });
+      }
+    } catch (e) {}
+  }
+  state._ap587.view = 'invite';
+  state._ap587.invite = { acceptId: u ? u.id : null, name: u ? vaMemberName(u) : '', contact: u ? (memberEmail(u) || u.phone || '') : '', draft };
+  renderAdminPerms587();
+  const card = $('adminPerms587Card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  return true;
+}
+function ap587InviteField(field, value) { if (state._ap587.invite) state._ap587.invite[field] = value; }
+function ap587InviteRole(role) {
+  const inv = state._ap587.invite; if (!inv || !ALL_ROLES.includes(role)) return false;
+  const keepEdit = inv.draft.editScreens;
+  inv.draft = ap587DraftFromRole(role); inv.draft.editScreens = keepEdit;
+  renderAdminPerms587(); return true;
+}
+function ap587InviteEdit() {
+  const inv = state._ap587.invite; if (!inv) return false;
+  inv.draft.editScreens = !inv.draft.editScreens;
+  renderAdminPerms587(); return true;
+}
+function ap587InviteToggle(screen) {
+  const inv = state._ap587.invite; if (!inv) return false;
+  state._ap587.draft = inv.draft;
+  const ok = ap587ToggleScreen(screen);
+  state._ap587.draft = null;
+  return ok;
+}
+async function ap587SendInvite() {
+  const inv = state._ap587.invite; if (!inv) return false;
+  const name = String(inv.name || '').trim(), contact = String(inv.contact || '').trim();
+  const draft = inv.draft;
+  if (!name || !contact) { toast('اكتب الاسم والإيميل أو الموبايل الأول', 4500); return false; }
+  if (!JOB_SCREENS.some(k => draft.screens[k].v)) { toast('العضو لازم يفتح شاشة واحدة على الأقل', 5000); return false; }
+  if (draft.role !== 'manager' && JOB_SCREENS.some(k => draft.screens[k].d)) { toast('الحذف مقفول لأي دور غير المشرف', 5000); return false; }
+  const ov = ap587OverridesFromDraft(draft.role, draft.screens);
+  if (inv.acceptId) {
+    const u = (state.users || []).find(x => String(x.id) === String(inv.acceptId));
+    if (!u) return false;
+    const patch = { role: draft.role, custom_role_key: null, is_active: true, screen_overrides: ov.screen_overrides, perm_overrides: ov.perm_overrides };
+    if (!state.demo) {
+      const { data, error } = await db.from('org_members').update(patch).eq('id', u.id).eq('org_id', state.org)
+        .select('id,role,custom_role_key,is_active,screen_overrides,perm_overrides').maybeSingle();
+      if (error || !data) { logErr('ap587Accept', error || 'no row'); toast('تعذّر قبول العضو — حاول مجدداً.', 5000); return false; }
+      Object.assign(u, data);
+      const lead = (state.leads || []).find(l => String(l.email || '').toLowerCase() === String(memberEmail(u) || '').toLowerCase());
+      if (lead) { try { await db.from('registration_leads').update({ status: 'converted' }).eq('id', lead.id); lead.status = 'converted'; } catch (e) {} }
+    } else {
+      JOB_SCREENS.forEach(k => { const b = effectivePerms(u, k), a = draft.screens[k]; ['v','w','d','x'].forEach(f => { if (b[f] !== a[f]) ap587AuditLocal(u, k, f, b[f], a[f]); }); });
+      Object.assign(u, patch);
+    }
+    toast('اتقبل «' + name + '» واتعيّن ' + roleLabel(draft.role));
+    state._ap587.view = 'users'; state._ap587.invite = null;
+    renderUsersTable(); renderPendingUsers(); renderAdminPerms587();
+    return true;
+  }
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+  const inviteMeta = { invite: true, role: draft.role, screen_overrides: ov.screen_overrides, perm_overrides: ov.perm_overrides, phone: isEmail ? null : contact };
+  if (state.demo) {
+    state.users.push({ id: 'd-mem-' + Date.now(), user_id: 'd-user-' + Date.now(), display_name: name + ' (تجريبي)',
+      email: isEmail ? contact : '', phone: isEmail ? '' : contact, role: draft.role, is_active: false,
+      created_at: new Date().toISOString().slice(0, 10), avatar_url: null, ...ov });
+    toast('اتسجلت الدعوة تجريبياً — العضو ظاهر في الطلبات للقبول');
+  } else {
+    const { error } = await db.from('registration_leads').insert({
+      name, email: isEmail ? contact : contact.replace(/\D/g, '') + '@invite.invalid',
+      phone: isEmail ? null : contact, role_interest: JSON.stringify(inviteMeta), status: 'new'
+    });
+    if (error) { logErr('ap587InviteLead', error); toast('تعذّر تسجيل الدعوة — حاول مجدداً.', 5000); return false; }
+    const link = location.origin + location.pathname + '?register=1';
+    const text = 'دعوة للانضمام إلى SigmaFlow — سيجما للهندسة المتطورة\nسجّل من هنا: ' + link;
+    if (isEmail) window.location.href = 'mailto:' + encodeURIComponent(contact) + '?subject=' + encodeURIComponent('دعوة SigmaFlow') + '&body=' + encodeURIComponent(text);
+    else window.open('https://wa.me/' + contact.replace(/\D/g, '') + '?text=' + encodeURIComponent(text), '_blank');
+    toast('اتسجلت الدعوة واتفتح الإرسال — أكّد الإرسال من بريدك/واتساب', 5500);
+  }
+  state._ap587.view = 'users'; state._ap587.invite = null;
+  renderUsersTable(); renderPendingUsers(); renderAdminPerms587();
+  return true;
+}
+async function ap587LoadAudit() {
+  if (state.demo) { renderAdminPerms587(); return true; }
+  try {
+    const { data, error } = await db.from('audit_log').select('*').eq('org_id', state.org)
+      .eq('table_name', 'org_members').order('changed_at', { ascending: false }).limit(100);
+    if (error) throw error;
+    state._ap587.audit = (data || []).filter(a => a.new_data && a.new_data.screen);
+  } catch (e) { logErr('ap587LoadAudit', e); state._ap587.audit = []; }
+  renderAdminPerms587(); return true;
+}
+function ap587ScreensHtml(draft, member) {
+  return JOB_GROUPS.map(([gname, keys]) => '<div class="ap587-group">' + esc(gname) + '</div><div class="ap587-screens">'
+    + keys.map(k => {
+      const d = draft.screens[k], base = permFor(draft.role, k);
+      const modified = d.v !== base.v || d.w !== base.w || d.d !== base.d || d.x !== base.x;
+      const lock = ap587ToggleLock(member, k, 'v', draft.role);
+      const sub = lock ? lock : modified
+        ? (!base.v && d.v ? 'مقفول في الوظيفة — مفتوح لك' : base.v && !d.v ? 'مفتوح في الوظيفة — مقفول لك' : 'معدّلة عن الوظيفة')
+        : 'من الوظيفة';
+      const perms = draft.expanded === k ? '<div class="ap587-perms">' + [['v','عرض'],['w','كتابة'],['d','حذف'],['x','تصدير']].map(([f, lbl]) => {
+        const plock = ap587ToggleLock(member, k, f, draft.role);
+        return '<button type="button" class="ap587-perm' + (d[f] ? ' on' : '') + (f === 'd' && draft.role !== 'manager' ? ' warn' : '') + '" data-ap587-perm="' + k + ':' + f + '" '
+          + (plock ? 'disabled title="' + esc(plock) + '"' : 'onclick="ap587TogglePerm(\'' + k + '\',\'' + f + '\')"') + '>' + lbl + '</button>';
+      }).join('') + '</div>' : '';
+      return '<div class="ap587-srow" data-ap587-screen="' + k + '"><div style="flex:1;min-width:0">'
+        + '<button type="button" class="ap587-link" style="color:#0F3560;font-size:12px;padding:0" onclick="ap587Expand(\'' + k + '\')"><span class="ap587-sname">' + esc(JOB_SCREEN_LBL[k]) + '</span></button>'
+        + '<div class="ap587-ssub' + (modified || lock ? ' mod' : '') + '">' + (modified ? '<span class="ap587-dot"></span>' : '') + esc(sub) + '</div>' + perms + '</div>'
+        + (lock ? '<span class="ap587-lock" title="' + esc(lock) + '">🔒</span>'
+          : '<button type="button" class="ap587-toggle' + (d.v ? ' on' : '') + '" data-ap587-toggle="' + k + '" aria-pressed="' + d.v + '" aria-label="' + esc(JOB_SCREEN_LBL[k]) + '" onclick="' + (draft.memberId ? 'ap587ToggleScreen' : 'ap587InviteToggle') + '(\'' + k + '\')"></button>')
+        + '</div>';
+    }).join('') + '</div>').join('');
+}
+function ap587ChipsHtml(active) {
+  const pend = (state.users || []).filter(u => u.is_active === false).length;
+  const chip = (view, lbl, badge) => '<button type="button" class="ap587-chip' + (active === view ? ' on' : '') + '" data-ap587-chip="' + view + '" onclick="ap587SetView(\'' + view + '\')">' + lbl
+    + (badge ? '<span class="ap587-badge">' + badge + '</span>' : '') + '</button>';
+  return '<div class="ap587-chips">' + chip('users', 'المستخدمون') + chip('requests', 'طلبات', pend) + chip('roles', 'الأدوار') + chip('audit', 'سجل التعديلات') + '</div>';
+}
+function ap587UserRow(u) {
+  const name = vaMemberName(u), mod = ap587OverrideCount(u), me = String(u.user_id) === String(state.myId) || String(u.id) === String(state.myMemberId || '') || (state.demo && u.role === 'manager' && u.id === 'd-mem-1');
+  const sub = mod ? mod + (mod === 1 ? ' شاشة معدّلة' : ' شاشات معدّلة') : 'من الوظيفة · ' + ap587OpenCount(u) + ' شاشة';
+  return '<button type="button" class="ap587-row" data-ap587-user="' + esc(u.id) + '" onclick="ap587OpenMember(\'' + esc(u.id) + '\')">'
+    + '<span class="ap587-ava' + (me ? ' me' : '') + '">' + (u.avatar_url ? '<img src="' + esc(u.avatar_url) + '" alt="" />' : esc(name.trim().charAt(0) || '?')) + '</span>'
+    + '<span style="flex:1;min-width:0"><span class="ap587-name">' + esc(name) + (me ? ' (انت)' : '') + '</span>'
+    + '<span class="ap587-sub' + (mod ? ' mod' : '') + '" style="display:block">' + esc(sub) + (u.is_active === false ? ' · بانتظار القبول' : '') + '</span></span>'
+    + '<span class="ap587-job">' + esc(roleLabel(effectiveMemberRole(u))) + '</span><span class="ap587-arrow">‹</span></button>';
+}
+function renderAdminPerms587(keepFocus) {
+  const root = $('adminPerms587'); if (!root) return false;
+  if (!state._ap587) state._ap587 = { view: 'users', q: '', audit: [] };
+  const st = state._ap587, pend = (state.users || []).filter(u => u.is_active === false);
+  let title = 'الأدمن', body = '';
+  if (st.view === 'member' && st.draft) {
+    const u = (state.users || []).find(x => String(x.id) === String(st.draft.memberId));
+    if (!u) { st.view = 'users'; return renderAdminPerms587(); }
+    title = vaMemberName(u);
+    const changes = ap587DraftChanges(u, st.draft), mod = ap587OverrideCount(u);
+    const open = JOB_SCREENS.filter(k => st.draft.screens[k].v).length;
+    body = '<div class="ap587-head"><span class="ap587-ava">' + (u.avatar_url ? '<img src="' + esc(u.avatar_url) + '" alt="" />' : esc(vaMemberName(u).trim().charAt(0))) + '</span>'
+      + '<div style="flex:1;min-width:0"><div class="nm">' + esc(vaMemberName(u)) + '</div><div class="em">' + esc(memberEmail(u) || u.phone || '') + '</div></div>'
+      + '<button type="button" class="ap587-link" onclick="state._ap587.draft.roleSelect=!state._ap587.draft.roleSelect;renderAdminPerms587()">تغيير الوظيفة</button></div>'
+      + (st.draft.roleSelect ? '<div class="ap587-roles">' + ALL_ROLES.map(r => '<button type="button" class="ap587-role' + (st.draft.role === r ? ' on' : '') + '" onclick="ap587ChangeDraftRole(\'' + r + '\')"><span>' + esc(roleLabel(r)) + '</span>' + (st.draft.role === r ? '<span>✓</span>' : '') + '</button>').join('') + '</div>' : '')
+      + (mod ? '<div class="ap587-warn">عنده ' + mod + (mod === 1 ? ' تعديل شخصي' : ' تعديلات شخصية') + ' فوق وظيفة «' + esc(roleLabel(effectiveMemberRole(u))) + '». التعديل الشخصي بيغلب الوظيفة، ومحدش بيشوفه غيره.</div>' : '')
+      + (ap587IsLastManager(u) ? '<div class="ap587-warn">انت آخر واحد — رشّح حد تاني الأول قبل ما تقفل الأدمن أو تغيّر الوظيفة.</div>' : '')
+      + ap587ScreensHtml(st.draft, u)
+      + (!open ? '<div class="ap587-warn">العضو لازم يفتح شاشة واحدة على الأقل</div>' : '')
+      + '<div class="ap587-foot"><button type="button" class="ap587-reset" onclick="ap587ResetMember()">إعادة للوظيفة</button>'
+      + '<button type="button" class="ap587-save" data-ap587-save ' + (!changes || !open ? 'disabled' : '') + ' onclick="ap587SaveMember()">حفظ ' + changes + (changes === 1 ? ' تعديل' : ' تعديلات') + '</button></div>'
+      + '<div class="row" style="margin-top:8px"><button type="button" class="sm sec" onclick="enterViewAs(\'' + esc(u.id) + '\')">شوفها زي ما هو شايفها</button>'
+      + '<button type="button" class="sm sec" onclick="openMemberControl(\'' + esc(u.id) + '\')">تحكم كامل</button></div>';
+  } else if (st.view === 'invite' && st.invite) {
+    const inv = st.invite, draft = inv.draft, accept = !!inv.acceptId;
+    title = accept ? 'قبول عضو' : 'دعوة عضو';
+    const open = JOB_SCREENS.filter(k => draft.screens[k].v).length;
+    const closed = JOB_GROUPS.flatMap(([, keys]) => keys).filter(k => !draft.screens[k].v).map(k => JOB_SCREEN_LBL[k]);
+    body = '<div class="ap587-field"><label>الاسم</label><input data-ap587-inv-name value="' + esc(inv.name) + '" ' + (accept ? 'readonly' : 'oninput="ap587InviteField(\'name\',this.value)"') + ' /></div>'
+      + '<div class="ap587-field"><label>الإيميل أو الموبايل</label><input data-ap587-inv-contact value="' + esc(inv.contact) + '" ' + (accept ? 'readonly' : 'oninput="ap587InviteField(\'contact\',this.value)"') + ' /></div>'
+      + '<div class="ap587-group">الوظيفة</div><div class="ap587-roles">'
+      + ALL_ROLES.map(r => '<button type="button" class="ap587-role' + (draft.role === r ? ' on' : '') + '" data-ap587-role="' + r + '" onclick="ap587InviteRole(\'' + r + '\')"><span>' + esc(roleLabel(r)) + '</span>' + (draft.role === r ? '<span>✓</span>' : '') + '</button>').join('') + '</div>'
+      + '<div class="ap587-sum"><div style="display:flex;align-items:center;gap:8px"><b style="font-size:12.5px;flex:1">شاشات وظيفة «' + esc(roleLabel(draft.role)) + '»</b>'
+      + '<span class="ap587-count">' + open + ' شاشة</span><button type="button" class="ap587-link" onclick="ap587InviteEdit()">تعديل</button></div>'
+      + JOB_GROUPS.map(([g, keys]) => '<div class="ap587-sumrow"><span>' + esc(g) + '</span><b>' + keys.filter(k => draft.screens[k].v).length + ' من ' + keys.length + '</b></div>').join('')
+      + '<div class="ap587-note">' + (closed.length ? 'وظيفة «' + esc(roleLabel(draft.role)) + '» مش بتفتح: ' + esc(closed.join('، ')) + '. ' : 'كل الشاشات مفتوحة. ')
+      + (draft.role !== 'manager' ? 'الحذف مقفول على الوظيفة دي ومحجوز للمشرف. ' : '') + 'أي شاشة تقدر تقلبها قبل الحفظ.</div></div>'
+      + (draft.editScreens ? ap587ScreensHtml(draft, null) : '')
+      + (!open ? '<div class="ap587-warn">العضو لازم يفتح شاشة واحدة على الأقل</div>' : '')
+      + '<button type="button" class="ap587-invite" data-ap587-send ' + (!open ? 'disabled style="opacity:.45"' : '') + ' onclick="ap587SendInvite()">' + (accept ? 'قبول وتعيين' : 'إرسال الدعوة') + '</button>';
+  } else if (st.view === 'requests') {
+    body = ap587ChipsHtml('requests')
+      + (pend.length ? '<div class="ap587-req"><div style="flex:1"><b>' + pend.length + ' طلبات انضمام</b><small>مستنية موافقتك</small></div></div>'
+        + '<div class="ap587-list">' + pend.map(u => '<div class="ap587-row" style="cursor:default"><span class="ap587-ava">' + esc(vaMemberName(u).trim().charAt(0)) + '</span>'
+          + '<span style="flex:1"><span class="ap587-name">' + esc(vaMemberName(u)) + '</span><span class="ap587-sub" style="display:block">' + esc(memberEmail(u) || u.phone || '') + '</span></span>'
+          + '<span class="ap587-job">' + esc(roleLabel(effectiveMemberRole(u))) + '</span>'
+          + '<button type="button" class="ap587-link" onclick="ap587OpenInvite(\'' + esc(u.id) + '\')">قبول</button></div>').join('') + '</div>'
+        : '<div class="ap587-audit">لا طلبات انضمام مستنية دلوقتي.</div>');
+  } else if (st.view === 'roles') {
+    body = ap587ChipsHtml('roles') + '<div class="ap587-list">'
+      + ALL_ROLES.map(r => '<button type="button" class="ap587-row" onclick="enterAsRole(\'' + r + '\')"><span style="flex:1"><span class="ap587-name">' + esc(roleLabel(r)) + '</span>'
+        + '<span class="ap587-sub" style="display:block">' + JOB_SCREENS.filter(k => JOB_PRESETS[r][k].v).length + ' من 17 شاشة · ' + (state.users || []).filter(u => effectiveMemberRole(u) === r).length + ' عضو</span></span><span class="ap587-arrow">‹</span></button>').join('')
+      + '</div><div class="ap587-note">دوس أي وظيفة تدخلها كمعاينة. الأدوار المخصصة وإنشاء دور جديد موجودين تحت في نفس قسم المستخدمين، والمصفوفة القديمة ورا فلاج في «صلاحيات الشاشات».</div>';
+  } else if (st.view === 'audit') {
+    const rows = Array.isArray(st.audit) ? st.audit : [];
+    body = ap587ChipsHtml('audit') + '<div class="ap587-audit">'
+      + (rows.length ? rows.map(a => {
+          const o = a.old_data || {}, n = a.new_data || {};
+          const when = a.changed_at ? new Date(a.changed_at).toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' }) : '';
+          const fmtV = v => v === true ? 'مفتوح' : v === false ? 'مقفول' : 'من الوظيفة';
+          return '<div style="border-bottom:1px solid #EEF2F7;padding:6px 0"><b>' + esc(n.member_name || o.member_name || 'عضو') + '</b> · '
+            + esc(JOB_SCREEN_LBL[n.screen || o.screen] || n.screen || o.screen || '') + ' · '
+            + esc({ v:'عرض', w:'كتابة', d:'حذف', x:'تصدير' }[n.field || o.field] || '') + ': '
+            + esc(fmtV(o.from)) + ' ← ' + esc(fmtV(n.to))
+            + '<div class="ap587-sub">' + esc(a.changed_by_email || '') + ' · ' + esc(when) + '</div></div>';
+        }).join('') : 'لا تعديلات صلاحيات مسجلة بعد.')
+      + '</div>';
+  } else {
+    st.view = 'users';
+    const q = String(st.q || '').trim().toLowerCase();
+    const users = (state.users || []).filter(u => !q || (vaMemberName(u) + ' ' + (memberEmail(u) || '')).toLowerCase().includes(q));
+    body = ap587ChipsHtml('users')
+      + '<input class="ap587-search" data-ap587-search placeholder="ابحث باسم أو إيميل" value="' + esc(st.q || '') + '" oninput="ap587Search(this.value)" />'
+      + (pend.length ? '<div class="ap587-req"><div style="flex:1"><b>' + pend.length + ' طلبات انضمام</b><small>مستنية موافقتك</small></div><button type="button" class="ap587-link" onclick="ap587SetView(\'requests\')">مراجعة</button></div>' : '')
+      + '<div class="ap587-list">' + (users.map(ap587UserRow).join('') || '<div class="ap587-audit">لا مستخدمين مطابقين.</div>') + '</div>'
+      + '<button type="button" class="ap587-invite" onclick="ap587OpenInvite()">دعوة عضو</button>';
+  }
+  root.innerHTML = '<div class="ap587"><div class="ap587-appbar">'
+    + '<button type="button" class="ap587-back" onclick="' + (st.view === 'member' || st.view === 'invite' ? 'ap587Back()' : "switchTab('dash')") + '" aria-label="رجوع">›</button>'
+    + '<span class="ttl">' + esc(title) + '</span></div><div class="ap587-body">' + body + '</div></div>';
+  if (keepFocus) {
+    const inp = root.querySelector('[data-ap587-search]');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  }
+  return true;
+}
+
+function permForLegacy(role, screen) {
   const p = (state.pagePerms || {})[role + '|' + screen];
   if (p) return { view: !!p.can_view, write: !!p.can_write, del: !!p.can_delete, exp: !!p.can_export };
   if (screen === 'taxready') { /* v5.86: الجاهزية الضريبية — مدير/محاسب/مديرون ماليون فقط */
@@ -11893,13 +12471,15 @@ function permFor(role, screen) {
   return PERM_DEFAULTS[role] || PERM_DEFAULTS.viewer;
 }
 function canView(screen) {
-  const ov = (typeof currentScreenOverrides === 'function') ? currentScreenOverrides() : {}; /* v5.64 */
-  if (Object.prototype.hasOwnProperty.call(ov, screen)) return ov[screen];
-  if (state.viewAs) return permFor(state.viewAs.role, screen).view; /* v5.47 */
-  if (state.demo) return true;
-  return permFor(state.role, screen).view;
+  if (state.demo && !state.viewAs) return true;
+  if (!state.roleReady && !state.viewAs) return false;
+  return effectivePerms(currentPermMember(), screen).v; /* v5.87 */
 }
-function canExport(screen) { if (state.viewAs) return permFor(state.viewAs.role, screen).exp; if (state.demo) return true; if (!state.roleReady) return false; return permFor(state.role, screen).exp; }
+function canExport(screen) {
+  if (state.demo && !state.viewAs) return true;
+  if (!state.roleReady && !state.viewAs) return false;
+  return effectivePerms(currentPermMember(), screen).x; /* v5.87 */
+}
 async function loadPagePerms() {
   state.pagePerms = {}; state.pagePermsLoaded = false;
   if (state.demo || !state.org) return;
@@ -11922,6 +12502,7 @@ function applyPagePerms() {
     t.style.display = ok ? '' : 'none';
     const p = $('p-' + t.dataset.tab); if (p && !ok) p.classList.remove('active');
   });
+  document.body.classList.toggle('perm-can-write', !!(document.body.dataset.tab && effectivePerms(currentPermMember(), document.body.dataset.tab).w));
   renderCompactNav(); /* v5.64: الأساسي + المثبتة + المزيد حسب الدور */
   ubarSyncLayout(); /* v5.3: أعد توسيط الأيقونات بعد إخفاء/إظهار التبويبات حسب الدور */
   const active = document.querySelector('.tab.active');
@@ -11934,6 +12515,8 @@ async function savePerm(role, screen, field, value) {
   if (state.viewAs) { toast('👁️ معاينة فقط — اخرج من المعاينة للتحكم.'); return; } if (state.role !== 'manager') return;
   const rec = { org_id: state.org, role, screen, can_view: permFor(role, screen).view, can_write: permFor(role, screen).write, can_delete: permFor(role, screen).del, can_export: permFor(role, screen).exp };
   rec[field] = value;
+  if (role !== 'manager') rec.can_delete = false; /* v5.87 */
+  markRoleMatrixEdited(role, screen);
   if (state.demo) { state.pagePerms[role + '|' + screen] = rec; toast('تم حفظ الصلاحية (تجريبي — لن تُحفظ)'); return; }
   const { error } = await db.from('page_permissions').upsert(rec, { onConflict: 'org_id,role,screen' });
   if (error) { logErr('savePerm', error); setMsg('تعذّر حفظ الصلاحية — حاول مجدداً.'); renderControl(); return; }
@@ -11941,6 +12524,7 @@ async function savePerm(role, screen, field, value) {
   applyPagePerms(); toast('تم حفظ الصلاحية');
 }
 function renderControl() {
+  applyOldPermMatrixFlag(); if (typeof renderAdminPerms587 === 'function') renderAdminPerms587();
   const tb = $('permBody'); if (!tb) return;
   const roles = allRoleKeys().map(r => [r, roleLabel(r)]); /* v5.54 */
   const head = document.querySelector('#adminSec-perms .perm-tbl thead tr'); if (head) head.innerHTML = '<th>الشاشة</th>' + roles.map(([, l]) => '<th>' + esc(l) + '</th>').join('');
@@ -11998,7 +12582,7 @@ function switchAdminSection(sec, silent) {
   lsSet('sigma_admin_section', sec);
   ADMIN_SECTIONS.forEach(k => { const el = $('adminSec-' + k); if (el) el.classList.toggle('hide', k !== sec); });
   document.querySelectorAll('#adminNav .admin-chip').forEach(c => { const on = c.dataset.adminSec === sec; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); }); /* v5.55: حالة نشطة واضحة */
-  if (sec === 'users') { if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); if (typeof renderViewAsSoloHint === 'function') renderViewAsSoloHint(); loadUsers().catch(() => {}); } /* v5.43 + v5.55 */
+  if (sec === 'users') { if (typeof renderAdminPerms587 === 'function') renderAdminPerms587(); if (typeof renderMemberWorkCard === 'function') renderMemberWorkCard(); if (typeof renderViewAsSoloHint === 'function') renderViewAsSoloHint(); loadUsers().catch(() => {}); } /* v5.43 + v5.55 */
   if (sec === 'settings') { /* v5.42: أعد تحميل المواعيد المحفوظة والأعضاء عند فتح الإعدادات */
     if (!state.demo && state.org) loadOrgInfo().catch(() => {});
     if (typeof renderWorkSettings === 'function') renderWorkSettings();
@@ -15420,8 +16004,8 @@ state.transfers = []; state.transferEvents = []; state.transferDocs = [];
 state.bankNotes = []; state.bankTemplates = []; state.transfersReady = true;
 state.trView = 'pipeline'; state.trDetailId = null; state._bfCtx = null;
 
-function canTrWrite() { return state.demo || (state.roleReady && permFor(state.role, 'transfers').write); }
-function canTrDelete() { return state.demo || (state.roleReady && permFor(state.role, 'transfers').del); }
+function canTrWrite() { return state.demo || (state.roleReady && effectivePerms(currentPermMember(), 'transfers').w); }
+function canTrDelete() { return state.demo || (state.roleReady && effectivePerms(currentPermMember(), 'transfers').d); }
 function guardTrWrite() { if (!canTrWrite()) { toast('التعديل غير مسموح لدورك — راجع المدير.'); return false; } return true; }
 function trById(id) { return (state.transfers || []).find(t => String(t.id) === String(id)) || null; }
 function trStageIdx(stage) { const i = TR_STAGES.findIndex(s => s[0] === stage); return i < 0 ? 0 : i; }
@@ -21612,7 +22196,7 @@ function enterViewAs(memberId) {
   if (!isAllowedRole(effRole)) { toast('دور العضو غير معروف: ' + (effRole || '—')); return false; }
   const curTab = (document.querySelector('.tab.active') || {}).dataset;
   state.viewAs = { kind: 'member', memberId: u.id, userId: u.user_id, name: vaMemberName(u), role: effRole, baseRole: u.role,
-    work_hours: u.work_hours || null, screenOverrides: cleanScreenOverrides(u.screen_overrides), prevRole: state.role, prevTab: curTab ? curTab.tab : 'control' }; /* v5.64 */
+    work_hours: u.work_hours || null, screenOverrides: cleanScreenOverrides(u.screen_overrides), permOverrides: cleanPermOverrides(u.perm_overrides), prevRole: state.role, prevTab: curTab ? curTab.tab : 'control' }; /* v5.64+v5.87 */
   state.role = effRole; /* الواجهة كلها تطبق دور العضو الفعلي (مخصص أو أساسي) */
   document.body.classList.add('view-as');
   const b = $('viewAsBanner'), t = $('viewAsTxt');
@@ -21739,12 +22323,14 @@ async function saveRoleMatrixPerm(role, screen, field, value) {
   const p = permFor(role, screen);
   const rec = { org_id: state.org, role, screen, can_view: p.view, can_write: p.write, can_delete: p.del, can_export: p.exp };
   rec[field] = !!value;
+  if (role !== 'manager') rec.can_delete = false; /* v5.87 */
   if (field === 'can_view' && !value) { rec.can_write = false; rec.can_delete = false; rec.can_export = false; }
   if (field !== 'can_view' && value) rec.can_view = true;
   if (!state.demo) {
     const { error } = await db.from('page_permissions').upsert(rec, { onConflict: 'org_id,role,screen' });
     if (error) { logErr('saveRoleMatrixPerm', error); toast('تعذّر حفظ صلاحية الدور — حاول مجدداً.', 5000); renderRoleControl(); return false; }
   }
+  markRoleMatrixEdited(role, screen);
   state.pagePerms[role + '|' + screen] = rec;
   applyPagePerms(); /* الشريط يتحدث وانت واقف */
   renderRoleControl();
@@ -22535,7 +23121,7 @@ function eiParseEml(raw) {
 function eiGuardWrite() {
   if (state.viewAs) { toast('👁️ معاينة فقط — لا تُحفظ أي تعديلات أثناء المشاهدة كعضو.'); return false; }
   if (state.demo) return true; /* تجريبي: تعديل محلي فقط */
-  if (permFor(state.role, 'emailinbox').write) return true;
+  if (effectivePerms(currentPermMember(), 'emailinbox').w) return true;
   toast('صلاحيتك في بريد البنوك للعرض فقط — الكتابة للمشرف والمحاسب ومدير الحسابات.'); return false;
 }
 async function loadEmailInbox() {
@@ -23774,11 +24360,7 @@ function currentScreenOverrides() {
   if (state.viewAs) return {};
   return cleanScreenOverrides(state.myScreenOverrides);
 }
-function memberCanView(u, screen) {
-  const ov = cleanScreenOverrides(u && u.screen_overrides);
-  if (Object.prototype.hasOwnProperty.call(ov, screen)) return ov[screen];
-  return permFor(effectiveMemberRole(u), screen).view;
-}
+function memberCanView(u, screen) { return effectivePerms(u, screen).v; }
 function memberScreensHtml(u) {
   const ov = cleanScreenOverrides(u.screen_overrides);
   const role = effectiveMemberRole(u);
@@ -23824,7 +24406,9 @@ async function setMemberScreenOverride(memberId, screen, mode) {
     }
     u.screen_overrides = cleanScreenOverrides(data.screen_overrides);
   }
+  if (state.demo) ap587AuditLocal(u, screen, 'view', prev[screen], next[screen]);
   if (isSelf) { state.myScreenOverrides = cleanScreenOverrides(u.screen_overrides); applyPagePerms(); if (document.body.dataset.tab === 'dash') renderDash(); }
+  if (typeof renderAdminPerms587 === 'function') renderAdminPerms587();
   openMemberControl(u.id); /* إعادة رسم الأزرار والحالة الفعلية فوراً */
   toast('🖥️ «' + navScreenMeta(screen).label + '» ' + (mode === 'inherit' ? 'رجعت لوراثة الدور' : mode === 'open' ? 'اتفتحت للعضو ده بس' : 'اتقفلت عن العضو ده بس') + ' ✅');
   return true;
