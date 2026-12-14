@@ -1436,8 +1436,8 @@
   .panel .card{background:var(--card);color:var(--ink);padding:14px;margin-bottom:12px}
   .panel .card>h2,.panel .card>h3{color:var(--ink);font-size:15px;font-weight:700;line-height:1.55;margin-top:0;overflow-wrap:anywhere}
   .panel button,.modal button{font-family:Tahoma,Arial,sans-serif;border-radius:10px;min-height:40px}
-  .panel button:not(.sec):not(.ghost):not(.ok):not(.bad):not(.tab):not(.ubar-item):not(.ap587-chip):not(.ap587-row):not(.ap587-role):not(.ap587-toggle):not(.ap587-perm):not(.dept-chev-btn):not(.sec-fold-btn):not(.home-primary):not(.hist-tab):not(.yr-chip){background:#0F3560;color:#fff}
-  body.dark .panel button:not(.sec):not(.ghost):not(.ok):not(.bad):not(.tab):not(.ubar-item):not(.ap587-chip):not(.ap587-row):not(.ap587-role):not(.ap587-toggle):not(.ap587-perm):not(.dept-chev-btn):not(.sec-fold-btn):not(.home-primary):not(.hist-tab):not(.yr-chip),body[data-eye-theme="night"] .panel button:not(.sec):not(.ghost):not(.ok):not(.bad):not(.tab):not(.ubar-item):not(.ap587-chip):not(.ap587-row):not(.ap587-role):not(.ap587-toggle):not(.ap587-perm):not(.dept-chev-btn):not(.sec-fold-btn):not(.home-primary):not(.hist-tab):not(.yr-chip){background:#17569F;color:#fff}
+  .panel button:not(.sec):not(.ghost):not(.ok):not(.bad):not(.tab):not(.ubar-item):not(.ap587-chip):not(.ap587-row):not(.ap587-role):not(.ap587-toggle):not(.ap587-perm):not(.dept-chev-btn):not(.sec-fold-btn):not(.home-primary):not(.hist-tab):not(.yr-chip):not(.today-num):not(.today-nearest):not(.home-last):not(.home-alert-row):not(.upload-item):not(.admin-chip):not(.ap587-link):not(.x-close):not(.nav-more-pin):not(.fx-cell){background:#0F3560;color:#fff}
+  body.dark .panel button:not(.sec):not(.ghost):not(.ok):not(.bad):not(.tab):not(.ubar-item):not(.ap587-chip):not(.ap587-row):not(.ap587-role):not(.ap587-toggle):not(.ap587-perm):not(.dept-chev-btn):not(.sec-fold-btn):not(.home-primary):not(.hist-tab):not(.yr-chip):not(.today-num):not(.today-nearest):not(.home-last):not(.home-alert-row):not(.upload-item):not(.admin-chip):not(.ap587-link):not(.x-close):not(.nav-more-pin):not(.fx-cell),body[data-eye-theme="night"] .panel button:not(.sec):not(.ghost):not(.ok):not(.bad):not(.tab):not(.ubar-item):not(.ap587-chip):not(.ap587-row):not(.ap587-role):not(.ap587-toggle):not(.ap587-perm):not(.dept-chev-btn):not(.sec-fold-btn):not(.home-primary):not(.hist-tab):not(.yr-chip):not(.today-num):not(.today-nearest):not(.home-last):not(.home-alert-row):not(.upload-item):not(.admin-chip):not(.ap587-link):not(.x-close):not(.nav-more-pin):not(.fx-cell){background:#17569F;color:#fff}
   .panel button.sec,.panel button.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
   .panel button.ok{background:#15803D;color:#fff}.panel button.bad{background:#B91C1C;color:#fff}
   .panel input,.panel select,.panel textarea,.modal input,.modal select,.modal textarea{font-family:Tahoma,Arial,sans-serif;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;box-sizing:border-box;max-width:100%}
@@ -1496,6 +1496,68 @@
   [style*="background:#7c3aed"]{background:#0F3560!important;color:#fff!important}
   @media print{.dept-head{background:#fff!important;color:#000!important}.dept-kpi-sum{display:none!important}}
 
+
+  /* ===== v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح دائماً =====
+     سبب لقطة محمود: قاعدة أزرار v5.91 لوّنت خلايا «النهاردة» كحلي
+     وسابت الرقم/العنوان غامقين. استُبعدت الخلايا الكارتية من القاعدة،
+     وكل سطح كحلي/غامق هنا كلامه أبيض أو فاتح بتباين >=4.5 في كل ثيم. */
+  .today-card{color:#fff}
+  .today-card .today-title{color:#fff}
+  .today-card .today-num{background:rgba(255,255,255,.10);color:#fff}
+  .today-card .today-num .n{color:#fff}
+  .today-card .today-num .n.urgent{color:#FBBF24}
+  .today-card .today-num .l{color:#DCE9F7}
+  .today-card .today-nearest{background:transparent;color:#fff}
+  .today-card .today-count{color:#DCE9F7}
+  body[data-home-theme="light"] .today-card{color:#0F3560}
+  body[data-home-theme="light"] .today-card .today-title{color:#0F3560}
+  body[data-home-theme="light"] .today-card .today-num{background:#fff;color:#0F3560}
+  body[data-home-theme="light"] .today-card .today-num .n{color:#0F3560}
+  body[data-home-theme="light"] .today-card .today-num .n.urgent{color:#B45309}
+  body[data-home-theme="light"] .today-card .today-num .l{color:#40586E}
+  body[data-home-theme="light"] .today-card .today-nearest{color:#0F3560}
+  body[data-home-theme="light"] .today-card .today-count{color:#0F3560}
+  body[data-home-theme="teal"] .today-card,body[data-home-theme="red"] .today-card{color:#fff}
+  body[data-eye-theme="contrast"] .today-card{background:#fff;border:2px solid #000;color:#000;box-shadow:none}
+  body[data-eye-theme="contrast"] .today-card .today-title,body[data-eye-theme="contrast"] .today-card .today-nearest{color:#000}
+  body[data-eye-theme="contrast"] .today-card .today-num{background:#fff;border:2px solid #000!important;color:#000}
+  body[data-eye-theme="contrast"] .today-card .today-num .n{color:#000}
+  body[data-eye-theme="contrast"] .today-card .today-num .n.urgent{color:#8A4D00}
+  body[data-eye-theme="contrast"] .today-card .today-num .l{color:#333}
+  body[data-eye-theme="contrast"] .today-card .today-count{background:#fff;color:#000;border-color:#000}
+  /* كل سطح غامق: نص أبيض/فاتح صريح */
+  .portfolio-card,.portfolio-card .pf-v,.wip-asof,.enter-role-btn,#roleControlBtn,.view-as-btn,
+  .upload-item.primary,.bank-init,.lm-hero,.role-mgr-badge,.kind-badge,.badge,.rolechip,
+  .ap587-appbar,.ap587-chip.on,.ap587-role.on,.ap587-perm.on,.ap587-save,.ap587-invite,
+  .ap587-ava.me,.ap587-head .ap587-ava,.ap587-badge,.home-primary,#uploadFab,#floatMsgBtn,
+  .lc-upload-big,.admin-chip.on,.dash-lc-filter .yr-chip.on,.fxa-periods button.active,
+  .nav-pos-btns button.on,body:not(.nav-right):not(.nav-left) .ubar-item.active{color:#fff}
+  .portfolio-card .pf-l,.portfolio-card .pf-tr{color:#DCE9F7}
+  .portfolio-card .pf-btns button{background:#fff;color:#0F3560}
+  .portfolio-card .pf-btns button.sec{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .upload-item.primary .ui-d{color:#CFE6FF}
+  .lm-hero .muted,.lm-hero small{color:#DCE9F7}
+  .home-primary .pb{background:#fff;color:#0F3560}
+  .panel button.ok,.panel button.bad{color:#fff}
+  .ap587-save:disabled{opacity:.7}
+  /* KPI وشيبس وكروت فاتحة: من متغيرات الثيم */
+  .kpi .v,.fxa-kpi .v{color:var(--ink)}
+  .kpi .l,.kpi .sub,.fxa-kpi .l{color:var(--mut)}
+  .admin-chip,.dash-chip,.role-dash-chip,.sec-fold-bar button,.home-last,.home-alert-row,
+  .upload-item:not(.primary){background:var(--card2);color:var(--ink)}
+  .upload-item:not(.primary) .ui-d{color:var(--mut)}
+  .admin-chip.on{background:#17569F;color:#fff;border-color:#17569F}
+  body.dark .admin-chip.on,body[data-eye-theme="night"] .admin-chip.on{background:#17569F;color:#fff;border-color:#17569F}
+  .ap587-link{background:none;color:#1D4ED8}
+  body.dark .ap587-link,body[data-eye-theme="night"] .ap587-link{color:#7CC4FF}
+  body[data-eye-theme="contrast"] .ap587-link{color:#003FA3}
+  body.dark .x-close,body[data-eye-theme="night"] .x-close{background:#26303F;color:#E2E8F0;border-color:#3B4A5F}
+  .nav-more-pin.on{background:#0F3560;border-color:#0F3560;color:#fff}
+  ::placeholder{color:var(--mut);opacity:1}
+  @media print{.today-card{background:#fff!important;border:1px solid #999;color:#000!important;box-shadow:none}
+    .today-card .today-title,.today-card .today-nearest,.today-card .today-num .n{color:#000!important}
+    .today-card .today-num{background:#fff!important;border:1px solid #999!important}
+    .today-card .today-num .l,.today-card .today-count{color:#333!important}}
 </style>
 </head>
 <body>
@@ -3152,7 +3214,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.91</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.92</span></footer>
 </div>
 </div>
 
@@ -3689,7 +3751,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.91'; /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.92'; /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
