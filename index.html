@@ -3167,7 +3167,7 @@
     <div id="p-emailinbox" class="panel">
       <div class="card">
         <h2>📥 بريد الاعتمادات والبنوك</h2>
-        <div class="muted">إيميلات الاعتمادات والتحويلات وكشوف حساب البنك ومستندات الشحن في مكان واحد: تُصنَّف تلقائياً بقواعد عربية/إنجليزية ثابتة (ليست ذكاءً اصطناعياً)، ويُستخرج منها المبلغ والعملة والتواريخ وأرقام الاعتماد والبنك المرسل، مع ملخص عربي و«المطلوب» مقترح وربط مقترح بالاعتماد أو التحويل المطابق — الربط لا يتم إلا بضغطك.</div>
+        <div class="muted">إيميلات الاعتمادات والتحويلات وكشوف حساب البنك ومستندات الشحن في مكان واحد: تُصنَّف تلقائياً بقواعد عربية/إنجليزية ثابتة (ليست ذكاءً اصطناعياً)، ويُستخرج منها المبلغ والعملة والتواريخ وأرقام الاعتماد والبنك المرسل، مع ملخص عربي و«المطلوب» مقترح وربط مقترح بالاعتماد أو التحويل المطابق — الربط لا يتم إلا بضغطك. كشوف الحسابات الواردة من <b>ماجد تادرس</b> أو <b>وسام الشريف</b> تُميَّز تلقائياً، ومن بطاقتها تستخلص الكشف وتحلّله (وارد/صادر/عمولات/شيكات/تحويلات/تكرار/كسر سلسلة الرصيد) وتراجع الفروق قبل أي دمج — لا استيراد تلقائي أبداً.</div>
         <div id="eiMsg" style="margin-top:8px"></div>
         <div class="kpis" id="eiKpis" style="margin-top:10px"></div>
         <div class="row no-print" style="margin-top:10px">
@@ -3196,7 +3196,7 @@
       </div>
       <div class="card no-print" id="eiSetupCard">
         <h2>🔗 ربط الإيميل — خطوات صريحة</h2>
-        <div class="muted"><b>الوضع الحالي بصراحة:</b> الشاشة والتصنيف والتلخيص والإضافة اليدوية جاهزة، لكن وصول الإيميلات تلقائياً من صندوق بريدك <b>لم يُفعَّل بعد</b> — يحتاج خطوة إعداد واحدة من الطريقين:</div>
+        <div class="muted"><b>الوضع الحالي بصراحة:</b> إيميلات الشغل تصل تلقائياً من Gmail كل ١٥ دقيقة، لكنها تصل <b>بأسماء المرفقات وأنواعها فقط — لا بمحتوى الملف نفسه</b>. لذلك عند وصول كشف من ماجد أو وسام: افتح بطاقته واضغط «استخلص وحلّل كشف الحساب» واختر ملف المرفق بعد تنزيله من Gmail (Excel/CSV/PDF/ZIP)، فيُقرأ ويُحلَّل وتراجع فروقه قبل الدمج. إن وصلت سطور مستخرجة جاهزة مع الإيميل مستقبلاً ستظهر زراً مباشراً بلا اختيار ملف.</div>
         <ol style="line-height:1.9">
           <li><b>التحويل التلقائي (الأسلم، بلا كلمة سر):</b> خدمة بريد وارد تعطي عنواناً خاصاً بالتطبيق (Placeholder حالياً: <code dir="ltr">inbox@your-domain</code> — يُستبدل بالعنوان الحقيقي عند إعداد الخدمة)، ثم في Gmail: الإعدادات ← الفلاتر ← فلتر بكلمات البنوك/الاعتمادات (مثل: اعتماد، كشف حساب، SWIFT، statement) ← تحويل إلى عنوان التطبيق. كل إيميل محوَّل يصل هنا مصنّفاً وملخّصاً.</li>
           <li><b>ربط Gmail بصلاحية قراءة فقط:</b> موافقة OAuth منك بصلاحية <code dir="ltr">gmail.readonly</code> على الإيميلات المطابقة لبحث محدد فقط — يحتاج إعداد مشروع Google وموافقتك، ولا يُطلب منك أي كلمة سر أبداً.</li>
@@ -3214,7 +3214,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.92</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.94</span></footer>
 </div>
 </div>
 
@@ -3325,6 +3325,14 @@
       <button class="ok" onclick="learnSave()">✅ تمام — احفظ الصيغة</button>
       <button class="ghost" onclick="closeV5Modal('learnModal')">إلغاء</button>
     </div>
+  </div>
+</div>
+<!-- v5.93: استخلاص كشف حساب من بريد البنوك -->
+<div class="modal" id="eiStmtModal" onclick="if(event.target===this)eiStmtClose()">
+  <div class="box" style="max-width:920px">
+    <button type="button" class="x-close" aria-label="إغلاق" title="إغلاق" onclick="eiStmtClose()">✕</button>
+    <h2 style="margin-top:0">🏦 استخلاص وتحليل كشف الحساب</h2>
+    <div id="eiStmtBody"></div>
   </div>
 </div>
 <!-- v5.18: مسودة قالب بنك من Excel/PDF -->
@@ -3751,7 +3759,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.92'; /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.94'; /* v5.94: جاهزية ضريبية مربوطة بالسجلات */ /* v5.93: كشوف حسابات ماجد/وسام من بريد البنوك — استخلاص وتحليل ومراجعة قبل الدمج */ /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -23341,7 +23349,11 @@ function eiBankDetect(from, subject, body) {
 }
 function eiAnalyze(email) {
   const attachments = email.attachments || [];
-  const { category, scores } = eiClassify(email.subject, email.body_text, attachments);
+  let { category, scores } = eiClassify(email.subject, email.body_text, attachments);
+  const senderPerson = eiSenderPerson(email); /* v5.93 */
+  const attTypes = attachments.map(a => eiAttachmentInfo(a));
+  const statementCandidate = eiIsStatementCandidate(email, category);
+  if (statementCandidate && category === 'other') category = 'statement';
   const ex = eiExtract(email.subject, email.body_text);
   const bank = eiBankDetect(email.from_addr || email.from, email.subject, email.body_text);
   const norm = eiNorm((email.subject || '') + ' ' + (email.body_text || ''));
@@ -23350,7 +23362,7 @@ function eiAnalyze(email) {
   const important = category !== 'other' || urgent || problem;
   const amtTxt = ex.primary ? fmt(ex.primary.amount) + (ex.primary.currency ? ' ' + ex.primary.currency : '') : '';
   const parts = [];
-  parts.push(EI_CAT_LBL[category] + (bank ? ' من ' + bank : (email.from_addr ? ' من ' + email.from_addr : '')));
+  parts.push(EI_CAT_LBL[category] + (senderPerson ? ' من ' + senderPerson.name : (bank ? ' من ' + bank : (email.from_addr ? ' من ' + email.from_addr : ''))));
   if (amtTxt) parts.push('بمبلغ ' + amtTxt);
   if (ex.lcNumbers.length) parts.push('اعتماد ' + ex.lcNumbers.join('، '));
   if (ex.dates.length) parts.push('تاريخ مذكور ' + ex.dates[0]);
@@ -23360,11 +23372,12 @@ function eiAnalyze(email) {
   const ACTION = {
     lc: 'راجع شروط الاعتماد وقارنها بالفاتورة والبوليصة، واربطه بالاعتماد المسجل أو سجّله إن كان جديداً.',
     transfer: 'طابق التحويل مع التحويل الخارجي المسجل ومرحلته، وتأكد من ظهوره في كشف الحساب.',
-    statement: 'ارفع الكشف المرفق في «التسوية البنكية» أو «كشوف اليوم» للمطابقة والدمج بلا حذف.',
+    statement: 'اضغط «استخلص وحلّل كشف الحساب» في بطاقة الإيميل: يُقرأ المرفق ويُحلَّل وتراجع الفروق، ولا يُدمج في حساب البنك إلا بتأكيدك.',
     shipping: 'راجع المستندات ضد شروط الاعتماد (فاتورة/بوليصة/تعبئة/منشأ) واربطها بالاعتماد أو التحويل.',
     other: 'اقرأ النص وحدّد إن كان يخص اعتماداً أو تحويلاً، ثم علّمه «تم الإجراء».'
   };
-  return { category, scores, bank, amounts: ex.amounts, primary: ex.primary, dates: ex.dates,
+  return { category, scores, bank, senderPerson, statementCandidate, attachmentTypes: attTypes,
+    amounts: ex.amounts, primary: ex.primary, dates: ex.dates,
     lcNumbers: ex.lcNumbers, ibans: ex.ibans, refs: ex.refs, urgent, problem, important,
     summary: parts.join(' — ') + '.', action: ACTION[category] };
 }
@@ -23439,7 +23452,7 @@ function eiParseEml(raw) {
       const pHead = part.slice(0, pSplit), pBody = part.slice(pSplit + 2).replace(/\n--\s*$/, '');
       const fn = (pHead.match(/filename\*?=(?:UTF-8''|")?([^";\n]+)/i) || [])[1];
       const enc = (pHead.match(/content-transfer-encoding:\s*([^\n]+)/i) || [])[1] || '';
-      if (fn) { attachments.push({ name: eiDecodeWord(decodeURIComponent(fn.trim().replace(/"$/, ''))) }); return; }
+      if (fn) { const pct = (pHead.match(/content-type:\s*([^;\n]+)/i) || [])[1] || ''; attachments.push({ name: eiDecodeWord(decodeURIComponent(fn.trim().replace(/"$/, ''))), type: pct.trim() }); return; }
       if (/text\/plain/i.test(pHead)) plain += eiDecodeBody(pBody, enc) + '\n';
       else if (/text\/html/i.test(pHead)) html += eiDecodeBody(pBody, enc);
     });
@@ -23465,8 +23478,15 @@ async function loadEmailInbox() {
     const { data, error } = await db.from('email_inbox').select('*').eq('org_id', state.org)
       .order('received_at', { ascending: false }).limit(300);
     if (error) { state.emailInboxReady = false; return; }
-    state.emailInbox = (data || []).map(e => { /* وارد الـWebhook يصل بلا تصنيف — يُصنَّف هنا بنفس القواعد */
-      if (!e.summary || !e.summary.summary) { const a = eiAnalyze(e); e.summary = a; e.category = a.category; }
+    state.emailInbox = (data || []).map(e => { /* v5.93: وارد Gmail يصل summary_ar/gmail_id — يُحفظ ولا يُستبدل */
+      const a = eiAnalyze(e);
+      const prev = (e.summary && typeof e.summary === 'object') ? e.summary : {};
+      e.summary = { ...a, ...prev, summary: prev.summary || prev.summary_ar || a.summary,
+        action: prev.action || prev.action_ar || a.action,
+        senderPerson: prev.senderPerson || a.senderPerson,
+        statementCandidate: prev.statementCandidate !== undefined ? prev.statementCandidate : a.statementCandidate,
+        attachmentTypes: prev.attachmentTypes || a.attachmentTypes };
+      if (!e.category) e.category = a.category;
       return e;
     });
     state.emailInboxReady = true;
@@ -23507,15 +23527,18 @@ function renderEmailInbox() {
       .concat((sum.dates || []).slice(0, 2).map(d => '📅 ' + esc(d)))
       .concat((sum.refs || []).map(r => '🔖 ' + esc(r)))
       .concat((sum.ibans || []).map(i => '🏦 IBAN ' + esc(i)))
-      .concat((e.attachments || []).map(a => '📎 ' + esc(a.name || a)));
+      .concat((e.attachments || []).map(a => { const ai = eiAttachmentInfo(a); return '📎 ' + esc(ai.name) + ' · ' + esc(ai.label); }));
     return '<div class="card" id="eiCard-' + esc(e.id) + '" style="margin:0 0 10px;' + (e.status === 'new' && sum.important ? 'border-inline-start:4px solid #dc2626' : '') + '">'
       + '<div class="row" style="justify-content:space-between"><b>' + esc(e.subject || '(بلا عنوان)') + '</b>'
       + '<span>' + EI_CAT_LBL[e.category] + ' · ' + EI_STATUS_LBL[e.status] + '</span></div>'
+      + (sum.senderPerson ? '<div style="margin-top:6px"><span style="display:inline-block;background:#0F3560;color:#fff;border-radius:99px;padding:4px 12px;font-weight:700">👤 من ' + esc(sum.senderPerson.name) + '</span>'
+        + (sum.statementCandidate ? ' <span style="display:inline-block;background:#FFF7ED;color:#B45309;border:1px solid #FED7AA;border-radius:99px;padding:4px 12px;font-weight:700">🏦 كشف حساب — جاهز للاستخلاص والتحليل</span>' : '') + '</div>' : '')
       + '<div class="muted">من: ' + esc(e.from_addr || '—') + (sum.bank ? ' · ' + esc(sum.bank) : '') + ' · ' + esc(eiWhen(e.received_at || e.created_at))
       + ' · المصدر: ' + esc({ forward: 'تحويل تلقائي', gmail: 'Gmail', manual: 'يدوي' }[e.source] || e.source || 'يدوي') + '</div>'
       + '<div style="margin-top:8px"><b>الملخص:</b> ' + esc(sum.summary || '') + '</div>'
       + '<div style="margin-top:4px"><b>المطلوب:</b> ' + esc(sum.action || '') + '</div>'
       + (chips.length ? '<div class="row" style="margin-top:8px">' + chips.map(c => '<span style="display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:4px 10px">' + c + '</span>').join('') + '</div>' : '')
+      + ((sum.statement_import) ? '<div class="muted" style="margin-top:6px">✅ استُخلص الكشف ودُمج بعد مراجعتك — جديدة ' + fmt(sum.statement_import.added || 0, 0) + ' · معدّلة ' + fmt(sum.statement_import.updated || 0, 0) + ' · مكررة بلا تغيير ' + fmt(sum.statement_import.unchanged || 0, 0) + '</div>' : '')
       + (e.linked_lc_id || e.linked_transfer_id ? '<div class="muted" style="margin-top:6px">🔗 مربوط' + (e.linked_lc_id ? ' باعتماد' : '') + (e.linked_transfer_id ? ' بتحويل خارجي' : '') + '</div>' : '')
       + (sug ? '<div class="msg" style="background:#eff6ff;margin-top:8px">💡 ربط مقترح: ' + esc([sug.lcNumber ? 'اعتماد ' + sug.lcNumber : '', sug.transferLabel ? 'تحويل ' + sug.transferLabel : ''].filter(Boolean).join(' + '))
         + ' <span class="muted">(' + esc(sug.reasons.join('؛ ')) + ')</span> '
@@ -23523,6 +23546,7 @@ function renderEmailInbox() {
       + '<div class="row no-print" style="margin-top:8px">'
       + (e.status === 'new' ? '<button class="sm sec" onclick="eiSetStatus(\'' + esc(e.id) + '\',\'read\')">👁️ تعليم كمقروء</button>' : '')
       + (e.status !== 'actioned' ? '<button class="sm ok" onclick="eiSetStatus(\'' + esc(e.id) + '\',\'actioned\')">✅ تم الإجراء</button>' : '')
+      + (sum.statementCandidate || e.category === 'statement' ? '<button class="sm ok" onclick="eiStmtOpen(\'' + esc(e.id) + '\')">🏦 استخلص وحلّل كشف الحساب</button>' : '')
       + (e.category === 'statement' ? '<button class="sm ghost" onclick="switchTab(\'bankrec\')">🏦 افتح التسوية البنكية</button>' : '')
       + '<button class="sm ghost" onclick="eiToggleBody(\'' + esc(e.id) + '\')">📄 نص الإيميل</button>'
       + '<button class="sm bad" onclick="eiDelete(\'' + esc(e.id) + '\')">🗑️ حذف</button></div>'
@@ -23778,6 +23802,303 @@ function initWorkEmailAlert() {
   return true;
 }
 
+
+/* ================= v5.93: كشوف حسابات ماجد تادرس / وسام الشريف =================
+   طلب محمود: لما ييجي ميل من Maged Tadros أو Wessam بكشوف حسابات البنوك
+   يبقى في إمكانية استخلاصها ومعالجتها وتحليلها بشكل صحيح.
+   - تعرّف على المرسل بصيغ الاسم المختلفة (إنجليزي/عربي/إيميل).
+   - كشف مرشح كشف الحساب من التصنيف أو اسم/نوع المرفق أو مرسل موثوق+mرفق.
+   - الاستخلاص: سطور جاهزة إن وصلت مع الإيميل (summary.statement_extract)
+     أو سطور في نص الإيميل، وإلا اختيار ملف المرفق (Excel/CSV/PDF/ZIP)
+     لأن وارد Gmail الحالي ينقل أسماء المرفقات فقط — يُقال ذلك صراحة.
+   - التحليل: وارد/صادر/صافي/عمولات/شيكات/تحويلات/فوائد، فترة وأرصدة،
+     تكرار داخل الملف، كسر سلسلة الرصيد، بنود تحتاج مراجعة.
+   - الربط بحساب بنك موجود (رقمه مقنّع) ومراجعة فروق الدمج، ولا دمج
+     إلا بتأكيد صريح ثم بوابة الباكب/الفروق/الأرشيف المعتادة. */
+function eiSenderPerson(email) {
+  const raw = String((email && (email.from_addr || email.from)) || '');
+  const n = eiNorm(raw).replace(/[._\-]+/g, ' ');
+  const maged = /\b(maged|magid|majed)\b/.test(n) || /\b(tadros|tadrous|tadrs)\b/.test(n)
+    || /ماجد/.test(n) || /تادرس|طادروس/.test(n);
+  if (maged) return { key: 'maged', name: 'ماجد تادرس', trusted: true };
+  const wessam = /\b(wessam|wesam|wissam|wisam)\b/.test(n) || /وسام/.test(n)
+    || (/\b(el\s*)?sherif\b/.test(n) && /\bw/.test(n));
+  if (wessam) return { key: 'wessam', name: 'وسام الشريف', trusted: true };
+  return null;
+}
+function eiAttachmentInfo(a) {
+  const name = String((a && a.name) || a || '');
+  const type = String((a && a.type) || '');
+  const ext = (name.match(/\.([a-z0-9]{2,5})$/i) || [])[1] || '';
+  const e = ext.toLowerCase();
+  const kind = /^(xlsx|xls|csv)$/.test(e) || /spreadsheet|excel|csv/.test(type) ? 'sheet'
+    : e === 'pdf' || /pdf/.test(type) ? 'pdf'
+    : e === 'zip' || /zip/.test(type) ? 'zip'
+    : /^(jpg|jpeg|png)$/.test(e) || /^image\//.test(type) ? 'image' : 'other';
+  const label = { sheet: 'Excel/CSV', pdf: 'PDF', zip: 'ZIP', image: 'صورة', other: ext ? ext.toUpperCase() : 'ملف' }[kind];
+  const stmtName = /statement|كشف|حساب|bank|mouvements?|account|رصيد/i.test(eiNorm(name));
+  return { name, type, ext: e, kind, label, stmtName, size: (a && a.size) || null };
+}
+function eiIsStatementCandidate(email, category) {
+  const atts = (email.attachments || []).map(a => eiAttachmentInfo(a));
+  const person = eiSenderPerson(email);
+  if (category === 'statement') return true;
+  if (atts.some(a => a.stmtName && ['sheet', 'pdf', 'zip'].includes(a.kind))) return true;
+  const hay = eiNorm((email.subject || '') + ' ' + String(email.body_text || '').slice(0, 1500));
+  const bankWords = /كشف حساب|كشوف حساب|bank statement|account statement|statement of account|كشف بنك|ارصدة البنوك|أرصدة البنوك/.test(hay);
+  if (bankWords && atts.some(a => ['sheet', 'pdf', 'zip'].includes(a.kind))) return true;
+  if (person && bankWords) return true;
+  if (person && atts.some(a => ['sheet', 'pdf', 'zip'].includes(a.kind))
+      && /بنك|bank|حساب|account/.test(hay)) return true;
+  const ex = email.summary && email.summary.statement_extract;
+  if (ex && Array.isArray(ex.lines) && ex.lines.length) return true;
+  return false;
+}
+const EI_STMT_CAT = [
+  ['fees', 'عمولات ومصاريف بنكية', /عمول|مصاريف|رسوم|charges?|fees?|commission/i],
+  ['cheques', 'شيكات', /شيك|cheque|check/i],
+  ['transfers', 'تحويلات', /تحويل|transfer|swift|ach|حواله|حوالة/i],
+  ['interest', 'فوائد وعوائد', /فائد|فوائد|عائد|interest/i],
+  ['cash', 'نقدي وإيداعات', /نقد|كاش|cash|ايداع|إيداع|deposit/i],
+  ['cards', 'بطاقات ومدفوعات إلكترونية', /بطاق|card|pos|مدفوعه|مدفوعة|e-?payment/i]
+];
+function eiStmtAnalyzeLines(lines) {
+  const rows = (lines || []).map(l => ({
+    line_date: l.line_date || l.date || '', description: String(l.description || l.desc || ''),
+    reference: String(l.reference || l.ref || ''), code: String(l.code || ''),
+    debit: Math.abs(num(l.debit)), credit: Math.abs(num(l.credit)),
+    balance: (l.balance === null || l.balance === undefined || l.balance === '') ? null : num(l.balance)
+  }));
+  const sum = f => Math.round(rows.reduce((a, r) => a + f(r), 0) * 100) / 100;
+  const totalIn = sum(r => r.credit), totalOut = sum(r => r.debit);
+  const dates = rows.map(r => r.line_date).filter(Boolean).sort();
+  const withBal = rows.filter(r => r.balance !== null);
+  const cats = {};
+  EI_STMT_CAT.forEach(([k, label, re]) => {
+    const hit = rows.filter(r => re.test(r.description));
+    cats[k] = { label, count: hit.length,
+      in: Math.round(hit.reduce((a, r) => a + r.credit, 0) * 100) / 100,
+      out: Math.round(hit.reduce((a, r) => a + r.debit, 0) * 100) / 100 };
+  });
+  /* تكرار داخل الملف نفسه */
+  const seen = new Map(); let dupInFile = 0;
+  rows.forEach(r => {
+    const k = [r.line_date, r.debit, r.credit, r.reference.trim().toLowerCase(), r.description.trim().toLowerCase()].join('|');
+    if (seen.has(k)) dupInFile++; else seen.set(k, 1);
+  });
+  /* كسر سلسلة الرصيد بترتيب الملف */
+  let balBreaks = 0; const breakRows = [];
+  for (let i = 1; i < rows.length; i++) {
+    const a = rows[i - 1], b = rows[i];
+    if (a.balance === null || b.balance === null) continue;
+    const expected = Math.round((a.balance + b.credit - b.debit) * 100) / 100;
+    if (Math.abs(expected - b.balance) > 0.01) { balBreaks++; if (breakRows.length < 5) breakRows.push(i + 1); }
+  }
+  const amounts = rows.map(r => Math.max(r.debit, r.credit)).filter(x => x > 0).sort((a, b) => a - b);
+  const median = amounts.length ? amounts[Math.floor(amounts.length / 2)] : 0;
+  const anomalies = [];
+  if (dupInFile) anomalies.push(dupInFile + ' حركة مكررة داخل الملف نفسه بنفس التاريخ والمبلغ والبيان — راجعها قبل الدمج (الدمج نفسه لا يضيف المكرر مرتين).');
+  if (balBreaks) anomalies.push('سلسلة الرصيد مكسورة في ' + balBreaks + ' موضع (صفوف ' + breakRows.join('، ') + ') — قد يكون ترتيب الملف أو سطر ناقص/زائد؛ راجع قبل الاعتماد.');
+  const noDate = rows.filter(r => !r.line_date).length;
+  if (noDate) anomalies.push(noDate + ' حركة بلا تاريخ مقروء.');
+  const both = rows.filter(r => r.debit > 0 && r.credit > 0).length;
+  if (both) anomalies.push(both + ' حركة فيها مدين ودائن معاً — غير معتاد، راجع أعمدة الملف.');
+  const big = median > 0 ? rows.filter(r => Math.max(r.debit, r.credit) > median * 20) : [];
+  if (big.length) anomalies.push(big.length + ' حركة أكبر من ٢٠ ضعف وسيط الحركات — تأكد أنها ليست خطأ أصفار.');
+  const largest = rows.slice().sort((a, b) => Math.max(b.debit, b.credit) - Math.max(a.debit, a.credit)).slice(0, 3)
+    .map(r => ({ date: r.line_date, desc: r.description, amount: Math.max(r.debit, r.credit), dir: r.credit >= r.debit ? 'in' : 'out' }));
+  return { rows, count: rows.length, totalIn, totalOut, net: Math.round((totalIn - totalOut) * 100) / 100,
+    from: dates[0] || '', to: dates[dates.length - 1] || '',
+    opening: withBal.length ? Math.round((withBal[0].balance - withBal[0].credit + withBal[0].debit) * 100) / 100 : null,
+    closing: withBal.length ? withBal[withBal.length - 1].balance : null,
+    cats, dupInFile, balBreaks, anomalies, largest };
+}
+function eiStmtMatchAccount(det) {
+  if (!det) return null;
+  if (det.account_no && typeof acctByNumber === 'function') {
+    const byNo = acctByNumber(det.account_no);
+    if (byNo) return byNo;
+  }
+  if (det.bank_name) {
+    const cands = (state.bankAccounts || []).filter(a => {
+      const b = bankById(a.bank_id);
+      return b && eiNorm(b.name) === eiNorm(det.bank_name)
+        && (!det.currency || String(a.currency || 'EGP').toUpperCase() === String(det.currency).toUpperCase());
+    });
+    if (cands.length === 1) return cands[0];
+  }
+  return null;
+}
+async function eiStmtParseFile(file) {
+  if (/\.csv$/i.test(file.name)) {
+    const aoa = parseCsvText(await file.text());
+    const det = stmtDetectExcel(aoa, file.name);
+    let lines = det.found ? stmtLinesFromExcel(aoa, det) : [];
+    const fmtProfile = typeof stmtMatchFormat === 'function' ? stmtMatchFormat(det, file.name) : null;
+    if (fmtProfile && fmtProfile.mapping && fmtProfile.mapping.kind === 'excel')
+      lines = stmtLinesFromExcel(aoa, fmtProfile.mapping);
+    return { det, lines, aoa };
+  }
+  const parsed = await stmtParseFile(file);
+  let lines = parsed.lines;
+  const fmtProfile = typeof stmtMatchFormat === 'function' ? stmtMatchFormat(parsed.det, file.name) : null;
+  if (fmtProfile && parsed.aoa && fmtProfile.mapping && fmtProfile.mapping.kind === 'excel')
+    lines = stmtLinesFromExcel(parsed.aoa, fmtProfile.mapping);
+  return { det: parsed.det, lines, aoa: parsed.aoa };
+}
+function eiStmtEmbedded(email) {
+  const ex = email && email.summary && email.summary.statement_extract;
+  if (ex && Array.isArray(ex.lines) && ex.lines.length)
+    return { name: ex.file_name || 'سطور مستخرجة مع الإيميل', det: { bank_name: ex.bank_name || '', account_no: ex.account_no_masked || '', currency: ex.currency || 'EGP' }, lines: ex.lines };
+  const bodyLines = String((email && email.body_text) || '').split(/\r?\n/);
+  if (typeof brParseStatementLines === 'function') {
+    const parsed = brParseStatementLines(bodyLines);
+    if (parsed.rows.length >= 2)
+      return { name: 'سطور من نص الإيميل', det: { bank_name: (email.summary || {}).bank || '', account_no: '', currency: 'EGP' },
+        lines: parsed.rows.map(r => ({ line_date: r.date, description: r.desc, reference: r.ref || '', debit: r.dir === 'out' ? r.amount : 0, credit: r.dir === 'in' ? r.amount : 0, balance: r.bal })) };
+  }
+  return null;
+}
+function eiStmtOpen(id) {
+  const e = (state.emailInbox || []).find(x => String(x.id) === String(id));
+  if (!e) return;
+  state._eiStmt = { emailId: e.id, files: [], acctId: '', errors: [] };
+  eiStmtRender();
+  const m = $('eiStmtModal'); if (m) m.classList.add('show');
+}
+function eiStmtClose() { state._eiStmt = null; closeV5Modal('eiStmtModal'); }
+function eiStmtRender() {
+  const body = $('eiStmtBody'); if (!body) return;
+  const st = state._eiStmt; if (!st) { body.innerHTML = ''; return; }
+  const e = (state.emailInbox || []).find(x => String(x.id) === String(st.emailId)) || {};
+  const sum = e.summary || eiAnalyze(e);
+  const embedded = eiStmtEmbedded(e);
+  const atts = (e.attachments || []).map(a => eiAttachmentInfo(a));
+  let html = '<div class="muted">الإيميل: <b>' + esc(e.subject || '(بلا عنوان)') + '</b>'
+    + (sum.senderPerson ? ' — من <b>' + esc(sum.senderPerson.name) + '</b>' : ' — من ' + esc(e.from_addr || '—'))
+    + (atts.length ? '<br>المرفقات المذكورة: ' + atts.map(a => '📎 ' + esc(a.name) + ' (' + esc(a.label) + ')').join(' · ') : '<br>لا مرفقات مذكورة في الإيميل.')
+    + '</div>';
+  if (!st.files.length) {
+    html += '<div class="msg" style="background:#FFF7ED;margin-top:10px">وارد Gmail الحالي يوصل <b>أسماء المرفقات فقط</b> لا محتوى الملف. '
+      + (embedded ? 'لكن وُجدت سطور قابلة للاستخلاص مع هذا الإيميل — استخدمها مباشرة، أو اختر الملف الأصلي.' : 'نزّل المرفق من Gmail ثم اختره هنا — يُقرأ على جهازك ويُحلَّل، ولا يُدمج شيء إلا بعد مراجعتك وتأكيدك.')
+      + '</div><div class="row" style="margin-top:10px;flex-wrap:wrap">'
+      + (embedded ? '<button class="ok" onclick="eiStmtUseEmbedded()">⚡ استخلص من الإيميل مباشرة (' + fmt(embedded.lines.length, 0) + ' حركة)</button>' : '')
+      + '<label class="sm sec" style="cursor:pointer;padding:8px 14px;border-radius:8px">📎 اختر ملف الكشف (Excel/CSV/PDF/ZIP)<input type="file" multiple accept=".xlsx,.xls,.csv,.pdf,.zip" class="hide" onchange="eiStmtFiles(this)" /></label>'
+      + '<button class="ghost" onclick="eiStmtClose()">إلغاء</button></div>';
+  } else {
+    const acct = acctById(st.acctId);
+    st.files.forEach((f, fi) => {
+      const a = f.analysis, det = f.det || {};
+      html += '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">📄 ' + esc(f.name) + '</h3>'
+        + '<div class="muted">البنك المكتشف: <b>' + esc(det.bank_name || 'غير مؤكد') + '</b>'
+        + ' · الحساب: <span style="direction:ltr">' + esc(maskAcctNo(det.account_no)) + '</span>'
+        + ' · العملة: ' + esc(det.currency || 'EGP')
+        + ' · الفترة: ' + esc(a.from || '—') + ' ← ' + esc(a.to || '—') + '</div>'
+        + '<div class="kpis" style="margin-top:8px">'
+        + '<div class="kpi"><div class="l">حركات</div><div class="v">' + fmt(a.count, 0) + '</div></div>'
+        + '<div class="kpi ok"><div class="l">وارد (دائن)</div><div class="v">' + fmt(a.totalIn) + '</div></div>'
+        + '<div class="kpi bad"><div class="l">صادر (مدين)</div><div class="v">' + fmt(a.totalOut) + '</div></div>'
+        + '<div class="kpi"><div class="l">الصافي</div><div class="v">' + fmt(a.net) + '</div></div>'
+        + '<div class="kpi"><div class="l">رصيد الإقفال</div><div class="v">' + (a.closing === null ? 'غير معروف' : fmt(a.closing)) + '</div></div>'
+        + '</div>'
+        + '<div class="tblwrap" style="margin-top:8px"><table><thead><tr><th>التحليل</th><th>عدد</th><th>وارد</th><th>صادر</th></tr></thead><tbody>'
+        + Object.values(a.cats).filter(c => c.count).map(c => '<tr><td>' + esc(c.label) + '</td><td>' + fmt(c.count, 0) + '</td><td>' + fmt(c.in) + '</td><td>' + fmt(c.out) + '</td></tr>').join('')
+        + '</tbody></table></div>'
+        + (a.largest.length ? '<div class="muted" style="margin-top:6px">أكبر الحركات: ' + a.largest.map(x => esc(x.date || '—') + ' ' + esc(x.desc || '—') + ' ' + fmt(x.amount) + (x.dir === 'in' ? ' وارد' : ' صادر')).join(' · ') + '</div>' : '')
+        + (a.anomalies.length ? '<div class="msg" style="background:#fef2f2;margin-top:8px">⚠️ بنود تحتاج مراجعة:<br>' + a.anomalies.map(x => '• ' + esc(x)).join('<br>') + '</div>'
+           : '<div class="msg" style="background:#f0fdf4;margin-top:8px">✅ لا تكرار داخل الملف ولا كسر في سلسلة الرصيد.</div>')
+        + '<div class="tblwrap" style="margin-top:8px;max-height:260px;overflow:auto"><table><thead><tr><th>التاريخ</th><th>البيان</th><th>المرجع</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead><tbody>'
+        + a.rows.slice(0, 50).map(r => '<tr><td style="white-space:nowrap">' + esc(r.line_date || '—') + '</td><td>' + esc(r.description || '—') + '</td><td>' + esc(r.reference || '—') + '</td><td>' + (r.debit ? fmt(r.debit) : '—') + '</td><td>' + (r.credit ? fmt(r.credit) : '—') + '</td><td>' + (r.balance === null ? '—' : fmt(r.balance)) + '</td></tr>').join('')
+        + '</tbody></table></div>'
+        + (a.count > 50 ? '<div class="muted">معروض أول ٥٠ حركة من ' + fmt(a.count, 0) + ' للمراجعة — الدمج يشمل الكل.</div>' : '')
+        + '</div>';
+    });
+    const accts = state.bankAccounts || [];
+    html += '<div class="card" style="margin-top:12px"><h3 style="margin-top:0">🔗 الربط بحساب البنك ومراجعة الفروق</h3>';
+    if (!accts.length) {
+      html += '<div class="msg" style="background:#FFF7ED">لا حسابات بنكية مسجلة بعد — علّم البرنامج صيغة كشف البنك أولاً من «التسوية البنكية ← البنوك والحسابات»، ثم ارجع هنا للدمج. التحليل أعلاه محفوظ في هذه النافذة فقط.</div>';
+    } else {
+      html += '<label class="muted">الحساب الذي سيُدمج فيه الكشف <select id="eiStmtAcct" onchange="eiStmtPickAcct(this.value)">'
+        + '<option value="">— اختر الحساب —</option>'
+        + accts.map(a2 => { const b = bankById(a2.bank_id); return '<option value="' + esc(a2.id) + '"' + (String(st.acctId) === String(a2.id) ? ' selected' : '') + '>'
+            + esc((b ? b.name : '') + ' — ' + a2.name + ' — ' + maskAcctNo(a2.account_no) + ' — ' + (a2.currency || 'EGP')) + '</option>'; }).join('')
+        + '</select></label>';
+      if (acct) {
+        const existing = linesOfAccount(acct.id);
+        let ins = 0, upd = 0, unch = 0, pres = 0;
+        st.files.forEach(f => { const plan = stmtMergePlan(existing, f.analysis.rows, acct.id);
+          ins += plan.inserts.length; upd += plan.updates.length; unch += plan.unchanged; pres = plan.preserved; });
+        st._diff = { inserts: ins, updates: upd, unchanged: unch, preserved: pres };
+        html += '<div class="msg" style="background:#eff6ff;margin-top:8px">فروق الدمج في «' + esc(acct.name) + '» (' + esc(maskAcctNo(acct.account_no)) + '): '
+          + '<b>جديدة ' + fmt(ins, 0) + '</b> · معدّلة ' + fmt(upd, 0) + ' · مكررة بلا تغيير ' + fmt(unch, 0)
+          + ' · قديمة غير موجودة في الكشف تبقى كما هي ' + fmt(pres, 0) + '. لا حذف أبداً.</div>';
+      } else html += '<div class="muted" style="margin-top:6px">اختر الحساب لعرض فروق الدمج قبل التأكيد.</div>';
+    }
+    html += '<div class="row" style="margin-top:10px;flex-wrap:wrap">'
+      + '<button class="ok" ' + (acct ? '' : 'disabled') + ' onclick="eiStmtConfirmImport()">✅ تأكيد الدمج بعد المراجعة</button>'
+      + '<label class="sm sec" style="cursor:pointer;padding:8px 14px;border-radius:8px">📎 ملف آخر<input type="file" multiple accept=".xlsx,.xls,.csv,.pdf,.zip" class="hide" onchange="eiStmtFiles(this)" /></label>'
+      + '<button class="ghost" onclick="eiStmtClose()">إلغاء بلا دمج</button></div></div>';
+  }
+  if (st.errors && st.errors.length)
+    html += '<div class="msg" style="background:#fef2f2;margin-top:10px">' + st.errors.map(x => '⚠️ ' + esc(x)).join('<br>') + '</div>';
+  body.innerHTML = html;
+}
+function eiStmtPickAcct(id) { if (state._eiStmt) { state._eiStmt.acctId = id; eiStmtRender(); } }
+function eiStmtUseEmbedded() {
+  const st = state._eiStmt; if (!st) return;
+  const e = (state.emailInbox || []).find(x => String(x.id) === String(st.emailId));
+  const embedded = eiStmtEmbedded(e);
+  if (!embedded) { toast('لا سطور مستخرجة مع هذا الإيميل.'); return; }
+  const analysis = eiStmtAnalyzeLines(embedded.lines);
+  st.files = [{ name: embedded.name, det: embedded.det, lines: analysis.rows, analysis }];
+  const matched = eiStmtMatchAccount(embedded.det);
+  if (matched) st.acctId = matched.id;
+  eiStmtRender();
+}
+async function eiStmtFiles(input) {
+  const st = state._eiStmt;
+  const picked = [...(input.files || [])]; input.value = '';
+  if (!st || !picked.length) return;
+  st.errors = [];
+  try {
+    const ex = await expandUploadFiles(picked);
+    ex.skipped.forEach(x => st.errors.push(x.name + ': ' + x.reason));
+    for (const file of ex.files) {
+      try {
+        const parsed = await eiStmtParseFile(file);
+        if (!parsed.lines.length) { st.errors.push(file.name + ': لم أجد حركات — إن كانت صيغة بنك جديدة علّم البرنامج إياها من التسوية البنكية أولاً.'); continue; }
+        const analysis = eiStmtAnalyzeLines(parsed.lines);
+        st.files.push({ name: file.name, det: parsed.det, lines: analysis.rows, analysis });
+        if (!st.acctId) { const matched = eiStmtMatchAccount(parsed.det); if (matched) st.acctId = matched.id; }
+      } catch (err) { st.errors.push(file.name + ': ' + (err.message || 'تعذّرت القراءة')); }
+    }
+  } catch (err) { st.errors.push(err.message || 'تعذّر فك الملفات.'); }
+  eiStmtRender();
+}
+async function eiStmtConfirmImport() {
+  const st = state._eiStmt; if (!st || !st.files.length) return;
+  if (!eiGuardWrite()) return;
+  if (!guardHubWrite()) return;
+  const acct = acctById(st.acctId);
+  if (!acct) { toast('اختر حساب البنك أولاً.'); return; }
+  const e = (state.emailInbox || []).find(x => String(x.id) === String(st.emailId));
+  let added = 0, updated = 0, unchanged = 0, appliedAny = false;
+  for (const f of st.files) {
+    const res = await hubSaveStatement(acct, f.analysis.rows, f.name);
+    if (res.applied) { appliedAny = true; added += res.added; updated += res.updated; unchanged += res.unchanged; }
+  }
+  if (!appliedAny) { toast('تم إلغاء الدمج — لم يتغير شيء.'); return; }
+  if (e) {
+    const patch = { status: 'actioned', summary: { ...(e.summary || {}),
+      statement_import: { at: new Date().toISOString(), account_id: acct.id, added, updated, unchanged,
+        files: st.files.map(f => f.name) } } };
+    await eiPersist(e, patch);
+  }
+  eiStmtClose();
+  renderEmailInbox(); renderHub();
+  toast('✅ دُمج الكشف بعد مراجعتك: جديدة ' + added + ' · معدّلة ' + updated + ' · مكررة بلا تغيير ' + unchanged);
+}
+
 function seedDemoEmailInbox(dOff) {
   const mk = (id, daysAgo, from, subject, body, attachments) => {
     const e = { id, org_id: 'demo', from_addr: from, subject, body_text: body,
@@ -23792,12 +24113,15 @@ function seedDemoEmailInbox(dOff) {
     mk('d-em-2', 1, 'swift@ahli.example', 'SWIFT MT103 — تحويل خارجي بقيمة 32,000 EUR',
       'تم تنفيذ تحويل خارجي عبر SWIFT MT103 بمبلغ 32000 EUR بتاريخ ' + dOff(-1) + ' عن فاتورة INV-DE-77. IBAN المستفيد EG380019000500000000263180002.',
       [{ name: 'MT103-advice.pdf' }]),
-    mk('d-em-3', 2, 'statements@cae.example', 'كشف حساب بنكي شهري — Bank Statement',
+    mk('d-em-3', 2, 'Maged Tadros <maged.tadros@sigma.example>', 'كشوف حسابات البنوك — Bank Statement',
       'مرفق كشف حساب الفترة المنتهية ' + dOff(-2) + '. رصيد الحساب الختامي 1,250,000 جنيه. برجاء المطابقة مع الدفاتر.',
       [{ name: 'statement-demo.xlsx' }]),
     mk('d-em-4', 3, 'docs@shipping.example', 'مستندات الشحن — Bill of Lading BL-99120',
       'مرفق مستندات الشحن للاعتماد LC-2026-001: بوليصة شحن BL-99120 وقائمة التعبئة Packing List وشهادة منشأ Certificate of Origin. الشحنة في الطريق والوصول المتوقع ' + dOff(6) + '.',
-      [{ name: 'BL-99120.pdf' }, { name: 'packing-list.pdf' }])
+      [{ name: 'BL-99120.pdf' }, { name: 'packing-list.pdf' }]),
+    mk('d-em-5', 0, 'Wessam El Sherif <wessam.elsherif@sigma.example>', 'كشف حساب البنك — مرفق',
+      'مرفق كشف حساب البنك عن الفترة الأخيرة للمراجعة والمطابقة.',
+      [{ name: 'bank-statement.xlsx', type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }])
   ];
   state.emailInboxReady = true;
   if (typeof eiSeedSeen === 'function') eiSeedSeen(); /* v5.58: عينات التجريبي لا تُرنّ */
@@ -25924,7 +26248,7 @@ function taxSummary(list) {
   return s;
 }
 function taxDemoSeed() {
-  if (state.tax.invoices.length) return;
+  if (state.tax._seeded || state.tax.invoices.length) return; state.tax._seeded=true;
   const y = new Date().getFullYear();
   state.tax.invoices = [
     { id: 'demo-t1', kind: 'purchase', invoice_no: 'INV-101', invoice_date: y + '-02-10', party_name: 'مورد تجريبي أ', party_tax_no: '100-200-300', value: 100000, vat: 14000, total: 114000, currency: 'EGP', uuid_electronic: 'demo-uuid-1' },
@@ -26237,6 +26561,276 @@ function taxExportYear() {
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(x.rets), 'الإقرارات');
   XLSX.writeFile(wb, 'ملف-الفحص-الضريبي-' + year + '.xlsx');
   toast('نزل ملف الفحص ' + year + ' بحالة كل فاتورة الحقيقية والمشاكل وقائمة المرفقات ✅');
+}
+
+/* ===== v5.94: الجاهزية الضريبية الحقيقية — مربوطة بالسجلات ===== */
+state.tax.statusFilter=''; state.tax.audit=[];
+const _loadTaxReady_v586=loadTaxReady;
+loadTaxReady=async function(){
+  await _loadTaxReady_v586();
+  if(state.demo){ taxDemoSeed(); return; }
+  try{
+    const [ci,po,bl]=await Promise.all([
+      (state.customerInvoices&&state.customerInvoices.length)?Promise.resolve(state.customerInvoices):bkFetchAll('customer_invoices'),
+      (state.foreignPOs&&state.foreignPOs.length)?Promise.resolve(state.foreignPOs):bkFetchAll('foreign_purchase_orders'),
+      (state.stmtLines&&state.stmtLines.length)?Promise.resolve(state.stmtLines):bkFetchAll('bank_statement_lines')]);
+    if(ci&&ci.length)state.customerInvoices=ci;
+    if(po&&po.length)state.foreignPOs=po;
+    if(bl&&bl.length)state.stmtLines=bl;
+  }catch(e){logErr('taxSources',e);}
+};
+function taxLcGroups(){
+  const map=new Map();
+  (state.lcs||[]).forEach(r=>{
+    const k=String(r.lc_number||r.id||'').trim().toLowerCase(); if(!k)return;
+    if(!map.has(k))map.set(k,{...r,_rows:1});
+    else{const g=map.get(k);g._rows++;
+      ['vat_amount','wht_amount','amount_egp','foreign_amount'].forEach(f=>{if(!num(g[f])&&num(r[f]))g[f]=r[f];});}
+  });
+  return [...map.values()];
+}
+function taxDerivedInvoices(){
+  const linked=new Set(state.tax.invoices.map(i=>String(i.lc_id||'')));
+  return taxLcGroups().filter(g=>(num(g.vat_amount)||num(g.wht_amount))&&!linked.has(String(g.id))).map(g=>({
+    id:'derived-'+g.id,kind:'purchase',invoice_no:g.lc_number||String(g.id),invoice_date:g.invoice_date||'',
+    party_name:g.supplier||'مورد الاعتماد',party_tax_no:'',value:num(g.amount_egp),vat:num(g.vat_amount),
+    total:num(g.amount_egp)+num(g.vat_amount),currency:'EGP',fx_rate:1,value_egp:num(g.amount_egp),
+    vat_egp:num(g.vat_amount),total_egp:num(g.amount_egp)+num(g.vat_amount),uuid_electronic:'',
+    source:'derived',derived:true,lc_id:g.id,wht_amount:num(g.wht_amount)}));
+}
+function taxAllInvoices(){return [...taxDerivedInvoices(),...state.tax.invoices];}
+function taxEgp(i,f){return num(i[f+'_egp']!=null?i[f+'_egp']:num(i[f])*(num(i.fx_rate)||1));}
+function taxNumbers(){
+  const groups=taxLcGroups();
+  const importsVat=groups.reduce((a,g)=>a+num(g.vat_amount),0);
+  const wht=groups.reduce((a,g)=>a+num(g.wht_amount),0);
+  const local=state.tax.invoices.filter(i=>i.kind==='purchase'&&!i.lc_id&&!i.derived&&taxIncluded(i));
+  const sales=state.tax.invoices.filter(i=>i.kind==='sale'&&!i.voided);
+  const localVat=local.reduce((a,i)=>a+taxEgp(i,'vat'),0);
+  const output=sales.reduce((a,i)=>a+taxEgp(i,'vat'),0);
+  const input=importsVat+localVat;
+  return {importsVat,wht,localVat,output,input,net:output-input,
+    lcRows:(state.lcs||[]).length,lcGroups:groups.length,localRows:local.length,salesRows:sales.length};
+}
+function taxSrc(table,rows){return '<div class="muted" title="المصدر: '+table+' — '+rows+' صف">المصدر: '+table+' · '+rows+' صف</div>';}
+function taxUnlinked(){return state.tax.invoices.filter(i=>i.source==='manual'&&!i.voided&&((i.kind==='purchase'&&!i.lc_id)||(i.kind==='sale'&&!i.invoice_id)));}
+function taxVatRate(){const s=state.tax.settings||{};return num(s.vat_rate&&s.vat_rate.rate)||14;}
+function taxNextDeadline(){
+  const dl=(state.tax.settings&&state.tax.settings.deadlines)||{};
+  const dates=[];
+  if(dl.filing)dates.push(dl.filing);
+  state.tax.returns.forEach(r=>{if(r.due_date&&!r.filed_at)dates.push(r.due_date);});
+  const today=new Date();today.setHours(0,0,0,0);
+  const future=dates.filter(d=>new Date(d)>=today).sort();
+  const overdue=state.tax.returns.filter(r=>r.due_date&&new Date(r.due_date)<today&&!r.filed_at);
+  return {next:future[0]||'',days:future[0]?Math.ceil((new Date(future[0])-today)/86400000):null,overdue};
+}
+function taxDocOptions(type){
+  if(type==='po')return (state.foreignPOs||[]).map(r=>({id:r.id,label:'أمر شراء '+(r.po_no||r.id)+' — '+(r.supplier||'')+' — '+(r.po_date||r.order_date||''),date:r.po_date||r.order_date||''}));
+  if(type==='receipt')return (state.moves||[]).filter(m=>m.movement_type==='in').map(m=>({id:m.id,label:'إذن استلام '+(m.ref_no||m.id)+' — '+(m.warehouse||'')+' — '+(m.movement_date||''),date:m.movement_date||''}));
+  return (state.stmtLines||[]).filter(l=>num(l.debit)>0).map(l=>({id:l.id,label:'سداد بنكي '+(l.line_date||l.date||'')+' — '+fmt(l.debit,0)+' — '+String(l.description||'').slice(0,40),date:l.line_date||l.date||''}));
+}
+function taxFillDocOptions(){
+  const t=$('txLinkType'),s=$('txLinkDoc');if(!t||!s)return;
+  const opts=taxDocOptions(t.value);
+  s.innerHTML=opts.length?opts.map(o=>'<option value="'+esc(o.id)+'">'+esc(o.label)+'</option>').join(''):'<option value="">لا سجلات موجودة من النوع ده</option>';
+}
+function taxSourceOptions(kind){
+  if(kind==='sale')return (state.customerInvoices||[]).map(i=>'<option value="'+esc(i.id)+'">'+esc(i.invoice_no||i.id)+' — '+esc(i.customer_name||'')+' — '+esc(i.invoice_date||'')+'</option>').join('');
+  return taxLcGroups().map(g=>'<option value="'+esc(g.id)+'">'+esc(g.lc_number||g.id)+' — '+esc(g.supplier||'بلا مورد')+' — '+esc(g.invoice_date||'')+'</option>').join('');
+}
+function taxKindChanged(){
+  const kind=$('txKind').value;
+  $('txSourceLbl').textContent=kind==='sale'?'فاتورة العميل الموجودة *':'الاعتماد الموجود *';
+  $('txSource').innerHTML='<option value="">اختر من السجلات الموجودة…</option>'+taxSourceOptions(kind);
+}
+function taxSourceChanged(){
+  const kind=$('txKind').value,id=$('txSource').value;if(!id)return;
+  if(kind==='purchase'){
+    const g=taxLcGroups().find(x=>String(x.id)===String(id));if(!g)return;
+    $('txParty').value=g.supplier||'';$('txDate').value=g.invoice_date||'';
+    $('txNo').value=g.lc_number||'';
+    const cur=String(g.currency||'EGP');$('txCurrency').value=/dollar|usd/i.test(cur)?'USD':/euro|eur/i.test(cur)?'EUR':'EGP';
+    $('txFx').value=num(g.fx_rate)||1;
+    $('txValue').value=$('txCurrency').value==='EGP'?num(g.amount_egp):num(g.foreign_amount);
+    $('txVat').value=num(g.vat_amount)/( $('txCurrency').value==='EGP'?1:(num(g.fx_rate)||1));
+  }else{
+    const i=(state.customerInvoices||[]).find(x=>String(x.id)===String(id));if(!i)return;
+    $('txParty').value=i.customer_name||'';$('txDate').value=i.invoice_date||'';
+    $('txNo').value=i.invoice_no||'';$('txCurrency').value=i.currency||'EGP';$('txFx').value=num(i.fx_rate)||1;
+    $('txValue').value=num(i.value||i.amount);$('txVat').value=num(i.vat||i.vat_amount);
+  }
+}
+function taxVatHtml(){
+  const n=taxNumbers();
+  let h='<div class="kpis"><div class="kpi"><div class="l">ض.ق.م على الواردات</div><div class="v">'+fmt(n.importsVat,0)+' ج.م</div>'+taxSrc('foreign_purchases_2026.vat_amount',n.lcRows)+'</div>'
+   +'<div class="kpi"><div class="l">الخصم والإضافة</div><div class="v">'+fmt(n.wht,0)+' ج.م</div>'+taxSrc('foreign_purchases_2026.wht_amount',n.lcRows)+'</div></div>';
+  if(!state.tax.returns.length)return h+'<div class="muted">لا إقرارات مسجلة بعد.</div>';
+  return h+'<div class="tblwrap"><table><thead><tr><th>الفترة</th><th>تاريخ الاستحقاق</th><th>مبيعات مُقرّة / مسجلة</th><th>مشتريات مُقرّة / مسجلة</th><th>الحالة</th><th></th></tr></thead><tbody>'
+   +state.tax.returns.map(r=>{
+     const p=r.period_year+'-'+String(r.period_month).padStart(2,'0');
+     const sales=state.tax.invoices.filter(i=>i.kind==='sale'&&String(i.invoice_date||'').slice(0,7)===p&&!i.voided).reduce((a,i)=>a+taxEgp(i,'value'),0);
+     const purch=state.tax.invoices.filter(i=>i.kind==='purchase'&&String(i.invoice_date||'').slice(0,7)===p&&taxIncluded(i)).reduce((a,i)=>a+taxEgp(i,'value'),0);
+     const late=r.due_date&&new Date(r.due_date)<new Date(new Date().toDateString())&&!r.filed_at;
+     return '<tr'+(late?' style="background:rgba(185,28,28,.18)"':'')+'><td>'+r.period_year+'/'+r.period_month+'</td><td>'+esc(r.due_date||'—')+'</td><td>'+fmt(r.sales_declared,0)+' / '+fmt(sales,0)+'</td><td>'+fmt(r.purchases_declared,0)+' / '+fmt(purch,0)+'</td><td>'+(late?'<b style="color:#dc2626">متأخر</b>':esc(r.status||''))+'</td><td><button class="sm sec" onclick="taxPrint(\'return\',\''+r.id+'\')">طباعة / PDF</button></td></tr>';
+   }).join('')+'</tbody></table></div>';
+}
+function renderTaxReady(){
+  const root=$('taxRoot');if(!root)return;
+  if(state.demo)taxDemoSeed();
+  const all=taxAllInvoices();
+  let list=all.filter(i=>(!state.tax.year||String(i.invoice_date||'').slice(0,4)===state.tax.year)&&(!state.tax.kind||i.kind===state.tax.kind));
+  if(state.tax.statusFilter)list=list.filter(i=>taxStatusOf(i)===state.tax.statusFilter);
+  const s=taxSummary(state.tax.invoices),n=taxNumbers(),unlinked=taxUnlinked(),dl=taxNextDeadline();
+  const settings=state.tax.settings||{},dead=settings.deadlines||{};
+  const years=uniq(all.map(i=>String(i.invoice_date||'').slice(0,4)).filter(Boolean));
+  const dueColor=n.net>0?'#b91c1c':'#15803d';
+  const kpi=st=>'<button class="kpi" style="text-align:right" onclick="taxFilterStatus(\''+st+'\')"><div class="l">'+TAX_STATUS[st][0]+'</div><div class="v">'+s[st].n+'</div><div class="muted">'+fmt(s[st].v,0)+' ج.م — اضغط للفلترة وعرض القائمة</div>'+taxSrc('tax_invoices',state.tax.invoices.length)+'</button>';
+  root.innerHTML=
+   '<div class="card" style="border:2px solid '+dueColor+'"><h2>المستحق — ض.ق.م</h2>'
+   +'<div style="font-size:28px;font-weight:800;color:'+dueColor+'">'+fmt(Math.abs(n.net),0)+' ج.م '+(n.net>0?'يدين عليك':n.net<0?'ليك':'لا مستحق')+'</div>'
+   +'<div>مخرجات '+fmt(n.output,0)+' − مدخلات '+fmt(n.input,0)+' = الصافي '+fmt(n.net,0)+' ج.م</div>'
+   +'<div class="muted">مدخلات: واردات '+fmt(n.importsVat,0)+' + مشتريات محلية '+fmt(n.localVat,0)+' · مخرجات مبيعات '+fmt(n.output,0)+' · خصم وإضافة '+fmt(n.wht,0)+'</div>'
+   +taxSrc('foreign_purchases_2026 + tax_invoices',n.lcRows+state.tax.invoices.length)
+   +(unlinked.length?'<div style="background:#fef3c7;color:#92400e;padding:8px;border-radius:8px;margin-top:8px">⚠️ '+unlinked.length+' فاتورة مسجلة بالإيد مش مربوطة بسجل — الرقم ده لازم يوصل صفر</div>':'<div class="muted">✅ صفر فواتير يدوية غير مربوطة</div>')
+   +'</div>'
+   +'<div class="card"><h2>⏰ الميعاد الجاي</h2>'+(dl.next?'<div style="font-size:20px;font-weight:700">'+esc(dl.next)+' — فاضل '+dl.days+' يوم '+(dl.days<5?'<span style="background:#dc2626;color:#fff;padding:2px 10px;border-radius:999px">قريب</span>':'')+'</div>':'<div class="muted">لا ميعاد قادم مسجل — سجّل تاريخ الاستحقاق مع الإقرار أو في الإعدادات.</div>')
+   +(dl.overdue.length?'<div style="color:#dc2626;font-weight:700">متأخر: '+dl.overdue.map(r=>r.period_year+'/'+r.period_month+' ('+r.due_date+')').join('، ')+'</div>':'')
+   +taxSrc('vat_returns.due_date + tax_settings',state.tax.returns.length)+'</div>'
+   +'<div class="card"><h2>🧾 الجاهزية الضريبية</h2><details><summary>شرح الشاشة</summary><div class="muted">ملف الشركة صحيح وموثق وجاهز للفحص. غير المدعومة مستبعدة حتى مراجعة المحاسب. لا مستندات بأثر رجعي ولا حذف — الإلغاء بسبب. النسبة والمواعيد إعدادات المحاسب.'+(state.demo?' <b>بيانات تجريبية</b>':'')+'</div></details>'
+   +'<div class="row no-print" style="margin-top:10px;flex-wrap:wrap"><select onchange="state.tax.year=this.value;renderTaxReady()"><option value="">كل السنين</option>'+years.map(y=>'<option '+(state.tax.year===y?'selected':'')+'>'+y+'</option>').join('')+'</select>'
+   +'<select onchange="state.tax.kind=this.value;renderTaxReady()"><option value="">شراء وبيع</option><option value="purchase" '+(state.tax.kind==='purchase'?'selected':'')+'>شراء</option><option value="sale" '+(state.tax.kind==='sale'?'selected':'')+'>بيع</option></select>'
+   +'<button class="sec sm" onclick="loadTaxReady().then(renderTaxReady)">🔄 تحديث</button><button class="ok sm" onclick="taxExportYear()">📤 ملف الفحص</button><button class="sec sm" onclick="taxPrint(\'month\')">طباعة / PDF — ملخص شهري</button></div>'
+   +'<div class="kpis" style="margin-top:10px">'+kpi('complete')+kpi('missing')+kpi('unsupported')
+   +'<div class="kpi"><div class="l">ض.ق.م الواردات</div><div class="v">'+fmt(n.importsVat,0)+'</div>'+taxSrc('foreign_purchases_2026.vat_amount',n.lcRows)+'</div>'
+   +'<div class="kpi"><div class="l">خصم وإضافة</div><div class="v">'+fmt(n.wht,0)+'</div>'+taxSrc('foreign_purchases_2026.wht_amount',n.lcRows)+'</div></div></div>'
+   +'<div class="card"><h2>🚨 محتاج تصرف</h2>'+(taxActionItems().length?taxActionItems().map(a=>'<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0"><span>'+esc(a.txt)+(a.inv?' — <b>'+esc(a.inv.invoice_no)+'</b> '+esc(a.inv.party_name):'')+'</span>'+(a.inv?'<button class="sm sec" onclick="openTaxInvoice(\''+a.inv.id+'\')">فتح الفاتورة ←</button>':'')+'</div>').join(''):'<div class="muted">✅ مفيش مشاكل ظاهرة.</div>')+'</div>'
+   +'<div class="card"><h2>🧾 الفواتير'+(state.tax.statusFilter?' — '+TAX_STATUS[state.tax.statusFilter][0]+' <button class="sm sec" onclick="state.tax.statusFilter=\'\';renderTaxReady()">إلغاء الفلتر</button>':'')+'</h2>'
+   +(list.length?list.map(i=>'<div class="card" style="margin:8px 0;padding:10px"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:6px"><b>'+esc(i.invoice_no)+'</b>'+taxBadge(i)+(i.derived?'<span class="muted">مشتقة من الاعتماد — أرقامها للقراءة فقط</span>':'')+'</div><div>'+(i.kind==='purchase'?'شراء':'بيع')+' · '+esc(i.invoice_date)+' · '+esc(i.party_name)+'</div><div>القيمة '+fmt(i.value,0)+' '+esc(i.currency||'EGP')+' · الضريبة '+fmt(i.vat,0)+' · بالجنيه '+fmt(taxEgp(i,'total'),0)+' ج.م</div><button class="sm sec" onclick="openTaxInvoice(\''+i.id+'\')">التفاصيل</button></div>').join(''):'<div class="muted">لا فواتير في النطاق ده.</div>')+'</div>'
+   +'<div class="card no-print"><h2>➕ تسجيل فاتورة مربوطة بسجل</h2><div class="grid2">'
+   +'<div><label>النوع</label><select id="txKind" style="width:100%" onchange="taxKindChanged()"><option value="purchase">شراء</option><option value="sale">بيع</option></select></div>'
+   +'<div><label id="txSourceLbl">الاعتماد الموجود *</label><select id="txSource" style="width:100%" onchange="taxSourceChanged()"><option value="">اختر من السجلات الموجودة…</option>'+taxSourceOptions('purchase')+'</select></div>'
+   +'<div><label>رقم الفاتورة *</label><input id="txNo" style="width:100%"></div><div><label>التاريخ *</label><input id="txDate" type="date" style="width:100%"></div>'
+   +'<div><label>المورد / العميل (من السجل)</label><input id="txParty" readonly style="width:100%"></div><div><label>رقم تسجيله الضريبي</label><input id="txPartyTax" style="width:100%"></div>'
+   +'<div><label>القيمة قبل الضريبة</label><input id="txValue" type="number" step="0.01" style="width:100%"></div><div><label>الضريبة كما في الفاتورة</label><input id="txVat" type="number" step="0.01" style="width:100%"></div>'
+   +'<div><label>العملة</label><input id="txCurrency" value="EGP" style="width:100%"></div><div><label>سعر الصرف للجنيه</label><input id="txFx" type="number" step="0.0001" value="1" style="width:100%"></div>'
+   +'<div><label>الرقم الإلكتروني UUID</label><input id="txUuid" dir="ltr" style="width:100%"></div></div>'
+   +'<div class="row" style="margin-top:8px"><button class="ok" onclick="taxAddInvoice()">حفظ الفاتورة</button><span class="muted">لازم تختار اعتماد أو فاتورة عميل موجودة — مفيش كتابة مرجع بالإيد.</span></div></div>'
+   +'<div class="card no-print"><h2>🔗 مطابقة منظومة الفاتورة الإلكترونية</h2><div class="row"><label class="sm sec" style="cursor:pointer;padding:6px 12px;border-radius:6px">📎 رفع ملف المنظومة<input type="file" accept=".xlsx,.xls,.csv" class="hide" onchange="taxImportEInvoice(this)"></label></div>'+taxEiSummaryHtml()+'</div>'
+   +'<div class="card"><h2>📋 إقرارات القيمة المضافة</h2>'+taxVatHtml()
+   +'<div class="grid2 no-print" style="margin-top:10px"><div><label>السنة</label><input id="txVy" type="number" value="'+new Date().getFullYear()+'" style="width:100%"></div><div><label>الشهر</label><input id="txVm" type="number" min="1" max="12" style="width:100%"></div>'
+   +'<div><label>تاريخ الاستحقاق *</label><input id="txDue" type="date" required style="width:100%"></div>'
+   +'<div><label>مبيعات مُقرّة</label><input id="txVs" type="number" step="0.01" style="width:100%"></div><div><label>مشتريات مُقرّة</label><input id="txVp" type="number" step="0.01" style="width:100%"></div>'
+   +'<div><label>ضريبة مخرجات مُقرّة</label><input id="txVo" type="number" step="0.01" style="width:100%"></div><div><label>ضريبة مدخلات مُقرّة</label><input id="txVi" type="number" step="0.01" style="width:100%"></div></div>'
+   +'<div class="row no-print" style="margin-top:8px"><button class="ok sm" onclick="taxAddReturn()">حفظ الإقرار</button></div></div>'
+   +'<div class="card no-print"><h2>⏰ إعدادات المحاسب — مواعيد ونسبة ودورية</h2><div class="grid2">'
+   +'<div><label>ميعاد الإقرار القادم</label><input id="txDlFiling" type="date" value="'+esc(dead.filing||'')+'" style="width:100%"></div><div><label>ميعاد السداد القادم</label><input id="txDlPay" type="date" value="'+esc(dead.payment||'')+'" style="width:100%"></div>'
+   +'<div><label>دورية الإقرار</label><select id="txFreq" style="width:100%"><option value="monthly" '+(((settings.frequency||{}).value)==='monthly'?'selected':'')+'>كل شهر</option><option value="quarterly" '+(((settings.frequency||{}).value)==='quarterly'?'selected':'')+'>كل ٣ شهور</option></select></div>'
+   +'<div><label>نسبة ض.ق.م للتحقق ٪ (إعداد محاسب)</label><input id="txVatRate" type="number" step="0.01" value="'+taxVatRate()+'" style="width:100%"></div>'
+   +'<div><label>ملاحظة</label><input id="txDlNote" value="'+esc(dead.note||'')+'" style="width:100%"></div></div>'
+   +'<div class="row" style="margin-top:8px"><button class="ok sm" onclick="taxSaveDeadlines()">حفظ الإعدادات</button></div></div>';
+}
+function taxFilterStatus(st){state.tax.statusFilter=st;renderTaxReady();
+  const list=taxAllInvoices().filter(i=>taxStatusOf(i)===st);
+  toast(TAX_STATUS[st][0]+': '+list.length+' فاتورة — القائمة مفلترة تحت');}
+async function taxAddInvoice(){
+  const kind=$('txKind').value,src=$('txSource').value;
+  if(!src){toast(kind==='purchase'?'لازم تختار اعتماد من القائمة.':'لازم تختار فاتورة عميل من القائمة.');return;}
+  const rec={kind,invoice_no:$('txNo').value.trim(),invoice_date:$('txDate').value,party_name:$('txParty').value.trim(),
+    party_tax_no:$('txPartyTax').value.trim(),value:num($('txValue').value),vat:num($('txVat').value),
+    uuid_electronic:$('txUuid').value.trim(),currency:$('txCurrency').value.trim()||'EGP',fx_rate:num($('txFx').value)||1,source:'manual',
+    lc_id:kind==='purchase'&&!state.demo?src:null,invoice_id:kind==='sale'&&!state.demo?src:null};
+  if(state.demo){rec.lc_id=kind==='purchase'?src:null;rec.invoice_id=kind==='sale'?src:null;}
+  rec.total=rec.value+rec.vat;rec.value_egp=rec.value*rec.fx_rate;rec.vat_egp=rec.vat*rec.fx_rate;rec.total_egp=rec.total*rec.fx_rate;
+  if(!rec.invoice_no||!rec.invoice_date||!rec.party_name){toast('رقم الفاتورة والتاريخ والطرف مطلوبين.');return;}
+  const dup=state.tax.invoices.some(i=>!i.voided&&i.kind===kind&&String(i.invoice_no).trim().toLowerCase()===rec.invoice_no.toLowerCase()&&String(i.party_name).trim().toLowerCase()===rec.party_name.toLowerCase()&&String(i.invoice_date).slice(0,4)===rec.invoice_date.slice(0,4));
+  if(dup){toast('مرفوض: نفس رقم الفاتورة مسجل لنفس الطرف في نفس السنة.');return;}
+  const rate=taxVatRate();
+  if(rec.value>0&&Math.abs(rec.vat-rec.value*rate/100)>Math.max(1,rec.value*0.01)){
+    if(!confirm('الضريبة مش '+rate+'٪ من القيمة — متأكد؟ اضغط موافق للكمّل.'))return;}
+  if(state.demo){rec.id='demo-'+Date.now();state.tax.invoices.unshift(rec);renderTaxReady();toast('اتسجلت تجريبياً مربوطة بالسجل ✅');return;}
+  const {data,error}=await db.from('tax_invoices').insert({...rec,org_id:state.org,created_by:state.myId}).select().single();
+  if(error||!data){logErr('taxAdd',error);toast(error&&/duplicate|unique/i.test(error.message||'')?'مرفوض: رقم فاتورة مكرر لنفس الطرف في نفس السنة.':'تعذّر الحفظ — '+(error?error.message:''));return;}
+  state.tax.invoices.unshift(data);renderTaxReady();toast('اتسجلت الفاتورة مربوطة بالسجل ✅');
+}
+function openTaxInvoice(id){
+  const inv=taxAllInvoices().find(i=>String(i.id)===String(id));if(!inv)return;
+  state.tax.detailId=id;
+  const links=taxLinksOf(id),atts=state.tax.atts.filter(a=>String(a.invoice_id)===String(id)),miss=taxMissingOf(inv);
+  $('taxDetailTitle').textContent='🧾 فاتورة '+inv.invoice_no+' — '+(inv.kind==='purchase'?'شراء':'بيع')+(inv.derived?' (مشتقة)':'');
+  $('taxDetailBody').innerHTML='<div class="row" style="gap:8px;flex-wrap:wrap">'+taxBadge(inv)+(inv.derived?'<b>مشتقة من الاعتماد — أرقامها للقراءة فقط</b>':'')+'</div>'
+   +'<p>'+esc(inv.party_name)+' — '+esc(inv.invoice_date)+'<br>القيمة '+fmt(inv.value,0)+' '+esc(inv.currency||'EGP')+' × سعر صرف '+fmt(inv.fx_rate||1,4)+' = '+fmt(taxEgp(inv,'value'),0)+' ج.م<br>الضريبة '+fmt(inv.vat,0)+' = '+fmt(taxEgp(inv,'vat'),0)+' ج.م — الإجمالي بالجنيه <b>'+fmt(taxEgp(inv,'total'),0)+'</b><br>UUID: <span dir="ltr">'+esc(inv.uuid_electronic||'—')+'</span></p>'
+   +(miss.length?'<div style="background:#fef3c7;color:#92400e;padding:8px;border-radius:8px">المستند الناقص: <b>'+miss.map(m=>m==='uuid'?'UUID':TAX_LINK_LBL[m]).join(' + ')+'</b></div>':'')
+   +'<h3>روابط الدعم</h3>'+(links.length?links.map(l=>'<div>'+TAX_LINK_LBL[l.link_type]+': <b>'+esc(l.ref_label||l.doc_id||l.ref_id||'')+'</b> <span class="muted">'+esc(l.doc_date||'')+'</span></div>').join(''):'<div class="muted">لا روابط بعد.</div>')
+   +(inv.derived?'':'<div class="grid2 no-print" style="margin-top:10px"><div><label>نوع المستند</label><select id="txLinkType" style="width:100%" onchange="taxFillDocOptions()"><option value="po">أمر شراء</option><option value="receipt">إذن استلام</option><option value="bank_payment">سداد بنكي</option></select></div>'
+     +'<div><label>المستند الموجود فعلاً *</label><select id="txLinkDoc" style="width:100%"></select></div></div>'
+     +'<div class="row no-print" style="margin-top:8px"><button class="ok sm" onclick="taxAddLink()">ربط وتأكيد</button></div>'
+     +'<h3>تعديل الأرقام</h3><div class="grid2"><div><label>القيمة</label><input id="txEditValue" type="number" step="0.01" value="'+num(inv.value)+'"></div><div><label>الضريبة</label><input id="txEditVat" type="number" step="0.01" value="'+num(inv.vat)+'"></div></div>'
+     +'<button class="sec sm" onclick="taxEditInvoice()">حفظ التعديل (يتسجل في سجل التعديلات)</button>')
+   +'<h3>المرفقات</h3>'+(atts.length?atts.map(a=>'<div>📎 '+esc(a.original_name)+' <span class="muted">'+esc(String(a.uploaded_at||'').slice(0,16))+' بواسطة '+esc(a.uploaded_by_name||'')+'</span></div>').join(''):'<div class="muted">لا مرفقات.</div>')
+   +'<div class="row no-print" style="margin-top:14px;gap:8px;flex-wrap:wrap">'
+   +(taxStatusOf(inv)==='unsupported'&&!inv.reviewed_override&&!inv.derived?'<button class="sec sm" onclick="taxReviewOverride()">اعتماد بعد مراجعة المحاسب</button>':'')
+   +(!inv.voided&&!inv.derived?'<button class="sm" style="background:#7f1d1d;color:#fecaca" onclick="taxVoidInvoice()">إلغاء بسبب</button>':'')+'</div>';
+  openV5Modal('taxDetailModal');taxFillDocOptions();
+}
+async function taxEditInvoice(){
+  const inv=state.tax.invoices.find(i=>String(i.id)===String(state.tax.detailId));if(!inv)return;
+  if(inv.derived){toast('المشتقة أرقامها للقراءة فقط.');return;}
+  const patch={value:num($('txEditValue').value),vat:num($('txEditVat').value)};
+  patch.total=patch.value+patch.vat;
+  if(state.demo){state.tax.audit.push({entity:'tax_invoices',entity_id:inv.id,action:'UPDATE',before:{...inv},after:{...inv,...patch},at:new Date().toISOString()});Object.assign(inv,patch,{value_egp:patch.value*(inv.fx_rate||1),vat_egp:patch.vat*(inv.fx_rate||1),total_egp:patch.total*(inv.fx_rate||1)});}
+  else{const {data,error}=await db.from('tax_invoices').update(patch).eq('id',inv.id).select().single();
+    if(error||!data){toast('تعذّر التعديل.');return;}Object.assign(inv,data);}
+  renderTaxReady();openTaxInvoice(inv.id);toast('اتعدلت واتسجلت في سجل التعديلات ✅');
+}
+async function taxAddLink(){
+  const id=state.tax.detailId,type=$('txLinkType').value,docId=$('txLinkDoc').value;
+  if(!docId){toast('لازم تختار مستند موجود من القائمة — مفيش مرجع بالإيد.');return;}
+  const opt=taxDocOptions(type).find(o=>String(o.id)===String(docId));
+  const rec={invoice_id:id,link_type:type,doc_type:type,doc_id:String(docId),ref_id:String(docId),ref_label:opt?opt.label:String(docId),doc_date:opt&&opt.date?opt.date:null};
+  if(state.demo){rec.id='dl-'+Date.now();state.tax.links.push(rec);}
+  else{const {data,error}=await db.from('tax_invoice_links').insert({...rec,org_id:state.org,confirmed_by:state.myId}).select().single();
+    if(error||!data){logErr('taxLink',error);toast('تعذّر الربط.');return;}state.tax.links.push(data);}
+  renderTaxReady();openTaxInvoice(id);toast('اتربط المستند الموجود ✅');
+}
+async function taxAddReturn(){
+  const due=$('txDue').value;
+  if(!due){toast('مرفوض: تاريخ الاستحقاق إجباري — مينفعش تحفظ إقرار من غيره.');return;}
+  const rec={period_year:num($('txVy').value),period_month:num($('txVm').value),due_date:due,
+    sales_declared:num($('txVs').value),purchases_declared:num($('txVp').value),output_vat:num($('txVo').value),input_vat:num($('txVi').value),customs_vat:0,status:'مسجل'};
+  if(!rec.period_year||rec.period_month<1||rec.period_month>12){toast('السنة والشهر مطلوبين صح.');return;}
+  if(state.demo){rec.id='dr-'+Date.now();state.tax.returns.push(rec);}
+  else{const {data,error}=await db.from('vat_returns').upsert({...rec,org_id:state.org,created_by:state.myId},{onConflict:'org_id,period_year,period_month'}).select().single();
+    if(error||!data){toast('تعذّر حفظ الإقرار — '+(error?error.message:''));return;}
+    state.tax.returns=state.tax.returns.filter(r=>!(r.period_year===rec.period_year&&r.period_month===rec.period_month)).concat(data);}
+  renderTaxReady();toast('اتحفظ الإقرار بتاريخ استحقاقه ✅');
+}
+async function taxSaveDeadlines(){
+  const dead={filing:$('txDlFiling').value,payment:$('txDlPay').value,note:$('txDlNote').value.trim()};
+  state.tax.settings.deadlines=dead;
+  state.tax.settings.frequency={value:$('txFreq').value};
+  state.tax.settings.vat_rate={rate:num($('txVatRate').value)||14};
+  if(!state.demo){
+    for(const [key,value] of [['deadlines',dead],['frequency',state.tax.settings.frequency],['vat_rate',state.tax.settings.vat_rate]]){
+      const {error}=await db.from('tax_settings').upsert({org_id:state.org,key,value,updated_by:state.myId,updated_at:new Date().toISOString()},{onConflict:'org_id,key'});
+      if(error){toast('تعذّر حفظ الإعدادات.');return;}
+    }
+  }
+  renderTaxReady();toast('اتحفظت إعدادات المحاسب ✅');
+}
+function taxPrint(kind,id){
+  const n=taxNumbers();
+  let body='';
+  if(kind==='return'){
+    const r=state.tax.returns.find(x=>String(x.id)===String(id));
+    body=r?'<h1>إقرار قيمة مضافة '+r.period_year+'/'+r.period_month+'</h1><p>تاريخ الاستحقاق: '+esc(r.due_date||'')+'</p><table border="1" cellspacing="0" cellpadding="6"><tr><th>مبيعات مُقرّة</th><th>مشتريات مُقرّة</th><th>مخرجات</th><th>مدخلات</th></tr><tr><td>'+fmt(r.sales_declared,0)+'</td><td>'+fmt(r.purchases_declared,0)+'</td><td>'+fmt(r.output_vat,0)+'</td><td>'+fmt(r.input_vat,0)+'</td></tr></table>':'لا إقرار';
+  }else{
+    body='<h1>ملخص ضريبي شهري — '+new Date().toISOString().slice(0,7)+'</h1><p>مخرجات '+fmt(n.output,0)+' − مدخلات '+fmt(n.input,0)+' = الصافي '+fmt(n.net,0)+' ج.م ('+(n.net>0?'يدين عليك':'ليك')+')</p><p>واردات '+fmt(n.importsVat,0)+' · محلية '+fmt(n.localVat,0)+' · خصم وإضافة '+fmt(n.wht,0)+'</p><p>المصدر: foreign_purchases_2026 ('+n.lcRows+' صف) + tax_invoices ('+state.tax.invoices.length+' صف)</p>';
+  }
+  const w=window.open('','_blank');
+  if(!w){toast('المتصفح منع نافذة الطباعة.');return;}
+  w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>طباعة ضريبية</title><style>body{font-family:Tahoma,Arial}</style></head><body>'+body+'</body></html>');
+  w.document.close();w.focus();w.print();
 }
 
 (async function init() {
