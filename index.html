@@ -1241,12 +1241,21 @@
   }
 
   /* ===== v5.87: لوحة الأدمن — الصلاحيات والشاشات (390px) ===== */
-  .ap587{font-family:Tahoma,Arial,sans-serif;background:#EEF2F7;color:#0F3560;border-radius:14px;overflow:hidden;border:1px solid #E2E8F0}
+  #adminPerms587Card{max-width:430px;margin:0 auto 12px;padding:0;background:transparent;border:0;box-shadow:none}
+  .ap587{font-family:Tahoma,Arial,sans-serif;background:#EEF2F7;color:#0F3560;border-radius:14px;overflow:hidden;border:1px solid #E2E8F0;max-width:430px;margin:0 auto;width:100%}
+  #adminLegacyTools{margin-top:14px}
+  #adminLegacyTools>summary{cursor:pointer;list-style:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-weight:700}
+  #adminLegacyTools>summary::-webkit-details-marker{display:none}
+  #adminLegacyTools>summary::after{content:'▾';float:left;color:var(--mut)}
+  #adminLegacyTools[open]>summary{margin-bottom:12px}
+  #adminLegacyTools[open]>summary::after{content:'▴'}
+  body[data-tab="control"] #supportDock{bottom:calc(148px + env(safe-area-inset-bottom,0px))}
+  body[data-tab="control"] #uploadFabWrap{bottom:calc(148px + env(safe-area-inset-bottom,0px))}
   .ap587 *{box-sizing:border-box}
   .ap587-appbar{height:52px;background:#0F3560;color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px}
   .ap587-appbar .ttl{font-size:15.5px;font-weight:700;flex:1}
   .ap587-back{width:34px;height:34px;border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
-  .ap587-body{padding:10px 10px 12px}
+  .ap587-body{padding:10px 10px 14px}
   .ap587-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
   .ap587-chip{height:31px;border:1px solid #E2E8F0;background:#fff;color:#0F3560;border-radius:9px;padding:0 12px;font:700 11.5px Tahoma,Arial,sans-serif;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
   .ap587-chip.on{background:#0F3560;color:#fff;border-color:#0F3560}
@@ -1262,8 +1271,9 @@
   .ap587-ava.me{background:#0F3560;color:#fff}.ap587-ava img{width:100%;height:100%;object-fit:cover}
   .ap587-name{font-size:12.5px;font-weight:700}.ap587-sub{font-size:10.5px;color:#64748B}.ap587-sub.mod{color:#B45309;font-weight:700}
   .ap587-job{font-size:9.5px;font-weight:700;background:#EEF2F7;border-radius:99px;padding:4px 8px;white-space:nowrap}
+  .ap587-job.pending{background:#FFF7ED;color:#B45309;border:1px solid #FED7AA}
   .ap587-arrow{color:#94A3B8;font-size:18px}
-  .ap587-invite{height:48px;width:100%;background:#0F3560;color:#fff;border:0;border-radius:12px;font:700 13px Tahoma,Arial,sans-serif;margin-top:10px;cursor:pointer}
+  .ap587-invite{height:48px;width:100%;background:#0F3560;color:#fff;border:0;border-radius:12px;font:700 13px Tahoma,Arial,sans-serif;margin-top:10px;cursor:pointer;position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:55;box-shadow:0 6px 18px rgba(15,53,96,.28)}
   .ap587-head{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:10px;display:flex;align-items:center;gap:10px}
   .ap587-head .ap587-ava{width:44px;height:44px;background:#0F3560;color:#fff;font-size:17px}
   .ap587-head .nm{font-size:14.5px;font-weight:700}.ap587-head .em{font-size:10.5px;color:#64748B;direction:ltr;text-align:right}
@@ -1283,7 +1293,7 @@
   .ap587-perm.on{background:#0F3560;color:#fff;border-color:#0F3560}
   .ap587-perm.warn{border-color:#FED7AA;color:#B45309;background:#FFF7ED}
   .ap587-perm:disabled{opacity:.45;cursor:not-allowed}
-  .ap587-foot{display:flex;gap:8px;margin-top:10px}
+  .ap587-foot{display:flex;gap:8px;margin-top:10px;position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:55;background:#EEF2F7;padding:6px 0 2px}
   .ap587-foot button{height:48px;border-radius:12px;font:700 12.5px Tahoma,Arial,sans-serif;cursor:pointer;flex:1}
   .ap587-reset{background:#fff;border:1px solid #E2E8F0;color:#0F3560}
   .ap587-save{background:#0F3560;border:0;color:#fff}.ap587-save:disabled{opacity:.45;cursor:not-allowed}
@@ -1299,6 +1309,34 @@
   .ap587-note{font-size:10.5px;color:#64748B;line-height:1.8;margin-top:7px}
   .ap587-audit{background:#fff;border:1px solid #E2E8F0;border-radius:14px;margin-top:8px;padding:10px 12px;font-size:11px;line-height:1.8}
   body.dark .ap587{background:#EEF2F7;color:#0F3560}
+
+  /* ===== v5.88: طباعة منسقة — كل قسم/كارت/جدول كامل في صفحته ===== */
+  @media print{
+    @page{margin:16mm 12mm 18mm}
+    html,body{background:#fff!important;color:#000!important}
+    body{--bg:#fff;--card:#fff;--card2:#fff;--ink:#000;--mut:#333;--line:#999;padding-top:20mm;padding-bottom:14mm}
+    header,.ticker,.side,.tabs,#chatPanel,#floatMsgBtn,#supportDock,#uploadFabWrap,#unifiedBar,#notifPanel,#profileMenu,#splash,#introPreview,#toast,.crumbs,.no-print,.sec-fold-bar,.sec-fold-btn,.home-primary,#roleControlBtn{display:none!important}
+    .panel{display:none!important}.panel.active{display:block!important}
+    .card,.dept-sec,.admin-sec,.kpi,.ap587-screens,.ap587-list,.ap587-sum{break-inside:avoid;page-break-inside:avoid;box-shadow:none!important}
+    .panel.active>.card,.admin-sec>.card{break-before:page;page-break-before:always;margin:0 0 8mm}
+    .panel.active>.card:first-child,.admin-sec>.card:first-child{break-before:auto;page-break-before:auto}
+    .dept-sec{break-before:page;page-break-before:always}
+    .dept-sec:first-of-type{break-before:auto;page-break-before:auto}
+    h1,h2,h3,h4,.dept-head,.ap587-group{break-after:avoid;page-break-after:avoid;orphans:3;widows:3;color:#000!important}
+    p,li,td,th{orphans:3;widows:3}
+    table{width:100%;border-collapse:collapse;break-inside:auto;font-size:10.5px}
+    thead{display:table-header-group}tfoot{display:table-footer-group}
+    tr{break-inside:avoid;page-break-inside:avoid}
+    th,td{border:1px solid #999!important;color:#000!important;background:#fff!important}
+    .tblwrap{overflow:visible!important;break-inside:auto}
+    .card.sec-folded .sec-fold-body,.dept-sec.collapsed .dept-collapse{grid-template-rows:1fr!important;visibility:visible!important}
+    details{break-inside:auto}details>summary{break-after:avoid}
+    .ap587{max-width:none;border:1px solid #999;background:#fff}
+    .ap587-row,.ap587-role{display:flex!important;color:#000!important;background:#fff!important}
+    .ap587-foot,.ap587-invite{position:static!important;box-shadow:none!important}
+    img,svg{max-width:100%;break-inside:avoid}
+    a{color:#000!important;text-decoration:none}
+  }
 </style>
 </head>
 <body>
@@ -2340,6 +2378,8 @@
 
     <!-- ========== v5.13: لوحة الأدمن (المشرف فقط) — المستخدمون + الصلاحيات + الإعلانات + الإشعارات + الإعدادات ========== -->
     <div id="p-control" class="panel">
+      <div class="card" id="adminPerms587Card"><div id="adminPerms587"></div></div>
+      <details id="adminLegacyTools"><summary>أدوات الأدمن الأخرى</summary>
       <div class="card">
         <h2>🛡️ لوحة الأدمن <button class="sm ghost helpq" onclick="openHelp('control')" title="تعليمات هذا التبويب">؟</button></h2>
         <div class="muted">تحكم كامل من مكان واحد: المستخدمون وصلاحياتهم، إظهار/إخفاء الشاشات لكل دور، صور الإعلانات، إرسال إشعارات داخلية، وإعدادات الشركة. للمشرف فقط.</div>
@@ -2356,7 +2396,6 @@
       </div>
       <div class="card" id="onboardCard"></div>
       <div class="admin-sec" id="adminSec-users">
-      <div class="card" id="adminPerms587Card" style="padding:0;overflow:hidden"><div id="adminPerms587"></div></div>
       <div class="card" id="enterRoleCard">
         <h2>🎭 ادخل كدور — تحكم كامل زي ما الدور شايف</h2>
         <div class="muted">دوس «ادخل كالدور ده» فتدخل التطبيق كله بصلاحيات الدور: الشريط السفلي بشاشاته بس، والمراقبة ودليله ونطاق قطاعه/نوعه، وتتنقل بين شاشاته. دي <b>معاينة واجهة وصلاحيات فقط — مش انتحال على الخادم</b>: جلستك مشرف، البيانات مفلترة بنطاق الدور، و<b>الكتابة متوقفة</b> طول ما انت جوه. وانت داخل هتلاقي زرار عائم <b>«🎛️ تحكم في الدور»</b> تعدّل منه شاشات الدور وصلاحياتها وتتطبق فوراً، وشريط بنفسجي فوق للخروج والرجوع كمشرف. ولو عايز شخص بعينه، «👁️ شوفها زي ما هو شايفها» جنب كل عضو في جدول المستخدمين.</div>
@@ -2673,6 +2712,7 @@
         <div id="newsAdminList" style="margin-top:8px"></div>
       </div>
       </div>
+      </details>
     </div>
 
     <!-- ========== تحليل وتوصيات ========== -->
@@ -2953,7 +2993,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.87</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.88</span></footer>
 </div>
 </div>
 
@@ -3490,7 +3530,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.87'; /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.88'; /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -12327,11 +12367,12 @@ function ap587ScreensHtml(draft, member) {
       return '<div class="ap587-srow" data-ap587-screen="' + k + '"><div style="flex:1;min-width:0">'
         + '<button type="button" class="ap587-link" style="color:#0F3560;font-size:12px;padding:0" onclick="ap587Expand(\'' + k + '\')"><span class="ap587-sname">' + esc(JOB_SCREEN_LBL[k]) + '</span></button>'
         + '<div class="ap587-ssub' + (modified || lock ? ' mod' : '') + '">' + (modified ? '<span class="ap587-dot"></span>' : '') + esc(sub) + '</div>' + perms + '</div>'
-        + (lock ? '<span class="ap587-lock" title="' + esc(lock) + '">🔒</span>'
+        + (lock ? '<span class="ap587-lock" title="' + esc(lock) + '" aria-label="مقفول"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>'
           : '<button type="button" class="ap587-toggle' + (d.v ? ' on' : '') + '" data-ap587-toggle="' + k + '" aria-pressed="' + d.v + '" aria-label="' + esc(JOB_SCREEN_LBL[k]) + '" onclick="' + (draft.memberId ? 'ap587ToggleScreen' : 'ap587InviteToggle') + '(\'' + k + '\')"></button>')
         + '</div>';
     }).join('') + '</div>').join('');
 }
+function ap587ReqLbl(n) { return n === 1 ? 'طلب انضمام واحد' : n === 2 ? 'طلبا انضمام' : n <= 10 ? n + ' طلبات انضمام' : n + ' طلب انضمام'; }
 function ap587ChipsHtml(active) {
   const pend = (state.users || []).filter(u => u.is_active === false).length;
   const chip = (view, lbl, badge) => '<button type="button" class="ap587-chip' + (active === view ? ' on' : '') + '" data-ap587-chip="' + view + '" onclick="ap587SetView(\'' + view + '\')">' + lbl
@@ -12344,8 +12385,8 @@ function ap587UserRow(u) {
   return '<button type="button" class="ap587-row" data-ap587-user="' + esc(u.id) + '" onclick="ap587OpenMember(\'' + esc(u.id) + '\')">'
     + '<span class="ap587-ava' + (me ? ' me' : '') + '">' + (u.avatar_url ? '<img src="' + esc(u.avatar_url) + '" alt="" />' : esc(name.trim().charAt(0) || '?')) + '</span>'
     + '<span style="flex:1;min-width:0"><span class="ap587-name">' + esc(name) + (me ? ' (انت)' : '') + '</span>'
-    + '<span class="ap587-sub' + (mod ? ' mod' : '') + '" style="display:block">' + esc(sub) + (u.is_active === false ? ' · بانتظار القبول' : '') + '</span></span>'
-    + '<span class="ap587-job">' + esc(roleLabel(effectiveMemberRole(u))) + '</span><span class="ap587-arrow">‹</span></button>';
+    + '<span class="ap587-sub' + (mod ? ' mod' : '') + '" style="display:block">' + esc(sub) + '</span></span>'
+    + '<span class="ap587-job' + (u.is_active === false ? ' pending' : '') + '">' + esc(roleLabel(effectiveMemberRole(u))) + (u.is_active === false ? ' · بانتظار القبول' : '') + '</span><span class="ap587-arrow">‹</span></button>';
 }
 function renderAdminPerms587(keepFocus) {
   const root = $('adminPerms587'); if (!root) return false;
@@ -12365,6 +12406,7 @@ function renderAdminPerms587(keepFocus) {
       + (mod ? '<div class="ap587-warn">عنده ' + mod + (mod === 1 ? ' تعديل شخصي' : ' تعديلات شخصية') + ' فوق وظيفة «' + esc(roleLabel(effectiveMemberRole(u))) + '». التعديل الشخصي بيغلب الوظيفة، ومحدش بيشوفه غيره.</div>' : '')
       + (ap587IsLastManager(u) ? '<div class="ap587-warn">انت آخر واحد — رشّح حد تاني الأول قبل ما تقفل الأدمن أو تغيّر الوظيفة.</div>' : '')
       + ap587ScreensHtml(st.draft, u)
+      + '<div class="ap587-note">العدّ هنا 17 شاشة؛ الجاهزية الضريبية شاشة إضافية برّه العدّ وبقاعدتها الخاصة.</div>'
       + (!open ? '<div class="ap587-warn">العضو لازم يفتح شاشة واحدة على الأقل</div>' : '')
       + '<div class="ap587-foot"><button type="button" class="ap587-reset" onclick="ap587ResetMember()">إعادة للوظيفة</button>'
       + '<button type="button" class="ap587-save" data-ap587-save ' + (!changes || !open ? 'disabled' : '') + ' onclick="ap587SaveMember()">حفظ ' + changes + (changes === 1 ? ' تعديل' : ' تعديلات') + '</button></div>'
@@ -12383,7 +12425,7 @@ function renderAdminPerms587(keepFocus) {
       + '<span class="ap587-count">' + open + ' شاشة</span><button type="button" class="ap587-link" onclick="ap587InviteEdit()">تعديل</button></div>'
       + JOB_GROUPS.map(([g, keys]) => '<div class="ap587-sumrow"><span>' + esc(g) + '</span><b>' + keys.filter(k => draft.screens[k].v).length + ' من ' + keys.length + '</b></div>').join('')
       + '<div class="ap587-note">' + (closed.length ? 'وظيفة «' + esc(roleLabel(draft.role)) + '» مش بتفتح: ' + esc(closed.join('، ')) + '. ' : 'كل الشاشات مفتوحة. ')
-      + (draft.role !== 'manager' ? 'الحذف مقفول على الوظيفة دي ومحجوز للمشرف. ' : '') + 'أي شاشة تقدر تقلبها قبل الحفظ.</div></div>'
+      + (draft.role !== 'manager' ? 'الحذف مقفول على الوظيفة دي ومحجوز للمشرف. ' : '') + 'أي شاشة تقدر تقلبها قبل الحفظ. العدّ هنا 17 شاشة؛ الجاهزية الضريبية شاشة إضافية برّه العدّ وبقاعدتها الخاصة.</div></div>'
       + (draft.editScreens ? ap587ScreensHtml(draft, null) : '')
       + (!open ? '<div class="ap587-warn">العضو لازم يفتح شاشة واحدة على الأقل</div>' : '')
       + '<button type="button" class="ap587-invite" data-ap587-send ' + (!open ? 'disabled style="opacity:.45"' : '') + ' onclick="ap587SendInvite()">' + (accept ? 'قبول وتعيين' : 'إرسال الدعوة') + '</button>';
@@ -12392,14 +12434,14 @@ function renderAdminPerms587(keepFocus) {
       + (pend.length ? '<div class="ap587-req"><div style="flex:1"><b>' + pend.length + ' طلبات انضمام</b><small>مستنية موافقتك</small></div></div>'
         + '<div class="ap587-list">' + pend.map(u => '<div class="ap587-row" style="cursor:default"><span class="ap587-ava">' + esc(vaMemberName(u).trim().charAt(0)) + '</span>'
           + '<span style="flex:1"><span class="ap587-name">' + esc(vaMemberName(u)) + '</span><span class="ap587-sub" style="display:block">' + esc(memberEmail(u) || u.phone || '') + '</span></span>'
-          + '<span class="ap587-job">' + esc(roleLabel(effectiveMemberRole(u))) + '</span>'
+          + '<span class="ap587-job pending">الدور المطلوب: ' + esc(roleLabel(effectiveMemberRole(u))) + '</span>'
           + '<button type="button" class="ap587-link" onclick="ap587OpenInvite(\'' + esc(u.id) + '\')">قبول</button></div>').join('') + '</div>'
         : '<div class="ap587-audit">لا طلبات انضمام مستنية دلوقتي.</div>');
   } else if (st.view === 'roles') {
     body = ap587ChipsHtml('roles') + '<div class="ap587-list">'
       + ALL_ROLES.map(r => '<button type="button" class="ap587-row" onclick="enterAsRole(\'' + r + '\')"><span style="flex:1"><span class="ap587-name">' + esc(roleLabel(r)) + '</span>'
         + '<span class="ap587-sub" style="display:block">' + JOB_SCREENS.filter(k => JOB_PRESETS[r][k].v).length + ' من 17 شاشة · ' + (state.users || []).filter(u => effectiveMemberRole(u) === r).length + ' عضو</span></span><span class="ap587-arrow">‹</span></button>').join('')
-      + '</div><div class="ap587-note">دوس أي وظيفة تدخلها كمعاينة. الأدوار المخصصة وإنشاء دور جديد موجودين تحت في نفس قسم المستخدمين، والمصفوفة القديمة ورا فلاج في «صلاحيات الشاشات».</div>';
+      + '</div><div class="ap587-note">دوس أي وظيفة تدخلها كمعاينة. العدّ هنا 17 شاشة؛ الجاهزية الضريبية شاشة إضافية برّه العدّ وبقاعدتها الخاصة. الأدوار المخصصة وباقي الأدوات في «أدوات الأدمن الأخرى» تحت، والمصفوفة القديمة ورا فلاج هناك.</div>';
   } else if (st.view === 'audit') {
     const rows = Array.isArray(st.audit) ? st.audit : [];
     body = ap587ChipsHtml('audit') + '<div class="ap587-audit">'
@@ -12564,6 +12606,7 @@ function renderViewAsSoloHint() { /* v5.55: لو المشرف وحده، اشر�
   if (solo) box.innerHTML = '⚠️ <b>انت العضو الوحيد حالياً</b>، فمش هتلاقي حد تعاين شاشته غير نفسك. أول ما حد من فريقك يسجّل وتفعّله من جدول «المستخدمون» تحت، هيظهر جنبه الزرار البنفسجي <b>«👁️ شوفها زي ما هو شايفها»</b> وتدوسه تشوف التطبيق بعينه. وعايز تجرّبها دلوقتي؟ ادخل <b>الوضع التجريبي</b> من شاشة الدخول (🧪 جرّب الوضع التجريبي) — فيه أعضاء جاهزين تعاين شاشة كل واحد فيهم.';
 }
 function goViewAsSection() { /* v5.55: شريحة المعاينة تنزّلك لكارتها في قسم المستخدمين مباشرة */
+  const lt = $('adminLegacyTools'); if (lt) lt.open = true;
   switchAdminSection('users', true); /* القسم ظاهر ومفتوح، والنزول للكارت نفسه تحت */
   renderViewAsSoloHint();
   document.querySelectorAll('#adminNav .admin-chip').forEach(c => { const on = c.id === 'adminChipViewAs'; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
@@ -12578,6 +12621,7 @@ function goViewAsSection() { /* v5.55: شريحة المعاينة تنزّلك 
 }
 function switchAdminSection(sec, silent) {
   if (!ADMIN_SECTIONS.includes(sec)) sec = 'users';
+  if (sec !== 'users' && !silent) { const lt = $('adminLegacyTools'); if (lt) lt.open = true; } /* v5.88: الأدوات القديمة مطوية وتفتح عند طلب قسم منها */
   state.adminSection = sec;
   lsSet('sigma_admin_section', sec);
   ADMIN_SECTIONS.forEach(k => { const el = $('adminSec-' + k); if (el) el.classList.toggle('hide', k !== sec); });
@@ -22892,6 +22936,8 @@ function relocateHeaderUtility() {
   const slot = $('hdrUtilitySlot'), row = document.querySelector('header .hdr-top-row');
   if (slot && row && row.parentNode !== slot) { row.style.display = 'flex'; row.style.flexWrap = 'wrap'; row.style.gap = '8px'; row.style.margin = '10px 0'; slot.appendChild(row); }
 }
+window.addEventListener('beforeprint', () => { document.querySelectorAll('.panel.active details:not([open])').forEach(d => { d.dataset.printWasClosed = '1'; d.open = true; }); });
+window.addEventListener('afterprint', () => { document.querySelectorAll('details[data-print-was-closed="1"]').forEach(d => { d.open = false; delete d.dataset.printWasClosed; }); });
 document.addEventListener('DOMContentLoaded', () => { relocateHeaderUtility(); applyEyeTheme(); applyFontSize(); applyHomeTheme(); document.body.dataset.tab = document.body.dataset.tab || 'dash'; });
 
 
