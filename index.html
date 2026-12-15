@@ -1598,6 +1598,10 @@
   .wf-result small{display:block;color:var(--mut);font-size:10.5px;line-height:1.6}
   @media(max-width:430px){.wf-hubs{grid-template-columns:1fr 1fr}.wf-hub{padding:10px;min-height:112px}.wf-task .wt-go{padding:7px 8px}}
   @media print{.wf-wrap,.wf-crumbs,#wfSearchModal{display:none!important}}
+  /* v5.98 Dirac gateway */
+  #diracCard code{font-family:Consolas,monospace;font-size:11px;overflow-wrap:anywhere}
+  @media(max-width:430px){#diracCard .row>*{max-width:100%}#diracCard input,#diracCard select{max-width:100%;box-sizing:border-box}}
+  @media print{#diracCodes{display:none!important}}
 </style>
 </head>
 <body>
@@ -2642,6 +2646,7 @@
       <div class="card" id="adminPerms587Card"><div id="adminPerms587"></div></div>
       <div class="card" id="balancesExportCard"><div id="balancesExportRoot"></div></div>
       <div class="card" id="resetAdminCard"><div id="resetAdminRoot"></div></div>
+      <div class="card" id="diracCard"><div id="diracRoot"></div></div>
       <details id="adminLegacyTools"><summary>أدوات الأدمن الأخرى</summary>
       <div class="card">
         <h2>🛡️ لوحة الأدمن <button class="sm ghost helpq" onclick="openHelp('control')" title="تعليمات هذا التبويب">؟</button></h2>
@@ -3256,7 +3261,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.97</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.98</span></footer>
 </div>
 </div>
 
@@ -3801,7 +3806,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.97'; /* v5.97: تنظيم workflow hubs + اللي عليك دلوقتي + بحث شامل + مسار تنقل */ /* v5.96: تصفير البيانات المرفوعة من الأدمن — باكب إجباري وتأكيد مكتوب، الضرائب محمية */ /* v5.95: تصدير الأرصدة من الأدمن */ /* v5.94: جاهزية ضريبية مربوطة بالسجلات */ /* v5.93: كشوف حسابات ماجد/وسام من بريد البنوك — استخلاص وتحليل ومراجعة قبل الدمج */ /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.98'; /* v5.98: بوابة ربط ديراك + عرض الأكواد Ctrl+Shift+D */ /* v5.97: تنظيم workflow hubs + اللي عليك دلوقتي + بحث شامل + مسار تنقل */ /* v5.96: تصفير البيانات المرفوعة من الأدمن — باكب إجباري وتأكيد مكتوب، الضرائب محمية */ /* v5.95: تصدير الأرصدة من الأدمن */ /* v5.94: جاهزية ضريبية مربوطة بالسجلات */ /* v5.93: كشوف حسابات ماجد/وسام من بريد البنوك — استخلاص وتحليل ومراجعة قبل الدمج */ /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -12902,6 +12907,7 @@ async function savePerm(role, screen, field, value) {
 function renderControl() {
   if (typeof renderBalancesExport === 'function') renderBalancesExport();
   if (typeof renderResetAdmin === 'function') renderResetAdmin();
+  if (typeof renderDiracGateway === 'function') renderDiracGateway();
   applyOldPermMatrixFlag(); if (typeof renderAdminPerms587 === 'function') renderAdminPerms587();
   const tb = $('permBody'); if (!tb) return;
   const roles = allRoleKeys().map(r => [r, roleLabel(r)]); /* v5.54 */
@@ -27291,6 +27297,313 @@ function wfRenderSearch(q){
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='k'){e.preventDefault();wfOpenSearch();}
 });
+
+
+/* ===== v5.98: بوابة ربط ديراك — جاهزة للربط، بلا أسرار صريحة، معاينة فروق قبل الدمج =====
+   ديراك بلا توثيق ربط علني: البوابة تستقبل وتجهّز، والربط الحي يبدأ لما IT/ديراك
+   يدونا API أو قراءة SQL أو تصدير تلقائي. لا مفتاح يُخزن صريحاً أبداً. */
+const DIRAC_ENTITIES=[
+ {key:'lcs',code:'DIR-LC',label:'الاعتمادات',id:'lc_number',target:'foreign_purchases_2026',fields:['lc_number','supplier','invoice_date','currency','foreign_amount','total_cost'],sample:{lc_number:'LC-1001',supplier:'Supplier',invoice_date:'2026-12-15',currency:'USD',foreign_amount:1000,total_cost:54000}},
+ {key:'stock',code:'DIR-STK',label:'المخزون',id:'sku',target:'warehouse_items + stock_movements',fields:['sku','name','warehouse','qty','unit'],sample:{sku:'SKU-1',name:'Item',warehouse:'WH-01',qty:10,unit:'pcs'}},
+ {key:'customers',code:'DIR-CUS',label:'العملاء',id:'code',target:'customers',fields:['code','name','balance','currency'],sample:{code:'C-1',name:'Customer',balance:0,currency:'EGP'}},
+ {key:'suppliers',code:'DIR-SUP',label:'الموردون',id:'account_code',target:'suppliers',fields:['account_code','name','balance_debit','balance_credit','currency'],sample:{account_code:'S-1',name:'Supplier',balance_debit:0,balance_credit:0,currency:'EGP'}},
+ {key:'po',code:'DIR-PO',label:'أوامر الشراء الخارجية',id:'po_number',target:'foreign_purchase_orders',fields:['po_number','supplier','amount','currency','eta'],sample:{po_number:'PO-1',supplier:'Supplier',amount:1000,currency:'USD',eta:'2027-01-15'}},
+ {key:'banks',code:'DIR-BNK',label:'البنوك والحسابات',id:'account_no',target:'bank_accounts + bank_statements',fields:['account_no','bank','currency','closing_balance','as_of'],sample:{account_no:'****1234',bank:'Bank',currency:'EGP',closing_balance:0,as_of:'2026-12-15'}}];
+const DIRAC_MODES=[['api','API من ديراك'],['sql','قراءة SQL (عرض/جدول قراءة فقط)'],['folder','مجلد تصدير تلقائي Excel/CSV'],['email','إيميل تلقائي بمرفق'],['manual','يدوي — رفع ملف/لصق JSON']];
+let diracSettings={mode:'manual',endpoint:'',db_kind:'',folder_path:'',email_from:'',email_subject:'',secret_ref:'DIRAC_API_KEY',key_hint:'',schedule:'manual',mappings:{},last_sync_at:null,last_status:'not_configured'};
+let diracKeys=[],diracLog=[],diracPreview=null,diracLoaded=false,diracStaged={},diracCodesOpen=false,diracNewKey='';
+function diracIsManager(){return !state.viewAs&&((state.baseRole||state.role)==='manager'||state.demo);}
+function diracEntity(k){return DIRAC_ENTITIES.find(e=>e.key===k);}
+function diracMask(v){v=String(v||'');return v.length<=4?'••••':'••••'+v.slice(-4);}
+function diracHash(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return 'fnv'+h.toString(16);}
+function diracCanon(o){return JSON.stringify(Object.keys(o||{}).sort().map(k=>[k,o[k]]));}
+function diracCurrentRows(entity){
+ const src={lcs:state.lcs,stock:state.items,customers:state.customers,suppliers:state.suppliers,po:state.foreignPOs,banks:state.bankAccounts}[entity]||[];
+ const e=diracEntity(entity);
+ return src.map(r=>{const o={};e.fields.forEach(f=>{o[f]=r[f]!==undefined?r[f]:(f==='sku'?(r.sku||r.code||''):f==='qty'?(r.qty||r.balance||0):'');});return o;});
+}
+function diracDiff(entity,rows){
+ const e=diracEntity(entity);if(!e)throw new Error('كيان غير معروف');
+ if(!Array.isArray(rows))throw new Error('البيانات لازم تكون قائمة صفوف');
+ if(rows.length>5000)throw new Error('أكتر من 5000 صف في المرة — قسّم الملف');
+ const seen=new Set(),clean=[];let dup=0,invalid=0;
+ rows.forEach(r=>{
+  if(!r||typeof r!=='object'||Array.isArray(r)){invalid++;return;}
+  const o={};e.fields.forEach(f=>{if(r[f]!==undefined)o[f]=r[f];});
+  const id=String(o[e.id]||'').trim();
+  if(!id){invalid++;return;}
+  if(seen.has(id)){dup++;return;}
+  seen.add(id);o[e.id]=id;clean.push(o);
+ });
+ const cur=new Map(diracCurrentRows(entity).map(r=>[String(r[e.id]||''),r]));
+ const staged=new Map(Object.entries(diracStaged[entity]||{}));
+ let added=0,changed=0,unchanged=0;const detail=[];
+ clean.forEach(o=>{
+  const id=String(o[e.id]);const prev=staged.get(id)||cur.get(id);
+  if(!prev){added++;detail.push({id,kind:'جديد'});}
+  else if(diracCanon(prev)!==diracCanon(Object.assign({},prev,o))){changed++;detail.push({id,kind:'معدّل'});}
+  else{unchanged++;detail.push({id,kind:'بلا تغيير'});}
+ });
+ const absent=[...cur.keys()].filter(id=>id&&!seen.has(id)).length;
+ return {entity,rows:clean,added,changed,unchanged,absent,dup,invalid,detail};
+}
+function diracQuestionsText(){
+ return ['أسئلة ربط ديراك بـ SigmaFlow — لشركة ديراك وفريق IT','',
+ '1) هل ديراك له API رسمي؟ ما عنوانه وطريقة المصادقة وحدود الطلبات؟',
+ '2) نوع قاعدة البيانات وإصدارها؟ وهل يمكن إنشاء مستخدم قراءة فقط على Views محددة؟',
+ '3) هل يوجد تصدير تلقائي مجدول Excel/CSV/JSON إلى مجلد مشترك أو إيميل؟',
+ '4) ما الحقول الثابتة كمعرّف لكل كيان: اعتماد/صنف/عميل/مورد/أمر شراء/حساب بنك؟',
+ '5) هل توجد حقول تاريخ آخر تعديل وحذف منطقي لالتقاط الفروق فقط؟',
+ '6) ما جداول/عروض الاعتمادات والمخزون والعملاء والموردين وأوامر الشراء والبنوك؟',
+ '7) هل الاتصال داخل شبكة الشركة فقط؟ ما وسيلة الوصول الآمنة المقترحة (VPN/خادم وسيط)؟',
+ '8) من المسؤول عن منح الصلاحية، وما بيئة الاختبار المتاحة قبل الإنتاج؟',
+ '9) ما حجم البيانات وتكرار التحديث المطلوب (لحظي/كل 15 دقيقة/يومي)؟',
+ '10) هل يمكن إرسال Webhook عند إنشاء أو تعديل سجل؟'].join('\n');
+}
+function diracCodesText(){
+ const lines=['أكواد بوابة ديراك — SigmaFlow','الاختصار: Ctrl+Shift+D','',
+  'الاستقبال: POST /functions/v1/dirac-inbound/{entity}',
+  'المصادقة: Authorization: Bearer <مفتاح وارد يظهر مرة واحدة> (مقنّع في الواجهة)',
+  'الحالة: GET /functions/v1/dirac-inbound/status',''];
+ DIRAC_ENTITIES.forEach(e=>{
+  lines.push(e.code+' = '+e.key+' ('+e.label+') ← '+e.target);
+  lines.push('  المعرّف: '+e.id+' | الحقول: '+e.fields.map(f=>e.code+'.'+f).join(', '));
+  lines.push('  مثال: '+JSON.stringify({entity:e.key,rows:[e.sample]}));
+ });
+ return lines.join('\n');
+}
+async function diracCopy(text,label){
+ try{await navigator.clipboard.writeText(text);toast('اتنسخ '+(label||'')+' ✅');return true;}
+ catch(e){
+  const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();
+  let ok=false;try{ok=document.execCommand('copy');}catch(_){}
+  t.remove();toast(ok?'اتنسخ ✅':'تعذّر النسخ التلقائي — حدّد النص وانسخه يدوياً.');return ok;
+ }
+}
+function diracDownload(name,text){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+async function diracLoad(){
+ if(diracLoaded||state.demo||!state.org)return;diracLoaded=true;
+ try{
+  const s=await db.from('dirac_settings').select('*').eq('org_id',state.org).maybeSingle();
+  if(s.data)diracSettings=Object.assign(diracSettings,s.data);
+  const k=await db.from('dirac_api_keys').select('id,name,key_prefix,active,created_at,last_used_at').eq('org_id',state.org).order('created_at',{ascending:false});
+  diracKeys=k.data||[];
+  const l=await db.from('dirac_sync_log').select('*').eq('org_id',state.org).order('created_at',{ascending:false}).limit(10);
+  diracLog=l.data||[];
+  renderDiracGateway();
+ }catch(e){logErr('diracLoad',e);}
+}
+function diracReadUi(){
+ const g=id=>($(id)||{}).value||'';
+ const keyInput=g('diracOutKey');
+ diracSettings.mode=g('diracMode')||'manual';diracSettings.endpoint=g('diracEndpoint').trim();
+ diracSettings.db_kind=g('diracDbKind').trim();diracSettings.folder_path=g('diracFolder').trim();
+ diracSettings.email_from=g('diracEmailFrom').trim();diracSettings.email_subject=g('diracEmailSubject').trim();
+ diracSettings.secret_ref=g('diracSecretRef').trim()||'DIRAC_API_KEY';
+ diracSettings.schedule=g('diracSchedule')||'manual';
+ if(keyInput)diracSettings.key_hint=keyInput.slice(-4);
+ diracSettings.mappings={};
+ DIRAC_ENTITIES.forEach(e=>{
+  const en=document.querySelector('[data-dirac-en="'+e.key+'"]');
+  const src=document.querySelector('[data-dirac-src="'+e.key+'"]');
+  diracSettings.mappings[e.key]={enabled:!en||en.checked,source:src?src.value.trim():''};
+ });
+ return diracSettings;
+}
+function diracValidate(s){
+ const errs=[];
+ if(s.mode==='api'){
+  if(!s.endpoint)errs.push('عنوان API مطلوب');
+  else if(!/^https:\/\//i.test(s.endpoint)&&!/^http:\/\/(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(s.endpoint))errs.push('عنوان API لازم HTTPS (أو HTTP داخل الشبكة المحلية فقط)');
+ }
+ if(s.mode==='sql'&&!s.db_kind)errs.push('نوع قاعدة البيانات/اسم العرض مطلوب');
+ if(s.mode==='folder'&&!s.folder_path)errs.push('مسار مجلد التصدير مطلوب');
+ if(s.mode==='email'&&!s.email_from)errs.push('مرسل الإيميل التلقائي مطلوب');
+ if(!/^[A-Z][A-Z0-9_]{2,60}$/.test(s.secret_ref))errs.push('اسم السر لازم حروف إنجليزية كبيرة وأرقام و_ فقط');
+ return errs;
+}
+async function diracSaveSettings(){
+ if(!diracIsManager()){toast('بوابة ديراك للمشرف فقط.');return false;}
+ const s=diracReadUi();const errs=diracValidate(s);
+ if(errs.length){toast(errs.join(' · '),6000);return false;}
+ if(state.demo){try{localStorage.setItem('sigma-dirac-settings',JSON.stringify(s));}catch(e){}toast('اتحفظت إعدادات ديراك (تجريبي) ✅');renderDiracGateway();return true;}
+ const row={org_id:state.org,mode:s.mode,endpoint:s.endpoint,db_kind:s.db_kind,folder_path:s.folder_path,
+  email_from:s.email_from,email_subject:s.email_subject,secret_ref:s.secret_ref,key_hint:s.key_hint,
+  schedule:s.schedule,mappings:s.mappings,last_status:s.last_status||'configured',updated_at:new Date().toISOString()};
+ const {error}=await db.from('dirac_settings').upsert(row,{onConflict:'org_id'});
+ if(error){logErr('diracSave',error);toast('تعذّر حفظ إعدادات ديراك على الخادم.');return false;}
+ toast('اتحفظت إعدادات ديراك ✅');renderDiracGateway();return true;
+}
+async function diracLogWrite(status,entity,counts,message){
+ const rec={mode:diracSettings.mode,entity:entity||'',status,counts:counts||{},message,created_at:new Date().toISOString()};
+ diracLog=[rec].concat(diracLog).slice(0,10);
+ if(!state.demo&&state.org){
+  try{await db.from('dirac_sync_log').insert({org_id:state.org,mode:rec.mode,entity:rec.entity,status,counts:rec.counts,message});}catch(e){logErr('diracLog',e);}
+ }
+}
+async function diracTestConnection(){
+ if(!diracIsManager()){toast('بوابة ديراك للمشرف فقط.');return false;}
+ const s=diracReadUi();const errs=diracValidate(s);
+ const box=$('diracTestResult');
+ if(errs.length){if(box)box.innerHTML='<div class="msg" style="background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d">'+esc(errs.join(' · '))+'</div>';return false;}
+ await new Promise(r=>setTimeout(r,250));
+ const msg='اختبار تجريبي (Mock): الإعدادات سليمة الشكل، لكن مفيش اتصال حقيقي بديراك لسه — الربط الحي يبدأ ببيانات API/SQL/تصدير من IT.';
+ if(box)box.innerHTML='<div class="msg" style="background:#fffbeb;border:1px solid #fde68a;color:#78350f">'+esc(msg)+'</div>';
+ await diracLogWrite('mock','',{},msg);renderDiracLog();return true;
+}
+function diracSample(){
+ const ent=($('diracEntity')||{}).value||'lcs';const e=diracEntity(ent);
+ const t=$('diracPayload');if(t)t.value=JSON.stringify({entity:ent,rows:[e.sample]},null,1);
+}
+async function diracPreviewPayload(){
+ if(!diracIsManager()){toast('بوابة ديراك للمشرف فقط.');return false;}
+ const ent=($('diracEntity')||{}).value||'lcs';
+ let parsed;
+ try{parsed=JSON.parse(($('diracPayload')||{}).value||'');}
+ catch(e){toast('JSON غير صالح — راجع الصيغة أو استخدم العينة.');return false;}
+ const rows=Array.isArray(parsed)?parsed:parsed.rows;
+ const entity=(!Array.isArray(parsed)&&parsed.entity)||ent;
+ if(entity!==ent){toast('الكيان في JSON مختلف عن المختار.');return false;}
+ try{diracPreview=diracDiff(ent,rows);}
+ catch(e){toast(e.message);return false;}
+ const p=diracPreview,box=$('diracPreviewBox');
+ if(box)box.innerHTML='<div class="tblwrap"><table><thead><tr><th>جديد</th><th>معدّل</th><th>بلا تغيير</th><th>غائب يبقى</th><th>مكرر مرفوض</th><th>غير صالح</th></tr></thead><tbody><tr>'
+  +[p.added,p.changed,p.unchanged,p.absent,p.dup,p.invalid].map(n=>'<td><b>'+fmt(n,0)+'</b></td>').join('')
+  +'</tr></tbody></table></div><div class="muted">الدمج تراكمي: الجديد يضاف والمعدّل يحدّث في مكانه والغائب من الملف يبقى كما هو — مفيش حذف ولا تصفير. '
+  +p.detail.slice(0,12).map(d=>esc(d.kind==='banks'?diracMask(d.id):d.id)+' ('+esc(d.kind)+')').join(' · ')+'</div>';
+ const b=$('diracApplyBtn');if(b)b.disabled=!(p.added+p.changed);
+ await diracLogWrite('preview',ent,{added:p.added,changed:p.changed,unchanged:p.unchanged,absent:p.absent},'معاينة فروق قبل الدمج');
+ renderDiracLog();return true;
+}
+async function diracApplyPreview(){
+ if(!diracIsManager()||!diracPreview){toast('اعمل معاينة فروق الأول.');return false;}
+ const p=diracPreview,e=diracEntity(p.entity);
+ if(state.demo){
+  diracStaged[p.entity]=diracStaged[p.entity]||{};
+  p.rows.forEach(r=>{diracStaged[p.entity][String(r[e.id])]=Object.assign({},diracStaged[p.entity][String(r[e.id])]||{},r);});
+ }else{
+  const rows=p.rows.map(r=>({org_id:state.org,entity:p.entity,external_id:String(r[e.id]),payload:r,
+   payload_hash:diracHash(diracCanon(r)),status:'staged',last_seen_at:new Date().toISOString()}));
+  const {error}=await db.from('dirac_inbound_rows').upsert(rows,{onConflict:'org_id,entity,external_id'});
+  if(error){logErr('diracApply',error);toast('تعذّر الدمج على الخادم — لم يتغير شيء.');return false;}
+  diracStaged[p.entity]=diracStaged[p.entity]||{};
+  p.rows.forEach(r=>{diracStaged[p.entity][String(r[e.id])]=r;});
+  await db.from('dirac_settings').upsert({org_id:state.org,mode:diracSettings.mode,schedule:diracSettings.schedule,
+   mappings:diracSettings.mappings,last_sync_at:new Date().toISOString(),last_status:'staged'}, {onConflict:'org_id'});
+ }
+ diracSettings.last_sync_at=new Date().toISOString();diracSettings.last_status='staged';
+ await diracLogWrite('applied',p.entity,{added:p.added,changed:p.changed,unchanged:p.unchanged},'دمج تراكمي مرحلي بعد معاينة — الترحيل لجداول التشغيل بعد اعتماد حقول ديراك');
+ toast('اتدمجت الفروق تراكمياً ✅ إعادة نفس البيانات هتطلع صفر جديد.');
+ diracPreview=null;renderDiracGateway();return true;
+}
+async function diracCreateKey(){
+ if(!diracIsManager()){toast('بوابة ديراك للمشرف فقط.');return false;}
+ if(state.demo){
+  diracNewKey='sf_dirac_demo_'+Math.random().toString(16).slice(2,14);
+  diracKeys=[{id:'demo-'+Date.now(),name:'Dirac inbound (تجريبي)',key_prefix:diracNewKey.slice(0,16),active:true,created_at:new Date().toISOString()}].concat(diracKeys);
+ }else{
+  const {data,error}=await db.rpc('dirac_create_key',{p_org:state.org,p_name:'Dirac inbound'});
+  if(error){logErr('diracKey',error);toast('تعذّر إنشاء المفتاح على الخادم.');return false;}
+  diracNewKey=data.key;diracLoaded=false;await diracLoad();
+ }
+ renderDiracGateway();toast('المفتاح ظهر مرة واحدة — انسخه دلوقتي وخزّنه في سر آمن.');return true;
+}
+async function diracRevokeKey(id){
+ if(!diracIsManager())return false;
+ if(state.demo){diracKeys=diracKeys.map(k=>k.id===id?Object.assign({},k,{active:false}):k);}
+ else{
+  const {error}=await db.rpc('dirac_revoke_key',{p_org:state.org,p_id:id});
+  if(error){toast('تعذّر إلغاء المفتاح.');return false;}
+  diracKeys=diracKeys.map(k=>k.id===id?Object.assign({},k,{active:false}):k);
+ }
+ renderDiracGateway();toast('اتلغى المفتاح ✅');return true;
+}
+function diracToggleCodes(force){
+ diracCodesOpen=force!==undefined?!!force:!diracCodesOpen;
+ const box=$('diracCodes');if(box)box.classList.toggle('hide',!diracCodesOpen);
+ return diracCodesOpen;
+}
+function diracOpenCodes(){
+ if(!diracIsManager()){toast('أكواد بوابة ديراك للمشرف فقط.');return false;}
+ if(typeof switchTab==='function')switchTab('control');
+ renderDiracGateway();diracToggleCodes(true);
+ const card=$('diracCard');if(card&&card.scrollIntoView)card.scrollIntoView({behavior:'smooth',block:'start'});
+ return true;
+}
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.shiftKey&&String(e.key).toLowerCase()==='d'){e.preventDefault();diracOpenCodes();}
+});
+function renderDiracLog(){
+ const el=$('diracLogBox');if(!el)return;
+ el.innerHTML=diracLog.length?'<div class="tblwrap"><table><thead><tr><th>الوقت</th><th>الحالة</th><th>الكيان</th><th>الملخص</th></tr></thead><tbody>'
+  +diracLog.map(l=>'<tr><td>'+esc(String(l.created_at||'').slice(0,16).replace('T',' '))+'</td><td>'+esc(l.status)+'</td><td>'+esc(l.entity||'—')+'</td><td>'+esc(l.message||'')+'</td></tr>').join('')
+  +'</tbody></table></div>':'<div class="muted">لا مزامنة بعد.</div>';
+}
+function renderDiracGateway(){
+ const root=$('diracRoot');if(!root)return;
+ if(!diracIsManager()){root.innerHTML='<h2>بوابة ربط ديراك</h2><div class="muted">بوابة الربط للمشرف فقط.</div>';return;}
+ if(state.demo){try{const s=localStorage.getItem('sigma-dirac-settings');if(s)diracSettings=Object.assign(diracSettings,JSON.parse(s));}catch(e){}}
+ else diracLoad();
+ const s=diracSettings;
+ const modeFields={
+  api:'<label>عنوان API<br><input id="diracEndpoint" dir="ltr" placeholder="https://dirac.example/api" value="'+esc(s.endpoint||'')+'" style="min-height:44px;min-width:260px"></label>',
+  sql:'<label>نوع قاعدة البيانات / اسم عرض القراءة<br><input id="diracDbKind" placeholder="مثال: SQL Server — vw_sigma_lcs (قراءة فقط)" value="'+esc(s.db_kind||'')+'" style="min-height:44px;min-width:260px"></label>',
+  folder:'<label>مسار مجلد التصدير<br><input id="diracFolder" dir="ltr" placeholder="\\\\server\\dirac-export" value="'+esc(s.folder_path||'')+'" style="min-height:44px;min-width:260px"></label>',
+  email:'<label>مرسل الإيميل التلقائي<br><input id="diracEmailFrom" dir="ltr" placeholder="dirac@company" value="'+esc(s.email_from||'')+'" style="min-height:44px"></label><label>كلمة في العنوان<br><input id="diracEmailSubject" value="'+esc(s.email_subject||'')+'" style="min-height:44px"></label>',
+  manual:'<div class="muted">يدوي الآن: الصق JSON أو استخدم عينة، عاين الفروق، وبعدين ادمج تراكمياً.</div>'};
+ root.innerHTML='<h2>🔌 بوابة ربط ديراك — الداتا تبقى لايف</h2>'
+ +'<div class="muted">جاهزة تستقبل من ديراك بأي وسيلة تتوفر: API أو قراءة SQL أو مجلد تصدير أو إيميل أو يدوي. <b>بصراحة:</b> ديراك مالوش توثيق ربط علني، فالاتصال الحي يبدأ لما IT/ديراك يدونا وسيلة وصول وصلاحية قراءة — لحد وقتها الاختبار تجريبي والمعاينة والدمج المرحلي شغالين.</div>'
+ +'<div class="row" style="margin:10px 0"><button class="ok" style="min-height:48px" onclick="diracOpenCodes()">⌨️ عرض الأكواد <span dir="ltr">Ctrl+Shift+D</span></button>'
+ +'<button class="sec" style="min-height:48px" onclick="diracDownload(\'أسئلة-ربط-ديراك.md\',diracQuestionsText())">تصدير أسئلة ديراك وIT</button>'
+ +'<button class="ghost" style="min-height:48px" onclick="diracCopy(diracQuestionsText(),\'الأسئلة\')">نسخ الأسئلة</button></div>'
+ +'<div id="diracCodes" class="'+(diracCodesOpen?'':'hide')+'" style="border:1.5px solid #0F3560;border-radius:13px;padding:12px;margin:10px 0">'
+ +'<h3 style="margin:0 0 8px">أكواد الربط</h3>'
+ +'<div class="row"><code dir="ltr">POST /functions/v1/dirac-inbound/{entity}</code><button class="ghost sm" onclick="diracCopy(\'POST /functions/v1/dirac-inbound/{entity}\',\'الـ endpoint\')">نسخ</button>'
+ +'<code dir="ltr">GET /functions/v1/dirac-inbound/status</code><button class="ghost sm" onclick="diracCopy(\'GET /functions/v1/dirac-inbound/status\',\'الـ endpoint\')">نسخ</button></div>'
+ +'<div class="muted">المصادقة: <code dir="ltr">Authorization: Bearer &lt;inbound key&gt;</code> — المفتاح يظهر مرة واحدة عند إنشائه، وبعدها مقنّع: <b dir="ltr">'+esc(diracKeys[0]?diracKeys[0].key_prefix+'••••':'لا مفتاح بعد')+'</b></div>'
+ +'<div class="tblwrap" style="margin-top:8px"><table><thead><tr><th>كود الكيان</th><th>الكيان</th><th>المعرّف</th><th>أكواد الحقول</th><th>عينة</th></tr></thead><tbody>'
+ +DIRAC_ENTITIES.map(e=>'<tr><td><code dir="ltr">'+e.code+'</code></td><td>'+esc(e.label)+'<br><span class="muted" dir="ltr">'+esc(e.key)+'</span></td><td><code dir="ltr">'+esc(e.id)+'</code></td><td dir="ltr">'+e.fields.map(f=>'<code>'+e.code+'.'+f+'</code>').join(' ')+'</td>'
+  +'<td><button class="ghost sm" onclick="diracCopy(JSON.stringify({entity:\''+e.key+'\',rows:[diracEntity(\''+e.key+'\').sample]},null,1),\'العينة\')">نسخ عينة</button></td></tr>').join('')
+ +'</tbody></table></div>'
+ +'<div class="row" style="margin-top:8px"><button class="sec" onclick="diracCopy(diracCodesText(),\'كل الأكواد\')">نسخ كل الأكواد</button>'
+ +'<button class="ghost" onclick="diracDownload(\'أكواد-بوابة-ديراك.txt\',diracCodesText())">تنزيل الأكواد</button>'
+ +'<button class="ghost" onclick="diracToggleCodes(false)">إخفاء الأكواد</button></div></div>'
+ +'<div class="row"><label>طريقة الربط<br><select id="diracMode" onchange="diracReadUi();renderDiracGateway()" style="min-height:44px">'
+ +DIRAC_MODES.map(m=>'<option value="'+m[0]+'" '+(s.mode===m[0]?'selected':'')+'>'+m[1]+'</option>').join('')+'</select></label>'
+ +(modeFields[s.mode]||modeFields.manual)
+ +'<label>جدولة المزامنة<br><select id="diracSchedule" style="min-height:44px">'
+ +[['manual','يدوي'],['15m','كل 15 دقيقة'],['hourly','كل ساعة'],['daily','يومي']].map(x=>'<option value="'+x[0]+'" '+(s.schedule===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label></div>'
+ +'<div class="row"><label>اسم سر ديراك في الخادم (مش السر نفسه)<br><input id="diracSecretRef" dir="ltr" value="'+esc(s.secret_ref||'DIRAC_API_KEY')+'" style="min-height:44px"></label>'
+ +'<label>مفتاح/كلمة سر ديراك — يُحفظ آخر 4 بس<br><input id="diracOutKey" type="password" autocomplete="off" placeholder="'+esc(s.key_hint?'••••'+s.key_hint:'الصقه هنا مرة واحدة')+'" style="min-height:44px"></label>'
+ +'<span class="muted">الحالي مقنّع: <b dir="ltr">'+esc(s.key_hint?'••••'+s.key_hint:'غير مضبوط')+'</b> — السر الكامل مكانه Supabase secrets، مش التطبيق ولا قاعدة البيانات.</span></div>'
+ +'<h3 style="margin:14px 0 6px">ربط الكيانات</h3><div class="tblwrap"><table><thead><tr><th>مفعّل</th><th>الكيان</th><th>مصدر ديراك (جدول/عرض/ملف)</th><th>الهدف في SigmaFlow</th><th>المعرّف</th></tr></thead><tbody>'
+ +DIRAC_ENTITIES.map(e=>{const m=(s.mappings||{})[e.key]||{};return '<tr><td><input type="checkbox" data-dirac-en="'+e.key+'" '+(m.enabled===false?'':'checked')+'></td><td><b>'+esc(e.label)+'</b> <code dir="ltr">'+e.code+'</code></td>'
+  +'<td><input data-dirac-src="'+e.key+'" placeholder="اسم الجدول/العرض في ديراك" value="'+esc(m.source||'')+'" style="min-height:40px"></td><td dir="ltr">'+esc(e.target)+'</td><td><code dir="ltr">'+esc(e.id)+'</code></td></tr>';}).join('')
+ +'</tbody></table></div>'
+ +'<div class="row" style="margin-top:10px"><button class="ok" style="min-height:48px" onclick="diracSaveSettings()">حفظ إعدادات الربط</button>'
+ +'<button class="sec" style="min-height:48px" onclick="diracTestConnection()">اختبار الاتصال (تجريبي)</button>'
+ +'<span class="muted">آخر مزامنة: '+esc(s.last_sync_at?String(s.last_sync_at).slice(0,16).replace('T',' '):'لسه')+' · الحالة: '+esc(s.last_status||'غير مهيأة')+'</span></div>'
+ +'<div id="diracTestResult" style="margin-top:8px"></div>'
+ +'<h3 style="margin:16px 0 6px">استقبال وارد — معاينة فروق ثم دمج تراكمي</h3>'
+ +'<div class="row"><label>الكيان<br><select id="diracEntity" style="min-height:44px">'+DIRAC_ENTITIES.map(e=>'<option value="'+e.key+'">'+e.label+' ('+e.code+')</option>').join('')+'</select></label>'
+ +'<button class="ghost" style="min-height:44px" onclick="diracSample()">عينة JSON</button>'
+ +'<button class="sec" style="min-height:44px" onclick="diracPreviewPayload()">معاينة الفروق</button>'
+ +'<button class="ok" id="diracApplyBtn" style="min-height:44px" onclick="diracApplyPreview()" disabled>دمج تراكمي</button></div>'
+ +'<textarea id="diracPayload" dir="ltr" rows="6" style="width:100%;box-sizing:border-box;margin-top:8px" placeholder=\'{"entity":"lcs","rows":[...]}\'></textarea>'
+ +'<div id="diracPreviewBox" style="margin-top:8px"></div>'
+ +'<h3 style="margin:16px 0 6px">مفاتيح الاستقبال الواردة</h3>'
+ +(diracNewKey?'<div class="msg" style="background:#fffbeb;border:1px solid #fde68a;color:#78350f">مفتاح جديد — يظهر مرة واحدة: <code dir="ltr">'+esc(diracNewKey)+'</code> <button class="ghost sm" onclick="diracCopy(diracNewKey,\'المفتاح\')">نسخ</button> <button class="ghost sm" onclick="diracNewKey=\'\';renderDiracGateway()">إخفاء</button></div>':'')
+ +'<div class="row"><button class="sec" style="min-height:44px" onclick="diracCreateKey()">إنشاء مفتاح وارد</button>'
+ +'<span class="muted">يُخزن على الخادم مهشّماً SHA-256؛ القائمة تعرض البادئة مقنّعة فقط.</span></div>'
+ +(diracKeys.length?'<div class="tblwrap" style="margin-top:8px"><table><thead><tr><th>الاسم</th><th>المفتاح</th><th>الحالة</th><th>آخر استخدام</th><th></th></tr></thead><tbody>'
+  +diracKeys.map(k=>'<tr><td>'+esc(k.name)+'</td><td dir="ltr">'+esc(k.key_prefix)+'••••</td><td>'+(k.active?'فعّال':'ملغي')+'</td><td>'+esc(k.last_used_at?String(k.last_used_at).slice(0,16).replace('T',' '):'—')+'</td>'
+  +'<td>'+(k.active?'<button class="bad sm" onclick="diracRevokeKey(\''+esc(k.id)+'\')">إلغاء</button>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="muted">لا مفاتيح واردة بعد.</div>')
+ +'<h3 style="margin:16px 0 6px">سجل المزامنة</h3><div id="diracLogBox"></div>';
+ renderDiracLog();
+}
 
 (async function init() {
   applyTheme(); initHeaderScene(); initHeaderClock(); if (typeof initWorkHours === 'function') initWorkHours(); initWeather(); initQrCards(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); if (typeof initWorkEmailAlert === 'function') initWorkEmailAlert(); initBackNav(); /* v5.58 */ initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
