@@ -1558,6 +1558,46 @@
     .today-card .today-title,.today-card .today-nearest,.today-card .today-num .n{color:#000!important}
     .today-card .today-num{background:#fff!important;border:1px solid #999!important}
     .today-card .today-num .l,.today-card .today-count{color:#333!important}}
+
+  /* v5.97 workflow hubs */
+  .wf-wrap{font-family:Tahoma,Arial,sans-serif;margin:0 0 12px}
+  .wf-search{width:100%;min-height:48px;border:1.5px solid #CBD8E8;border-radius:13px;background:var(--card);color:var(--ink);font:600 13.5px Tahoma,Arial,sans-serif;text-align:right;padding:10px 13px;cursor:pointer;box-sizing:border-box}
+  .wf-search small{display:block;color:var(--mut);font-weight:400;font-size:10.5px;margin-top:2px}
+  .wf-sec{margin-top:12px}.wf-sec h3{font-size:13.5px;margin:0 2px 7px;color:var(--ink)}
+  .wf-sec .wf-hint{font-size:10.5px;color:var(--mut);margin:0 2px 8px;line-height:1.7}
+  .wf-queue{display:grid;gap:7px}
+  .wf-task{display:flex;gap:9px;align-items:center;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid #B45309;border-radius:12px;padding:10px 11px;color:var(--ink);cursor:pointer;box-sizing:border-box;min-height:52px}
+  .wf-task.high{border-inline-start-color:#DC2626}.wf-task .wt-main{flex:1;min-width:0}
+  .wf-task b{display:block;font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}
+  .wf-task small{display:block;color:var(--mut);font-size:10.5px;line-height:1.6;overflow-wrap:anywhere}
+  .wf-task .wt-go{flex:none;background:#0F3560;color:#fff;border-radius:9px;padding:7px 10px;font-size:11px;font-weight:700}
+  .wf-empty{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px;color:var(--mut)}
+  .wf-hubs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .wf-hub{text-align:right;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px;color:var(--ink);cursor:pointer;box-sizing:border-box;min-height:104px}
+  .wf-hub.role-first{border:2px solid #0F3560;background:#EEF2F7}
+  body.dark .wf-hub.role-first,body[data-eye-theme="night"] .wf-hub.role-first{background:#1C2C47;border-color:#7FA6CC}
+  .wf-hub .wh-ic{font-size:20px}.wf-hub b{display:block;font-size:13px;margin:4px 0 3px;line-height:1.5}
+  .wf-hub small{display:block;color:var(--mut);font-size:10.5px;line-height:1.65}
+  .wf-hub .wh-count{display:inline-block;margin-top:6px;background:#0F3560;color:#fff;border-radius:99px;padding:1px 8px;font-size:10px;font-weight:700}
+  .wf-flow{font-size:10px;color:var(--mut);line-height:1.8;margin-top:5px}
+  .wf-crumbs{font-family:Tahoma,Arial,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin:0 0 10px;box-sizing:border-box}
+  .wf-crumbs .cr-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}
+  .wf-crumbs button{background:#EEF2F7;color:#0F3560;border:1px solid #CBD8E8;border-radius:99px;padding:5px 10px;font:700 11.5px Tahoma,Arial,sans-serif;cursor:pointer;min-height:32px}
+  body.dark .wf-crumbs button,body[data-eye-theme="night"] .wf-crumbs button{background:#1C2C47;color:#CFE6FF;border-color:#35507A}
+  .wf-crumbs .cr-cur{font-weight:700;color:var(--ink)}
+  .wf-steps{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+  .wf-step{font-size:10px;border:1px solid var(--line);border-radius:99px;padding:3px 8px;color:var(--mut);background:var(--card2)}
+  .wf-step.on{background:#0F3560;color:#fff;border-color:#0F3560;font-weight:700}
+  .wf-more-hub{margin:12px 0 4px;font-size:13px;color:var(--ink)}
+  .wf-more-desc{font-size:10.5px;color:var(--mut);margin:0 0 7px;line-height:1.7}
+  .wf-adv{font-size:9.5px;background:#FFF7ED;color:#B45309;border:1px solid #FED7AA;border-radius:99px;padding:0 6px}
+  #wfSearchModal .box{max-width:560px}
+  .wf-results{display:grid;gap:7px;margin-top:10px;max-height:55vh;overflow:auto}
+  .wf-result{display:flex;gap:9px;align-items:center;width:100%;text-align:right;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px;color:var(--ink);cursor:pointer;box-sizing:border-box;min-height:50px}
+  .wf-result b{display:block;font-size:12.5px;line-height:1.6;overflow-wrap:anywhere}
+  .wf-result small{display:block;color:var(--mut);font-size:10.5px;line-height:1.6}
+  @media(max-width:430px){.wf-hubs{grid-template-columns:1fr 1fr}.wf-hub{padding:10px;min-height:112px}.wf-task .wt-go{padding:7px 8px}}
+  @media print{.wf-wrap,.wf-crumbs,#wfSearchModal{display:none!important}}
 </style>
 </head>
 <body>
@@ -3216,7 +3256,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.96</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.97</span></footer>
 </div>
 </div>
 
@@ -3761,7 +3801,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.96'; /* v5.96: تصفير البيانات المرفوعة من الأدمن — باكب إجباري وتأكيد مكتوب، الضرائب محمية */ /* v5.95: تصدير الأرصدة من الأدمن */ /* v5.94: جاهزية ضريبية مربوطة بالسجلات */ /* v5.93: كشوف حسابات ماجد/وسام من بريد البنوك — استخلاص وتحليل ومراجعة قبل الدمج */ /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.97'; /* v5.97: تنظيم workflow hubs + اللي عليك دلوقتي + بحث شامل + مسار تنقل */ /* v5.96: تصفير البيانات المرفوعة من الأدمن — باكب إجباري وتأكيد مكتوب، الضرائب محمية */ /* v5.95: تصدير الأرصدة من الأدمن */ /* v5.94: جاهزية ضريبية مربوطة بالسجلات */ /* v5.93: كشوف حسابات ماجد/وسام من بريد البنوك — استخلاص وتحليل ومراجعة قبل الدمج */ /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -27102,6 +27142,155 @@ async function resetExecute(){
  }
  resetBusy=false;resetSyncExec();
 }
+
+
+/* ===== v5.97: تنظيم SigmaFlow كـ workflow — hubs بدل شاشات متناثرة =====
+   لا حذف ولا نقل بيانات: نفس الـ18 شاشة ونفس الصلاحيات، لكن كل شاشة
+   لها بيت واحد واضح، والرئيسية تبدأ بـ«اللي عليك دلوقتي» ثم مراكز
+   العمل بترتيب شغل اليوم، والمتقدم داخل «المزيد» مجمّعاً بالمركز. */
+const WF_HUBS=[
+ {key:'today',icon:'☀️',title:'اليوم',desc:'ابدأ من هنا: اللي عليك دلوقتي وأقرب المستحقات',screens:['dash'],flow:['اللي عليك دلوقتي','أقرب مستحق','كل التنبيهات']},
+ {key:'lc',icon:'📑',title:'الاعتمادات والشحن',desc:'اعتماد من فتحه لوصول الشحنة وقصته وتكلفته',screens:['lctrack'],flow:['أمر شراء','اعتماد','شحن','جمارك وإفراج','مخزن']},
+ {key:'banks',icon:'🏦',title:'البنوك والتحويلات',desc:'تحويل ونموذج ٤ وكشف وتسوية وبريد البنوك',screens:['transfers','bankrec','emailinbox'],flow:['تحويل','نموذج ٤','عند البنك','كشف حساب','تسوية']},
+ {key:'partners',icon:'🤝',title:'العملاء والموردون',desc:'أرصدة وكشوف وتحصيل وميزان مراجعة',screens:['customers','partners'],flow:['فاتورة','استحقاق','تحصيل / سداد','كشف حساب']},
+ {key:'stock',icon:'📦',title:'المخازن',desc:'أرصدة وحركات وأصناف وتحت التشغيل',screens:['stock','moves','items','wipreview'],flow:['استلام','حركة','رصيد','مراجعة']},
+ {key:'tax',icon:'🧾',title:'الضرائب والتقارير',desc:'مستحق الضريبة والمواعيد والقوائم والتحليل',screens:['taxready','finstmt','analysis'],flow:['فاتورة مربوطة','إقرار','ميعاد','سداد','تقرير']},
+ {key:'admin',icon:'🛡️',title:'الأدمن',desc:'صلاحيات واستيراد وأرشيف وسجل — للمتقدم',screens:['control','import','archive','audit'],flow:['صلاحية','استيراد','أرشيف','سجل تعديلات']}
+];
+const WF_ADVANCED=['analysis','finstmt','wipreview','import','archive','audit'];
+const WF_ROLE_HUB={manager:'today',accountant:'today',accounts_manager:'banks',cfo:'tax',finance_manager:'banks',cust_accountant:'partners',logistics:'lc',ext_sup_eng:'lc',ext_sup_ind:'lc',local_sup_accountant:'partners',viewer:'today'};
+function wfHubOf(screen){return WF_HUBS.find(h=>h.screens.includes(screen))||WF_HUBS[0];}
+function wfHubScreens(h){return h.screens.filter(k=>canView(k));}
+function wfVisibleHubs(){
+ const first=WF_ROLE_HUB[state.role]||'today';
+ return WF_HUBS.filter(h=>wfHubScreens(h).length).slice().sort((a,b)=>(a.key===first?-1:0)-(b.key===first?-1:0));
+}
+function wfOpenHub(key){
+ const h=WF_HUBS.find(x=>x.key===key);if(!h)return false;
+ const scr=wfHubScreens(h);if(!scr.length){toast('المركز ده مش متاح لدورك.');return false;}
+ if(key==='today')return switchTab('dash');
+ /* شاشة واحدة: افتحها. أكتر: افتح الأولى واعرض خريطة المركز في المزيد */
+ if(scr.length===1)return switchTab(scr[0]);
+ switchTab(scr[0]);
+ setTimeout(()=>{openNavMore();const b=$('navMoreBody');if(b){const t=b.querySelector('[data-wf-hub="'+key+'"]');if(t)t.scrollIntoView({block:'start'});}},120);
+ return true;
+}
+function wfNextActions(){
+ const out=[];let d=null;try{d=homeTodayData();}catch(e){}
+ if(d){(d.uni||[]).slice(0,5).forEach((a,i)=>out.push({pri:a.pri||'med',title:a.title||a.text||'تنبيه',sub:a.problem||'افتح التنبيه واعرف الخطوة الجاية',go:'wfRunAlert('+i+')',label:a.actionLabel||'افتح'}));}
+ try{
+  const unread=(state.emailInbox||[]).filter(e=>e.status==='new').length;
+  if(unread&&canView('emailinbox'))out.push({pri:'med',title:unread+' بريد بنوك جديد لم يُقرأ',sub:'راجع التصنيف والمطلوب، وكشوف الحسابات استخلصها قبل الدمج',go:"switchTab('emailinbox')",label:'افتح البريد'});
+ }catch(e){}
+ try{
+  const pend=(state.users||[]).filter(u=>u.status==='pending').length;
+  if(pend&&canView('control'))out.push({pri:'med',title:pend+' طلب انضمام بانتظار القبول',sub:'راجع الدور والشاشات قبل التفعيل',go:"switchTab('control')",label:'راجع'});
+ }catch(e){}
+ const rank={high:0,med:1,medium:1,low:2};
+ return out.sort((a,b)=>(rank[a.pri]??3)-(rank[b.pri]??3)).slice(0,6);
+}
+function wfRunAlert(i){
+ let d=null;try{d=homeTodayData();}catch(e){}
+ const a=d&&(d.uni||[])[i];
+ if(a&&a.action){try{Function(a.action)();return true;}catch(e){logErr('wfAlert',e);}}
+ return openAllAlerts();
+}
+function wfHomeHtml(){
+ const acts=wfNextActions();const hubs=wfVisibleHubs();const first=WF_ROLE_HUB[state.role]||'today';
+ return '<div class="wf-wrap" id="wfHome">'
+ +'<button type="button" class="wf-search" onclick="wfOpenSearch()">🔍 دور على أي حاجة…<small>اعتماد أو عميل أو مورد أو صنف أو تحويل أو شاشة — اكتب جزء من الاسم أو الرقم</small></button>'
+ +'<div class="wf-sec"><h3>✅ اللي عليك دلوقتي</h3><div class="wf-hint">مرتبة بالأهمية، وكل واحدة بزر يوديك لمكانها على طول — دي بداية يومك.</div>'
+ +(acts.length?'<div class="wf-queue">'+acts.map(a=>'<button type="button" class="wf-task '+(a.pri==='high'?'high':'')+'" onclick="'+a.go+'"><span class="wt-main"><b>'+esc(a.title)+'</b><small>'+esc(a.sub)+'</small></span><span class="wt-go">'+esc(a.label)+'</span></button>').join('')+'</div>'
+   :'<div class="wf-empty">✅ مفيش حاجة مستعجلة عليك دلوقتي — اختار مركز شغل من تحت وكمل يومك.</div>')
+ +'</div>'
+ +'<div class="wf-sec"><h3>🧭 مراكز الشغل</h3><div class="wf-hint">كل شاشات التطبيق متجمعة في 7 مراكز حسب الشغلانة، ومركز دورك الأول مميز. الشاشات المتقدمة جوه «المزيد».</div>'
+ +'<div class="wf-hubs">'+hubs.map(h=>'<button type="button" class="wf-hub'+(h.key===first?' role-first':'')+'" data-wf-hub-card="'+h.key+'" onclick="wfOpenHub(\''+h.key+'\')"><span class="wh-ic">'+h.icon+'</span><b>'+esc(h.title)+(h.key===first?' · ابدأ هنا':'')+'</b><small>'+esc(h.desc)+'</small><span class="wf-flow">'+h.flow.map(esc).join(' ← ')+'</span><br><span class="wh-count">'+fmt(wfHubScreens(h).length,0)+' شاشة</span></button>').join('')+'</div></div></div>';
+}
+const _wfRenderHomeTop=renderHomeTop;
+renderHomeTop=function(){
+ _wfRenderHomeTop();
+ const el=$('homeTop');if(!el||state._homeLoading||state._homeError)return;
+ const greet=el.querySelector('.home-greet');
+ const wrap=document.createElement('div');wrap.innerHTML=wfHomeHtml();
+ const node=wrap.firstChild;
+ if(greet&&greet.nextSibling)el.insertBefore(node,greet.nextSibling);else el.prepend(node);
+};
+function wfRenderCrumbs(screen){
+ const panel=$('p-'+screen);if(!panel)return;
+ let bar=panel.querySelector(':scope > .wf-crumbs');
+ if(!bar){bar=document.createElement('div');bar.className='wf-crumbs';panel.prepend(bar);}
+ const h=wfHubOf(screen);const meta=typeof navScreenMeta==='function'?navScreenMeta(screen):{label:screen};
+ const stepIdx=Math.min(h.screens.indexOf(screen),h.flow.length-1);
+ bar.innerHTML='<div class="cr-line"><button type="button" onclick="switchTab(\'dash\')">☀️ اليوم</button><span>‹</span>'
+ +'<button type="button" onclick="wfOpenHub(\''+h.key+'\')">'+h.icon+' '+esc(h.title)+'</button><span>‹</span>'
+ +'<span class="cr-cur">'+esc(meta.full||meta.label)+'</span></div>'
+ +'<div class="wf-steps" aria-label="خطوات الشغل">'+h.flow.map((f,i)=>'<span class="wf-step'+(i===stepIdx?' on':'')+'">'+(i+1)+'. '+esc(f)+'</span>').join('')+'</div>';
+}
+const _wfSwitchTab=switchTab;
+switchTab=function(name,opts){
+ const ok=_wfSwitchTab(name,opts);
+ if(ok!==false&&name!=='users')setTimeout(()=>wfRenderCrumbs(name),40);
+ return ok;
+};
+/* المزيد مجمّع بمراكز الشغل — المتقدم معلّم، والتثبيت كما هو */
+const _wfRenderNavMoreGrid=renderNavMoreGrid;
+renderNavMoreGrid=function(q){
+ const body=$('navMoreBody');if(!body)return false;
+ q=String(q||'').trim().toLowerCase();
+ const permitted=navPermittedScreens();const bar=navBarKeys();
+ const match=k=>{const m=navScreenMeta(k);const h=wfHubOf(k);return !q||(m.label+' '+m.full+' '+k+' '+h.title).toLowerCase().includes(q);};
+ let html='<div class="wf-more-desc">الشاشات متجمعة حسب الشغلانة. دوسة طويلة على أي شاشة تثبتها في الشريط أو تشيلها.</div>';
+ let any=false;
+ wfVisibleHubs().forEach(h=>{
+  const keys=h.screens.filter(k=>permitted.includes(k)&&match(k));
+  if(!keys.length)return;any=true;
+  html+='<h3 class="wf-more-hub" data-wf-hub="'+h.key+'">'+h.icon+' '+esc(h.title)+'</h3><div class="wf-more-desc">'+esc(h.desc)+' · '+h.flow.map(esc).join(' ← ')+'</div>'
+   +'<div class="nav-more-grid">'+keys.map(k=>navTileHtml(k,bar.includes(k)).replace('</span></div>','</span>'+(WF_ADVANCED.includes(k)?'<span class="wf-adv">متقدمة</span>':'')+'</div>')).join('')+'</div>';
+ });
+ body.innerHTML=any?html:'<div class="nav-more-empty">لا شاشة مطابقة لبحثك</div>';
+ return true;
+};
+/* بحث شامل: شاشات + سجلات، بصلاحية الدور فقط */
+function wfEnsureSearchModal(){
+ let m=$('wfSearchModal');if(m)return m;
+ m=document.createElement('div');m.className='modal';m.id='wfSearchModal';
+ m.innerHTML='<div class="box"><button type="button" class="x-close" aria-label="إغلاق" onclick="closeV5Modal(\'wfSearchModal\')">✕</button>'
+ +'<h3 style="margin:0 0 4px">🔍 دور على أي حاجة</h3><div class="muted" style="font-size:11.5px;line-height:1.7">اعتماد، عميل، مورد، صنف، تحويل، بريد، أو شاشة — النتائج من بياناتك وصلاحيتك بس.</div>'
+ +'<input id="wfSearchInput" type="search" placeholder="اكتب اسم أو رقم…" oninput="wfRenderSearch(this.value)" style="width:100%;box-sizing:border-box;min-height:48px;margin-top:10px" />'
+ +'<div class="wf-results" id="wfSearchResults"></div></div>';
+ m.onclick=e=>{if(e.target===m)closeV5Modal('wfSearchModal');};
+ document.body.appendChild(m);return m;
+}
+function wfOpenSearch(){
+ wfEnsureSearchModal();openV5Modal('wfSearchModal');wfRenderSearch('');
+ setTimeout(()=>{const i=$('wfSearchInput');if(i)i.focus();},80);return true;
+}
+function wfNorm(t){return String(t||'').toLowerCase().replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');}
+function wfSearch(q){
+ q=wfNorm(q).trim();const out=[];
+ const hit=(...vals)=>!q||vals.some(v=>wfNorm(v).includes(q));
+ navPermittedScreens().forEach(k=>{const m=navScreenMeta(k);const h=wfHubOf(k);
+  if(hit(m.label,m.full,h.title,k))out.push({icon:m.icon,title:m.full||m.label,sub:'شاشة · '+h.title,go:"closeV5Modal('wfSearchModal');switchTab('"+k+"')"});});
+ if(q.length>=2){
+  if(canView('lctrack'))(state.lcs||[]).filter(r=>hit(r.lc_number,r.supplier,r.invoice_no)).slice(0,6).forEach(r=>out.push({icon:'📑',title:'اعتماد '+(r.lc_number||''),sub:(r.supplier||'')+' · الاعتمادات والشحن',go:"closeV5Modal('wfSearchModal');openLcStory("+JSON.stringify(String(r.lc_number||''))+")"}));
+  if(canView('customers'))(state.customers||[]).filter(r=>hit(r.name,r.code)).slice(0,6).forEach(r=>out.push({icon:'👥',title:r.name||'عميل',sub:'عميل · العملاء والموردون',go:"closeV5Modal('wfSearchModal');switchTab('customers');openCustomerDetail('"+r.id+"')"}));
+  if(canView('partners'))(state.suppliers||[]).filter(r=>hit(r.name,r.account_code)).slice(0,6).forEach(r=>out.push({icon:'🤝',title:r.name||'مورد',sub:'مورد · العملاء والموردون',go:"closeV5Modal('wfSearchModal');switchTab('partners')"}));
+  if(canView('items')||canView('stock'))(state.items||[]).filter(r=>hit(r.name,r.sku,r.code)).slice(0,6).forEach(r=>out.push({icon:'🏷️',title:r.name||'صنف',sub:'صنف · المخازن',go:"closeV5Modal('wfSearchModal');switchTab('"+(canView('items')?'items':'stock')+"')"}));
+  if(canView('transfers'))(state.transfers||[]).filter(r=>hit(r.lc_number,r.supplier_name,r.bl_no,r.form4_no)).slice(0,6).forEach(r=>out.push({icon:'💸',title:'تحويل '+(r.lc_number||r.supplier_name||''),sub:'تحويل خارجي · البنوك والتحويلات',go:"closeV5Modal('wfSearchModal');switchTab('transfers')"}));
+  if(canView('emailinbox'))(state.emailInbox||[]).filter(r=>hit(r.subject,r.from_addr)).slice(0,6).forEach(r=>out.push({icon:'📥',title:r.subject||'بريد',sub:'بريد بنوك · البنوك والتحويلات',go:"closeV5Modal('wfSearchModal');switchTab('emailinbox')"}));
+ }
+ return out.slice(0,30);
+}
+function wfRenderSearch(q){
+ const box=$('wfSearchResults');if(!box)return false;
+ const rows=wfSearch(q);
+ box.innerHTML=rows.length?rows.map((r,i)=>'<button type="button" class="wf-result" data-wf-result="'+i+'" onclick="'+esc(r.go)+'"><span style="font-size:19px">'+r.icon+'</span><span><b>'+esc(r.title)+'</b><small>'+esc(r.sub)+'</small></span></button>').join('')
+  :'<div class="wf-empty">مفيش نتيجة مطابقة — جرّب جزء أقصر من الاسم أو الرقم.</div>';
+ return true;
+}
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='k'){e.preventDefault();wfOpenSearch();}
+});
 
 (async function init() {
   applyTheme(); initHeaderScene(); initHeaderClock(); if (typeof initWorkHours === 'function') initWorkHours(); initWeather(); initQrCards(); initIntro(); initUsageTracking(); initInstallPrompt(); /* v5.24: تتبع الاستخدام */ initWelcomeSound(); if (typeof initWorkEmailAlert === 'function') initWorkEmailAlert(); initBackNav(); /* v5.58 */ initLoginMarketing(); initLogo(); loadRemembered(); initFx(); initSlideshow(); loadSlides(); updateGreeting(); initAutocomplete(); setTimeout(hideSplash, introTargetMs() + 600); /* v5.37 */
