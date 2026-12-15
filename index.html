@@ -2600,6 +2600,8 @@
     <!-- ========== v5.13: لوحة الأدمن (المشرف فقط) — المستخدمون + الصلاحيات + الإعلانات + الإشعارات + الإعدادات ========== -->
     <div id="p-control" class="panel">
       <div class="card" id="adminPerms587Card"><div id="adminPerms587"></div></div>
+      <div class="card" id="balancesExportCard"><div id="balancesExportRoot"></div></div>
+      <div class="card" id="resetAdminCard"><div id="resetAdminRoot"></div></div>
       <details id="adminLegacyTools"><summary>أدوات الأدمن الأخرى</summary>
       <div class="card">
         <h2>🛡️ لوحة الأدمن <button class="sm ghost helpq" onclick="openHelp('control')" title="تعليمات هذا التبويب">؟</button></h2>
@@ -3214,7 +3216,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.94</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.96</span></footer>
 </div>
 </div>
 
@@ -3759,7 +3761,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.94'; /* v5.94: جاهزية ضريبية مربوطة بالسجلات */ /* v5.93: كشوف حسابات ماجد/وسام من بريد البنوك — استخلاص وتحليل ومراجعة قبل الدمج */ /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.96'; /* v5.96: تصفير البيانات المرفوعة من الأدمن — باكب إجباري وتأكيد مكتوب، الضرائب محمية */ /* v5.95: تصدير الأرصدة من الأدمن */ /* v5.94: جاهزية ضريبية مربوطة بالسجلات */ /* v5.93: كشوف حسابات ماجد/وسام من بريد البنوك — استخلاص وتحليل ومراجعة قبل الدمج */ /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -12858,6 +12860,8 @@ async function savePerm(role, screen, field, value) {
   applyPagePerms(); toast('تم حفظ الصلاحية');
 }
 function renderControl() {
+  if (typeof renderBalancesExport === 'function') renderBalancesExport();
+  if (typeof renderResetAdmin === 'function') renderResetAdmin();
   applyOldPermMatrixFlag(); if (typeof renderAdminPerms587 === 'function') renderAdminPerms587();
   const tb = $('permBody'); if (!tb) return;
   const roles = allRoleKeys().map(r => [r, roleLabel(r)]); /* v5.54 */
@@ -26831,6 +26835,272 @@ function taxPrint(kind,id){
   if(!w){toast('المتصفح منع نافذة الطباعة.');return;}
   w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>طباعة ضريبية</title><style>body{font-family:Tahoma,Arial}</style></head><body>'+body+'</body></html>');
   w.document.close();w.focus();w.print();
+}
+
+/* ===== v5.95: تصدير الأرصدة من الأدمن — الكل بدوسة أو أجزاء ===== */
+const BAL_SECTIONS=[
+ {key:'stock',label:'أرصدة المخازن',screen:'stock',source:'warehouse_items + stock_movements'},
+ {key:'customers',label:'أرصدة العملاء',screen:'customers',source:'customers + customer_invoices + customer_payments'},
+ {key:'suppliers',label:'أرصدة الموردين',screen:'partners',source:'suppliers'},
+ {key:'banks',label:'أرصدة البنوك',screen:'bankrec',source:'bank_accounts + bank_statements'},
+ {key:'lcs',label:'أرصدة الاعتمادات',screen:'lctrack',source:'foreign_purchases_2026'}];
+function balCanExport(){const r=state.baseRole||state.role;return state.demo||['manager','accounts_manager','cfo','finance_manager'].includes(r);}
+function balSectionAllowed(sec){return balCanExport()&&(state.demo||canExport(sec.screen));}
+function balOptsFromUi(all){
+ const q=k=>{const e=document.querySelector('[data-bal-sec="'+k+'"]');return e?e.checked:true;};
+ return {all:!!all,sections:BAL_SECTIONS.filter(x=>balSectionAllowed(x)&&(all||q(x.key))).map(x=>x.key),
+  warehouse:($('balWh')||{}).value||'',sector:($('balSector')||{}).value||'',asOf:($('balAsOf')||{}).value||''};
+}
+function balSum(rows,k){return Math.round(rows.reduce((a,r)=>a+num(r[k]),0)*100)/100;}
+function balancesExportData(o){
+ o=o||{};const secs=o.sections||BAL_SECTIONS.map(x=>x.key);const out=[];
+ const meta=x=>BAL_SECTIONS.find(y=>y.key===x);
+ if(secs.includes('stock')){
+  let rows=computeBalances(o.warehouse||'');
+  if(o.warehouse)rows=rows.filter(b=>!b.wh||!b.wh.size||b.wh.has(o.warehouse));
+  const data=rows.map(b=>({'المخزن':o.warehouse||[...(b.wh||[])].join('، ')||'كل المخازن','الكود':b.item.code||'','الصنف':b.item.name||'','الوحدة':b.item.unit||'','افتتاحي':b.openQ,'وارد':b.inQ,'منصرف':b.outQ,'تسويات':b.adj,'الرصيد':b.bal,'متوسط التكلفة':b.avg,'قيمة المخزون':b.value,'حد الطلب':b.min}));
+  out.push({key:'stock',name:'أرصدة المخازن',source:meta('stock').source,rows:data,total:{'الصنف':'الإجمالي','قيمة المخزون':balSum(data,'قيمة المخزون')},summary:'قيمة المخزون '+fmt(balSum(data,'قيمة المخزون'),0)+' ج.م'});
+ }
+ if(secs.includes('customers')){
+  const data=custRows(true).map(r=>({'الكود':r.customer.code||'','العميل':r.customer.name||'','نوع الحساب':CUST_KIND_LBL[custKind(r.customer)]||'','افتتاحي':r.opening,'فواتير':r.invTotal,'تحصيلات':r.payTotal,'الرصيد':r.balance,'الحالة':Math.abs(r.balance)<.005?'مسدد':r.balance>0?'مدين':'دائن','المتأخر':r.overdue,'آخر حركة':r.lastDate||''}));
+  out.push({key:'customers',name:'أرصدة العملاء',source:meta('customers').source,rows:data,total:{'العميل':'الإجمالي','الرصيد':balSum(data,'الرصيد'),'المتأخر':balSum(data,'المتأخر')},summary:'صافي '+fmt(balSum(data,'الرصيد'),0)+' ج.م · متأخر '+fmt(balSum(data,'المتأخر'),0)});
+ }
+ if(secs.includes('suppliers')){
+  let sups=visibleSuppliers();if(o.sector)sups=sups.filter(x=>supplierSector(x)===o.sector||(o.sector==='none'&&!supplierSector(x)));
+  const data=sups.map(x=>({'كود الحساب':x.account_code||'غير متكود','المورد':x.name||'','النوع':isUnclassifiedSupplier(x)?'غير مصنّف':KIND_LBL[supplierKind(x)],'القطاع':SECTOR_LBL[supplierSector(x)]||'غير مصنّف','المسؤول':x.responsible_name||'','مدين':num(x.balance_debit),'دائن':num(x.balance_credit),'الصافي':num(x.balance_debit)-num(x.balance_credit),'العملة':x.currency||'EGP'}));
+  const byCur={};data.forEach(r=>{byCur[r['العملة']]=(byCur[r['العملة']]||0)+r['الصافي'];});
+  out.push({key:'suppliers',name:'أرصدة الموردين',source:meta('suppliers').source,rows:data,total:{'المورد':'الإجمالي','مدين':balSum(data,'مدين'),'دائن':balSum(data,'دائن'),'الصافي':balSum(data,'الصافي')},summary:Object.entries(byCur).map(([c,v])=>c+' صافي '+fmt(v,0)).join(' · ')||'لا أرصدة'});
+ }
+ if(secs.includes('banks')){
+  const data=(state.bankAccounts||[]).map(a=>{const st=(state.bankStatements||[]).filter(x=>String(x.account_id)===String(a.id)&&(!o.asOf||String(x.period_to||'')<=o.asOf)).sort((x,y)=>String(y.period_to||'').localeCompare(String(x.period_to||'')))[0]||null;
+   return {'البنك':(bankById(a.bank_id)||{}).name||'','الحساب':a.name||'','رقم الحساب':maskAcctNo(a.account_no),'العملة':a.currency||'EGP','رصيد الإقفال':st&&st.closing_balance!==null&&st.closing_balance!==undefined?num(st.closing_balance):'','حتى تاريخ':st?st.period_to||'':'لا كشف محفوظ','ملف الكشف':st?st.source_file||'':''};});
+  const byCur={};data.forEach(r=>{if(r['رصيد الإقفال']!=='')byCur[r['العملة']]=(byCur[r['العملة']]||0)+num(r['رصيد الإقفال']);});
+  out.push({key:'banks',name:'أرصدة البنوك',source:meta('banks').source,rows:data,total:{'البنك':'الإجمالي'},summary:Object.entries(byCur).map(([c,v])=>c+' '+fmt(v,0)).join(' · ')||'لا أرصدة إقفال محفوظة'});
+ }
+ if(secs.includes('lcs')){
+  let rows=visibleLcs();if(o.sector&&o.sector!=='none')rows=rows.filter(r=>lcSector(r)===o.sector);if(o.sector==='none')rows=rows.filter(r=>!lcSector(r));
+  if(o.asOf)rows=rows.filter(r=>!r.invoice_date||String(r.invoice_date)<=o.asOf);
+  const data=groupByLC(rows).map(g=>({'رقم الاعتماد':g.lc_number,'المورد':g.supplier,'القطاع':SECTOR_LBL[lcSector(g.rows[0])]||'غير مصنّف','تاريخ الفاتورة':g.invoice_date||'','العملة':g.currency||'','القيمة الأجنبية':g.foreign_amount,'قيمة البضاعة ج.م':g.amount_egp,'المصاريف ج.م':g.other_costs_total,'إجمالي التكلفة ج.م':g.total_cost,'عدد الفواتير':g.count}));
+  out.push({key:'lcs',name:'أرصدة الاعتمادات',source:meta('lcs').source,rows:data,total:{'رقم الاعتماد':'الإجمالي','قيمة البضاعة ج.م':balSum(data,'قيمة البضاعة ج.م'),'المصاريف ج.م':balSum(data,'المصاريف ج.م'),'إجمالي التكلفة ج.م':balSum(data,'إجمالي التكلفة ج.م')},summary:'إجمالي التكلفة '+fmt(balSum(data,'إجمالي التكلفة ج.م'),0)+' ج.م'});
+ }
+ return out;
+}
+function renderBalancesExport(){
+ const root=$('balancesExportRoot');if(!root)return;
+ if(!balCanExport()){root.innerHTML='<h2>تصدير الأرصدة</h2><div class="muted">التصدير للمشرف والمديرين الماليين فقط.</div>';return;}
+ const whs=uniq([...(state.warehouses||[]).map(w=>w.name),...(state.moves||[]).map(m=>m.warehouse)]).filter(Boolean);
+ const curWh=($('balWh')||{}).value||'',curSec=($('balSector')||{}).value||'',curDate=($('balAsOf')||{}).value||'';
+ const checked={};document.querySelectorAll('[data-bal-sec]').forEach(e=>checked[e.dataset.balSec]=e.checked);
+ root.innerHTML='<h2>تصدير الأرصدة — الكل أو جزء منها</h2>'
+ +'<div class="muted">دوسة واحدة تصدّر كل الأرصدة Excel، أو علّم على الأقسام اللي عايزها بس. كل شيت فيه الإجمالي ومصدره وعدد صفوفه.</div>'
+ +'<div class="row" style="margin:10px 0"><button class="ok" style="min-height:48px;font-size:15px" onclick="exportBalancesXlsx(true)">تصدير كل الأرصدة Excel</button></div>'
+ +'<div class="row">'+BAL_SECTIONS.map(x=>'<label style="min-height:44px;display:flex;align-items:center;gap:6px"><input type="checkbox" data-bal-sec="'+x.key+'" '+(checked[x.key]===false?'':'checked')+' '+(balSectionAllowed(x)?'':'disabled')+' onchange="renderBalancesPreview()"> '+x.label+(balSectionAllowed(x)?'':' (غير مسموح)')+'</label>').join('')+'</div>'
+ +'<div class="row"><button class="ghost sm" onclick="balSelectAll(true)">تحديد الكل</button><button class="ghost sm" onclick="balSelectAll(false)">إلغاء الكل</button>'
+ +'<label>المخزن <select id="balWh" onchange="renderBalancesPreview()"><option value="">كل المخازن</option>'+whs.map(w=>'<option '+(w===curWh?'selected':'')+' value="'+esc(w)+'">'+esc(w)+'</option>').join('')+'</select></label>'
+ +'<label>القطاع <select id="balSector" onchange="renderBalancesPreview()"><option value="">كل القطاعات</option><option value="eng" '+(curSec==='eng'?'selected':'')+'>الهندسي</option><option value="ind" '+(curSec==='ind'?'selected':'')+'>الصناعي</option><option value="none" '+(curSec==='none'?'selected':'')+'>غير مصنّف</option></select></label>'
+ +'<label>حتى تاريخ <input type="date" id="balAsOf" value="'+esc(curDate)+'" onchange="renderBalancesPreview()"></label></div>'
+ +'<div class="muted">التاريخ يطبق على الاعتمادات (تاريخ الفاتورة) والبنوك (آخر كشف حتى التاريخ)؛ باقي الأرصدة هي الحالية في التطبيق.</div>'
+ +'<div id="balPreview" style="margin:10px 0"></div>'
+ +'<div class="row"><button class="sec" onclick="exportBalancesXlsx(false)">Excel للمحدد</button><button class="sec" onclick="exportBalancesCsv()">CSV للمحدد</button><button class="ghost" onclick="printBalances()">طباعة / PDF</button></div>';
+ renderBalancesPreview();
+}
+function balSelectAll(v){document.querySelectorAll('[data-bal-sec]:not(:disabled)').forEach(e=>e.checked=v);renderBalancesPreview();}
+function renderBalancesPreview(){
+ const el=$('balPreview');if(!el)return;const data=balancesExportData(balOptsFromUi(false));
+ el.innerHTML=data.length?'<div class="tblwrap"><table><thead><tr><th>القسم</th><th>صفوف</th><th>الإجمالي</th><th>المصدر</th></tr></thead><tbody>'
+  +data.map(x=>'<tr><td><b>'+esc(x.name)+'</b></td><td>'+fmt(x.rows.length,0)+'</td><td>'+esc(x.summary)+'</td><td class="muted">'+esc(x.source)+' — '+fmt(x.rows.length,0)+' صف</td></tr>').join('')
+  +'</tbody></table></div>':'<div class="muted">علّم على قسم واحد على الأقل.</div>';
+}
+function balGuard(data){if(!balCanExport()){toast('تصدير الأرصدة للمشرف والمديرين الماليين فقط.');return false;}if(!data.length){toast('علّم على قسم واحد على الأقل.');return false;}return true;}
+function exportBalancesXlsx(all){
+ const o=balOptsFromUi(all),data=balancesExportData(o);if(!balGuard(data))return;
+ if(!window.XLSX){toast('تعذّر تجهيز Excel — تأكد من الاتصال.');return;}
+ const wb=XLSX.utils.book_new();
+ const sum=[['تصدير الأرصدة — SigmaFlow'],['تاريخ التصدير',new Date().toISOString().slice(0,10)],['حتى تاريخ',o.asOf||'الحالي'],['المخزن',o.warehouse||'كل المخازن'],['القطاع',o.sector||'الكل'],[],['القسم','عدد الصفوف','الإجمالي','المصدر']]
+  .concat(data.map(x=>[x.name,x.rows.length,x.summary,x.source]));
+ XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sum),'الملخص');
+ data.forEach(x=>{
+  const heads=x.rows.length?Object.keys(x.rows[0]):['لا بيانات'];
+  const aoa=[[x.name],['المصدر: '+x.source+' — '+x.rows.length+' صف'],[],heads]
+   .concat(x.rows.map(r=>heads.map(h=>r[h]??'')))
+   .concat([heads.map(h=>x.total[h]??'')]);
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),x.name.slice(0,31));
+ });
+ XLSX.writeFile(wb,'أرصدة-SigmaFlow-'+new Date().toISOString().slice(0,10)+'.xlsx');
+ toast('اتصدّرت الأرصدة Excel ✅');
+}
+function exportBalancesCsv(){
+ const data=balancesExportData(balOptsFromUi(false));if(!balGuard(data))return;
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ let csv='\ufeffالقسم,الكود/الرقم,الاسم,التفاصيل,الرصيد/القيمة,العملة,المصدر\n';
+ data.forEach(x=>x.rows.forEach(r=>{
+  const vals=Object.values(r);
+  csv+=[x.name,vals[0]??'',vals[1]??'',Object.entries(r).map(([k,v])=>k+': '+v).join(' | '),r['الرصيد']??r['الصافي']??r['رصيد الإقفال']??r['إجمالي التكلفة ج.م']??r['قيمة المخزون']??'',r['العملة']||'EGP',x.source].map(q).join(',')+'\n';
+ }));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.download='أرصدة-SigmaFlow-'+new Date().toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ toast('اتصدّرت الأرصدة CSV ✅');
+}
+function printBalances(){
+ const data=balancesExportData(balOptsFromUi(false));if(!balGuard(data))return;
+ let body='<h1>أرصدة SigmaFlow — '+new Date().toISOString().slice(0,10)+'</h1>';
+ data.forEach(x=>{
+  const heads=x.rows.length?Object.keys(x.rows[0]):[];
+  body+='<section style="break-inside:avoid"><h2>'+esc(x.name)+' ('+x.rows.length+' صف)</h2><p>'+esc(x.summary)+' — المصدر: '+esc(x.source)+'</p>';
+  if(heads.length)body+='<table border="1" cellspacing="0" cellpadding="5" style="border-collapse:collapse;width:100%"><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'
+   +x.rows.map(r=>'<tr>'+heads.map(h=>'<td>'+esc(r[h]??'')+'</td>').join('')+'</tr>').join('')
+   +'<tr>'+heads.map(h=>'<td><b>'+esc(x.total[h]??'')+'</b></td>').join('')+'</tr></tbody></table>';
+  body+='</section>';
+ });
+ const w=window.open('','_blank');if(!w){toast('المتصفح منع نافذة الطباعة.');return;}
+ w.document.write('<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>أرصدة SigmaFlow</title><style>body{font-family:Tahoma,Arial}section{page-break-inside:avoid;margin-bottom:24px}th{background:#0F3560;color:#fff}</style></head><body>'+body+'</body></html>');
+ w.document.close();w.focus();w.print();
+}
+
+
+/* ===== v5.96: تصفير البيانات المرفوعة من الأدمن — مشرف فقط، باكب إجباري، تأكيد مكتوب ===== */
+const RESET_SECTIONS=[
+ {key:'lcs',label:'الاعتمادات',tables:['foreign_purchases_2026'],stateKeys:['lcs'],totalKey:'lcs',totalField:'total_cost',totalLabel:'إجمالي التكلفة'},
+ {key:'stock',label:'المخازن والأصناف والحركات',tables:['stock_movements','warehouse_items','warehouses'],stateKeys:['moves','items','warehouses']},
+ {key:'customers',label:'العملاء وفواتيرهم وتحصيلاتهم',tables:['payment_allocations','ach_entries','customer_period_rows','customer_period_snapshots','guarantee_letters','customer_invoices','customer_payments','sales_orders','customers'],stateKeys:['paymentAllocations','achEntries','periodRows','periodSnapshots','guaranteeLetters','customerInvoices','customerPayments','salesOrders','customers'],totalKey:'customerInvoices',totalField:'amount',totalLabel:'إجمالي الفواتير'},
+ {key:'suppliers',label:'الموردون وميزان المراجعة',tables:['suppliers'],stateKeys:['suppliers'],totalKey:'suppliers',totalField:'balance_credit',totalLabel:'إجمالي الدائن'},
+ {key:'banks',label:'البنوك والحسابات والكشوف والشيكات',tables:['bank_statement_lines','bank_statements','bank_cheques','bank_notes','statement_formats','bank_accounts','banks'],stateKeys:['stmtLines','bankStatements','bankCheques','bankNotes','stmtFormats','bankAccounts','banks'],totalKey:'bankStatements',totalField:'closing_balance',totalLabel:'أرصدة إقفال الكشوف'},
+ {key:'transfers',label:'التحويلات الخارجية ومستنداتها',tables:['transfer_documents','transfer_events','foreign_transfers'],stateKeys:['transferDocs','transferEvents','transfers'],totalKey:'transfers',totalField:'amount',totalLabel:'إجمالي التحويلات'},
+ {key:'po',label:'أوامر الشراء الخارجية',tables:['foreign_purchase_orders'],stateKeys:['foreignPOs'],totalKey:'foreignPOs',totalField:'amount',totalLabel:'إجمالي الأوامر'},
+ {key:'email',label:'بريد الاعتمادات والبنوك',tables:['email_inbox'],stateKeys:['emailInbox']}];
+let resetPreviewData=null,resetBackupFor=null,resetBusy=false;
+function resetIsManager(){return (state.baseRole||state.role)==='manager'&&!state.viewAs;}
+function resetSelected(){return RESET_SECTIONS.filter(s=>{const e=document.querySelector('[data-reset-sec="'+s.key+'"]');return e&&e.checked;}).map(s=>s.key);}
+function resetSelKey(keys){return [...keys].sort().join(',');}
+function renderResetAdmin(){
+ const root=$('resetAdminRoot');if(!root)return;
+ if(!resetIsManager()&&!state.demo){root.innerHTML='<h2>تصفير البيانات المرفوعة</h2><div class="muted">التصفير للمشرف فقط.</div>';return;}
+ const checked={};document.querySelectorAll('[data-reset-sec]').forEach(e=>checked[e.dataset.resetSec]=e.checked);
+ root.innerHTML='<h2>تصفير البيانات المرفوعة — قسم أو الكل</h2>'
+ +'<div class="msg" style="background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d"><b>تحذير:</b> التصفير حذف نهائي لا يمكن التراجع عنه من التطبيق. قبل التنفيذ لازم معاينة + نسخة احتياطية تنزل على جهازك وتتحفظ في الأرشيف + كتابة كلمة «تصفير». الأعضاء والصلاحيات والإعدادات والأرشيف نفسه لا تتمس.</div>'
+ +'<div class="row" style="margin:10px 0">'+RESET_SECTIONS.map(s=>'<label style="min-height:44px;display:flex;align-items:center;gap:6px"><input type="checkbox" data-reset-sec="'+s.key+'" '+(checked[s.key]?'checked':'')+' onchange="resetInvalidate()"> '+s.label+'</label>').join('')+'</div>'
+ +'<div class="row"><button class="ghost sm" onclick="resetSelectAll(true)">تحديد الكل</button><button class="ghost sm" onclick="resetSelectAll(false)">إلغاء الكل</button>'
+ +'<button class="sec" style="min-height:44px" onclick="resetPreview()">1) معاينة اللي هيتصفّر</button>'
+ +'<button class="sec" style="min-height:44px" id="resetBackupBtn" onclick="resetBackup()" disabled>2) نسخة احتياطية إجبارية</button></div>'
+ +'<div id="resetPreviewBox" style="margin:10px 0"></div>'
+ +'<div class="msg" style="background:#fffbeb;border:1px solid #fde68a;color:#78350f"><b>الضرائب لا تُصفَّر:</b> الفواتير الضريبية ومرفقاتها وسجل تعديلاتها والإقرارات محمية في قاعدة البيانات بلا حذف — الإلغاء بسبب من شاشة «الجاهزية الضريبية» فقط. ولو فيه فاتورة ضريبية مربوطة باعتماد أو فاتورة عميل، تصفير الاعتمادات/العملاء هيترفض لحد ما تتلغي.</div>'
+ +'<div class="row" style="margin-top:10px"><label>3) اكتب كلمة <b>تصفير</b> للتأكيد<br><input id="resetConfirmInput" placeholder="تصفير" oninput="resetSyncExec()" style="min-height:44px"></label>'
+ +'<button class="bad" id="resetExecBtn" style="min-height:48px;font-size:15px" onclick="resetExecute()" disabled>4) صفّر المحدد نهائياً</button></div>'
+ +'<div id="resetResult" style="margin-top:10px"></div>';
+ resetSyncExec();
+}
+function resetSelectAll(v){document.querySelectorAll('[data-reset-sec]').forEach(e=>e.checked=v);resetInvalidate();}
+function resetInvalidate(){resetPreviewData=null;resetBackupFor=null;const b=$('resetBackupBtn');if(b)b.disabled=true;const p=$('resetPreviewBox');if(p)p.innerHTML='';resetSyncExec();}
+function resetSyncExec(){
+ const btn=$('resetExecBtn');if(!btn)return;
+ const typed=($('resetConfirmInput')||{}).value||'';
+ const ready=!resetBusy&&resetBackupFor&&resetBackupFor===resetSelKey(resetSelected())&&typed.trim()==='تصفير';
+ btn.disabled=!ready;
+}
+async function resetCountTable(t){
+ if(state.demo){const sec=RESET_SECTIONS.find(s=>s.tables.includes(t));const idx=sec?sec.tables.indexOf(t):-1;const k=sec&&idx>=0?sec.stateKeys[idx]:null;return k?(state[k]||[]).length:0;}
+ const {count,error}=await db.from(t).select('id',{count:'exact',head:true}).eq('org_id',state.org);
+ if(error)throw error;return count||0;
+}
+async function resetPreview(){
+ if(resetBusy)return;
+ const keys=resetSelected();
+ if(!keys.length){toast('علّم على قسم واحد على الأقل.');return;}
+ if(!resetIsManager()&&!state.demo){toast('التصفير للمشرف فقط.');return;}
+ resetBusy=true;
+ try{
+  const rows=[];let grand=0;
+  for(const s of RESET_SECTIONS.filter(x=>keys.includes(x.key))){
+   let n=0;const per=[];
+   for(const t of s.tables){const c=await resetCountTable(t);per.push(t+' ('+fmt(c,0)+')');n+=c;}
+   let total='';
+   if(s.totalKey&&s.totalField){const sum=(state[s.totalKey]||[]).reduce((a,r)=>a+num(r[s.totalField]),0);total=s.totalLabel+': '+fmt(sum,0)+' (من البيانات المحمّلة)';}
+   rows.push({key:s.key,label:s.label,count:n,tables:per.join(' · '),total});grand+=n;
+  }
+  let taxNote='';
+  if(!state.demo&&(keys.includes('lcs')||keys.includes('customers'))){
+   const {count}=await db.from('tax_invoices').select('id',{count:'exact',head:true}).eq('org_id',state.org).not(keys.includes('lcs')?'lc_id':'invoice_id','is',null);
+   if(count)taxNote='<div class="msg" style="background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d">تنبيه: '+fmt(count,0)+' فاتورة ضريبية مربوطة — التصفير هيترفض من قاعدة البيانات لحد ما تتلغي من شاشة الجاهزية الضريبية.</div>';
+  }
+  resetPreviewData={keys,rows,grand};
+  const box=$('resetPreviewBox');
+  if(box)box.innerHTML='<div class="tblwrap"><table><thead><tr><th>القسم</th><th>صفوف هتتحذف</th><th>الجداول</th><th>الإجمالي</th></tr></thead><tbody>'
+   +rows.map(r=>'<tr><td><b>'+esc(r.label)+'</b></td><td>'+fmt(r.count,0)+'</td><td class="muted">'+esc(r.tables)+'</td><td>'+esc(r.total||'—')+'</td></tr>').join('')
+   +'<tr><td><b>الإجمالي</b></td><td><b>'+fmt(grand,0)+' صف</b></td><td></td><td></td></tr></tbody></table></div>'+taxNote
+   +'<div class="muted">الخطوة الجاية إجبارية: النسخة الاحتياطية قبل ما زرار التصفير يفتح.</div>';
+  const b=$('resetBackupBtn');if(b)b.disabled=false;
+ }catch(e){logErr('resetPreview',e);toast('تعذّرت المعاينة — تأكد من الاتصال.');}
+ resetBusy=false;resetSyncExec();
+}
+async function resetFetchTable(t){
+ const out=[];const page=1000;
+ for(let from=0;;from+=page){
+  const {data,error}=await db.from(t).select('*').eq('org_id',state.org).range(from,from+page-1);
+  if(error)throw error;out.push(...(data||[]));
+  if(!data||data.length<page)break;
+ }
+ return out;
+}
+async function resetBackup(){
+ if(resetBusy||!resetPreviewData)return;
+ const keys=resetSelected();
+ if(resetSelKey(keys)!==resetSelKey(resetPreviewData.keys)){toast('الاختيار اتغير — اعمل معاينة تاني الأول.');resetInvalidate();return;}
+ resetBusy=true;resetSyncExec();
+ try{
+  const data={app:'SigmaFlow',kind:'pre-reset-backup',created_at:new Date().toISOString(),org:state.demo?'demo':state.org,sections:keys,by:bkMyName(),tables:{}};
+  let totalRows=0;
+  for(const s of RESET_SECTIONS.filter(x=>keys.includes(x.key))){
+   for(let i=0;i<s.tables.length;i++){
+    const t=s.tables[i];
+    const rows=state.demo?JSON.parse(JSON.stringify(state[s.stateKeys[i]]||[])):await resetFetchTable(t);
+    data.tables[t]=rows;totalRows+=rows.length;
+   }
+  }
+  const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
+  const fileName='backup-before-reset-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.json';
+  bkDownloadBlob(blob,fileName);
+  let archived=false;
+  try{await bkArchiveSave({section:'reset',oldRows:new Array(totalRows),diff:{added:[],changed:[],missing:[],unchanged:0}},blob,fileName);archived=true;}catch(e){logErr('resetArchive',e);}
+  resetBackupFor=resetSelKey(keys);
+  const box=$('resetPreviewBox');
+  if(box)box.innerHTML+='<div class="msg" style="background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d">اتعملت النسخة الاحتياطية: '+fmt(totalRows,0)+' صف نزلت على جهازك ('+esc(fileName)+')'+(archived?' واتحفظت في أرشيف النسخ الاحتياطية.':' — تعذّر حفظها في الأرشيف، احتفظ بالملف اللي نزل.')+' دلوقتي اكتب «تصفير».</div>';
+  toast('النسخة الاحتياطية جاهزة ✅');
+ }catch(e){logErr('resetBackup',e);toast('تعذّرت النسخة الاحتياطية — التصفير واقف لحد ما تنجح.');resetBackupFor=null;}
+ resetBusy=false;resetSyncExec();
+}
+async function resetExecute(){
+ if(resetBusy)return;
+ const keys=resetSelected();
+ const typed=(($('resetConfirmInput')||{}).value||'').trim();
+ if(!resetIsManager()&&!state.demo){toast('التصفير للمشرف فقط.');return;}
+ if(!keys.length){toast('علّم على قسم واحد على الأقل.');return;}
+ if(resetBackupFor!==resetSelKey(keys)){toast('لازم نسخة احتياطية لنفس الاختيار الأول.');return;}
+ if(typed!=='تصفير'){toast('اكتب كلمة «تصفير» بالظبط للتأكيد.');return;}
+ resetBusy=true;resetSyncExec();
+ try{
+  let result;
+  if(state.demo){
+   const deleted={};let total=0;
+   RESET_SECTIONS.filter(s=>keys.includes(s.key)).forEach(s=>s.stateKeys.forEach((k,i)=>{deleted[s.tables[i]]=(state[k]||[]).length;total+=deleted[s.tables[i]];state[k]=[];}));
+   result={sections:keys,deleted,total};
+  }else{
+   const {data,error}=await db.rpc('admin_reset_data',{p_org:state.org,p_sections:keys,p_confirm:typed});
+   if(error)throw error;result=data;
+  }
+  resetBackupFor=null;resetPreviewData=null;
+  const inp=$('resetConfirmInput');if(inp)inp.value='';
+  const res=$('resetResult');
+  if(res)res.innerHTML='<div class="msg" style="background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d"><b>اتصفّر '+fmt(result.total||0,0)+' صف نهائياً.</b> '+Object.entries(result.deleted||{}).map(([t,n])=>esc(t)+' ('+fmt(n,0)+')').join(' · ')+(state.demo?' (تجريبي — على الجهاز بس)':' — واتسجل في سجل التعديلات.')+'</div>';
+  toast('اتصفّرت البيانات المحددة ✅');
+  if(!state.demo){try{await loadAll();}catch(e){}}
+  renderResetAdmin();
+  const res2=$('resetResult');if(res2&&res)res2.innerHTML=res.innerHTML;
+ }catch(e){
+  logErr('resetExecute',e);
+  const m=String((e&&e.message)||e||'');
+  toast(m.includes('RESET_')?m.replace(/^.*RESET_[A-Z_]+:\s*/,''):'تعذّر التصفير — لم يُحذف شيء، حاول مجدداً.',8000);
+ }
+ resetBusy=false;resetSyncExec();
 }
 
 (async function init() {
