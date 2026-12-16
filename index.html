@@ -2485,6 +2485,21 @@
         </div>
         <div class="muted">لرفع حساب خاص في شيت لوحده: اختر وجهته أولاً ثم ارفع شيت العملاء/الفواتير — كل صفوف الشيت تُسجَّل تحت ذلك الحساب الخاص وتُعلَّم بشارته في كل التقارير. <b>كشف حساب ERP</b> (ترويسة + رصيد مرحل + حركات) يُقرأ تلقائياً من أي مدخل: وجهته تُختار من اسم الحساب الرئيسى (دفعات مقدمة/تأمينات/وهمي) ويمكنك تغييرها قبل الرفع، وصفوف الأرصدة فقط بلا تفاصيل تُحسب في الإجماليات ولا تُنسب لشريك.</div>
       </div>
+      <!-- v5.99: مطابقة العملاء بنفس نظام الشيت -->
+      <div class="card" id="custMatchCard">
+        <h2>🔎 مطابقة العملاء — الفواتير الجديدة والسدادات والإشعارات</h2>
+        <p class="muted">ارفع <b>شيت حساب العملاء أو الدفعات المقدمة</b> بنفس نظامك (مصرى / دولار / مشكوك بتحصيلها / مقارنه ارصده، أو دفعات مقدمة بعملاتها والتحليلي)، واختيارياً شيتاً أحدث أو شيت دفعات — أو سيب التاني فاضي فيقارن ببيانات التطبيق (فواتير وسدادات وإشعارات ACH). التقرير يطلع <b>الفواتير الجديدة</b> و<b>السدادات المسددة والجزئية</b> (مطابقة تامة ثم FIFO الأقدم، بتأكيدك) و<b>الإشعارات</b>، والمبلغ المش واضح ينزل <b>سداد غير معروف</b>. وبعدها نزّل <b>الشيت المحدّث بنفس الشيتات والأعمدة والترتيب</b>: المسدد محذوف، الجزئي منقوص، الجديد والغير معروف مضافين، والإجمالي معادلة. التطبيق على التطبيق يمر بالباكب والفروق والأرشيف ومنع التكرار.</p>
+        <div class="row no-print">
+          <label class="muted">📥 الشيت الأساسي (عملاء/دفعات) <input id="cmBaseFile" type="file" accept=".xlsx,.xls,.csv" onchange="cmUpload('base',event)" /></label>
+          <label class="muted">📥 شيت أحدث / دفعات (اختياري) <input id="cmIncFile" type="file" accept=".xlsx,.xls,.csv" onchange="cmUpload('incoming',event)" /></label>
+          <button class="ok" onclick="cmRun()">▶️ تشغيل المطابقة والمقارنة</button>
+          <button class="sec" onclick="cmExportUpdated()">⬇ الشيت المحدّث بنفس النظام</button>
+          <button class="sec" onclick="cmExportReport()">⬇ تقرير المقارنة Excel</button>
+          <button class="ghost" onclick="printReport('customers')">🖨️ طباعة / PDF</button>
+          <button class="ok" onclick="cmApply()">✅ تطبيق المؤكد على التطبيق</button>
+        </div>
+        <div id="cmBody" style="margin-top:10px"></div>
+      </div>
       <!-- v5.33: فواتير فترة محفوظة + سجل + مطابقة دفعات -->
       <div class="card" id="custInvRegCard">
         <h2>🧾 فواتير الفترة وسجل الفواتير ومطابقة الدفعات</h2>
@@ -3261,7 +3276,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.98</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.99</span></footer>
 </div>
 </div>
 
@@ -3806,7 +3821,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.98'; /* v5.98: بوابة ربط ديراك + عرض الأكواد Ctrl+Shift+D */ /* v5.97: تنظيم workflow hubs + اللي عليك دلوقتي + بحث شامل + مسار تنقل */ /* v5.96: تصفير البيانات المرفوعة من الأدمن — باكب إجباري وتأكيد مكتوب، الضرائب محمية */ /* v5.95: تصدير الأرصدة من الأدمن */ /* v5.94: جاهزية ضريبية مربوطة بالسجلات */ /* v5.93: كشوف حسابات ماجد/وسام من بريد البنوك — استخلاص وتحليل ومراجعة قبل الدمج */ /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.99'; /* v5.99: مطابقة العملاء بنفس نظام الشيت — جديد/مسدد/إشعارات/سداد غير معروف + شيت محدّث */ /* v5.98: بوابة ربط ديراك + عرض الأكواد Ctrl+Shift+D */ /* v5.97: تنظيم workflow hubs + اللي عليك دلوقتي + بحث شامل + مسار تنقل */ /* v5.96: تصفير البيانات المرفوعة من الأدمن — باكب إجباري وتأكيد مكتوب، الضرائب محمية */ /* v5.95: تصدير الأرصدة من الأدمن */ /* v5.94: جاهزية ضريبية مربوطة بالسجلات */ /* v5.93: كشوف حسابات ماجد/وسام من بريد البنوك — استخلاص وتحليل ومراجعة قبل الدمج */ /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -27603,6 +27618,403 @@ function renderDiracGateway(){
   +'<td>'+(k.active?'<button class="bad sm" onclick="diracRevokeKey(\''+esc(k.id)+'\')">إلغاء</button>':'')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="muted">لا مفاتيح واردة بعد.</div>')
  +'<h3 style="margin:16px 0 6px">سجل المزامنة</h3><div id="diracLogBox"></div>';
  renderDiracLog();
+}
+
+/* ===== v5.99: مطابقة العملاء — شيت الأرصدة/الدفعات بنفس نظام الشيت =====
+   يقرأ صيغ محمود الحقيقية: عملاء (مصرى/دولار/مشكوك بتحصيلها/مقارنه ارصده)
+   ودفعات مقدمة (اسم/رصيد بعملات/التحليلي). يقارن الشيت الأساسي بشيت أحدث
+   و/أو بيانات التطبيق (فواتير/سدادات/إشعارات ACH)، ويطلع: فواتير جديدة،
+   سدادات مسددة/جزئية (تامة ثم FIFO)، إشعارات، وسداد غير معروف للمبلغ
+   غير الواضح. الشيت المحدّث بنفس الشيتات والأعمدة والترتيب والعروض والدمج
+   وRTL: المسدد يتحذف، الجزئي ينقص، الجديد والغير معروف يتضافوا، والإجمالي
+   معادلة SUM. التطبيق على التطبيق يمر ببوابة الباكب والفروق والأرشيف. */
+let cmBase = null, cmIncoming = null, cmResult = null;
+const cmTxt = v => String(v ?? '').trim();
+const cmNorm = v => cmTxt(v).toLowerCase().replace(/[ً-ٰٟ]/g, '').replace(/ـ/g, '').replace(/[إأآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ');
+const cmCents = v => Math.round(num(v) * 100);
+function cmFormulaVal(v) {
+  if (typeof v === 'number') return v;
+  const s = cmTxt(v);
+  if (/^=[0-9.+\-*/() ]+$/.test(s)) { try { const n = Function('"use strict";return(' + s.slice(1) + ')')(); return isFinite(n) ? n : 0; } catch (e) { return 0; } }
+  return num(s);
+}
+function cmInvCanon(v) {
+  const s = cmTxt(v).replace(/\s+/g, '');
+  const m = s.match(/^(\d{4})\/(\d+)$/) || s.match(/^(\d+)\/(\d{4})$/);
+  if (m) { const y = m[1].length === 4 ? m[1] : m[2], n = m[1].length === 4 ? m[2] : m[1]; return y + '/' + String(parseInt(n, 10)); }
+  return s.toLowerCase();
+}
+function cmInvFromNotes(notes) {
+  const m = cmTxt(notes).match(/(?:ف|فاتورة|فاتوره)\s*(\d{4}\/\d+|\d+\/\d{4})/);
+  return m ? m[1] : '';
+}
+function cmRowKey(r) {
+  return [cmNorm(r.customer), r.currency || 'EGP', r.invoiceNo ? cmInvCanon(r.invoiceNo) : ('n:' + cmNorm(r.notes).slice(0, 60) + '|' + cmCents(r.amount))].join('|');
+}
+function cmSheetKind(name, aoa) {
+  const head = (aoa || []).slice(0, 6).map(r => (r || []).map(cmTxt).join('|')).join('|');
+  if (/مقارنه|مقارنة/.test(name) || (/بيان/.test(head) && /دراك|ديراك/.test(head))) return 'comparison';
+  if (/مشكوك/.test(name) || /ديون مشكوك/.test(head)) return 'doubtful';
+  if (/دفعات مقدمة|الدفعات المقدمة/.test(head) || (/التحليلي/.test(head) && /الرصيد/.test(head))) return 'advances';
+  if (/دولار/.test(name) || (/\$/.test(head) && /يورو/.test(head) && /المقابل/.test(head))) return 'fx';
+  if (/رقم الفاتورة/.test(head) && /القيمه|القيمة/.test(head)) return 'egp';
+  return 'generic';
+}
+function cmParseSheet(name, aoa) {
+  const kind = cmSheetKind(name, aoa);
+  const rows = [];
+  if (kind === 'comparison') return { name, kind, aoa, headerRow: -1, dataStart: -1, totalRow: -1, rows };
+  let hr = -1;
+  for (let r = 0; r < Math.min(8, aoa.length); r++) if ((aoa[r] || []).some(c => cmNorm(c) === 'اسم العميل')) { hr = r; break; }
+  if (hr < 0) return { name, kind: 'unknown', aoa, headerRow: -1, dataStart: -1, totalRow: -1, rows };
+  const start = kind === 'advances' ? hr + 2 : hr + 1;
+  let totalRow = -1;
+  for (let r = start; r < aoa.length; r++) {
+    const a = cmTxt((aoa[r] || [])[0]), b = cmTxt((aoa[r] || [])[1]);
+    if (/اجمال|إجمال|الاجمال|الإجمال/.test(a + ' ' + b) && r > start) { totalRow = r; break; }
+  }
+  const end = totalRow >= 0 ? totalRow : aoa.length;
+  for (let r = start; r < end; r++) {
+    const row = aoa[r] || [], customer = cmTxt(row[0]);
+    if (!customer) continue;
+    const base = { sheet: name, kind, rowIdx: r, raw: row.slice(), customer, notes: cmTxt(row[1]), invoiceNo: '', date: '', status: '', type: '', year: '', currency: 'EGP', amount: 0, paidAmount: 0, egpAmount: 0 };
+    if (kind === 'egp') {
+      base.invoiceNo = cmTxt(row[2]) || cmInvFromNotes(base.notes);
+      base.date = parseSheetDate(row[3]) || ''; base.status = cmTxt(row[4]);
+      base.paidAmount = Math.abs(cmFormulaVal(row[5])); base.amount = cmFormulaVal(row[6]);
+      base.year = cmTxt(row[7]); base.type = cmTxt(row[8]); base.egpAmount = base.amount;
+      if (!base.amount && base.paidAmount) base.amount = -base.paidAmount;
+    } else if (kind === 'fx') {
+      base.invoiceNo = cmTxt(row[2]) || cmInvFromNotes(base.notes);
+      base.date = parseSheetDate(row[3]) || ''; base.status = cmTxt(row[4]);
+      const usd = cmFormulaVal(row[5]), eur = cmFormulaVal(row[6]);
+      base.currency = eur && !usd ? 'EUR' : 'USD'; base.amount = usd || eur;
+      base.egpAmount = cmFormulaVal(row[7]); base.year = base.date.slice(0, 4);
+    } else if (kind === 'doubtful') {
+      base.invoiceNo = cmTxt(row[2]) || cmInvFromNotes(base.notes);
+      base.date = parseSheetDate(row[3]) || ''; base.status = 'مشكوك بتحصيلها';
+      base.amount = cmFormulaVal(row[4]); base.egpAmount = base.amount;
+      base.year = cmTxt(row[5]); base.type = cmTxt(row[6]);
+    } else if (kind === 'advances') {
+      base.notes = cmTxt(row[5]); base.invoiceNo = cmInvFromNotes(base.notes);
+      base.status = 'دفعات مقدمة';
+      [['EGP', row[1]], ['EUR', row[2]], ['USD', row[3]], ['EGP', row[4]]].forEach(([cur, v], i) => {
+        const amt = cmFormulaVal(v);
+        if (amt) rows.push({ ...base, currency: cur, amount: amt, egpAmount: cur === 'EGP' ? amt : 0, _col: i + 1 });
+      });
+      continue;
+    } else {
+      base.invoiceNo = cmTxt(row[2]) || cmInvFromNotes(base.notes);
+      base.date = parseSheetDate(row[3]) || ''; base.status = cmTxt(row[4]);
+      base.amount = cmFormulaVal(row[6] ?? row[5]); base.egpAmount = base.amount;
+    }
+    if (base.amount || base.paidAmount) rows.push(base);
+  }
+  return { name, kind, aoa, headerRow: hr, dataStart: start, totalRow, rows };
+}
+function cmParseWorkbookData(sheets) {
+  const parsed = (sheets || []).map(s => ({ ...cmParseSheet(s.name, s.aoa), cols: s.cols || null, merges: s.merges || [], freeze: s.freeze || null, rtl: s.rtl !== false }));
+  return { sheets: parsed, rows: parsed.flatMap(s => s.rows) };
+}
+async function cmReadFile(file) {
+  if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال وحاول مجدداً.');
+  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
+  const sheets = wb.SheetNames.map(name => {
+    const ws = wb.Sheets[name];
+    return { name, aoa: XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' }), cols: ws['!cols'] || null, merges: ws['!merges'] || [], freeze: ws['!freeze'] || null, rtl: !(ws.sheetView && ws.sheetView.rightToLeft === false) };
+  });
+  return { fileName: file.name, ...cmParseWorkbookData(sheets) };
+}
+function cmAppRows() {
+  const custById = Object.fromEntries((state.customers || []).map(c => [String(c.id), c]));
+  const invoices = (state.customerInvoices || []).map(i => ({
+    customer: (custById[String(i.customer_id)] || {}).name || '', invoiceNo: i.invoice_no || '', date: i.invoice_date || '',
+    amount: num(i.amount), currency: i.currency || 'EGP', egpAmount: num(i.amount), notes: i.notes || '', status: '', sheet: 'التطبيق', kind: 'app', _appId: i.id, _customerId: i.customer_id
+  })).filter(r => r.customer && r.amount > 0);
+  const payments = (state.customerPayments || []).map(p => ({
+    customer: (custById[String(p.customer_id)] || {}).name || '', invoiceNo: cmInvFromNotes(p.notes), date: p.payment_date || '',
+    amount: num(p.amount), currency: 'EGP', notes: p.notes || '', method: p.method || '', _appId: p.id, _customerId: p.customer_id
+  })).filter(p => p.amount > 0);
+  const notifications = (state.achEntries || []).map(a => ({
+    customer: a.customer_name || a.debtor_name || a.sender_name || '', invoiceNo: a.invoice_no || cmInvFromNotes(a.remittance || a.notes || ''),
+    date: a.settlement_date || a.date || a.created_at || '', amount: num(a.amount), currency: a.currency || 'EGP',
+    notes: [a.status, a.reference || a.trace_id || '', a.remittance || ''].filter(Boolean).join(' — '), source: 'ACH', _appId: a.id
+  })).filter(a => a.amount > 0);
+  return { invoices, payments, notifications };
+}
+function cmCompare(base, incoming, app) {
+  const baseRows = (base && base.rows) || [];
+  const incRows = incoming ? (incoming.rows || []) : ((app && app.invoices) || []);
+  const payments = [...((app && app.payments) || [])];
+  const notifications = [...((app && app.notifications) || [])];
+  incRows.forEach(r => {
+    if (r.amount < 0 || (r.paidAmount > 0 && !r.invoiceNo)) payments.push({ customer: r.customer, invoiceNo: r.invoiceNo, date: r.date, amount: Math.abs(r.amount || r.paidAmount), currency: r.currency, notes: r.notes, _sheetRow: r });
+    if (/اشعار|إشعار|تحويل|سداد/.test(r.notes || '')) notifications.push({ customer: r.customer, invoiceNo: r.invoiceNo, date: r.date, amount: Math.abs(r.amount || r.paidAmount), currency: r.currency, notes: r.notes, source: r.sheet });
+  });
+  const baseByKey = new Map(), incByKey = new Map();
+  baseRows.forEach(r => { const k = cmRowKey(r); if (!baseByKey.has(k)) baseByKey.set(k, []); baseByKey.get(k).push(r); });
+  incRows.forEach(r => { const k = cmRowKey(r); if (!incByKey.has(k)) incByKey.set(k, []); incByKey.get(k).push(r); });
+  const newInvoices = [], changed = [], unchanged = [];
+  incByKey.forEach((list, k) => list.forEach((r, i) => {
+    const old = (baseByKey.get(k) || [])[i];
+    if (!old) { if (r.amount > 0) newInvoices.push(r); }
+    else if (cmCents(old.amount) !== cmCents(r.amount) || cmNorm(old.status) !== cmNorm(r.status)) changed.push({ old, row: r });
+    else unchanged.push(r);
+  }));
+  /* تخصيص السدادات: تامة برقم/مبلغ الفاتورة أولاً، ثم FIFO الأقدم */
+  const open = baseRows.filter(r => r.amount > 0).map(r => ({ row: r, remaining: r.amount }));
+  const allocs = [], unknownPayments = [], usedPay = new Set();
+  const payKey = p => [cmNorm(p.customer), p.currency || 'EGP', p.date || '', cmCents(p.amount), cmInvCanon(p.invoiceNo || '')].join('|');
+  const seenPay = new Set();
+  payments.forEach((p, pi) => {
+    const pk = payKey(p);
+    if (seenPay.has(pk)) return; seenPay.add(pk);
+    let left = num(p.amount);
+    const mine = open.filter(o => cmNorm(o.row.customer) === cmNorm(p.customer) && (o.row.currency || 'EGP') === (p.currency || 'EGP') && o.remaining > 0.005)
+      .sort((a, b) => String(a.row.date || '9999').localeCompare(String(b.row.date || '9999')));
+    const exact = mine.filter(o => (p.invoiceNo && cmInvCanon(o.row.invoiceNo) === cmInvCanon(p.invoiceNo)) || cmCents(o.remaining) === cmCents(left));
+    const order = [...exact, ...mine.filter(o => !exact.includes(o))];
+    if (!order.length || !p.customer) { unknownPayments.push({ ...p, reason: !p.customer ? 'عميل غير واضح' : 'لا فاتورة مفتوحة مطابقة' }); return; }
+    order.forEach(o => {
+      if (left <= 0.005) return;
+      const amt = Math.min(left, o.remaining);
+      allocs.push({ payment: p, invoice: o.row, amount: Math.round(amt * 100) / 100, kind: exact.includes(o) ? 'exact' : 'fifo', confirmed: exact.includes(o) });
+      o.remaining = Math.round((o.remaining - amt) * 100) / 100; left = Math.round((left - amt) * 100) / 100;
+    });
+    if (left > 0.005) unknownPayments.push({ ...p, amount: left, reason: 'زيادة عن الفواتير المفتوحة — سداد غير معروف' });
+    usedPay.add(pi);
+  });
+  const settled = [], partial = [], missingReview = [];
+  open.forEach(o => {
+    const inc = (incByKey.get(cmRowKey(o.row)) || [])[0];
+    if (/مسدد/.test(o.row.status || '') || (inc && /مسدد/.test(inc.status || '')) || o.remaining <= 0.005) settled.push({ row: o.row, paid: o.row.amount - Math.max(0, o.remaining) });
+    else if (o.remaining < o.row.amount - 0.005) partial.push({ row: o.row, paid: o.row.amount - o.remaining, remaining: o.remaining });
+    else if (incoming && !inc) missingReview.push(o.row);
+  });
+  incRows.filter(r => r.amount > 0 && !r.invoiceNo && /غير معروف|مش واضح|غير واضح/.test(r.notes || ''))
+    .forEach(r => unknownPayments.push({ customer: r.customer, invoiceNo: '', date: r.date, amount: r.amount, currency: r.currency, notes: r.notes, reason: 'مبلغ غير واضح في الشيت' }));
+  const perCustomer = {};
+  const bump = (name, f, amt) => { const k = name || 'غير معروف'; perCustomer[k] = perCustomer[k] || { customer: k, base: 0, newInvoices: 0, settled: 0, partial: 0, unknown: 0 }; perCustomer[k][f] += num(amt); };
+  baseRows.forEach(r => bump(r.customer, 'base', r.egpAmount || r.amount));
+  newInvoices.forEach(r => bump(r.customer, 'newInvoices', r.egpAmount || r.amount));
+  settled.forEach(x => bump(x.row.customer, 'settled', x.row.egpAmount || x.row.amount));
+  partial.forEach(x => bump(x.row.customer, 'partial', x.paid));
+  unknownPayments.forEach(p => bump(p.customer, 'unknown', p.amount));
+  const sum = (arr, f) => Math.round(arr.reduce((s, x) => s + num(f(x)), 0) * 100) / 100;
+  return {
+    baseRows, incRows, newInvoices, changed, unchanged, settled, partial, missingReview,
+    notifications, unknownPayments, allocs, perCustomer: Object.values(perCustomer),
+    totals: {
+      base: sum(baseRows, r => r.egpAmount || r.amount), newInvoices: sum(newInvoices, r => r.egpAmount || r.amount),
+      settled: sum(settled, x => x.row.egpAmount || x.row.amount), partialPaid: sum(partial, x => x.paid),
+      unknown: sum(unknownPayments, p => p.amount), notifications: sum(notifications, n => n.amount)
+    }
+  };
+}
+function cmUpdatedSheets(base, result) {
+  const settledKeys = new Set(result.settled.map(x => cmRowKey(x.row) + '|' + x.row.sheet + '|' + x.row.rowIdx));
+  const partialByKey = new Map(result.partial.map(x => [cmRowKey(x.row) + '|' + x.row.sheet + '|' + x.row.rowIdx, x]));
+  const newBySheet = {}, unknownBySheet = {};
+  const targetSheet = r => {
+    const names = base.sheets.map(s => s.name);
+    if (names.includes(r.sheet)) return r.sheet;
+    if ((r.currency || 'EGP') !== 'EGP') return (base.sheets.find(s => s.kind === 'fx') || {}).name || names[0];
+    return (base.sheets.find(s => s.kind === 'egp') || base.sheets.find(s => s.kind === 'advances') || {}).name || names[0];
+  };
+  result.newInvoices.forEach(r => { const t = targetSheet(r); (newBySheet[t] = newBySheet[t] || []).push(r); });
+  result.unknownPayments.forEach(p => { const t = targetSheet(p); (unknownBySheet[t] = unknownBySheet[t] || []).push(p); });
+  const totalsBySheet = {};
+  const out = base.sheets.map(sh => {
+    if (sh.kind === 'comparison' || sh.headerRow < 0) return { name: sh.name, aoa: sh.aoa.map(r => (r || []).slice()), cols: sh.cols, merges: sh.merges, freeze: sh.freeze, rtl: sh.rtl, kind: sh.kind };
+    const head = sh.aoa.slice(0, sh.dataStart).map(r => (r || []).slice());
+    const kept = [];
+    sh.rows.forEach(r => {
+      const id = cmRowKey(r) + '|' + r.sheet + '|' + r.rowIdx;
+      if (settledKeys.has(id)) return;
+      const raw = r.raw.slice();
+      const part = partialByKey.get(id);
+      if (part) {
+        if (sh.kind === 'egp') raw[6] = part.remaining;
+        else if (sh.kind === 'fx') { if ((r.currency || 'USD') === 'EUR') raw[6] = part.remaining; else raw[5] = part.remaining; if (r.egpAmount && r.amount) raw[7] = Math.round(part.remaining * (r.egpAmount / r.amount) * 100) / 100; }
+        else if (sh.kind === 'doubtful') raw[4] = part.remaining;
+        else if (sh.kind === 'advances') raw[r._col || 1] = part.remaining;
+        const noteCol = sh.kind === 'advances' ? 5 : 1;
+        raw[noteCol] = (cmTxt(raw[noteCol]) + ' — سداد جزئي، المتبقي ' + part.remaining).trim();
+      }
+      kept.push(raw);
+    });
+    (newBySheet[sh.name] || []).forEach(r => {
+      const raw = r.raw && r.sheet === sh.name ? r.raw.slice() : [];
+      if (!raw.length) {
+        if (sh.kind === 'egp') raw.push(r.customer, r.notes || ('مديونية ف ' + (r.invoiceNo || '')), r.invoiceNo || '', r.date || '', r.status || 'جيد', '', r.amount, r.year || String(r.date || '').slice(0, 4), r.type || '');
+        else if (sh.kind === 'fx') raw.push(r.customer, r.notes || '', r.invoiceNo || '', r.date || '', r.status || 'جيد', r.currency === 'USD' ? r.amount : '', r.currency === 'EUR' ? r.amount : '', r.egpAmount || '');
+        else if (sh.kind === 'doubtful') raw.push(r.customer, r.notes || '', r.invoiceNo || '', r.date || '', r.amount, r.year || String(r.date || '').slice(0, 4), r.type || '');
+        else if (sh.kind === 'advances') raw.push(r.customer, r.currency === 'EGP' ? r.amount : '', r.currency === 'EUR' ? r.amount : '', r.currency === 'USD' ? r.amount : '', '', r.notes || '');
+        else raw.push(r.customer, r.notes || '', r.invoiceNo || '', r.date || '', r.status || '', '', r.amount);
+      }
+      kept.push(raw);
+    });
+    (unknownBySheet[sh.name] || []).forEach(p => {
+      const raw = [];
+      if (sh.kind === 'egp') raw.push(p.customer || 'سداد غير معروف', 'سداد غير معروف — ' + (p.reason || '') + (p.notes ? ' — ' + p.notes : ''), p.invoiceNo || '', p.date || '', 'سداد غير معروف', -Math.abs(p.amount), '', String(p.date || '').slice(0, 4), '');
+      else if (sh.kind === 'advances') raw.push(p.customer || 'سداد غير معروف', -Math.abs(p.amount), '', '', '', 'سداد غير معروف — ' + (p.reason || ''));
+      else if (sh.kind === 'fx') raw.push(p.customer || 'سداد غير معروف', 'سداد غير معروف — ' + (p.reason || ''), p.invoiceNo || '', p.date || '', 'سداد غير معروف', p.currency === 'USD' ? -Math.abs(p.amount) : '', p.currency === 'EUR' ? -Math.abs(p.amount) : '', '');
+      else raw.push(p.customer || 'سداد غير معروف', 'سداد غير معروف — ' + (p.reason || ''), p.invoiceNo || '', p.date || '', -Math.abs(p.amount), String(p.date || '').slice(0, 4), '');
+      kept.push(raw);
+    });
+    const aoa = [...head, ...kept];
+    const totalIdx = aoa.length;
+    const firstData = sh.dataStart + 1, lastData = totalIdx;
+    const colL = c => String.fromCharCode(65 + c);
+    const sumF = c => lastData >= firstData ? '=SUM(' + colL(c) + firstData + ':' + colL(c) + lastData + ')' : 0;
+    const total = [];
+    if (sh.kind === 'egp') { total[1] = 'الاجمالى'; total[5] = sumF(5); total[6] = sumF(6); total[8] = '=F' + (totalIdx + 1) + '+G' + (totalIdx + 1); }
+    else if (sh.kind === 'fx') { total[0] = 'الاجمالى'; total[5] = sumF(5); total[6] = sumF(6); total[7] = sumF(7); }
+    else if (sh.kind === 'doubtful') { total[1] = 'الاجمالى'; total[4] = sumF(4); }
+    else if (sh.kind === 'advances') { total[0] = 'الاجمالى'; total[1] = sumF(1); total[2] = sumF(2); total[3] = sumF(3); total[4] = sumF(4); }
+    else { total[0] = 'الاجمالى'; total[6] = sumF(6); }
+    aoa.push(total);
+    totalsBySheet[sh.name] = totalIdx + 1;
+    return { name: sh.name, aoa, cols: sh.cols, merges: (sh.merges || []).filter(m => m.s.r < sh.dataStart), freeze: sh.freeze, rtl: sh.rtl, kind: sh.kind, totalRow: totalIdx + 1 };
+  });
+  out.forEach(sh => {
+    if (sh.kind !== 'comparison') return;
+    sh.aoa = sh.aoa.map(row => (row || []).map(c => {
+      if (typeof c !== 'string' || !c.startsWith('=')) return c;
+      return c.replace(/([^\s=+\-*/()]+)!([A-Z]+)(\d+)/g, (m, sn, col, rn) => totalsBySheet[sn] ? sn + '!' + col + totalsBySheet[sn] : m);
+    }));
+  });
+  return out;
+}
+function cmWriteWorkbook(sheets, filename) {
+  if (!window.XLSX) { toast('تعذّر تجهيز ملف Excel — تأكد من الاتصال وحاول مجدداً.'); return; }
+  const wb = XLSX.utils.book_new();
+  sheets.forEach(sh => {
+    const ws = XLSX.utils.aoa_to_sheet(sh.aoa);
+    if (sh.cols) ws['!cols'] = sh.cols;
+    if (sh.merges && sh.merges.length) ws['!merges'] = sh.merges;
+    ws.sheetView = { rightToLeft: sh.rtl !== false };
+    Object.keys(ws).forEach(addr => {
+      const cell = ws[addr];
+      if (cell && typeof cell.v === 'number') cell.z = '#,##0.00';
+    });
+    XLSX.utils.book_append_sheet(wb, ws, String(sh.name).slice(0, 31));
+  });
+  XLSX.writeFile(wb, filename);
+}
+async function cmUpload(which, e) {
+  const inp = e.target, file = inp.files && inp.files[0]; if (!file) return;
+  try {
+    const data = await cmReadFile(file);
+    if (which === 'base') cmBase = data; else cmIncoming = data;
+    toast('اتقرأ الشيت: ' + fmt(data.rows.length, 0) + ' صف في ' + fmt(data.sheets.length, 0) + ' شيتات');
+    cmRender();
+  } catch (err) { logErr('cmUpload', err); toast('تعذّرت قراءة الشيت — تأكد إنه Excel بنفس نظام شيتات العملاء/الدفعات.'); }
+  finally { inp.value = ''; }
+}
+function cmRun() {
+  if (!cmBase) { toast('ارفع الشيت الأساسي الأول (حساب العملاء أو الدفعات).'); return; }
+  cmResult = cmCompare(cmBase, cmIncoming, cmAppRows());
+  cmRender();
+}
+function cmTable(title, rows, cols) {
+  if (!rows.length) return '<h3 style="margin:12px 0 6px">' + esc(title) + ' (0)</h3><div class="muted">لا شيء.</div>';
+  return '<h3 style="margin:12px 0 6px">' + esc(title) + ' (' + fmt(rows.length, 0) + ')</h3><div class="tblwrap" style="max-height:320px"><table><thead><tr>'
+    + cols.map(c => '<th>' + esc(c[0]) + '</th>').join('') + '</tr></thead><tbody>'
+    + rows.slice(0, 100).map(r => '<tr>' + cols.map(c => '<td>' + esc(c[1](r)) + '</td>').join('') + '</tr>').join('')
+    + '</tbody></table></div>' + (rows.length > 100 ? '<div class="muted">…و ' + fmt(rows.length - 100, 0) + ' صف آخر في تقرير Excel</div>' : '');
+}
+function cmRender() {
+  const box = $('cmBody'); if (!box) return;
+  let h = '<div class="muted">الأساسي: <b>' + esc(cmBase ? cmBase.fileName + ' — ' + fmt(cmBase.rows.length, 0) + ' صف' : 'لسه ما اترفعش') + '</b>'
+    + ' · الأحدث/الدفعات: <b>' + esc(cmIncoming ? cmIncoming.fileName + ' — ' + fmt(cmIncoming.rows.length, 0) + ' صف' : 'من بيانات التطبيق (فواتير/سدادات/ACH)') + '</b></div>';
+  if (!cmResult) { box.innerHTML = h; return; }
+  const r = cmResult, t = r.totals;
+  h += '<div class="kpis" style="margin-top:10px">'
+    + [['رصيد الشيت الأساسي', t.base], ['فواتير جديدة', t.newInvoices], ['مسدد يتحذف', t.settled], ['سداد جزئي', t.partialPaid], ['سداد غير معروف', t.unknown], ['إشعارات', t.notifications]]
+      .map(([l, v]) => '<div class="kpi"><div class="l">' + esc(l) + '</div><div class="v">' + fmt(v) + '</div></div>').join('') + '</div>';
+  h += cmTable('🧾 الفواتير الجديدة', r.newInvoices, [['العميل', x => x.customer], ['الفاتورة', x => x.invoiceNo || '—'], ['التاريخ', x => x.date || '—'], ['المبلغ', x => fmt(x.amount) + ' ' + x.currency], ['ملاحظات', x => x.notes || '']]);
+  h += cmTable('✅ السدادات المسددة — تتحذف من الشيت المحدّث', r.settled, [['العميل', x => x.row.customer], ['الفاتورة', x => x.row.invoiceNo || '—'], ['المبلغ', x => fmt(x.row.amount) + ' ' + x.row.currency], ['الحالة', x => x.row.status || 'مسدد بالسدادات']]);
+  h += cmTable('◐ سداد جزئي — ينقص من الشيت', r.partial, [['العميل', x => x.row.customer], ['الفاتورة', x => x.row.invoiceNo || '—'], ['اتسدد', x => fmt(x.paid)], ['المتبقي', x => fmt(x.remaining)]]);
+  h += cmTable('🔔 الإشعارات', r.notifications, [['العميل', x => x.customer || '—'], ['الفاتورة', x => x.invoiceNo || '—'], ['التاريخ', x => String(x.date || '').slice(0, 10)], ['المبلغ', x => fmt(x.amount) + ' ' + (x.currency || 'EGP')], ['المصدر/ملاحظات', x => (x.source || '') + ' ' + (x.notes || '')]]);
+  h += cmTable('❓ سداد غير معروف — مبلغ مش واضح', r.unknownPayments, [['العميل', x => x.customer || 'غير معروف'], ['التاريخ', x => String(x.date || '').slice(0, 10)], ['المبلغ', x => fmt(x.amount) + ' ' + (x.currency || 'EGP')], ['السبب', x => x.reason || '']]);
+  if (r.allocs.length) h += '<h3 style="margin:12px 0 6px">🎯 اقتراحات المطابقة — أكّد اللي يطبق</h3>' + r.allocs.slice(0, 100).map((a, i) =>
+    '<label class="muted" style="display:block;margin:4px 0"><input type="checkbox" id="cmAlloc' + i + '" ' + (a.confirmed ? 'checked' : '') + ' onchange="cmResult.allocs[' + i + '].confirmed=this.checked" /> '
+    + esc(a.payment.customer) + ' — سداد ' + fmt(a.amount) + ' ← فاتورة ' + esc(a.invoice.invoiceNo || '—') + ' (' + (a.kind === 'exact' ? 'مطابقة تامة' : 'FIFO الأقدم') + ')</label>').join('');
+  if (r.missingReview.length) h += cmTable('⚠️ في الأساسي وغايبة من الأحدث بلا دليل سداد — تبقى وتحتاج مراجعة', r.missingReview, [['العميل', x => x.customer], ['الفاتورة', x => x.invoiceNo || '—'], ['المبلغ', x => fmt(x.amount) + ' ' + x.currency]]);
+  box.innerHTML = h;
+}
+function cmExportUpdated() {
+  if (!cmBase || !cmResult) { toast('شغّل المطابقة الأول.'); return; }
+  cmWriteWorkbook(cmUpdatedSheets(cmBase, cmResult), 'حساب-العملاء-محدّث-' + today() + '.xlsx');
+}
+function cmExportReport() {
+  if (!cmResult) { toast('شغّل المطابقة الأول.'); return; }
+  const r = cmResult;
+  const sheets = [
+    { name: 'الملخص', aoa: [['البند', 'العدد', 'الإجمالي'], ['فواتير جديدة', r.newInvoices.length, r.totals.newInvoices], ['مسدد يتحذف', r.settled.length, r.totals.settled], ['سداد جزئي', r.partial.length, r.totals.partialPaid], ['إشعارات', r.notifications.length, r.totals.notifications], ['سداد غير معروف', r.unknownPayments.length, r.totals.unknown], ['غايبة تحتاج مراجعة', r.missingReview.length, '']] },
+    { name: 'فواتير جديدة', aoa: [['العميل', 'الفاتورة', 'التاريخ', 'المبلغ', 'العملة', 'ملاحظات'], ...r.newInvoices.map(x => [x.customer, x.invoiceNo, x.date, x.amount, x.currency, x.notes])] },
+    { name: 'مسدد', aoa: [['العميل', 'الفاتورة', 'المبلغ', 'العملة', 'الحالة'], ...r.settled.map(x => [x.row.customer, x.row.invoiceNo, x.row.amount, x.row.currency, x.row.status])] },
+    { name: 'جزئي', aoa: [['العميل', 'الفاتورة', 'اتسدد', 'المتبقي'], ...r.partial.map(x => [x.row.customer, x.row.invoiceNo, x.paid, x.remaining])] },
+    { name: 'إشعارات', aoa: [['العميل', 'الفاتورة', 'التاريخ', 'المبلغ', 'العملة', 'المصدر', 'ملاحظات'], ...r.notifications.map(x => [x.customer, x.invoiceNo, String(x.date || '').slice(0, 10), x.amount, x.currency || 'EGP', x.source || '', x.notes || ''])] },
+    { name: 'سداد غير معروف', aoa: [['العميل', 'التاريخ', 'المبلغ', 'العملة', 'السبب', 'ملاحظات'], ...r.unknownPayments.map(x => [x.customer || 'غير معروف', String(x.date || '').slice(0, 10), x.amount, x.currency || 'EGP', x.reason || '', x.notes || ''])] },
+    { name: 'مقارنة بالعميل', aoa: [['العميل', 'أساسي', 'جديد', 'مسدد', 'جزئي', 'غير معروف'], ...r.perCustomer.map(x => [x.customer, x.base, x.newInvoices, x.settled, x.partial, x.unknown])] }
+  ];
+  cmWriteWorkbook(sheets, 'تقرير-مطابقة-العملاء-' + today() + '.xlsx');
+}
+async function cmApply() {
+  if (!cmResult) { toast('شغّل المطابقة الأول.'); return; }
+  if (!guardCustWrite()) return;
+  const r = cmResult;
+  const custByName = new Map((state.customers || []).map(c => [cmNorm(c.name), c]));
+  const invRows = r.newInvoices.map(x => ({ customer_name: x.customer, invoice_no: x.invoiceNo || null, invoice_date: x.date || today(), due_date: x.date || today(), amount: x.amount, notes: x.notes || null, _src: x }));
+  const payRows = [
+    ...r.allocs.filter(a => a.confirmed).map(a => ({ customer_name: a.payment.customer, payment_date: String(a.payment.date || today()).slice(0, 10), amount: a.amount, method: a.payment.method || 'مطابقة شيت', notes: 'مطابقة ' + (a.kind === 'exact' ? 'تامة' : 'FIFO') + ' لفاتورة ' + (a.invoice.invoiceNo || ''), _alloc: a })),
+    ...r.unknownPayments.map(p => ({ customer_name: p.customer || 'سداد غير معروف', payment_date: String(p.date || today()).slice(0, 10), amount: Math.abs(p.amount), method: 'سداد غير معروف', notes: 'سداد غير معروف — ' + (p.reason || '') + (p.notes ? ' — ' + p.notes : '') }))
+  ];
+  const curInv = (state.customerInvoices || []).map(i => ({ customer_name: (state.customers.find(c => String(c.id) === String(i.customer_id)) || {}).name || '', invoice_no: i.invoice_no, invoice_date: i.invoice_date, amount: i.amount, notes: i.notes }));
+  const curPay = (state.customerPayments || []).map(p => ({ customer_name: (state.customers.find(c => String(c.id) === String(p.customer_id)) || {}).name || '', payment_date: p.payment_date, amount: p.amount, method: p.method, notes: p.notes }));
+  const invKey = x => cmNorm(x.customer_name) + '|' + cmInvCanon(x.invoice_no || '') + '|' + cmCents(x.amount);
+  const payKey = x => cmNorm(x.customer_name) + '|' + x.payment_date + '|' + cmCents(x.amount) + '|' + cmNorm(x.method || '');
+  const freshInv = invRows.filter(x => !curInv.some(y => invKey(y) === invKey(x)));
+  const freshPay = payRows.filter(x => !curPay.some(y => payKey(y) === payKey(x)));
+  if (!freshInv.length && !freshPay.length) { toast('لا جديد للتطبيق — الكل مسجل مسبقاً (منع تكرار).'); return; }
+  const applied = await bkGate({
+    title: 'مطابقة العملاء — تطبيق على التطبيق', fileName: cmBase ? cmBase.fileName : '',
+    groups: [
+      { section: 'customers', title: 'فواتير جديدة من المطابقة', oldRows: curInv, newRows: freshInv, mode: 'upsert', keyFn: invKey, labelFn: x => x.customer_name + ' — فاتورة ' + (x.invoice_no || '—') + ' — ' + fmt(x.amount), fields: [{ k: 'amount', label: 'المبلغ', num: 1 }], backupCols: [{ k: 'customer_name', label: 'العميل', w: 220 }, { k: 'invoice_no', label: 'الفاتورة', w: 140 }, { k: 'invoice_date', label: 'التاريخ', w: 120 }, { k: 'amount', label: 'المبلغ', w: 150, num: 1 }, { k: 'notes', label: 'ملاحظات', w: 220 }] },
+      { section: 'customers', title: 'سدادات مؤكدة + سداد غير معروف', oldRows: curPay, newRows: freshPay, mode: 'upsert', keyFn: payKey, labelFn: x => x.customer_name + ' — سداد ' + fmt(x.amount), fields: [{ k: 'amount', label: 'المبلغ', num: 1 }], backupCols: [{ k: 'customer_name', label: 'العميل', w: 220 }, { k: 'payment_date', label: 'التاريخ', w: 120 }, { k: 'amount', label: 'المبلغ', w: 150, num: 1 }, { k: 'notes', label: 'ملاحظات', w: 260 }] }
+    ],
+    apply: async () => {
+      const ensure = async name => {
+        let c = custByName.get(cmNorm(name));
+        if (c) return c;
+        if (state.demo) { c = { id: 'd-cu-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), name, kind: 'customer', opening_balance: 0 }; state.customers.push(c); }
+        else {
+          const ins = await db.from('customers').insert({ org_id: state.org, name, kind: 'customer', opening_balance: 0 }).select('id').single();
+          if (ins.error || !ins.data) throw new Error('تعذّر إنشاء عميل «' + name + '».');
+          c = { id: ins.data.id, name, kind: 'customer' }; state.customers.push(c);
+        }
+        custByName.set(cmNorm(name), c); return c;
+      };
+      for (const x of freshInv) {
+        const c = await ensure(x.customer_name);
+        const rec = { customer_id: c.id, invoice_no: x.invoice_no, invoice_date: x.invoice_date, due_date: x.due_date, amount: x.amount, notes: x.notes };
+        if (state.demo) state.customerInvoices.push({ id: 'd-ci-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), ...rec });
+        else { const { error } = await db.from('customer_invoices').insert({ org_id: state.org, ...rec }); if (error) logErr('cmInv', error); }
+      }
+      for (const x of freshPay) {
+        const c = await ensure(x.customer_name);
+        const rec = { customer_id: c.id, payment_date: x.payment_date, amount: x.amount, method: x.method, notes: x.notes };
+        if (state.demo) state.customerPayments.push({ id: 'd-cp-' + Date.now() + '-' + Math.floor(Math.random() * 1e6), ...rec });
+        else { const { error } = await db.from('customer_payments').insert({ org_id: state.org, ...rec }); if (error) logErr('cmPay', error); }
+      }
+      toast('اتطبقت المطابقة: ' + fmt(freshInv.length, 0) + ' فاتورة و' + fmt(freshPay.length, 0) + ' سداد' + (state.demo ? ' (تجريبي)' : ''));
+      if (!state.demo) await loadCustomers();
+      renderCustomers();
+    }
+  });
+  if (!applied) toast('تم الإلغاء — لم يتغير شيء، والباكب محفوظ في الأرشيف.');
 }
 
 (async function init() {
