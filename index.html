@@ -3194,7 +3194,12 @@
           <span class="muted" style="font-size:12px">اختر ملفات كثيرة مرة واحدة (Excel/PDF/Word) — كل ملف مسودة قالب مستقلة في قائمة مراجعة، وملفا Word بصفحتين متسلسلتين (مثل ‎_1 و‎_2) قالب واحد. شكل الصفحة والبيانات الثابتة المطبوعة (عناوين البنك والشروط) تبقى كما هي، وبيانات شركتك الثابتة تُربط وتظهر كل مرة، والقيم المتغيرة فقط تُفرَّغ خانات وتُحذف قيم المثال نهائياً. PDF الممسوح بلا نص: تضع الخانات بنفسك على صورة الصفحة. ملفات Word القديمة ‎.doc غير مدعومة — احفظها ‎.docx أو PDF.</span>
           <span class="muted" style="font-size:12px">📷 <b>سكان ورق البنك:</b> صوّر/امسح الورقة الكاملة التي تذهب للبنك (JPG/PNG أو PDF ممسوح، وعدة صفحات = قالب واحد) — البيانات الثابتة المطبوعة تبقى في الصورة، وتضع خانات فوق الفراغات المتغيرة فقط وتربطها ببيانات شركتك الثابتة والتحويل. الأفضل الورقة الفارغة؛ وإن كان السكان مملوءاً بقيم حقيقية فبيّضها بأداة التبييض في المحرر قبل الحفظ. تُحفظ الخلفية فقط في مخزن خاص، ولا يُرفع ملف السكان الأصلي.</span>
         </div>
-        <div id="trTemplates" style="margin-top:10px"></div>
+        <div class="card" style="margin-top:12px;border:2px solid #17569f"><h3 style="margin-top:0">🧾 نموذج جاهز من صورة الفاتورة أو الورق</h3>
+<div class="muted">ارفع صورة الفاتورة وأي ورق معاها (باكنج ليست، بوليصة، PDF) — النظام يستخرج رقم الفاتورة والمبلغ والعملة والمورّد والبوليصة ويملأ النموذج اللي تختاره، وانت تراجع وتعدّل قبل الطباعة. الصور تُقرأ OCR على جهازك؛ لو القراءة ناقصة املأ الخانات يدويًا في نفس الشاشة. لا يُرسل أي بريد.</div>
+<div class="row no-print" style="margin-top:8px"><label class="sm ok" style="cursor:pointer;padding:6px 12px;border-radius:6px">📷 رفع فاتورة / ورق<input id="afFiles" type="file" multiple accept="image/*,.pdf,.txt" class="hide" onchange="afExtractFiles(this)" /></label>
+<select id="afTemplate"></select><button class="sec sm" onclick="afFillTemplate()">✨ املأ النموذج جاهز</button></div>
+<div id="afStatus" class="muted" style="margin-top:8px"></div><div id="afFields" style="margin-top:8px"></div></div>
+<div id="trTemplates" style="margin-top:10px"></div>
       </div>
       <div class="card">
         <h2>🗂️ أرشيف ملاحظات البنوك</h2>
@@ -3276,7 +3281,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.100</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.101</span></footer>
 </div>
 </div>
 
@@ -3821,7 +3826,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.100'; /* v5.100: إصلاح رفع مطابقة العملاء — قبول xlsx برسالة واضحة، إجماليات فرعية لا تقطع الشيت، وفرق فترتين زيادة/نقصان */ /* v5.99: مطابقة العملاء بنفس نظام الشيت — جديد/مسدد/إشعارات/سداد غير معروف + شيت محدّث */ /* v5.98: بوابة ربط ديراك + عرض الأكواد Ctrl+Shift+D */ /* v5.97: تنظيم workflow hubs + اللي عليك دلوقتي + بحث شامل + مسار تنقل */ /* v5.96: تصفير البيانات المرفوعة من الأدمن — باكب إجباري وتأكيد مكتوب، الضرائب محمية */ /* v5.95: تصدير الأرصدة من الأدمن */ /* v5.94: جاهزية ضريبية مربوطة بالسجلات */ /* v5.93: كشوف حسابات ماجد/وسام من بريد البنوك — استخلاص وتحليل ومراجعة قبل الدمج */ /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.101'; /* v5.101: تعبئة نموذج جاهز من صورة فاتورة/ورق مرفق — استخراج ومراجعة */ /* v5.100: إصلاح رفع مطابقة العملاء — قبول xlsx برسالة واضحة، إجماليات فرعية لا تقطع الشيت، وفرق فترتين زيادة/نقصان */ /* v5.99: مطابقة العملاء بنفس نظام الشيت — جديد/مسدد/إشعارات/سداد غير معروف + شيت محدّث */ /* v5.98: بوابة ربط ديراك + عرض الأكواد Ctrl+Shift+D */ /* v5.97: تنظيم workflow hubs + اللي عليك دلوقتي + بحث شامل + مسار تنقل */ /* v5.96: تصفير البيانات المرفوعة من الأدمن — باكب إجباري وتأكيد مكتوب، الضرائب محمية */ /* v5.95: تصدير الأرصدة من الأدمن */ /* v5.94: جاهزية ضريبية مربوطة بالسجلات */ /* v5.93: كشوف حسابات ماجد/وسام من بريد البنوك — استخلاص وتحليل ومراجعة قبل الدمج */ /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -16915,10 +16920,67 @@ function trAllTemplates() {
   const dbTpls = (state.bankTemplates || []).map(t => ({ ...t, definition: typeof t.definition === 'string' ? JSON.parse(t.definition || '{}') : (t.definition || {}) }));
   return [...TR_BUILTIN_TEMPLATES, ...dbTpls];
 }
+
+/* v5.101 auto-fill from invoice/docs: learned sent-mail pattern = PDF bundles (invoice/packing/BL) + fixed company/signature; variable fields below */
+const AF_FIELDS=[['supplier','المورّد / المستفيد'],['invoice_no','رقم الفاتورة'],['invoice_date','تاريخ الفاتورة'],['amount','المبلغ'],['currency','العملة'],['goods','وصف البضاعة / الغرض'],['packing_ref','مرجع الباكنج ليست'],['bl_no','رقم البوليصة BL'],['lc_number','رقم الاعتماد LC'],['bank_name','البنك'],['beneficiary_bank','بنك المستفيد'],['beneficiary_iban','IBAN المستفيد'],['beneficiary_swift','SWIFT'],['weight','الوزن'],['cartons','عدد الكراتين/الطرود']];
+function afParseText(text){
+ const t=String(text||'').replace(/\r/g,''); const out={};
+ const grab=(re)=>{const m=t.match(re);return m?m[1].trim():''};
+ out.invoice_no=grab(/(?:invoice\s*(?:no\.?|number|#)|فاتورة\s*(?:رقم|no)?)\s*[:#-]?\s*([A-Z0-9][A-Z0-9\/-]{2,})/i);
+ out.invoice_date=grab(/(?:invoice\s*date|date|التاريخ)\s*[:#-]?\s*(\d{4}-\d{2}-\d{2}|\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})/i);
+ const amt=t.match(/(?:total(?:\s+amount)?|grand\s+total|amount\s+due|الإجمالي|المبلغ)\s*[:#-]?\s*(USD|EUR|GBP|EGP|US\$|\$|€)?\s*([0-9][0-9,]*\.?[0-9]*)/i);
+ if(amt){out.amount=amt[2].replace(/,/g,''); if(amt[1])out.currency=amt[1].replace('US$','USD').replace('$','USD').replace('€','EUR');}
+ if(!out.currency) out.currency=grab(/\b(USD|EUR|GBP|EGP)\b/);
+ out.bl_no=grab(/(?:B\/?L\s*(?:no\.?|number)?|bill\s+of\s+lading|بوليصة)\s*[:#-]?\s*([A-Z0-9][A-Z0-9-]{4,})/i);
+ out.packing_ref=grab(/(?:packing\s*list|باكنج)\s*(?:no\.?|number)?\s*[:#-]?\s*([A-Z0-9][A-Z0-9\/-]{2,})/i);
+ out.lc_number=grab(/(?:L\/?C\s*(?:no\.?|number)?|letter\s+of\s+credit|اعتماد)\s*[:#-]?\s*([A-Z0-9][A-Z0-9\/-]{3,})/i);
+ out.beneficiary_iban=grab(/\b([A-Z]{2}\d{2}[A-Z0-9 ]{11,30})\b/);
+ out.beneficiary_swift=grab(/(?:SWIFT|BIC)\s*[:#-]?\s*([A-Z]{6}[A-Z0-9]{2}(?:[A-Z0-9]{3})?)/i);
+ out.supplier=grab(/(?:seller|supplier|beneficiary|المورّد|المستفيد)\s*[:#-]?\s*([^\n]{3,80})/i);
+ out.goods=grab(/(?:description(?:\s+of\s+goods)?|goods|وصف البضاعة)\s*[:#-]?\s*([^\n]{3,120})/i);
+ out.weight=grab(/(?:gross\s+weight|net\s+weight|الوزن)\s*[:#-]?\s*([0-9][0-9,.]*\s*(?:kg|kgs)?)/i);
+ out.cartons=grab(/(?:cartons?|packages?|pkgs?|طرود|كراتين)\s*[:#-]?\s*([0-9]+)/i);
+ Object.keys(out).forEach(k=>{if(!out[k])delete out[k]});
+ out.purpose=out.goods||''; if(!out.purpose)delete out.purpose;
+ return out;
+}
+function afRenderFields(vals){
+ state._afValues=vals||{};
+ $('afFields').innerHTML='<div class="grid2">'+AF_FIELDS.map(([k,l])=>'<div><label>'+l+'</label><input id="af_'+k+'" value="'+esc((vals||{})[k]||'')+'" style="width:100%" oninput="state._afValues[\''+k+'\']=this.value;state._afValues.purpose=state._afValues.goods||state._afValues.purpose||\'\'" /></div>').join('')+'</div>';
+}
+async function afExtractFiles(inp){
+ const files=[...(inp.files||[])]; if(!files.length)return;
+ const st=$('afStatus'); st.textContent='⏳ جاري قراءة '+files.length+' ملف…';
+ let text='',notes=[];
+ for(const f of files){
+  try{
+   if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+     if(!ensurePdfJs()) throw new Error('مكتبة PDF غير محملة');
+     const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise; let pt='';
+     for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();pt+=tc.items.map(x=>x.str).join(' ')+'\n';}
+     if(pt.trim().length<20) notes.push(f.name+': PDF ممسوح بلا نص — جرّب صورة أو املأ يدويًا'); else text+=pt+'\n';
+   } else if(f.type.startsWith('image/')){
+     if(!window.Tesseract){await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);});}
+     const r=await Tesseract.recognize(f,'eng+ara'); text+=(r.data.text||'')+'\n';
+   } else text+=await f.text()+'\n';
+  }catch(e){notes.push(f.name+': تعذّرت القراءة — املأ يدويًا');}
+ }
+ const vals=afParseText(text); afRenderFields(vals);
+ const n=Object.keys(vals).length;
+ st.innerHTML=(n?'✅ استخرجت '+n+' خانة — راجعها وعدّل أي خطأ ثم «املأ النموذج جاهز».':'⚠️ ما قدرتش أستخرج خانات واضحة — املأ الخانات يدويًا تحت.')+(notes.length?'<br>'+notes.map(esc).join('<br>'):'');
+ inp.value='';
+}
+function afFillTemplate(){
+ const sel=$('afTemplate'); if(!sel||!sel.value){toast('اختر نموذجًا أولاً.');return;}
+ AF_FIELDS.forEach(([k])=>{const el=$('af_'+k); if(el)state._afValues[k]=el.value.trim();});
+ state._afValues.purpose=state._afValues.goods||'';
+ openBankForm(sel.value,null);
+}
 function renderTrTemplates() {
   const el = $('trTemplates'); if (!el) return;
   const up = $('tplUploadLbl'); if (up) up.style.display = canTrWrite() ? '' : 'none';
   const sc = $('scanUploadLbl'); if (sc) sc.style.display = canTrWrite() ? '' : 'none';
+  const af=$('afTemplate'); if(af){const cur=af.value; af.innerHTML=trAllTemplates().map(tp=>'<option value="'+esc(tp.id)+'">'+esc(tp.name)+'</option>').join(''); if(cur)af.value=cur;}
   el.innerHTML = '<div class="tr-docs">' + trAllTemplates().map(tp => {
     const builtin = String(tp.id).startsWith('builtin-');
     return '<div class="tr-doc"><b>' + tplKindIcon(tp) + ' ' + esc(tp.name) + '</b>'
@@ -16961,15 +17023,15 @@ function bankChecklistNotes(bankName) {
 function openBankForm(templateId, transferId) {
   const tp = trAllTemplates().find(x => String(x.id) === String(templateId));
   const t = trById(transferId);
-  if (!tp || !t) { toast('اختر تحويلاً أولاً من القائمة.'); return; }
-  const notes = bankChecklistNotes(t.bank_name);
+  if (!tp) { toast('اختر نموذجًا أولاً.'); return; }
+  const notes = bankChecklistNotes(t ? t.bank_name : ((state._afValues||{}).bank_name||''));
   state._bfCtx = { template: tp, transferId, bankNotes: notes };
   state._bfCompanyDismissed = false;
   $('bfTitle').textContent = '🏦 ' + tp.name + (tp.bank_name ? ' — ' + tp.bank_name : '');
-  $('bfSub').textContent = 'تحويل: ' + (t.supplier_name || '') + ' — ' + fmt(t.amount) + ' ' + (t.currency || '') + ' — بنك ' + (t.bank_name || '') + '. بيانات الشركة والتحويل مملوءة تلقائياً؛ عدّل الأرقام المتغيرة فقط.';
+  $('bfSub').textContent = t ? ('تحويل: ' + (t.supplier_name || '') + ' — ' + fmt(t.amount) + ' ' + (t.currency || '') + ' — بنك ' + (t.bank_name || '') + '.') : 'مملوء من الفاتورة/الورق المرفوع — راجع كل خانة قبل الطباعة.';
   const fields = ((tp.definition || {}).fields || []);
   $('bfFields').innerHTML = '<div class="grid2">' + fields.map(f => {
-    const val = f.type === 'words' ? tafqeet(t.amount, t.currency) : (f.bind ? trBindValue(f.bind, t) : (f.value ?? ''));
+    const afv=(state._afValues||{})[f.k]; const val = f.type === 'words' ? tafqeet(num((state._afValues||{}).amount || (t&&t.amount)), (state._afValues||{}).currency || (t&&t.currency)) : (afv !== undefined && afv !== '' ? afv : (f.bind ? trBindValue(f.bind, t) : (f.value ?? '')));
     const req = f.required ? ' *' : '';
     if (f.type === 'checkbox') return '<div><label style="display:flex;gap:6px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="bf_' + esc(f.k) + '" style="margin-top:3px" /><span>' + esc(f.label) + req + '</span></label></div>';
     const fixedBadge = isCompanyBind(f.bind) ? ' <span class="badge" style="background:#17569f" title="بيانات شركة ثابتة — تُملأ تلقائياً كل مرة">ثابت</span>' : '';
@@ -17115,7 +17177,7 @@ async function sendBankForm() {
   const ctx = state._bfCtx; if (!ctx) return;
   if (!guardTrWrite()) return;
   if (!bfGate('الإرسال للبنك')) return;
-  const t = trById(ctx.transferId); if (!t) return;
+  const t = trById(ctx.transferId); if (!t) { if (!await tplPrintCurrent()) toast('المتصفح منع نافذة الطباعة.'); toast('النموذج جاهز للطباعة/الحفظ PDF — لم يُرسل بريد.'); return; }
   if (!await tplPrintCurrent()) toast('المتصفح منع نافذة الطباعة — سُجّل الإرسال، واطبع من زر الطباعة بعد السماح بالنوافذ المنبثقة.');
   if (ctx.template.form_type === 'form4' && !t.form4_submitted_date) {
     t.form4_submitted_date = today();
