@@ -887,6 +887,9 @@
   .tpl-page img{display:block;width:100%}
   .tpl-marker{position:absolute;transform:translate(-2px,-50%);background:rgba(30,155,215,.88);color:#fff;font-size:11px;font-weight:bold;padding:2px 7px;border-radius:20px;cursor:grab;white-space:nowrap;box-shadow:0 2px 8px rgba(15,53,96,.35);touch-action:none;user-select:none}
   .tpl-marker:active{cursor:grabbing}
+  .tpl-box{position:absolute;transform:translateY(-50%);height:2.4%;border:1.5px dashed #17569f;background:rgba(30,155,215,.12);pointer-events:none}
+  .la-ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}.la-k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.la-k .l{color:var(--mut);font-size:13px}.la-k .v{font-size:19px;font-weight:700;line-height:1.5}
+  .wf-words{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}.wf-words button{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);font-weight:400;box-shadow:none}.wf-m{background:#fde68a;color:#111;border-radius:3px;padding:0}.wf-result.on{outline:2px solid #17569f}
   .bulk-file{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--card2)}
   .bulk-file h3{margin:0 0 6px;font-size:15px}
   .tpl-fields-tbl input,.tpl-fields-tbl select{width:100%;min-width:90px}
@@ -1655,7 +1658,7 @@
   </div>
   <div class="row" style="margin:0">
     <span class="greet" id="greetTxt">مساء الخير</span>
-    <input id="globalSearch" placeholder="🔍 ابحث عن اعتماد أو صنف..." onkeydown="if(event.key==='Enter')globalSearchGo()" />
+    <input id="globalSearch" placeholder="🔍 دوّر على أي حاجة..." oninput="const v=this.value;if(v.trim()){this.value='';wfOpenSearch(v)}" onkeydown="if(event.key==='Enter')wfOpenSearch(this.value)" />
     <button class="ghost sm" onclick="openHelp()" title="تعليمات استخدام البرنامج">؟ تعليمات الاستخدام</button>
     <button class="ghost sm" id="themeBtn" onclick="toggleTheme()" title="فاتح / غامق">🌙</button>
     <button type="button" class="ghost sm" id="reloadBtn" onclick="reloadApp(this)" title="إعادة تحميل البرنامج" aria-label="إعادة تحميل البرنامج">🔄</button>
@@ -1866,7 +1869,7 @@
         <button type="submit">دخول</button>
       </form>
     </div>
-    <div class="row" style="margin-bottom:6px;align-items:flex-start"><label style="display:flex;gap:6px;align-items:flex-start;font-size:13px;cursor:pointer"><input type="checkbox" id="rememberMe" style="margin-top:2px" /><span>تذكرني على هذا الجهاز — احفظ بيانات الدخول<br /><span class="muted" style="font-size:12px">⚠️ تُحفظ على هذا الجهاز فقط — لا تفعّلها على جهاز مشترك.</span></span></label></div>
+    <div class="row" style="margin-bottom:6px;align-items:flex-start"><label style="display:flex;gap:6px;align-items:flex-start;font-size:13px;cursor:pointer"><input type="checkbox" id="rememberMe" style="margin-top:2px" /><span>تذكرني على هذا الجهاز<br /><span class="muted" style="font-size:12px">بنحفظ البريد بس، وبتفضل داخل لحد ما تسجّل خروج. كلمة السر ما بتتحفظش هنا. لو الجهاز مشترك، سجّل خروج لما تخلص.</span></span></label></div>
     <div class="row" style="margin-bottom:0"><a href="#" id="clearRememberLink" class="hide" onclick="event.preventDefault();clearRemembered()" style="font-size:13px">مسح بيانات الدخول المحفوظة</a></div>
     <div class="row" style="margin-bottom:0"><a href="#" onclick="event.preventDefault();forgotPassword()" style="font-size:13px">نسيت كلمة المرور؟</a></div>
     <div class="row" style="margin-top:10px">
@@ -2382,6 +2385,7 @@
         <p class="muted">ارفع <b>آخر موقف شامل</b> لميزان مراجعة الموردين كلهم (محلي وخارجي، هندسي وصناعي) من Excel/CSV — يُحفظ الموقف الشامل بتاريخه، وكل محاسب يرى في «بياناتي» شريحته فقط: محاسب المحليين المحليين، ومحاسب الخارجيين قطاعه. الصفوف <b>لا تُسند إليك</b> كمسؤول (أنت مصدر الرفع فقط، والمسؤول من عمود «المسؤول» في الملف أو بطاقة التصنيف)، والصف بلا نوع/قطاع يقع في «غير مصنّف» عند المشرف ومدير الحسابات حتى يُصنَّف. الدمج بكود الحساب، وإلا بالاسم+النوع: الموجود يُحدَّث في مكانه، والغائب من الملف يبقى كما هو — لا يُحذف شيء. قبل التطبيق يُحفظ باكب النسخة السابقة في الأرشيف وتظهر الفروق. <b>المورد بلا كود حساب لا يسمع في الميزان ولا في الموقف الشامل.</b></p>
         <div class="row">
           <label class="muted">تاريخ الموقف <input type="date" id="supTbDate" /></label>
+          <button class="sec" onclick="switchTab('finstmt')">حلّل ميزان من غير ما تحفظه</button>
           <button class="sec" onclick="downloadSuppliersTemplate()">⬇ تحميل قالب الميزان الشامل</button>
           <label class="muted">ملف الميزان <input type="file" id="supUploadFile" accept=".xlsx,.xls,.csv" onchange="importSupplierStatement(event)" /></label>
         </div>
@@ -3031,6 +3035,17 @@
 
     <!-- ========== تحليل القوائم المالية ========== -->
     <div id="p-finstmt" class="panel">
+      <div class="card" id="laCard">
+        <h2>تحليل ميزان أو حساب أستاذ</h2>
+        <div class="muted">ارفع ميزان الموردين أو العملاء، أو ميزان المراجعة، أو حساب أستاذ من Excel أو CSV. لو رفعت ميزانين هنقارنهم. التحليل على جهازك بس، ومش بيغيّر أي رصيد مسجل.</div>
+        <div class="row no-print" style="margin-top:10px">
+          <label class="sm ok" style="cursor:pointer;padding:6px 12px;border-radius:6px">ارفع ميزان أو أستاذ<input type="file" id="laFile" multiple accept=".xlsx,.xls,.xlsb,.csv,.txt,.htm,.html" class="hide" onchange="laUpload(this)" /></label>
+          <button class="sm sec hide" id="laXlsBtn" onclick="laExport()">نزّل التحليل Excel</button>
+          <button class="sm ghost hide" id="laClearBtn" onclick="laClear()">امسح الملفات</button>
+        </div>
+        <div id="laStatus" class="muted" style="margin-top:6px"></div>
+        <div id="laBody"></div>
+      </div>
       <div class="card">
         <h2>📈 تحليل القوائم المالية <button class="sm ghost helpq" onclick="openHelp('finstmt')" title="تعليمات هذا التبويب">؟</button></h2>
         <div class="muted">ارفع قائمة الدخل أو الميزانية (Excel أو PDF) لتحليلها. البيانات المرفوعة تُحفظ في الجلسة فقط ولا تُرسل إلى قاعدة البيانات.</div>
@@ -3281,7 +3296,7 @@
   </div>
 </main>
 </div>
-<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.101</span></footer>
+<footer class="app-footer">نظام متابعة الاعتمادات والمخازن والحسابات والبنوك والعملاء — سيجما للهندسة المتطورة <span id="appVersion" style="opacity:.75">· v5.102</span></footer>
 </div>
 </div>
 
@@ -3354,6 +3369,7 @@
     <div id="bfFields" style="margin-top:10px"></div>
     <div id="bfCompanyBar" class="hide" style="margin-top:10px;border:1px solid #f59e0b;background:#fffbeb;border-radius:8px;padding:10px"></div>
     <div id="bfKindNote" class="muted" style="margin-top:8px"></div>
+    <div id="bfPrintBar" class="row hide" style="margin-top:10px"></div>
     <div id="bfValidation" style="margin-top:12px"></div>
     <div class="row" style="margin-top:14px">
       <button class="sec" onclick="runBankFormValidation()">🔍 مراجعة قبل الإرسال</button>
@@ -3674,7 +3690,7 @@
     <h2 id="bkDiffTitle" style="margin-top:0">🔍 فروق الشيت الجديد</h2>
     <div id="bkDiffBody"></div>
     <div class="row" style="margin-top:16px">
-      <button class="ok" onclick="bkConfirm()">✅ تطبيق الاستيراد</button>
+      <button class="ok" id="bkApplyBtn" onclick="bkConfirm()">✅ تطبيق الاستيراد</button>
       <button class="ghost" onclick="bkCancel()">إلغاء</button>
       <button class="sec" onclick="bkDownloadDiff()">⬇️ تنزيل تقرير الفروق</button>
       <button class="sec" id="bkDiffBackupBtn" onclick="bkDownloadBackup()">⬇️ تنزيل الباكب</button>
@@ -3786,11 +3802,7 @@ function logErr(tag, err) { try { console.error('[sigma]', tag, err); } catch (e
 /* ============ أدوات مساعدة ============ */
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num = (v) => {
-  if (v === null || v === undefined || v === '') return 0;
-  const n = Number(typeof v === 'string' ? v.replace(/,/g, '').trim() : v);
-  return Number.isFinite(n) ? n : 0;
-};
+const num = (v) => sfNum(v); /* v5.102 */
 const intOrNull = (v) => { const n = num(v); return n > 0 ? Math.trunc(n) : null; };
 const fmt = (v, d = 2) => num(v).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: d });
 const today = () => new Date().toISOString().slice(0, 10);
@@ -3798,6 +3810,7 @@ const monthOf = (d) => (d || '').slice(0, 7);
 /* v5.26: رسالة التحميل الناجح تظهر في شريط الحالة فقط (لا توست مكرر يغطي الشاشة)،
    والأخطاء تبقى توستاً أطول قليلاً فوق الشريط السفلي، والباقي ~2.5 ثانية. */
 function setMsg(t) {
+  if (SF.on && t && !/^جاري/.test(t) && !/تم إلغاء/.test(t)) { const q = sfTake(); if (q.bad.length) t += '\nقيم مش مفهومة: ' + sfBadText(q.bad) + '.'; }
   $('statusMsg').textContent = t;
   if (!t || /^جاري/.test(t) || t === 'تم تحميل البيانات.') return;
   toast(t, /تعذّر|خطأ|غير متاح|بانتظار|لا تظهر|لم يتغير/.test(t) ? 5000 : 2500);
@@ -3826,7 +3839,7 @@ const MISSING_TABLE = (e) => e && (e.code === '42P01' || e.code === 'PGRST205' |
 /* ============ الصلاحيات (مدير / محاسب / مشاهد) ============ */
 const ROLE_LBL = { manager: 'مشرف', accountant: 'محاسب', accounts_manager: 'مدير حسابات', cust_accountant: 'محاسب عملاء', viewer: 'مشاهد', logistics: 'مسؤولة اللوجستيكس', cfo: 'المدير المالي', finance_manager: 'مدير القطاع المالي', ext_sup_eng: 'محاسب موردين خارجيين (هندسي)', ext_sup_ind: 'محاسب موردين خارجيين (صناعي)', local_sup_accountant: 'محاسب موردين محليين' };
 const ALL_ROLES = ['manager', 'accountant', 'accounts_manager', 'cust_accountant', 'cfo', 'finance_manager', 'logistics', 'ext_sup_eng', 'ext_sup_ind', 'local_sup_accountant', 'viewer'];
-const APP_VERSION = 'v5.101'; /* v5.101: تعبئة نموذج جاهز من صورة فاتورة/ورق مرفق — استخراج ومراجعة */ /* v5.100: إصلاح رفع مطابقة العملاء — قبول xlsx برسالة واضحة، إجماليات فرعية لا تقطع الشيت، وفرق فترتين زيادة/نقصان */ /* v5.99: مطابقة العملاء بنفس نظام الشيت — جديد/مسدد/إشعارات/سداد غير معروف + شيت محدّث */ /* v5.98: بوابة ربط ديراك + عرض الأكواد Ctrl+Shift+D */ /* v5.97: تنظيم workflow hubs + اللي عليك دلوقتي + بحث شامل + مسار تنقل */ /* v5.96: تصفير البيانات المرفوعة من الأدمن — باكب إجباري وتأكيد مكتوب، الضرائب محمية */ /* v5.95: تصدير الأرصدة من الأدمن */ /* v5.94: جاهزية ضريبية مربوطة بالسجلات */ /* v5.93: كشوف حسابات ماجد/وسام من بريد البنوك — استخلاص وتحليل ومراجعة قبل الدمج */ /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
+const APP_VERSION = 'v5.102'; /* v5.102: قراءة ملفات موحّدة، تذكرني من غير كلمة سر، نماذج السكان، تحليل الميزان والأستاذ، اقتراحات البحث */ // /* v5.101: تعبئة نموذج جاهز من صورة فاتورة/ورق مرفق — استخراج ومراجعة */ /* v5.100: إصلاح رفع مطابقة العملاء — قبول xlsx برسالة واضحة، إجماليات فرعية لا تقطع الشيت، وفرق فترتين زيادة/نقصان */ /* v5.99: مطابقة العملاء بنفس نظام الشيت — جديد/مسدد/إشعارات/سداد غير معروف + شيت محدّث */ /* v5.98: بوابة ربط ديراك + عرض الأكواد Ctrl+Shift+D */ /* v5.97: تنظيم workflow hubs + اللي عليك دلوقتي + بحث شامل + مسار تنقل */ /* v5.96: تصفير البيانات المرفوعة من الأدمن — باكب إجباري وتأكيد مكتوب، الضرائب محمية */ /* v5.95: تصدير الأرصدة من الأدمن */ /* v5.94: جاهزية ضريبية مربوطة بالسجلات */ /* v5.93: كشوف حسابات ماجد/وسام من بريد البنوك — استخلاص وتحليل ومراجعة قبل الدمج */ /* v5.92: تباين الأسطح الغامقة — كلام أبيض/فاتح على الكحلي في كل ثيم */ /* v5.91: تنسيق موحد كل الشاشات كحلي/Tahoma بلا ألوان صارخة + اسم الموظف لا كوده */ /* v5.90: الإغلاق يخرج على طول بلا صفحة فارغة — إغلاق/رجوع لما قبل التطبيق، وحالة حد أدنى فقط لو المتصفح منع */ /* v5.89: شاشة مراقبة منسقة 390 — تحية كاملة وعملات 3+2 وشريط إجراءات محجوز */ /* v5.88: لوحة الأدمن مستقلة فوق + أدوات قديمة مطوية */ /* v5.87: صلاحيات الأدمن — عضو واحد بدل مصفوفة */ /* v5.86: الجاهزية الضريبية */ /* v5.85: نطق ملخص الصباح بتشكيل مصري للنطق فقط */ /* v5.84: قصة الاعتماد كاملة من أي تنبيه */ /* v5.83: نافذة تحليل واضحة مرتبة + علم تحميل شاذ */ /* v5.82: مراجعة تباين شاملة كل الثيمات */ /* v5.81: الاسم الأول/الثاني + اسم نطق مساعد الصباح */ /* v5.80: الثيم ثابت لا يتغير وحده — اختيار المستخدم فقط، والمشهد بالوقت */ /* v5.79: فلتر فترة الاعتمادات في الداشبورد — من/إلى + سنوات متاحة */ /* v5.78: الإغلاق بعد التأكيد يخرج على طول بلا شاشة وداع */ /* v5.77: مشهد الهيدر خمس مراحل بوقت المكان — شروق/صباح/نهار/غروب/ليل + اسم المرحلة */ /* v5.76: لوجو SIGMA الأصلي في الهيدر والدخول — نفس الهاتف واللاب */ /* v5.75: ثيمات مريحة للعين (مريح/تباين عالي/ليلي مريح/أزرق سيجما) + حجم خط */ /* v5.74: قارئ شيت الاعتمادات الحقيقي SalesOrderFollows-Up بالهوية Consignment */ /* v5.73: زر رفع عائم وبوب اب كل الرفوعات */ /* v5.72: طي أقسام كل الشاشات الطويلة + طي/فتح الكل لكل شاشة */ /* v5.71: تحليل سعر الصرف — فترة/شارت/نسبة زيادة أو نقصان/مقارنة عملات */ /* v5.70: مشهد السما والبحر والمركب راجع في الهيدر جنب اللوجو + شريط أكبر */ /* v5.69: أيقونة إعادة تحميل البرنامج فوق في كل الشاشات + شاشة الدخول */ /* v5.68: أقسام قائمة ⋮ مطوية من صوت الترحيب + جهة القائمة/الشريط حسب اللغة + «بنود تحتاج مراجعة» بدل التسمية القديمة */ /* v5.67: صيغة شيت السيستم الحقيقية لأوامر الشراء — عنوان + 27 عموداً على مستوى الأمر */ /* v5.66: مرادفات قطاعات أوامر الشراء — SIGMA Trade هندسي وIndustrial صناعي */ /* v5.65: أوامر الشراء الخارجية ووصول الشحنات */ /* v5.64: شريط مختصر + المزيد + تثبيت حتى 8 + تقليص شاشات المديرين الماليين */ /* v5.63: مراجعة مخزن تحت التشغيل — حساب أستاذ 10201001011 */ /* v5.62: حزمة إبداعية — صباح صوتي/خريطة شحنات/سيولة/ملاحظات غير معتادة/خلصت يومي */ /* v5.61: داشبورد خاصة بكل دور — المديرون يرون أكثر */ /* v5.60: تكبير الباركود عند الضغط */ /* v5.59: تحليل منبثق عند الضغط على أي بطاقة */ /* v5.58: شارتس تحليل تكاليف الاعتمادات في الداشبورد + تنبيه صوتي لبريد الشغل */ /* v5.57: الإصلاحات الخمسة — مرفقات شات خاصة/صور ذاتية/حفظ شحن مؤكد/pdf.js يعمل/مكتبات مثبّتة */ /* v5.56: ادخل كدور بتحكم كامل */ /* v5.55: تبويبات الأدمن تنزّلك لقسمها مباشرة */ /* v5.54: طبقات النوافذ + أدوار مخصصة + إبراز المعاينة */ /* v5.53: دليل استخدام خاص بكل دور */ /* v5.52: spacer تحت زرار التنبيهات اللاصق */ /* v5.51: مواصفة شاشة المراقبة — أرقام مستحقة/متأخرة وتنبيهات وحالات */ /* v5.50: إعادة تصميم شاشة المراقبة + ثيمات */ /* v5.49: بريد الاعتمادات والبنوك */ /* v5.48: أقسام المراقبة قابلة للطي */ /* v5.47: معاينة «شوفها زي ما هو شايفها» + تحكم كامل بالعضو */ /* v5.45: وصف أشمل اختاره محمود — الاعتمادات والمخازن والحسابات والبنوك والعملاء. v5.44: إصلاح نطاق كتلة مواعيد العمل — كانت داخل init فلا تصلها الاستدعاءات الخارجية */
 function isCustomRoleKey(role){ return /^custom_[a-z0-9_]{4,40}$/.test(String(role || '')); } /* v5.54 */
 function customRoleByKey(key){ return (state.customRoles || []).find(r => r.role_key === key) || null; }
 function roleLabel(role){ if (!role) return ''; const c = customRoleByKey(role); return ROLE_LBL[role] || (c && c.name_ar) || role; }
@@ -4195,7 +4208,7 @@ function parseCustPeriodInvoices(rows, keyOf, opts) {
     if (!(amount > 0) && net > 0) amount = net + tax;
     if (!(amount > 0)) { skipped++; return; }
     if (!(net > 0)) net = Math.max(amount - tax, 0);
-    const invDate = parseExcelDate(keyOf.invoice_date ? r[keyOf.invoice_date] : null) || today();
+    const invDate = parseExcelDate(keyOf.invoice_date ? r[keyOf.invoice_date] : null) || sfToday();
     const rec = {
       customer_code: code, customer_name: name,
       invoice_no: keyOf.invoice_no ? (String(r[keyOf.invoice_no] ?? '').trim() || null) : null,
@@ -4208,7 +4221,7 @@ function parseCustPeriodInvoices(rows, keyOf, opts) {
       notes: keyOf.notes ? (String(r[keyOf.notes] ?? '').trim() || null) : null
     };
     const k = (code || name.toLowerCase()) + '|' + (rec.invoice_no || (rec.invoice_date + '|' + rec.amount));
-    if (map.has(k)) dupes++;
+    if (map.has(k)) { dupes++; sfDupNote(map, k, { ...rec, code: rec.invoice_no || rec.customer_name }); }
     map.set(k, rec);
   });
   const list = [...map.values()].sort((a, b) => String(a.invoice_date).localeCompare(String(b.invoice_date)));
@@ -4373,13 +4386,17 @@ function achNameSim(a, b) {
 }
 function achMoney(v) {
   if (typeof v === 'number') return Math.round(v * 100) / 100;
-  const s = String(v ?? '').replace(/[٠-٩]/g, ch => '٠١٢٣٤٥٦٧٨٩'.indexOf(ch)).replace(/[,٬\s]/g, '').replace(/٫/g, '.');
-  const n = Number(s.replace(/[^0-9.\-]/g, ''));
-  return Number.isFinite(n) ? Math.round(Math.abs(n) * 100) / 100 : 0;
+  const a = sfAmt(String(v ?? ''));
+  if (a === null) return 0;
+  if (Number.isFinite(a)) return Math.round(Math.abs(a) * 100) / 100;
+  const n = Number(sfDig(v).replace(/[,٬\s]/g, '').replace(/٫/g, '.').replace(/[^0-9.\-]/g, ''));
+  if (Number.isFinite(n) && n) return Math.round(Math.abs(n) * 100) / 100;
+  sfBad(v, 'رقم'); return 0;
 }
 function achDate(v) {
   if (!v && v !== 0) return null;
-  if (v instanceof Date && !isNaN(v.getTime())) return v.toISOString().slice(0, 10);
+  const _d = sfDateRaw(v); if (_d) return _d;
+  if (v instanceof Date) return null;
   const s = String(v).trim().replace(/[٠-٩]/g, ch => '٠١٢٣٤٥٦٧٨٩'.indexOf(ch));
   let m = s.match(/(20\d{2})[-/](\d{1,2})[-/](\d{1,2})/);
   if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');
@@ -4387,6 +4404,7 @@ function achDate(v) {
   if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
   m = s.match(/^(\d{2})(\d{2})(\d{2})$/); /* YYMMDD ناتشا */
   if (m) return '20' + m[1] + '-' + m[2] + '-' + m[3];
+  if (!SF_BLANK.test(s)) sfBad(v, 'تاريخ');
   return null;
 }
 function achEntryBase(fileName, format) {
@@ -4440,7 +4458,7 @@ const ACH_FIELDS = {
 function parseAchRows(rows, head, fileName) {
   const keyOf = {};
   const norm = s => String(s ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
-  Object.entries(ACH_FIELDS).forEach(([f, al]) => { keyOf[f] = (head || []).find(h => al.map(norm).includes(norm(h))); });
+  Object.entries(ACH_FIELDS).forEach(([f, al]) => { keyOf[f] = (head || []).find(h => al.map(norm).includes(norm(h))) || sfLooseHit(head, al); });
   if (!keyOf.amount) return [];
   const out = [];
   (rows || []).forEach(r => {
@@ -4894,9 +4912,9 @@ function parseSalesOrders(rows, keyOf) {
     const name = keyOf.customer_name ? String(r[keyOf.customer_name] ?? '').trim() : '';
     const amount = keyOf.amount ? achMoney(r[keyOf.amount]) : 0;
     if (!no || (!code && !name) || /احذف هذا الصف/.test(name)) { skipped++; return; }
-    if (map.has(no)) dupes++;
+    if (map.has(no)) { dupes++; if (SF.on) SF.dup.set(no, 1); }
     map.set(no, { order_no: no, customer_code: code, customer_name: name,
-      order_date: (keyOf.order_date ? achDate(r[keyOf.order_date]) : null) || today(),
+      order_date: (keyOf.order_date ? achDate(r[keyOf.order_date]) : null) || sfToday(),
       delivery_date: keyOf.delivery_date ? achDate(r[keyOf.delivery_date]) : null,
       amount, currency: (keyOf.currency ? String(r[keyOf.currency] ?? '').trim().toUpperCase() : '') || 'EGP',
       status: parseSoStatus(keyOf.status ? r[keyOf.status] : ''),
@@ -4910,7 +4928,7 @@ function parseGuaranteeLetters(rows, keyOf) {
     const no = keyOf.letter_no ? String(r[keyOf.letter_no] ?? '').trim() : '';
     const amount = keyOf.amount ? achMoney(r[keyOf.amount]) : 0;
     if (!no || !(amount > 0) || /احذف هذا الصف/.test(no)) { skipped++; return; }
-    if (map.has(no)) dupes++;
+    if (map.has(no)) { dupes++; if (SF.on) SF.dup.set(no, 1); }
     map.set(no, { letter_no: no,
       bank_name: keyOf.bank_name ? String(r[keyOf.bank_name] ?? '').trim() : '',
       amount, currency: (keyOf.currency ? String(r[keyOf.currency] ?? '').trim().toUpperCase() : '') || 'EGP',
@@ -5791,8 +5809,8 @@ function loadRemembered(){
   let c=null;
   try{ c=JSON.parse(localStorage.getItem(REMEMBER_KEY)||'null'); }catch(e){}
   if(!c||!c.email) return;
+  if('password' in c){ try{ localStorage.setItem(REMEMBER_KEY, JSON.stringify({email:c.email})); }catch(e){} } /* v5.102: مسح أي كلمة سر اتخزنت قبل كده */
   if($('email')) $('email').value=c.email||'';
-  if(c.password && $('password')) $('password').value=c.password;
   const cb=$('rememberMe'); if(cb) cb.checked=true;
 }
 function clearRemembered(){
@@ -5808,7 +5826,7 @@ async function login() {
   if (error) { logErr('login', error); setMsg('خطأ في الدخول — تأكد من البريد وكلمة المرور وحاول مجدداً.'); return; }
   try { if (window.PasswordCredential && navigator.credentials) await navigator.credentials.store(new PasswordCredential({ id: email, password, name: email })); } catch (e) {}
   try{
-    if ($('rememberMe') && $('rememberMe').checked) localStorage.setItem(REMEMBER_KEY, JSON.stringify({email, password}));
+    if ($('rememberMe') && $('rememberMe').checked) localStorage.setItem(REMEMBER_KEY, JSON.stringify({email}));
     else localStorage.removeItem(REMEMBER_KEY);
   }catch(e){}
   await afterLogin(true);
@@ -7433,7 +7451,7 @@ async function wipUploadSheet(input) {
   try {
     if (typeof XLSX === 'undefined' || !XLSX.read) throw new Error('مكتبة Excel لم تُحمَّل بعد — حدّث الصفحة وحاول مجدداً');
     const buf = await f.arrayBuffer();
-    const wb = XLSX.read(buf, { type: 'array' });
+    const wb = sfRead(buf);
     const ws = wb.Sheets[wb.SheetNames[0]];
     const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true });
     const parsed = wipParseSheetAoa(aoa);
@@ -8269,18 +8287,211 @@ function exportLC() {
 }
 
 /* ============ استيراد الإكسل ============ */
-function parseExcelDate(val) {
-  if (!val) return null;
-  if (val instanceof Date && !isNaN(val.getTime())) return val.toISOString().slice(0, 10);
-  if (typeof val === 'number' && window.XLSX?.SSF?.parse_date_code) {
-    const dt = XLSX.SSF.parse_date_code(val);
-    if (dt && dt.y && dt.m && dt.d) return `${dt.y}-${String(dt.m).padStart(2, '0')}-${String(dt.d).padStart(2, '0')}`;
+function parseExcelDate(val) { return val ? sfDate(val) : null; }
+/* ============ v5.102: قراءة ملفات موحّدة ============
+   كل شاشات الاستيراد بتعدّي من هنا: نفس قراءة الرقم والتاريخ والترميز.
+   القاعدة: القيمة اللي مش مفهومة تتعلّم في شاشة الفروق، وما تتحوّلش لصفر في السر. */
+const SF = { on: false, bad: [], dup: new Map(), notes: new Set(), noDate: 0, wbs: [], t: 0 };
+function sfReset() { SF.on = false; SF.bad = []; SF.dup = new Map(); SF.notes = new Set(); SF.noDate = 0; SF.wbs = []; }
+function sfOn() { SF.on = true; }
+function sfDig(v) {
+  return String(v).replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776)
+    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, '').replace(/\u00a0/g, ' ').trim();
+}
+function sfLoose(s) {
+  return sfDig(s ?? '').toLowerCase().replace(/[\u064b-\u065f\u0670ـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+    .replace(/[^a-z0-9\u0621-\u064a%/]+/g, ' ').trim();
+}
+function sfLooseHit(head, aliases) {
+  const al = (aliases || []).map(sfLoose).filter(Boolean);
+  for (const a of al) { const h = (head || []).find(x => sfLoose(x) === a); if (h) return h; }
+  return undefined;
+}
+function sfBad(v, kind) { if (SF.on && SF.bad.length < 3000) SF.bad.push({ v: String(v).trim(), kind }); }
+const SF_BLANK = /^(?:[-–—_*.\s]+|n\/?a|nil|null|لا يوجد|لايوجد|بدون|غير محدد)$/i;
+/* رقم | null (فاضي) | NaN (مش مفهوم) */
+function sfAmt(x) {
+  if (/^[+-]?\d+(\.\d+)?$/.test(x)) return Number(x);
+  let s = sfDig(x);
+  if (!s || SF_BLANK.test(s)) return null;
+  if (/^[+-]?\d*\.?\d+e[+-]?\d+$/i.test(s)) return Number(s);
+  const neg = /^\(.*\)$/.test(s) || /-$/.test(s) || /^-/.test(s);
+  s = s.replace(/ج\s*\.?\s*م\s*\.?|جنيه( مصري)?|دولار|يورو|ريال|درهم|\b(egp|usd|eur|gbp|sar|aed|cny|l\.?e\.?)\b|(egp|usd|eur)(?=\d)|[$€£%]/gi, '')
+    .replace(/[()\s'’+-]/g, '').replace(/[٬،]/g, ',').replace(/٫/g, '.');
+  if (!/^\d[\d.,]*$|^\.\d+$/.test(s)) return NaN;
+  const c = s.lastIndexOf(','), d = s.lastIndexOf('.');
+  if (c > -1 && d > -1) s = c > d ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+  else if (c > -1) s = /^\d{1,3}(,\d{2,3})*,\d{3}$/.test(s) ? s.replace(/,/g, '') : /^\d+,\d{1,2}$/.test(s) ? s.replace(',', '.') : 'x';
+  else if ((s.match(/\./g) || []).length > 1) s = /^\d{1,3}(\.\d{3})+$/.test(s) ? s.replace(/\./g, '') : 'x';
+  const n = s === 'x' ? NaN : Number(s);
+  return neg ? -n : n;
+}
+function sfNum(v) {
+  if (v === null || v === undefined || v === '') return 0;
+  if (typeof v !== 'string') { const n = Number(v); return Number.isFinite(n) ? n : 0; }
+  const n = sfAmt(v);
+  if (n === null) return 0;
+  if (!Number.isFinite(n)) { sfBad(v, 'رقم'); return 0; }
+  return n;
+}
+const SF_MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12,
+  'يناير': 1, 'فبراير': 2, 'مارس': 3, 'ابريل': 4, 'مايو': 5, 'يونيو': 6, 'يوليو': 7, 'اغسطس': 8, 'سبتمبر': 9, 'اكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12 };
+function sfIso(y, m, d) {
+  y = +y; if (y < 100) y += 2000; m = +m; d = +d;
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return y > 1949 && y < 2101 && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0') : null;
+}
+function sfSerial(n) { const t = new Date(Date.UTC(1899, 11, 30) + Math.floor(n + 1e-9) * 864e5); return sfIso(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate()); }
+/* نص التاريخ في مصر يوم/شهر/سنة. يرجّع ISO أو null، ومن غير تسجيل ملاحظة */
+function sfDateRaw(v) {
+  if (v === null || v === undefined || v === '' || typeof v === 'boolean') return null;
+  if (v instanceof Date) {
+    if (isNaN(v.getTime())) return null;
+    const p = v.getUTCHours() * 60 + v.getUTCMinutes() === 0 ? v : new Date(v.getTime() + 12 * 36e5 - (v.getHours() * 60 + v.getMinutes()) * 6e4);
+    return p.toISOString().slice(0, 10);
   }
-  const d = new Date(val);
-  return isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
+  if (typeof v === 'number') return v >= 20000 && v < 80000 ? sfSerial(v) : null;
+  const s = sfDig(v); let m;
+  if ((m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?!\d)/))) return sfIso(m[1], m[2], m[3]);
+  if ((m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})(?!\d)/))) return sfIso(m[3], m[2], m[1]);
+  if ((m = s.match(/^(\d{1,2})[-/. ]+([a-z]{3,}|[\u0621-\u064a]{3,})[-/., ]+(\d{4}|\d{2})(?!\d)/i))) { const k = SF_MON[m[2].slice(0, 3).toLowerCase()] || SF_MON[sfLoose(m[2])]; if (k) return sfIso(m[3], k, m[1]); }
+  if ((m = s.match(/^([a-z]{3,})\.? (\d{1,2}),? (\d{4})/i))) { const k = SF_MON[m[1].slice(0, 3).toLowerCase()]; if (k) return sfIso(m[3], k, m[2]); }
+  if (/^\d{5}(\.\d+)?$/.test(s)) return sfDateRaw(Number(s));
+  return null;
+}
+function sfDate(v) {
+  const d = sfDateRaw(v);
+  if (!d && v !== null && v !== undefined && v !== '' && !SF_BLANK.test(String(v).trim()) && String(v).trim() !== '' && v !== 0) sfBad(v, 'تاريخ');
+  return d;
+}
+function sfToday() { if (SF.on) SF.noDate++; return today(); }
+/* المكرر داخل الملف بقيم مختلفة: آخر صف بيكسب زي الأول، بس بيتقال */
+function sfDupNote(map, key, rec) {
+  const old = map.get(key);
+  if (old && SF.on && JSON.stringify(old) !== JSON.stringify(rec)) SF.dup.set(String(rec.code || rec.letter_no || rec.rate_date || rec.name || key), 1);
+}
+function sfDecode(u) {
+  if (u[0] === 255 && u[1] === 254) return new TextDecoder('utf-16le').decode(u);
+  if (u[0] === 254 && u[1] === 255) return new TextDecoder('utf-16be').decode(u);
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(u); }
+  catch (e) { return new TextDecoder('windows-1256').decode(u); }
+}
+async function sfText(file) { return sfDecode(new Uint8Array(await file.arrayBuffer())); }
+function sfDelim(s) {
+  const ls = String(s).split(/\r?\n/).filter(x => x.trim()).slice(0, 15).map(l => l.replace(/"[^"]*"/g, ''));
+  const best = [',', ';', '\t', '|'].map(d => [d, Math.max(0, ...ls.map(l => l.split(d).length))]).sort((a, b) => b[1] - a[1])[0];
+  return best[1] > 1 ? best[0] : ',';
+}
+/* خلية CSV: الرقم الصريح رقم، والكود اللي أوله صفر والتاريخ يفضلوا نص */
+function sfCell(c) {
+  const t = String(c).trim();
+  if (/^-?(0|[1-9]\d{0,14})(\.\d+)?$/.test(t)) return Number(t);
+  if (/^-?[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(t)) return Number(t.replace(/,/g, ''));
+  return c;
+}
+const SF_DATE_HEAD = /(^|\s)(ال)?تاريخ|\bdate\b|^(ال)?(استحقاق|انتهاء|اصدار|تسليم)$|^eta$/i;
+/* أعمدة التاريخ المكتوبة نص: نحدد ترتيب العمود كله مرة واحدة ونكتبها سنة-شهر-يوم */
+function sfFixDates(ws) {
+  if (!ws || !ws['!ref']) return;
+  const g = XLSX.utils.decode_range(ws['!ref']), at = (r, c) => ws[XLSX.utils.encode_cell({ r, c })];
+  for (let c = g.s.c; c <= Math.min(g.e.c, g.s.c + 80); c++) {
+    let hr = -1, name = '';
+    for (let r = g.s.r; r <= Math.min(g.e.r, g.s.r + 25); r++) {
+      const x = at(r, c); if (!x || typeof x.v !== 'string' || x.v.length > 40) continue;
+      const h = sfLoose(x.v); if (SF_DATE_HEAD.test(h) && !/رقم/.test(h) && !/\d{3}/.test(h)) { hr = r; name = x.v.trim(); break; }
+    }
+    if (hr < 0) continue;
+    const cells = []; let dmy = 0, mdy = 0;
+    for (let r = hr + 1; r <= g.e.r; r++) {
+      const x = at(r, c); if (!x || typeof x.v !== 'string') continue;
+      const m = sfDig(x.v).match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})(?!\d)/); if (!m) continue;
+      if (+m[1] > 12) dmy++; if (+m[2] > 12) mdy++;
+      cells.push([x, m]);
+    }
+    const us = mdy > 0 && !dmy;
+    if (us) SF.notes.add('عمود «' + name + '» مكتوب شهر/يوم/سنة، واتقرا على الأساس ده. راجع التواريخ.');
+    else if (mdy) SF.notes.add('عمود «' + name + '» فيه ترتيبين مختلفين للتاريخ. راجعه في الملف.');
+    cells.forEach(([x, m]) => { const v = us ? sfIso(m[3], m[1], m[2]) : sfIso(m[3], m[2], m[1]); if (v) { x._raw = x.v; x.v = v; x.t = 's'; delete x.w; delete x.h; delete x.r; } });
+  }
+}
+function sfRead(buf, opts) {
+  if (Date.now() - SF.t > 6e5) sfReset();
+  SF.t = Date.now();
+  const u = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  if (!u.length) throw new Error('الملف فاضي.');
+  const sig = String.fromCharCode(...u.slice(0, 8)); let wb;
+  if (sig.startsWith('%PDF')) throw new Error('ده ملف PDF مش شيت. ارفعه من مكان ملفات PDF، أو ارفع نسخة الجدول.');
+  if (sig.startsWith('Rar!')) throw new Error('ملف مضغوط من نوع غير مدعوم. فكّه وارفع الشيت اللي جواه.');
+  if (/^\xff\xd8|^\x89PNG/.test(sig)) throw new Error('دي صورة مش شيت. ارفع ملف الجدول نفسه.');
+  if (sig.startsWith('PK') || sig.startsWith('\xd0\xcf')) {
+    try { wb = XLSX.read(u, { ...(opts || {}), type: 'array' }); }
+    catch (e) { throw new Error(/password|encrypt/i.test(e.message || '') && sig.startsWith('\xd0') ? 'الملف عليه كلمة سر. احفظ نسخة من غيرها وارفعها.' : 'الملف تالف أو مش كامل. افتحه واحفظه من جديد وارفعه تاني.'); }
+  } else {
+    const text = sfDecode(u);
+    if (/^\s*(<!doctype|<html|<table|<\?xml|<meta|<style|<head)/i.test(text)) {
+      if (/<Workbook/i.test(text.slice(0, 2000))) wb = XLSX.read(u, { ...(opts || {}), type: 'array' });
+      else {
+        const doc = new DOMParser().parseFromString(text, 'text/html'); wb = XLSX.utils.book_new();
+        [...doc.querySelectorAll('table')].filter(t => !t.querySelector('table')).forEach((t, i) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([...t.rows].map(r => [...r.cells].map(c => sfCell(c.textContent.trim())))), 'Sheet' + (i + 1)));
+        if (!wb.SheetNames.length) throw new Error('مفيش جدول جوه الملف.');
+      }
+    } else {
+      if ((text.slice(0, 4000).match(/[\u0000-\u0008]/g) || []).length > 3) throw new Error('نوع الملف ده مش مدعوم. ارفع شيت أو ملف جدول.');
+      wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(parseCsvText(text, true).map(r => r.map(sfCell))), 'Sheet1');
+    }
+  }
+  if (!(opts && opts.cellDates)) wb.SheetNames.forEach(n => sfFixDates(wb.Sheets[n]));
+  SF.wbs.push(wb); if (SF.wbs.length > 40) SF.wbs.shift();
+  return wb;
+}
+/* عناوين الأعمدة مش في أول صف (اسم شركة أو عنوان تقرير فوق): نبدأ من صف العناوين */
+let _sfHeads = null;
+function sfTrim(ws) {
+  if (!ws || !ws['!ref']) return ws;
+  if (!_sfHeads) _sfHeads = new Set([CUST_IMPORT_FIELDS, CUST_INV_FIELDS, CUST_PERIOD_INV_FIELDS, SO_FIELDS, GL_FIELDS, TR_IMPORT_FIELDS, PO_FIELDS, PERIOD_FIELDS, SUP_UPLOAD_FIELDS, ACH_FIELDS,
+    ...Object.values(IMPORT_CFG).map(c => c.fields), { x: ['سعر الدولار الجمركي', 'نوع الحركة', 'الكمية', 'كمية', 'المخزن', 'تكلفة الوحدة', 'qty', 'warehouse'] }].flatMap(o => Object.values(o).flat()).map(sfLoose));
+  const g = XLSX.utils.decode_range(ws['!ref']);
+  const score = r => { const s = new Set(); for (let c = g.s.c; c <= Math.min(g.e.c, g.s.c + 60); c++) { const x = ws[XLSX.utils.encode_cell({ r, c })]; if (x && typeof x.v === 'string') { const h = sfLoose(x.v); if (_sfHeads.has(h)) s.add(h); } } return s.size; };
+  if (score(g.s.r) >= 2) return ws;
+  let best = 1, at = -1;
+  for (let r = g.s.r + 1; r <= Math.min(g.e.r, g.s.r + 25); r++) { const s = score(r); if (s > best) { best = s; at = r; } }
+  if (at < 0) return ws;
+  g.s.r = at; const out = Object.assign({}, ws); out['!ref'] = XLSX.utils.encode_range(g); return out;
+}
+/* ملاحظات القراءة: بنثبت إن القيمة موجودة في الملف فعلًا وبنجيب رقم سطرها */
+function sfTake() {
+  const want = new Map(); SF.bad.forEach(b => { if (!want.has(b.v)) want.set(b.v, b.kind); });
+  const bad = [];
+  if (want.size) SF.wbs.forEach(wb => wb.SheetNames.forEach(n => {
+    const ws = wb.Sheets[n]; if (!ws) return;
+    Object.keys(ws).forEach(k => { if (k[0] === '!') return; const x = ws[k], v = x && typeof x.v === 'string' ? x.v.trim() : null; if (v !== null && want.has(v)) bad.push({ v, kind: want.get(v), row: Number(k.replace(/^\D+/, '')), sheet: wb.SheetNames.length > 1 ? n : '' }); });
+  }));
+  const once = new Set(); for (let i = bad.length - 1; i >= 0; i--) { const k = bad[i].row + '|' + bad[i].sheet + '|' + bad[i].v; if (once.has(k)) bad.splice(i, 1); else once.add(k); } /* الملف الواحد ممكن يتقري مرتين */
+  bad.sort((a, b) => a.row - b.row);
+  const out = { bad, dup: [...SF.dup.keys()], notes: [...SF.notes], noDate: SF.noDate };
+  sfReset(); return out;
+}
+function sfBadText(L) { return L.slice(0, 6).map(b => 'سطر ' + b.row + ': «' + b.v.slice(0, 30) + '»').join('، ') + (L.length > 6 ? ' و' + (L.length - 6) + ' كمان' : ''); }
+function sfBoxHtml(q) {
+  if (!q) return ''; let h = '';
+  if (q.bad.length) h += '<div class="msg" style="background:#fef2f2;border:1px solid #dc2626;color:#7f1d1d"><b>' + fmt(q.bad.length, 0) + ' قيمة في الملف مش مفهومة</b><div class="tblwrap" style="max-height:180px;margin:8px 0"><table><thead><tr><th>السطر</th><th>المكتوب</th><th>المفروض</th></tr></thead><tbody>'
+    + q.bad.slice(0, 100).map(b => '<tr><td>' + fmt(b.row, 0) + (b.sheet ? ' (' + esc(b.sheet) + ')' : '') + '</td><td>' + esc(b.v) + '</td><td>' + b.kind + '</td></tr>').join('') + '</tbody></table></div>'
+    + 'الأحسن تصلّحها في الملف وترفعه تاني. لو كمّلت، القيم دي هتتسجل فاضية أو صفر، أو صفها هيتساب.<label style="display:flex;gap:8px;align-items:center;margin-top:8px;min-height:40px;cursor:pointer"><input type="checkbox" onchange="$(\'bkApplyBtn\').disabled=!this.checked" /> راجعتها وعايز أكمّل</label></div>';
+  const w = [...q.notes];
+  if (q.dup.length) w.push('متكرر في الملف بقيم مختلفة، واتاخد آخر صف: ' + q.dup.slice(0, 8).join('، ') + (q.dup.length > 8 ? ' و' + (q.dup.length - 8) + ' كمان' : '') + '.');
+  if (q.noDate) w.push(fmt(q.noDate, 0) + ' صف من غير تاريخ سليم، وهيتسجل بتاريخ النهارده.');
+  if (w.length) h += '<div class="msg" style="background:#fffbeb;color:#78350f">' + w.map(x => '<div>' + esc(x) + '</div>').join('') + '</div>';
+  return h;
+}
+/* سطر PDF: لو عربي وتاريخه على اليمين يتقري من اليمين، والحروف المتقطعة تتلم في كلمات */
+function sfPdfLine(ps) {
+  const ar = t => /[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufefc]/.test(t), plain = ps.map(q => q.s).join(' ').replace(/\s+/g, ' ').trim();
+  if (ps.length < 2 || !sfDateRaw(ps[ps.length - 1].s) || sfDateRaw(ps[0].s) || !ps.some(q => ar(q.s))) return plain;
+  let out = ''; [...ps].reverse().forEach((q, i, L) => { const p = L[i - 1]; out += (p && !(ar(p.s) && ar(q.s) && p.x - (q.x + (q.w || 0)) < 1.6) ? ' ' : '') + q.s; });
+  return out.normalize('NFKC').replace(/\s+/g, ' ').trim();
 }
 const LC_SUPPLIER_HEADERS = ['المورّد', 'المورد', 'اسم المورّد', 'اسم المورد', 'supplier', 'supplier name', 'vendor', 'beneficiary'];
-function normImportHeader(v) { return String(v ?? '').trim().toLowerCase().replace(/[ً-ٰٟ]/g, '').replace(/ـ/g, '').replace(/\s+/g, ' '); }
+function normImportHeader(v) { return String(v ?? '').trim().toLowerCase().replace(/[ً-ٰٟ]/g, '').replace(/ـ/g, '').replace(/\s+/g, ' ').replace(/\s*[:：*]+$/, ''); }
 function findSupplierColumn(rows) {
   const wanted = new Set(LC_SUPPLIER_HEADERS.map(normImportHeader));
   for (let ri = 0; ri < Math.min(4, (rows || []).length); ri++) {
@@ -8474,9 +8685,11 @@ async function handleExcelUpload(e) {
     if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
     const orgId = state.org || await ensureOrg();
     setMsg('جاري قراءة الملف...');
-    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', sheetRows: 5000, cellStyles: false, cellHTML: false, cellFormula: false });
+    const wb = sfRead(await file.arrayBuffer(), { sheetRows: 60001, cellStyles: false, cellHTML: false, cellFormula: false });
     const sheetName = wb.SheetNames.includes('SalesOrderFollows-Up') ? 'SalesOrderFollows-Up' : (wb.SheetNames.includes('2026') ? '2026' : wb.SheetNames[0]);
-    const allRows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, range: 'A1:Z5000', blankrows: true });
+    const allRows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { header: 1, range: 'A1:Z' + (XLSX.utils.decode_range(wb.Sheets[sheetName]['!ref'] || 'A1').e.r + 1), blankrows: true });
+    if (wb.Sheets[sheetName]['!fullref'] && wb.Sheets[sheetName]['!fullref'] !== wb.Sheets[sheetName]['!ref']) SF.notes.add('الشيت أطول من 60 ألف صف، واتقرا أول 60 ألف بس.');
+    sfOn();
     const lcExact = parseLcExactRows(allRows); /* v5.74: شيت السيستم الحقيقي */
     if (lcExact && lcExact.list.length) {
       const currentExact = await bkFetchAll('foreign_purchases_2026');
@@ -9043,13 +9256,13 @@ async function importSupplierStatement(e) {
     if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
     if (!state.demo && !state.org) throw new Error('سجّل الدخول أولاً.');
     msg('جاري قراءة الميزان الشامل...');
-    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    const wb = sfRead(await file.arrayBuffer());
     const sn = wb.SheetNames.find(n => /مورد|supplier|vendor/i.test(n)) || wb.SheetNames[0];
-    const ws = wb.Sheets[sn];
+    const ws = sfTrim(wb.Sheets[sn]); sfOn();
     const head = (XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' })[0] || []).map(String);
     const rawRows = XLSX.utils.sheet_to_json(ws, { defval: '' });
     const keyOf = {};
-    for (const [f, al] of Object.entries(SUP_UPLOAD_FIELDS)) { const a = al.map(normH); keyOf[f] = head.find(h => a.includes(normH(h))); }
+    for (const [f, al] of Object.entries(SUP_UPLOAD_FIELDS)) { const a = al.map(normH); keyOf[f] = head.find(h => a.includes(normH(h))) || sfLooseHit(head, al); }
     if (!keyOf.name) { msg('لم أجد عمود «اسم المورد» في الشيت — حمّل القالب وقارن العناوين.'); return; }
     const rows = rawRows.map(r => normalizeSupplierRow(r, keyOf, null)); /* v5.32: بلا تثبيت شريحة الرافع */
     const snapshotDate = ($('supTbDate') && $('supTbDate').value) || today();
@@ -9284,18 +9497,18 @@ async function importWorkbook(e) {
     if (!state.org) throw new Error('سجّل الدخول أولاً.');
     if (!state.partnersReady || !state.stockReady) throw new Error('البيانات غير متاحة حالياً، تواصل مع المدير.');
     setMsg('جاري قراءة الملف...');
-    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    const wb = sfRead(await file.arrayBuffer());
     const forced = $('impType').value, out = [], jobs = [];
     for (const [key, cfg] of Object.entries(IMPORT_CFG)) {
       let sn;
       if (forced !== 'auto') sn = forced === key ? wb.SheetNames[0] : null;
       else sn = wb.SheetNames.find(n => cfg.hints.some(h => n.toLowerCase().includes(h)));
       if (!sn) continue;
-      const ws = wb.Sheets[sn];
+      const ws = sfTrim(wb.Sheets[sn]); sfOn();
       const head = (XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' })[0] || []).map(String);
       const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
       const keyOf = {};
-      for (const [f, al] of Object.entries(cfg.fields)) { const a = al.map(normH); keyOf[f] = head.find(h => a.includes(normH(h))); }
+      for (const [f, al] of Object.entries(cfg.fields)) { const a = al.map(normH); keyOf[f] = head.find(h => a.includes(normH(h))) || sfLooseHit(head, al); }
       if (!keyOf.code || !keyOf.name) { out.push(`${cfg.label}: لم أجد عمودي الكود والاسم في الشيت "${sn}".`); continue; }
       const map = new Map(); let skipped = 0;
       rows.forEach(r => {
@@ -9307,7 +9520,7 @@ async function importWorkbook(e) {
           const v = r[keyOf[f]];
           rec[f] = cfg.num?.includes(f) ? num(v) : (String(v ?? '').trim() || null);
         });
-        map.set(code, rec);
+        sfDupNote(map, code, rec); map.set(code, rec);
       });
       jobs.push({ key, cfg, sn, list: [...map.values()], rowsCount: rows.length, skipped, presentFields: Object.keys(cfg.fields).filter(f => keyOf[f]) });
     }
@@ -9385,14 +9598,15 @@ function headerMap(head, spec) {
   for (const [f, al] of Object.entries(spec)) {
     keyOf[f] = undefined;
     for (const a of al) { const hit = head.find(h => normH(h) === normH(a)); if (hit) { keyOf[f] = hit; break; } }
+    if (!keyOf[f]) keyOf[f] = sfLooseHit(head, al);
   }
   return keyOf;
 }
 async function readObjects(file, spec) {
   if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
   if (!state.org) throw new Error('سجّل الدخول أولاً.');
-  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
-  const ws = wb.Sheets[wb.SheetNames[0]];
+  const wb = sfRead(await file.arrayBuffer());
+  const ws = sfTrim(wb.Sheets[wb.SheetNames[0]]); sfOn();
   const head = (XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' })[0] || []).map(String);
   return { rows: XLSX.utils.sheet_to_json(ws, { defval: '' }), keyOf: headerMap(head, spec) };
 }
@@ -9417,10 +9631,11 @@ async function importStockSheet(e) {
     const wh = $('stWhName').value.trim(), from = $('stFrom').value, to = $('stTo').value;
     if (!wh || !from || !to) throw new Error('اكتب اسم المخزن وتاريخ بداية ونهاية الفترة أولاً.');
     setMsg('جاري قراءة الكشف...');
-    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    const wb = sfRead(await file.arrayBuffer());
     const aoa = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
     const isCode = (c) => { const t = normH(c); return t === 'كود' || t === 'الكود' || t === 'كود الصنف'; };
     const hr = aoa.findIndex((r, i) => i < 25 && r.some(isCode));
+    sfOn();
     if (hr < 0) throw new Error('لم أجد صف العناوين (عمود "كود"). أول صف فيه بيانات في الملف: ' + (aoa.find(r => r.some(c => c !== '')) || []).filter(c => c !== '').slice(0, 8).join(' | '));
     const h1 = aoa[hr], h2 = aoa[hr + 1] || [], cols = {}; let grp = '';
     h1.forEach((c, i) => {
@@ -9444,7 +9659,7 @@ async function importStockSheet(e) {
       const it = { code, name, unit: String(get(r, 'unit') ?? '').trim() || null, cunit: String(get(r, 'cunit') ?? '').trim() || null,
         oQ: num(get(r, 'openQ')), oV: num(get(r, 'openV')), iQ: num(get(r, 'inQ')), iV: num(get(r, 'inV')), xQ: num(get(r, 'outQ')), xV: num(get(r, 'outV')) };
       if (cols.closeQ !== undefined && Math.abs(it.oQ + it.iQ - it.xQ - num(get(r, 'closeQ'))) > 0.001) mism.push(code);
-      items.set(code, it);
+      sfDupNote(items, code, it); items.set(code, it);
     });
     const list = [...items.values()];
     if (!list.length) throw new Error('لا توجد صفوف أصناف في الكشف.');
@@ -9544,7 +9759,7 @@ async function importMovesXlsx(e) {
       if (!code || !type || !qty) { skipped++; return; }
       if (!idBy[code]) { unknown.add(code); return; }
       const g = (k) => keyOf[k] ? (String(r[keyOf[k]] ?? '').trim() || null) : null;
-      list.push({ org_id: state.org, item_id: idBy[code], _code: code, movement_type: type, movement_date: (keyOf.date && parseExcelDate(r[keyOf.date])) || today(), qty, unit_cost: keyOf.cost ? num(r[keyOf.cost]) : 0, warehouse: g('wh'), lc_number: g('lc'), ref_no: g('ref'), notes: g('notes') });
+      list.push({ org_id: state.org, item_id: idBy[code], _code: code, movement_type: type, movement_date: (keyOf.date && parseExcelDate(r[keyOf.date])) || sfToday(), qty, unit_cost: keyOf.cost ? num(r[keyOf.cost]) : 0, warehouse: g('wh'), lc_number: g('lc'), ref_no: g('ref'), notes: g('notes') });
     });
     const bkTypeLbl = { in: 'وارد', out: 'منصرف', adjust: 'تسوية', open: 'افتتاحي' };
     const bkNameById = Object.fromEntries(state.items.map(i => [i.id, i.name]));
@@ -9598,7 +9813,7 @@ async function importCustomsXlsx(e) {
     const { rows, keyOf } = await readObjects(file, { date: ['التاريخ', 'date'], rate: ['سعر الدولار الجمركي', 'السعر', 'سعر', 'usd_rate'] });
     if (!keyOf.date || !keyOf.rate) throw new Error('الأعمدة المطلوبة: التاريخ، سعر الدولار الجمركي.');
     const map = new Map();
-    rows.forEach(r => { const d = parseExcelDate(r[keyOf.date]), v = num(r[keyOf.rate]); if (d && v) map.set(d, { org_id: state.org, rate_date: d, usd_rate: v }); });
+    rows.forEach(r => { const d = parseExcelDate(r[keyOf.date]), v = num(r[keyOf.rate]); if (d && v) { const rec = { org_id: state.org, rate_date: d, usd_rate: v }; sfDupNote(map, d, rec); map.set(d, rec); } });
     const list = [...map.values()];
     if (!list.length) throw new Error('لا توجد صفوف صالحة.');
     const current = (await bkFetchAll('customs_rates')).sort((a, b) => String(b.rate_date).localeCompare(String(a.rate_date)));
@@ -10330,9 +10545,9 @@ const CUST_INV_FIELDS = {
 };
 async function custReadSheet(file, hints) {
   if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
-  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+  const wb = sfRead(await file.arrayBuffer());
   const sn = wb.SheetNames.find(n => hints.some(h => n.toLowerCase().includes(h))) || wb.SheetNames[0];
-  const ws = wb.Sheets[sn];
+  const ws = sfTrim(wb.Sheets[sn]); sfOn();
   const head = (XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' })[0] || []).map(String);
   return { rows: XLSX.utils.sheet_to_json(ws, { defval: '' }), head, sheetName: sn };
 }
@@ -10345,33 +10560,11 @@ async function custReadSheet(file, hints) {
    P موجب ⇒ الموجب مدين. إن تعارضت، يُعتمد N−O ويُعلَّم تحذير.
    صفوف بلا تفاصيل (أرصدة فقط N/P/Q) تُستخدم في إجماليات الفترة ولا
    تُنسب لشريك؛ وصف الإجمالي الأخير (رصيد فقط) يُتخطى ويُعدّ. */
-function parseAmount(v) {
-  if (v === null || v === undefined || v === '') return 0;
-  if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
-  let s = String(v).trim()
-    .replace(/[٠-٩]/g, ch => '٠١٢٣٤٥٦٧٨٩'.indexOf(ch))
-    .replace(/[۰-۹]/g, ch => '۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))
-    .replace(/[,٬\s]/g, '').replace(/٫/g, '.');
-  let neg = false;
-  if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
-  if (/-$/.test(s)) { neg = true; s = s.slice(0, -1); }
-  const n = Number(s);
-  return Number.isFinite(n) ? (neg ? -Math.abs(n) : n) : 0;
-}
-function parseSheetDate(v) {
-  if (!v && v !== 0) return null;
-  if (v instanceof Date && !isNaN(v.getTime())) return v.toISOString().slice(0, 10);
-  if (typeof v === 'number') return parseExcelDate(v);
-  const s = String(v).trim().replace(/[٠-٩]/g, ch => '٠١٢٣٤٥٦٧٨٩'.indexOf(ch));
-  let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-  if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');
-  m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-  if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
-  return parseExcelDate(s);
-}
+function parseAmount(v) { return sfNum(v); }
+function parseSheetDate(v) { return !v && v !== 0 ? null : sfDate(v); }
 async function custReadRaw(file) {
   if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
-  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+  const wb = sfRead(await file.arrayBuffer());
   const sn = wb.SheetNames.find(n => /كشف حساب/.test(n)) || wb.SheetNames[0];
   const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '' });
   return { aoa, sheetName: sn };
@@ -10707,7 +10900,7 @@ async function importCustomersXlsx(e) {
         const v = r[keyOf[f]];
         rec[f] = (f === 'opening_balance' || f === 'credit_limit') ? (String(v ?? '').trim() === '' ? (f === 'credit_limit' ? null : 0) : num(v)) : (String(v ?? '').trim() || null);
       });
-      map.set(custKeyOf(rec), rec);
+      sfDupNote(map, custKeyOf(rec), rec); map.set(custKeyOf(rec), rec);
     });
     const list = [...map.values()];
     if (!list.length) { setMsg('لا توجد صفوف عملاء صالحة في الملف.'); return; }
@@ -10775,7 +10968,7 @@ async function importCustomerInvoicesXlsx(e) {
       if ((!code && !name) || !(amount > 0) || /احذف هذا الصف/.test(name)) { skipped++; return; }
       const cust = (code && byCode.get(code)) || (name && byName.get(name.toLowerCase()));
       if (!cust) { unknown.add(code || name); skipped++; return; }
-      const invDate = parseExcelDate(keyOf.invoice_date ? r[keyOf.invoice_date] : null) || today();
+      const invDate = parseExcelDate(keyOf.invoice_date ? r[keyOf.invoice_date] : null) || sfToday();
       list.push({
         customer_id: cust.id, customer_code: cust.code || code, customer_name: cust.name,
         invoice_no: keyOf.invoice_no ? (String(r[keyOf.invoice_no] ?? '').trim() || null) : null,
@@ -11171,7 +11364,7 @@ async function achReadFile(file) {
     if (!entries.length) throw new Error('لم أجد أعمدة مبلغ/عميل في «' + name + '».');
     return entries;
   }
-  const text = await file.text();
+  const text = await sfText(file);
   const entries = parseAchText(text, name);
   if (!entries.length) throw new Error('لم أجد تحويلات ACH في «' + name + '».');
   return entries;
@@ -14890,6 +15083,228 @@ function fsMatchKey(label) {
   }
   return best;
 }
+/* ============ v5.102: تحليل ميزان أو حساب أستاذ من ملف ============
+   التحليل على الجهاز بس: ما بيتحفظش في القاعدة، وما بيغيّرش أرصدة مسجلة. */
+const LA = { files: [], cur: 0, prev: -1, nature: '', q: '', acct: '' };
+const LA_H = {
+  code: ['كود الحساب', 'رقم الحساب', 'كود المورد', 'كود العميل', 'الكود', 'كود', 'account code', 'account no', 'code', 'gl code', 'vendor code', 'supplier code', 'customer code'],
+  name: ['اسم الحساب', 'اسم المورد', 'اسم العميل', 'المورد', 'العميل', 'الحساب', 'الاسم', 'اسم', 'account name', 'account', 'supplier', 'vendor', 'customer', 'name', 'شريك التجارة', 'شريك تجاري', 'الشريك التجاري'],
+  date: ['التاريخ', 'تاريخ', 'تاريخ القيد', 'تاريخ الحركة', 'تاريخ المستند', 'date', 'posting date', 'document date'],
+  doc: ['رقم المستند', 'رقم القيد', 'المستند', 'القيد', 'المرجع', 'رقم الفاتورة', 'document no', 'voucher', 'journal', 'reference', 'ref'],
+  desc: ['البيان', 'الوصف', 'الشرح', 'description', 'narration', 'details', 'memo'],
+  debit: ['مدين', 'المدين', 'debit', 'dr'], credit: ['دائن', 'الدائن', 'credit', 'cr'],
+  bal: ['الرصيد', 'رصيد', 'balance', 'الرصيد النهائي', 'صافي الرصيد']
+};
+const LA_G = [['open', /اول|افتتاح|سابق|مرحل|opening|brought/], ['close', /اخر|ختام|نهائي|نهايه|اقفال|حالي|closing|ending/], ['mov', /حرك|خلال|الفتره|movement|period|معاملات/]];
+function laGroup(t) { const s = sfLoose(t); const g = LA_G.find(x => x[1].test(s)); return g ? g[0] : ''; }
+function laHead(aoa) {
+  let best = null; const is = (h, k) => LA_H[k].some(a => sfLoose(a) === h);
+  for (let r = 0; r < Math.min(aoa.length, 30); r++) {
+    const H = (aoa[r] || []).map(sfLoose), m = {}, pairs = []; let up = [];
+    if (r) { let last = ''; up = (aoa[r - 1] || []).map(v => { const t = String(v ?? '').trim(); if (t) last = t; return last; }); }
+    H.forEach((h, c) => {
+      if (!h) return;
+      for (const k of ['code', 'name', 'date', 'doc', 'desc', 'bal']) if (m[k] === undefined && is(h, k)) { m[k] = c; return; }
+      const side = is(h, 'debit') ? 'd' : is(h, 'credit') ? 'c' : /(^| )(مدين|debit)( |$)/.test(h) ? 'd' : /(^| )(دائن|credit)( |$)/.test(h) ? 'c' : '';
+      if (side) { pairs.push({ c, side, g: laGroup(h) || laGroup(up[c] || '') }); return; }
+      const g = laGroup(h); if (g && /رصيد|balance/.test(h)) pairs.push({ c, side: 'n', g });
+    });
+    /* العناوين صفين: الكود والاسم في الصف اللي فوق */
+    if (r && pairs.length > 1 && m.name === undefined && m.date === undefined) (aoa[r - 1] || []).map(sfLoose).forEach((h, c) => { ['code', 'name'].forEach(k => { if (h && m[k] === undefined && is(h, k)) m[k] = c; }); });
+    /* تلات أزواج مدين/دائن من غير عناوين فوقهم: أول، حركة، آخر */
+    const un = pairs.filter(p => p.side !== 'n'); if (un.length === 6 && un.every(p => !p.g)) un.forEach((p, i) => p.g = ['open', 'mov', 'close'][i >> 1]);
+    const money = pairs.length + (m.bal !== undefined ? 1 : 0);
+    if (!money || (m.name === undefined && m.code === undefined && m.date === undefined)) continue;
+    const s = Object.keys(m).length * 2 + pairs.length;
+    if (!best || s > best.s) best = { s, r, m, pairs };
+  }
+  return best;
+}
+function laParse(aoa, fileName) {
+  const erp = parseErpStatement(aoa);
+  if (erp && erp.movements.length) {
+    const rows = erp.movements.map(x => ({ date: x.date, acct: x.partner || 'حركات من غير اسم', code: '', doc: x.docNo, desc: x.desc || x.docType, d: Math.abs(x.debit), c: Math.abs(x.credit), n: x.row }));
+    return { type: 'ledger', title: erp.accountName || fileName, rows, open: { '': erp.opening }, notes: erp.warnings.slice() };
+  }
+  const h = laHead(aoa); if (!h) throw new Error('مش لاقيين أعمدة الميزان أو الأستاذ (الاسم أو التاريخ، ومعاهم مدين ودائن أو رصيد).');
+  const { m, pairs } = h, notes = [], P = (r, g, s) => { const x = pairs.find(p => p.g === g && p.side === s); return x ? num(r[x.c]) : 0; }, has = g => pairs.some(p => p.g === g);
+  const pre = aoa.slice(0, h.r).flat().map(x => String(x ?? '').trim()).filter(Boolean);
+  const title = pre.find(x => /ميزان|استاذ|أستاذ|كشف|حساب|ledger|trial/i.test(x)) || fileName;
+  const isTot = r => r.some(x => /^(ال)?(اجمالي|مجموع)|^total/.test(sfLoose(x)));
+  if (m.date !== undefined) {
+    const d0 = pairs.find(p => p.side === 'd' && (p.g === 'mov' || !p.g)) || pairs.find(p => p.side === 'd'), c0 = pairs.find(p => p.side === 'c' && (p.g === 'mov' || !p.g)) || pairs.find(p => p.side === 'c');
+    if (!d0 || !c0) throw new Error('الأستاذ محتاج عمودين: مدين ودائن.');
+    const rows = [], open = {}; let cur = '', bad = 0;
+    aoa.slice(h.r + 1).forEach((r, i) => {
+      if (!r || !r.some(x => String(x ?? '').trim())) return;
+      const date = sfDateRaw(r[m.date]), txt = r.map(x => String(x ?? '').trim()).filter(Boolean), d = num(r[d0.c]), c = num(r[c0.c]);
+      const nm = m.name !== undefined ? String(r[m.name] ?? '').trim() : '', cd = m.code !== undefined ? String(r[m.code] ?? '').trim() : '';
+      const head = txt.join(' ').match(/(?:اسم الحساب|الحساب|حساب|المورد|العميل)\s*[:：]\s*(.+)/);
+      if (!date && head && !d && !c) { cur = head[1].replace(/\s+/g, ' ').trim(); return; }
+      const acct = nm || cd || cur;
+      if (!date && /مرحل|افتتاح|اول المد|اول الفتر|opening/.test(sfLoose(txt.join(' ')))) { open[acct] = (open[acct] || 0) + (d || c ? d - c : m.bal !== undefined ? num(r[m.bal]) : 0); return; }
+      if (isTot(r)) return;
+      if (!date) { if (d || c) { bad++; rows.push({ date: null, acct, code: cd, doc: '', desc: String(r[m.desc] ?? ''), d: Math.max(d, 0) + Math.max(-c, 0), c: Math.max(c, 0) + Math.max(-d, 0), n: h.r + 2 + i }); } return; }
+      if (!d && !c) return;
+      rows.push({ date, acct, code: cd, doc: m.doc !== undefined ? String(r[m.doc] ?? '').trim() : '', desc: m.desc !== undefined ? String(r[m.desc] ?? '').trim() : '', d: Math.max(d, 0) + Math.max(-c, 0), c: Math.max(c, 0) + Math.max(-d, 0), bal: m.bal !== undefined && String(r[m.bal] ?? '').trim() !== '' ? num(r[m.bal]) : null, n: h.r + 2 + i });
+    });
+    if (!rows.length) throw new Error('الملف شكله أستاذ، بس مفيهوش حركات مقروءة.');
+    if (bad) notes.push(bad + ' حركة من غير تاريخ سليم. داخلة في الرصيد وبرّه الشهور وأعمار الأرصدة.');
+    return { type: 'ledger', title, rows, open, notes };
+  }
+  const list = []; const tot = { d: 0, c: 0 };
+  aoa.slice(h.r + 1).forEach((r, i) => {
+    if (!r || !r.some(x => String(x ?? '').trim())) return;
+    const code = m.code !== undefined ? String(r[m.code] ?? '').trim() : '', name = m.name !== undefined ? String(r[m.name] ?? '').trim() : '';
+    if ((!code && !name) || isTot(r)) return;
+    const o = { n: h.r + 2 + i, code, name: name || code };
+    o.open = has('open') ? P(r, 'open', 'd') - P(r, 'open', 'c') + P(r, 'open', 'n') : null;
+    o.md = has('mov') ? P(r, 'mov', 'd') : null; o.mc = has('mov') ? P(r, 'mov', 'c') : null;
+    const plain = pairs.some(p => !p.g && p.side === 'd') || pairs.some(p => !p.g && p.side === 'c');
+    if (plain && (has('open') || has('close')) && !has('mov')) { o.md = P(r, '', 'd'); o.mc = P(r, '', 'c'); }
+    const calc = o.open !== null && o.md !== null ? o.open + o.md - o.mc : null;
+    if (has('close')) o.close = P(r, 'close', 'd') - P(r, 'close', 'c') + P(r, 'close', 'n');
+    else if (m.bal !== undefined && String(r[m.bal] ?? '').trim() !== '') { o.close = num(r[m.bal]); if (plain && o.md === null && o.close) { o.md = P(r, '', 'd'); o.mc = P(r, '', 'c'); } }
+    else if (calc !== null) o.close = calc;
+    else if (plain) o.close = P(r, '', 'd') - P(r, '', 'c');
+    else if (has('mov')) o.close = o.md - o.mc;
+    else o.close = 0;
+    if (calc !== null && Math.abs(calc - o.close) > 0.01) {
+      /* عمود الرصيد الموقّع ممكن يكون مكتوب من غير إشارة */
+      if (Math.abs(Math.abs(calc) - Math.abs(o.close)) <= 0.01) o.close = calc; else o.diff = o.close - calc;
+    }
+    list.push(o);
+  });
+  if (!list.length) throw new Error('الملف شكله ميزان، بس مفيهوش حسابات مقروءة.');
+  /* ميزان متدرّج: الحساب الرئيسي برّه الإجمالي عشان ما يتحسبش مرتين */
+  const codes = list.map(x => x.code.replace(/[-./\s]/g, '')).filter(x => /^\d{1,}$/.test(x));
+  if (codes.length > list.length * .7) {
+    const S = [...new Set(codes)].sort(), par = new Set(); S.forEach((c, i) => { if (S[i + 1] && S[i + 1].startsWith(c) && S[i + 1] !== c) par.add(c); });
+    list.forEach(x => { const c = x.code.replace(/[-./\s]/g, ''); if (!par.has(c)) return;
+      const kids = list.filter(y => { const k = y.code.replace(/[-./\s]/g, ''); return k !== c && k.startsWith(c) && !par.has(k); }).reduce((s, y) => s + y.close, 0);
+      if (Math.abs(kids - x.close) <= Math.max(1, Math.abs(x.close) * 1e-6)) x.parent = true; });
+    const np = list.filter(x => x.parent).length; if (np) notes.push(np + ' حساب رئيسي اتساب برّه الإجمالي، لأن الحسابات اللي تحته محسوبة.');
+  }
+  return { type: 'tb', title, list, notes, pairs: pairs.length };
+}
+function laNature(f) {
+  if (LA.nature) return LA.nature;
+  const t = sfLoose(f.title + ' ' + f.file);
+  if (/مورد|دائن(ه|ون|ين)|supplier|vendor|payable/.test(t)) return 'sup';
+  if (/عميل|عملاء|customer|receivable/.test(t)) return 'cus';
+  if (f.type === 'tb') { const L = f.list.filter(x => !x.parent && x.close), c = L.filter(x => x.close < 0).length; if (L.length && c / L.length > .8) return 'sup'; if (L.length && c / L.length < .2) return 'cus'; }
+  return 'gl';
+}
+const LA_N = { sup: ['موردين', 'مستحق لهم', 'رصيد مدين عند مورد (غالبًا دفعة مقدمة أو فاتورة ناقصة)'], cus: ['عملاء', 'مستحق عليهم', 'رصيد دائن عند عميل (غالبًا دفعة مقدمة أو تحصيل زيادة)'], gl: ['أستاذ عام', 'الرصيد', ''] };
+const laR = n => Math.round(n * 100) / 100, laD = d => d ? String(d).split('-').reverse().join('/') : 'من غير تاريخ';
+function laKey(x) { return x.code ? 'c:' + x.code : 'n:' + sfLoose(x.name); }
+function laTb(f, nat, prev) {
+  const L = f.list.filter(x => !x.parent), sg = nat === 'sup' ? -1 : 1, out = { L, sg };
+  out.d = laR(L.reduce((s, x) => s + Math.max(x.close, 0), 0)); out.c = laR(L.reduce((s, x) => s + Math.max(-x.close, 0), 0)); out.net = laR(out.d - out.c);
+  out.big = [...L].filter(x => x.close * sg > 0).sort((a, b) => b.close * sg - a.close * sg); out.main = nat === 'gl' ? Math.max(out.d, out.c) : laR(out.big.reduce((s, x) => s + x.close * sg, 0));
+  if (nat === 'gl') out.big = [...L].filter(x => x.close).sort((a, b) => Math.abs(b.close) - Math.abs(a.close));
+  out.odd = nat === 'gl' ? [] : L.filter(x => x.close * sg < -0.005).sort((a, b) => a.close * sg - b.close * sg);
+  out.diff = L.filter(x => x.diff); out.zero = L.filter(x => Math.abs(x.close) < 0.005).length;
+  out.still = L.some(x => x.md !== null) ? L.filter(x => Math.abs(x.close) >= 0.005 && !x.md && !x.mc && x.md !== null).sort((a, b) => Math.abs(b.close) - Math.abs(a.close)) : null;
+  const by = new Map(); L.forEach(x => { const k = sfLoose(x.name); if (!by.has(k)) by.set(k, []); by.get(k).push(x); }); out.twin = [...by.values()].filter(v => v.length > 1 && v[0].name !== v[0].code);
+  if (prev && prev.type === 'tb') {
+    const A = new Map(prev.list.filter(x => !x.parent).map(x => [laKey(x), x])), seen = new Set(); out.chg = [];
+    L.forEach(x => { const k = laKey(x), o = A.get(k); seen.add(k); const was = o ? o.close : 0; if (Math.abs(x.close - was) > 0.005) out.chg.push({ x, was, now: x.close, d: (x.close - was) * sg, isNew: !o }); });
+    A.forEach((o, k) => { if (!seen.has(k) && Math.abs(o.close) > 0.005) out.chg.push({ x: o, was: o.close, now: 0, d: -o.close * sg, gone: true }); });
+    out.chg.sort((a, b) => Math.abs(b.d) - Math.abs(a.d)); out.prevNet = laR(prev.list.filter(x => !x.parent).reduce((s, x) => s + x.close, 0));
+  }
+  if (nat === 'sup' && (state.suppliers || []).length && typeof canView === 'function' && canView('partners')) {
+    const C = new Map(), N = new Map(); state.suppliers.forEach(s => { if (s.account_code) C.set(String(s.account_code).trim(), s); N.set(sfLoose(s.name), s); });
+    out.app = []; let hit = 0; L.forEach(x => { const s = C.get(x.code) || N.get(sfLoose(x.name)); if (!s) return; hit++; const b = laR(num(s.balance_debit) - num(s.balance_credit)); if (Math.abs(b - x.close) > 0.01) out.app.push({ x, b }); }); out.appHit = hit;
+  }
+  return out;
+}
+function laAging(rows, open, sg) { /* الأقدم يتسدد الأول */
+  const due = []; let pay = 0; if (open * sg > 0) due.push({ date: null, v: open * sg, old: true }); else pay += -open * sg;
+  [...rows].sort((a, b) => String(a.date || '').localeCompare(String(b.date || ''))).forEach(r => { const up = sg > 0 ? r.d : r.c, dn = sg > 0 ? r.c : r.d; if (up) due.push({ date: r.date, v: up, r }); pay += dn; });
+  due.forEach(x => { const k = Math.min(x.v, pay); x.left = x.v - k; pay -= k; }); return due.filter(x => x.left > 0.005);
+}
+function laLedger(f, nat) {
+  const sg = nat === 'sup' ? -1 : 1, by = new Map(); f.rows.forEach(r => { const k = r.acct || ''; if (!by.has(k)) by.set(k, []); by.get(k).push(r); }); Object.keys(f.open).forEach(k => { if (!by.has(k) && k !== '') by.set(k, []); });
+  const end = f.rows.map(r => r.date).filter(Boolean).sort().pop() || today(), days = d => d ? Math.round((Date.parse(end) - Date.parse(d)) / 864e5) : 9999;
+  const A = [...by].map(([k, R]) => { const o = f.open[k] ?? (by.size === 1 ? f.open[''] || 0 : 0), d = R.reduce((s, r) => s + r.d, 0), c = R.reduce((s, r) => s + r.c, 0), due = nat === 'gl' ? [] : laAging(R, o, sg), b = [0, 0, 0, 0]; due.forEach(x => { const n = days(x.date); b[n <= 30 ? 0 : n <= 60 ? 1 : n <= 90 ? 2 : 3] += x.left; });
+    return { name: k || f.title, R, open: o, d: laR(d), c: laR(c), close: laR(o + d - c), b: b.map(laR), last: R.map(r => r.date).filter(Boolean).sort().pop() || '' }; }).sort((a, b) => Math.abs(b.close) - Math.abs(a.close));
+  const M = new Map(); f.rows.forEach(r => { if (!r.date) return; const k = r.date.slice(0, 7); const x = M.get(k) || { d: 0, c: 0, n: 0 }; x.d += r.d; x.c += r.c; x.n++; M.set(k, x); });
+  const S = new Map(); f.rows.forEach(r => { const k = [r.acct, r.date, r.d, r.c, sfLoose(r.doc), sfLoose(r.desc)].join('|'); if (!S.has(k)) S.set(k, []); S.get(k).push(r); });
+  const open = Object.values(f.open).reduce((s, x) => s + x, 0), d = f.rows.reduce((s, r) => s + r.d, 0), c = f.rows.reduce((s, r) => s + r.c, 0);
+  /* الرصيد المكتوب قدام كل حركة لازم يمشي مع المدين والدائن */
+  let brk = [], chk = 0; if (by.size === 1) for (let i = 1; i < f.rows.length; i++) { const p = f.rows[i - 1], r = f.rows[i]; if (p.bal == null || r.bal == null) continue; chk++; const v = r.d - r.c, m = r.bal - p.bal; if (Math.abs(m - v) > 0.01 && Math.abs(m + v) > 0.01 && Math.abs(Math.abs(r.bal) - Math.abs(p.bal) - v) > 0.01 && Math.abs(Math.abs(r.bal) - Math.abs(p.bal) + v) > 0.01) brk.push(r); }
+  return { A, M: [...M].sort((a, b) => a[0].localeCompare(b[0])), dup: [...S.values()].filter(v => v.length > 1), top: [...f.rows].sort((a, b) => b.d + b.c - a.d - a.c).slice(0, 10), open: laR(open), d: laR(d), c: laR(c), close: laR(open + d - c), sg, end, brk, chk, age: [0, 1, 2, 3].map(i => laR(A.reduce((s, x) => s + x.b[i], 0))) };
+}
+async function laUpload(inp) {
+  const files = [...(inp.files || [])]; inp.value = ''; if (!files.length) return;
+  const st = $('laStatus'); if (st) st.textContent = 'جاري قراءة الملف...'; const err = [];
+  for (const file of files) {
+    try {
+      if (!window.XLSX) throw new Error('تعذّر تجهيز قارئ الشيتات. تأكد من الإنترنت وحاول تاني.');
+      sfReset(); const wb = sfRead(await file.arrayBuffer()); let ok = 0, last = null;
+      for (const n of wb.SheetNames) {
+        try { sfOn(); const p = laParse(XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, defval: '' }), file.name.replace(/\.[^.]+$/, '')); LA.files.push({ ...p, file: file.name, sheet: wb.SheetNames.length > 1 ? n : '' }); ok++; } catch (e) { last = e; }
+        SF.on = false;
+      }
+      const q = sfTake(); if (!ok) throw last || new Error('الملف مفيهوش بيانات.');
+      if (q.bad.length) LA.files[LA.files.length - 1].notes.push(q.bad.length + ' قيمة مش مفهومة اتحسبت صفر: ' + sfBadText(q.bad) + '.');
+      q.notes.forEach(x => LA.files[LA.files.length - 1].notes.push(x));
+    } catch (e) { SF.on = false; logErr('laUpload', e); err.push(file.name + ': ' + (safeErr(e) || 'تعذّرت قراءة الملف.')); }
+  }
+  if (LA.files.length) { LA.cur = LA.files.length - 1; LA.prev = LA.files.length > 1 && LA.files[LA.cur].type === 'tb' && LA.files[LA.cur - 1].type === 'tb' ? LA.cur - 1 : -1; LA.nature = ''; LA.acct = ''; }
+  if (st) st.textContent = err.join(' — ') || (LA.files.length ? '' : 'لم يُرفع ملف بعد.');
+  renderLa();
+}
+function laClear() { LA.files = []; LA.cur = 0; LA.prev = -1; LA.nature = ''; LA.acct = ''; if ($('laStatus')) $('laStatus').textContent = ''; renderLa(); }
+const laTable = (h, R) => '<div class="tblwrap" style="max-height:420px"><table><thead><tr>' + h.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>' + (R.join('') || '<tr><td colspan="' + h.length + '" class="muted">مفيش.</td></tr>') + '</tbody></table></div>';
+const laM = n => '<span style="direction:ltr;unicode-bidi:isolate">' + fmt(n) + '</span>', laSide = n => laM(Math.abs(n)) + (Math.abs(n) < 0.005 ? '' : n > 0 ? ' مدين' : ' دائن');
+const laK = (l, v, s) => '<div class="la-k"><div class="l">' + l + '</div><div class="v">' + v + '</div><div class="muted" style="font-size:12px">' + (s || '&nbsp;') + '</div></div>', laSec = t => '<h3 style="margin:18px 0 6px;font-size:15px">' + t + '</h3>';
+function laFind(items) { return items.length ? '<div class="mini-list">' + items.map(x => '<div class="mini-row" style="align-items:flex-start"><span><b>' + x[0] + '</b>' + (x[1] ? '<div class="muted">' + x[1] + '</div>' : '') + '</span></div>').join('') + '</div>' : '<div class="msg" style="background:#f0fdf4">مفيش ملاحظات على الملف.</div>'; }
+const laNames = (L, f) => L.slice(0, 5).map(f).join('، ') + (L.length > 5 ? ' و' + fmt(L.length - 5, 0) + ' كمان' : '');
+function renderLa() {
+  const box = $('laBody'); if (!box) return; const f = LA.files[LA.cur];
+  if ($('laClearBtn')) $('laClearBtn').classList.toggle('hide', !f); if ($('laXlsBtn')) $('laXlsBtn').classList.toggle('hide', !f);
+  if (!f) { box.innerHTML = ''; return; }
+  const nat = laNature(f), N = LA_N[nat], lbl = (x, i) => '<option value="' + i + '">' + esc((x.type === 'tb' ? 'ميزان: ' : 'أستاذ: ') + x.file + (x.sheet ? ' / ' + x.sheet : '')) + '</option>';
+  let h = '<div class="row" style="margin-top:10px"><label class="muted">الملف <select onchange="LA.cur=+this.value;LA.prev=-1;LA.nature=\'\';LA.acct=\'\';renderLa()">' + LA.files.map(lbl).join('').replace('value="' + LA.cur + '"', 'value="' + LA.cur + '" selected') + '</select></label>'
+    + '<label class="muted">الحسابات دي <select onchange="LA.nature=this.value;renderLa()">' + Object.entries(LA_N).map(([k, v]) => '<option value="' + k + '"' + (k === nat ? ' selected' : '') + '>' + v[0] + '</option>').join('') + '</select></label>'
+    + (f.type === 'tb' && LA.files.filter(x => x.type === 'tb').length > 1 ? '<label class="muted">قارنه بـ <select onchange="LA.prev=+this.value;renderLa()"><option value="-1">من غير مقارنة</option>' + LA.files.map((x, i) => x.type === 'tb' && i !== LA.cur ? lbl(x, i).replace('">', i === LA.prev ? '" selected>' : '">') : '').join('') + '</select></label>' : '') + '</div>'
+    + '<div class="muted" style="margin:6px 0">' + esc(f.title) + '</div>';
+  const F = f.notes.map(x => [esc(x), '']);
+  if (f.type === 'tb') {
+    const r = laTb(f, nat, LA.files[LA.prev]); f._r = r; const top5 = r.big.slice(0, 5).reduce((s, x) => s + Math.abs(x.close), 0);
+    h += '<div class="la-ks">' + (nat === 'gl' ? laK('إجمالي المدين', laM(r.d)) + laK('إجمالي الدائن', laM(r.c)) + laK('الفرق', laM(Math.abs(r.net)), Math.abs(r.net) < 0.01 ? 'الميزان متوازن' : 'الميزان مش متوازن') : laK(N[1], laM(r.main), fmt(r.big.length, 0) + ' حساب') + laK('أرصدة عكسية', laM(r.odd.reduce((s, x) => s + Math.abs(x.close), 0)), fmt(r.odd.length, 0) + ' حساب') + laK('الصافي', laM(Math.abs(r.net)), r.net > 0 ? 'مدين' : r.net < 0 ? 'دائن' : '')) + laK('عدد الحسابات', fmt(r.L.length, 0), fmt(r.zero, 0) + ' رصيدهم صفر') + '</div>';
+    if (nat === 'gl' && Math.abs(r.net) >= 0.01) F.push(['الميزان مش متوازن بفرق ' + laM(Math.abs(r.net)), 'لو ده ميزان فرعي مش كامل، الفرق طبيعي.']);
+    if (r.diff.length) F.push([fmt(r.diff.length, 0) + ' حساب رصيدهم مش مساوي أول المدة زائد الحركة', laNames(r.diff, x => esc(x.name) + ' (فرق ' + laM(x.diff) + ')')]);
+    if (r.odd.length) F.push([fmt(r.odd.length, 0) + ' ' + N[2], laNames(r.odd, x => esc(x.name) + ' ' + laM(Math.abs(x.close)))]);
+    if (r.still && r.still.length) F.push([fmt(r.still.length, 0) + ' رصيد راكد من غير أي حركة في الفترة', laNames(r.still, x => esc(x.name) + ' ' + laM(Math.abs(x.close)))]);
+    if (r.twin.length) F.push([fmt(r.twin.length, 0) + ' اسم متكرر بأكتر من كود', laNames(r.twin, v => esc(v[0].name) + ' (' + v.map(x => esc(x.code || 'من غير كود')).join(' و') + ')')]);
+    if (r.app && r.app.length) F.push([fmt(r.app.length, 0) + ' مورد رصيدهم هنا غير المسجل في النظام', laNames(r.app, a => esc(a.x.name) + ': الملف ' + laSide(a.x.close) + '، النظام ' + laSide(a.b))]);
+    if (nat !== 'gl' && r.main && r.big.length > 5 && top5 / r.main > .6) F.push(['أكبر 5 حسابات لوحدهم ' + fmt(top5 / r.main * 100, 0) + '% من الإجمالي', '']);
+    h += laSec('ملاحظات محتاجة مراجعة') + laFind(F);
+    if (r.chg) h += laSec('اللي اتغيّر عن «' + esc(LA.files[LA.prev].file) + '»') + laTable(['الحساب', 'كان', 'بقى', 'الفرق'], r.chg.slice(0, 40).map(c => '<tr><td>' + esc(c.x.name) + (c.isNew ? ' <span class="badge">جديد</span>' : c.gone ? ' <span class="badge">مش موجود</span>' : '') + '</td><td>' + laSide(c.was) + '</td><td>' + laSide(c.now) + '</td><td><b>' + (c.d > 0 ? 'زاد ' : 'قل ') + laM(Math.abs(c.d)) + '</b></td></tr>'));
+    h += laSec('أكبر الأرصدة') + laTable(['الكود', 'الحساب', 'الرصيد', 'النسبة'], r.big.slice(0, 20).map(x => '<tr><td>' + esc(x.code) + '</td><td>' + esc(x.name) + '</td><td>' + laSide(x.close) + '</td><td>' + (nat === 'gl' ? '' : fmt(Math.abs(x.close) / r.main * 100, 1) + '%') + '</td></tr>'));
+  } else {
+    const r = laLedger(f, nat); f._r = r; const many = r.A.length > 1, AG = ['لحد 30 يوم', '31 لـ 60', '61 لـ 90', 'أكتر من 90 أو رصيد سابق'];
+    h += '<div class="la-ks">' + laK('رصيد أول المدة', laSide(r.open)) + laK('إجمالي المدين', laM(r.d)) + laK('إجمالي الدائن', laM(r.c)) + laK('الرصيد النهائي', laSide(r.close), 'لحد ' + laD(r.end)) + '</div>';
+    if (r.brk.length) F.push([fmt(r.brk.length, 0) + ' حركة الرصيد اللي قدامها مش ماشي مع اللي قبلها', laNames(r.brk, x => 'سطر ' + x.n + ' يوم ' + laD(x.date))]);
+    if (r.dup.length) F.push([fmt(r.dup.length, 0) + ' حركة متكررة بنفس التاريخ والمبلغ والمستند', laNames(r.dup, v => laD(v[0].date) + ' بـ ' + laM(v[0].d || v[0].c) + ' (سطر ' + v.map(x => x.n).join(' و') + ')')]);
+    if (nat !== 'gl' && r.age[3] > 0) F.push([laM(r.age[3]) + ' أقدم من 90 يوم أو من رصيد سابق', many ? laNames(r.A.filter(a => a.b[3] > 0).sort((a, b) => b.b[3] - a.b[3]), a => esc(a.name) + ' ' + laM(a.b[3])) : '']);
+    if (nat !== 'gl') { const odd = r.A.filter(a => a.close * r.sg < -0.005); if (odd.length) F.push([fmt(odd.length, 0) + ' ' + N[2], laNames(odd, a => esc(a.name) + ' ' + laM(Math.abs(a.close)))]); }
+    h += laSec('ملاحظات محتاجة مراجعة') + laFind(F);
+    if (nat !== 'gl') h += laSec('أعمار الرصيد') + '<div class="muted">محسوبة على إن أقدم فاتورة بتتسدد الأول، لحد آخر تاريخ في الملف.</div><div class="la-ks" style="margin-top:8px">' + AG.map((a, i) => laK(a, laM(r.age[i]))).join('') + '</div>';
+    if (many) h += laSec('الحسابات (' + fmt(r.A.length, 0) + ')') + laTable(['الحساب', 'مدين', 'دائن', 'الرصيد', 'آخر حركة'], r.A.slice(0, 100).map(a => '<tr><td>' + esc(a.name) + '</td><td>' + laM(a.d) + '</td><td>' + laM(a.c) + '</td><td>' + laSide(a.close) + '</td><td>' + laD(a.last) + '</td></tr>'));
+    h += laSec('الحركة شهر بشهر') + laTable(['الشهر', 'عدد الحركات', 'مدين', 'دائن', 'الصافي'], r.M.map(([k, x]) => '<tr><td>' + k.split('-').reverse().join('/') + '</td><td>' + fmt(x.n, 0) + '</td><td>' + laM(x.d) + '</td><td>' + laM(x.c) + '</td><td>' + laSide(laR(x.d - x.c)) + '</td></tr>'));
+    h += laSec('أكبر 10 حركات') + laTable(['التاريخ', many ? 'الحساب' : 'المستند', 'البيان', 'المبلغ'], r.top.map(x => '<tr><td>' + laD(x.date) + '</td><td>' + esc(many ? x.acct : x.doc) + '</td><td>' + esc(x.desc) + '</td><td>' + laSide(x.d - x.c) + '</td></tr>'));
+  }
+  box.innerHTML = h + '<div class="muted" style="margin-top:10px">ده تحليل حسابي للملف زي ما هو. راجع الملاحظات مع المستندات قبل أي تسوية.</div>';
+}
+function laExport() {
+  const f = LA.files[LA.cur]; if (!f || !f._r) return; const nat = laNature(f), r = f._r;
+  if (f.type === 'tb') downloadXlsx(r.L.map(x => ({ 'الكود': x.code, 'الحساب': x.name, 'أول المدة': x.open ?? '', 'مدين': x.md ?? '', 'دائن': x.mc ?? '', 'الرصيد (مدين موجب)': laR(x.close), 'ملاحظة': [x.diff ? 'الرصيد مش مساوي الحركة، فرق ' + laR(x.diff) : '', r.odd.includes(x) ? 'رصيد عكسي' : '', r.still && r.still.includes(x) ? 'راكد' : ''].filter(Boolean).join('، ') })), 'تحليل الميزان', 'تحليل_ميزان.xlsx');
+  else downloadXlsx(r.A.map(a => ({ 'الحساب': a.name, 'أول المدة': laR(a.open), 'مدين': a.d, 'دائن': a.c, 'الرصيد (مدين موجب)': a.close, 'آخر حركة': a.last, ...(nat === 'gl' ? {} : { 'لحد 30 يوم': a.b[0], '31 لـ 60': a.b[1], '61 لـ 90': a.b[2], 'أكتر من 90': a.b[3] }) })), 'تحليل الأستاذ', 'تحليل_أستاذ.xlsx');
+}
 async function parseFsFile(e, which) {
   const file = e.target.files && e.target.files[0]; e.target.value = '';
   if (!file) return;
@@ -14898,7 +15313,7 @@ async function parseFsFile(e, which) {
     let rows = [];
     if (/\.xlsx?$/i.test(file.name) || /\.csv$/i.test(file.name)) {
       if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
-      const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+      const wb = sfRead(await file.arrayBuffer());
       const ws = wb.Sheets[wb.SheetNames[0]];
       rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
     } else if (/\.pdf$/i.test(file.name)) {
@@ -15340,6 +15755,7 @@ async function bkArchiveSave(g, blob, fileName) {
 /* ---- بوابة الباكب والفروق: تُستدعى بعد قراءة الشيت الجديد وقبل تطبيقه ---- */
 let bkPending = null;
 async function bkGate(opts) {
+  const _sf = sfTake();
   const groups = (opts.groups || []).map(g => ({ ...g, diff: bkDiff(g.oldRows, g.newRows, g.keyFn, g.fields, g.mode) }));
   let archived = 0, fellBack = 0, noPrev = 0;
   for (const g of groups) {
@@ -15356,13 +15772,14 @@ async function bkGate(opts) {
   if (fellBack) toast('⚠️ تعذّر حفظ الباكب في الأرشيف (قد لا يكون مفعّلاً بعد) — نزل ملف الباكب على جهازك بدلاً من ذلك.', 7000);
   else if (archived) toast(state.demo ? '💾 اتحفظ باكب النسخة السابقة في الأرشيف (تجريبي)' : '💾 اتحفظ باكب النسخة السابقة في الأرشيف');
   bkPending = { opts, groups, resolve: null };
-  bkRenderDiffModal(opts, groups, { archived, fellBack, noPrev });
+  bkRenderDiffModal(opts, groups, { archived, fellBack, noPrev, sf: _sf });
   $('bkDiffModal').classList.add('show');
   return new Promise(res => { bkPending.resolve = res; });
 }
 function bkRenderDiffModal(opts, groups, info) {
   $('bkDiffTitle').textContent = '🔍 فروق الشيت الجديد — ' + (opts.title || '');
-  let h = '';
+  let h = sfBoxHtml(info.sf);
+  const _ab = $('bkApplyBtn'); if (_ab) _ab.disabled = !!(info.sf && info.sf.bad.length);
   if (opts.note) h += '<div class="muted" style="margin-bottom:8px">' + esc(opts.note) + '</div>';
   if (info.noPrev && !info.archived && !info.fellBack) h += '<div class="msg" style="background:#eff6ff">لا توجد نسخة سابقة — كل الصفوف جديدة، فلا باكب هذه المرة.</div>';
   if (info.archived) h += '<div class="msg" style="background:#f0fdf4">💾 باكب النسخة السابقة محفوظ في «🗄️ أرشيف النسخ الاحتياطية» — حتى لو ألغيت الاستيراد.</div>';
@@ -15601,12 +16018,7 @@ const BR_DIR_OUT = ['صادر', 'سحب', 'دائن', 'out', 'withdrawal', 'debi
 const BR_FEE_RE = /عمول|مصاريف بنك|رسوم|فوائد مدينة|خصم بنك|مصاريف إدارية/;
 const BR_INT_RE = /فوائد دائنة|فائدة دائنة|عائد دائن|فوائد دائن/;
 const BR_REASON_LBL = { dit: 'إيداع بالطريق', oc: 'شيك قائم', fee: 'عمولة/مصروف بنكي غير مسجل', interest: 'فوائد/عائد غير مسجل', unrec: 'حركة بنكية غير مسجلة في الدفاتر' };
-function brNum(v) {
-  if (v === null || v === undefined || v === '') return 0;
-  let s = String(v).trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،\s]/g, '').replace(/٬/g, '');
-  const n = Number(s);
-  return Number.isFinite(n) ? n : 0;
-}
+function brNum(v) { return sfNum(v); }
 function brMoney(v) { return Math.round(brNum(v) * 100) / 100; }
 function brCents(v) { return Math.round(brNum(v) * 100); }
 function brNormDir(v) {
@@ -15616,24 +16028,7 @@ function brNormDir(v) {
   if (BR_DIR_OUT.some(w => s === w.toLowerCase())) return 'out';
   return '';
 }
-function brParseDate(v) {
-  if (v === null || v === undefined || v === '') return '';
-  if (typeof v === 'number') {
-    if (window.XLSX && XLSX.SSF && XLSX.SSF.parse_date_code) {
-      try { const d = XLSX.SSF.parse_date_code(v); if (d && d.y) return [d.y, String(d.m).padStart(2, '0'), String(d.d).padStart(2, '0')].join('-'); } catch (e) {}
-    }
-    if (v > 20000 && v < 60000) { const d = new Date(Math.round((v - 25569) * 86400 * 1000)); if (!isNaN(d)) return d.toISOString().slice(0, 10); }
-    return '';
-  }
-  const s = String(v).trim();
-  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
-  let m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
-  if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
-  m = s.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/);
-  if (m) return m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0');
-  const d = new Date(s);
-  return isNaN(d) ? '' : d.toISOString().slice(0, 10);
-}
+function brParseDate(v) { return (v === null || v === undefined || v === '') ? '' : (sfDate(v) || ''); }
 function brDays(a, b) { const da = new Date(a), db = new Date(b); if (isNaN(da) || isNaN(db)) return null; return Math.round((db - da) / 86400000); }
 function brNewRow(src, r) {
   return { id: src + '-' + (++brState.seq), src, date: brParseDate(r.date), ref: String(r.ref ?? '').trim(), desc: String(r.desc ?? '').trim(), amount: brMoney(r.amount), dir: (r.dir === 'in' || r.dir === 'out') ? r.dir : '', dup: false, notDup: false };
@@ -15649,7 +16044,7 @@ const BR_HDR = {
 };
 function brFindHeader(rows) {
   for (let i = 0; i < Math.min(rows.length, 12); i++) {
-    const cells = (rows[i] || []).map(c => String(c ?? '').trim());
+    const cells = (rows[i] || []).map(c => { const t = String(c ?? '').trim(), l = sfLoose(t); return l ? (Object.values(BR_HDR).flat().find(a => sfLoose(a) === l) || t) : t; });
     const hasDate = cells.some(c => BR_HDR.date.includes(c));
     const hasAmt = cells.some(c => BR_HDR.amount.includes(c)) || cells.some(c => BR_HDR.debit.includes(c)) || cells.some(c => BR_HDR.credit.includes(c));
     if (hasDate && hasAmt) return { idx: i, cells };
@@ -15657,7 +16052,7 @@ function brFindHeader(rows) {
   return null;
 }
 function brRowsFromSheet(rows, src) {
-  const h = brFindHeader(rows);
+  const h = brFindHeader(rows); sfOn();
   if (!h) return { rows: [], error: 'لم أجد صف عناوين (التاريخ والمبلغ) في الملف — تأكد من تنسيق الأعمدة.' };
   const col = {};
   h.cells.forEach((c, i) => { for (const k of Object.keys(BR_HDR)) if (BR_HDR[k].includes(c) && col[k] === undefined) col[k] = i; });
@@ -15690,7 +16085,7 @@ async function brUploadFile(e, src) {
   const st = $('brStatus'); if (st) st.textContent = 'جاري قراءة الملف...';
   try {
     if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
-    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    const wb = sfRead(await file.arrayBuffer());
     const ws = wb.Sheets[wb.SheetNames[0]];
     const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
     const parsed = brRowsFromSheet(rows, src);
@@ -15725,6 +16120,7 @@ function pdfLibReady() {
 }
 function brPdfWorker() { pdfLibReady(); }
 async function brPdfLines(buf) {
+  sfReset();
   brPdfWorker();
   if (!pdfLibReady()) throw new Error('تعذّر قراءة ملف PDF — مكتبة PDF لم تُحمَّل، تأكد من الاتصال بالإنترنت وحاول مجدداً.');
   const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
@@ -15735,11 +16131,11 @@ async function brPdfLines(buf) {
     const items = (tc.items || []).filter(it => it && it.str && String(it.str).trim() && it.transform);
     items.sort((a, b) => b.transform[5] - a.transform[5] || a.transform[4] - b.transform[4]);
     let cur = null;
-    const flush = () => { if (cur && cur.parts.length) lines.push(cur.parts.sort((a, b) => a.x - b.x).map(q => q.s).join(' ').replace(/\s+/g, ' ').trim()); cur = null; };
+    const flush = () => { if (cur && cur.parts.length) lines.push(sfPdfLine(cur.parts.sort((a, b) => a.x - b.x))); cur = null; };
     items.forEach(it => {
       const y = it.transform[5];
       if (!cur || Math.abs(y - cur.y) > 3) { flush(); cur = { y, parts: [] }; }
-      cur.parts.push({ x: it.transform[4], s: String(it.str) });
+      cur.parts.push({ x: it.transform[4], w: num(it.width), s: String(it.str) });
     });
     flush();
   }
@@ -15782,39 +16178,44 @@ function brParseCaeSummary(lines) {
 }
 /* محلّل كشف حركات تفصيلي عام: سطر يبدأ بتاريخ + مبالغ في نهايته (مدين/دائن/رصيد) */
 function brParseStatementLines(lines) {
-  const rows = []; let skipped = 0, prevBal = null;
-  lines.forEach(ln => {
-    let m = ln.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})\b\s*(.*)$/);
-    let date = '', rest = '';
-    if (m) { date = m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0'); rest = m[4] || ''; }
-    else {
-      m = ln.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})\b\s*(.*)$/);
-      if (!m) { skipped++; return; }
-      date = m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0'); rest = m[4] || '';
+  const raw = []; let skipped = 0, opening = null;
+  const D = '(?:\\d{1,2}[\\/\\-.]\\d{1,2}[\\/\\-.](?:\\d{4}|\\d{2})|\\d{4}[\\/\\-.]\\d{1,2}[\\/\\-.]\\d{1,2}|\\d{1,2}[- ][A-Za-z]{3,9}[- ]\\d{2,4})';
+  const RE = new RegExp('^(' + D + ')(?!\\d)\\s*(?:' + D + '(?!\\d)\\s*)?(.*)$'), N = /\(?-?\d[\d,]*\.\d{2}\)?-?(?!\d)/g;
+  (lines || []).forEach(l0 => {
+    const ln = sfDig(l0).replace(/٫/g, '.').replace(/٬/g, ','), m = ln.match(RE), date = m ? sfDateRaw(m[1]) : null;
+    if (!date) {
+      if (opening === null && !raw.length && /opening|brought forward|افتتاح|سابق|مرحل/i.test(ln)) { const o = ln.match(N); if (o) opening = sfAmt(o[o.length - 1]); }
+      skipped++; return;
     }
-    const nums = (rest.match(/-?[\d,]+\.\d{2}/g) || []).map(brNum);
+    const rest = m[2] || '', nums = (rest.match(N) || []).map(sfAmt).filter(Number.isFinite);
     if (!nums.length) { skipped++; return; }
-    const desc = rest.replace(/(-?[\d,]+\.\d{2}\s*)+$/, '').replace(/[\s|]+$/g, '').trim();
-    let amount = 0, dir = '', bal = null;
-    if (nums.length >= 3) {
-      const debit = nums[nums.length - 3], credit = nums[nums.length - 2];
-      bal = nums[nums.length - 1];
-      if (debit) { amount = debit; dir = 'out'; }
-      else if (credit) { amount = credit; dir = 'in'; }
-      else { skipped++; return; }
-    } else if (nums.length === 2) {
-      amount = nums[0]; bal = nums[1];
-      if (prevBal !== null && prevBal !== undefined) {
-        const d = brMoney(bal - prevBal);
-        if (Math.abs(Math.abs(d) - amount) < 0.01) dir = d >= 0 ? 'in' : 'out';
-        else dir = d > 0 ? 'in' : (d < 0 ? 'out' : '');
-      }
-    } else { amount = nums[0]; }
-    if (!amount) { skipped++; return; }
-    if (bal !== null && bal !== undefined) prevBal = bal;
-    rows.push({ date, ref: '', desc, amount: brMoney(amount), dir, bal });
+    raw.push({ date, desc: rest.replace(N, ' ').replace(/[\s|]+/g, ' ').trim(), nums });
   });
-  return { type: 'statement', rows, skipped, totalLines: lines.length };
+  const eq = (a, b) => Math.abs(a - b) < 0.011, tri = raw.filter(r => r.nums.length >= 3);
+  /* أنهي عمود مدين وأنهي دائن: سلسلة الرصيد هي الحكم، سواء الكشف من القديم للجديد أو العكس */
+  const V = r => { const n = r.nums; return { a: n[n.length - 3], b: n[n.length - 2], bal: n[n.length - 1] }; };
+  let same = 0, swap = 0;
+  for (let i = 1; i < tri.length; i++) { const p = V(tri[i - 1]), x = V(tri[i]), up = x.bal - p.bal, dn = p.bal - x.bal;
+    if (eq(up, x.b - x.a) || eq(dn, p.b - p.a)) same++; if (eq(up, x.a - x.b) || eq(dn, p.a - p.b)) swap++; }
+  const flip = swap > same, two = raw.filter(r => r.nums.length === 2);
+  let asc = 0, desc = 0; for (let i = 1; i < two.length; i++) { const d = Math.abs(two[i].nums[1] - two[i - 1].nums[1]); if (eq(d, Math.abs(two[i].nums[0]))) asc++; if (eq(d, Math.abs(two[i - 1].nums[0]))) desc++; }
+  const rev = desc > asc, rows = [];
+  raw.forEach((r, i) => {
+    let amount = 0, dir = '', bal = null; const n = r.nums;
+    if (n.length >= 3) {
+      const v = V(r), deb = flip ? v.b : v.a, cre = flip ? v.a : v.b; bal = v.bal;
+      if (deb) { amount = deb; dir = 'out'; } else if (cre) { amount = cre; dir = 'in'; } else { skipped++; return; }
+    } else if (n.length === 2) {
+      amount = n[0]; bal = n[1]; const q = rev ? raw[i + 1] : raw[i - 1], prev = q ? q.nums[q.nums.length - 1] : (rev ? null : opening);
+      if (prev !== null && prev !== undefined && (!q || q.nums.length > 1)) { const d = brMoney(bal - prev); dir = d > 0 ? 'in' : d < 0 ? 'out' : ''; }
+    } else amount = n[0];
+    if (!amount) { skipped++; return; }
+    if (!dir && amount < 0) dir = 'out';
+    rows.push({ date: r.date, ref: '', desc: r.desc, amount: brMoney(Math.abs(amount)), dir, bal });
+  });
+  const un = rows.filter(r => !r.dir);
+  if (un.length) SF.notes.add(un.length + ' حركة في ملف PDF مش باين هي وارد ولا صادر: ' + un.slice(0, 5).map(r => r.date + ' بمبلغ ' + fmt(r.amount)).join('، ') + '. راجعهم.');
+  return { type: 'statement', rows, skipped, totalLines: (lines || []).length };
 }
 async function brUploadPdf(file, src) {
   const st = $('brStatus'); if (st) st.textContent = 'جاري قراءة ملف PDF...';
@@ -15916,6 +16317,7 @@ async function brPdfConfirmStatement() {
 
 function brTogglePaste(src) { const el = $(src === 'bank' ? 'brPasteBank' : 'brPasteLedger'); if (el) el.classList.toggle('hide'); }
 async function brDoPaste(src) {
+  sfReset();
   const txt = $(src === 'bank' ? 'brPasteBankTxt' : 'brPasteLedgerTxt');
   const lines = (txt.value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
   const pasted = []; let added = 0;
@@ -16987,9 +17389,11 @@ function renderTrTemplates() {
     + (tp.bank_name ? ' <span class="badge" style="background:#17569f">' + esc(tp.bank_name) + '</span>' : ' <span class="muted" style="font-size:12px">قالب عام</span>')
     + '<div class="muted" style="font-size:12px">' + esc(TPL_TYPE_LBL[tp.form_type] || tp.form_type || '') + ' — ' + fmt(((tp.definition || {}).fields || []).length, 0) + ' خانة — تُعبَّأ من تفاصيل أي تحويل بزر «تعبئة».</div>'
     + '<div class="row no-print" style="margin-top:6px">'
-    + (!builtin && canTrWrite() ? '<button class="sm ghost" onclick="editBankTemplate(\'' + esc(tp.id) + '\')">✏️ تعديل الخانات</button>' : '')
+    + '<button class="sm ok" onclick="tplFill(\'' + esc(tp.id) + '\')">املأ واطبع</button>'
+    + (!builtin && canTrWrite() ? '<button class="sm ghost" onclick="tplLock(\'' + esc(tp.id) + '\')">' + ((tp.definition || {}).locked ? 'فك التثبيت' : 'ثبّت النموذج') + '</button>' : '')
+    + (!builtin && canTrWrite() && !(tp.definition || {}).locked ? '<button class="sm ghost" onclick="editBankTemplate(\'' + esc(tp.id) + '\')">✏️ تعديل الخانات</button>' : '')
     + (canTrWrite() ? '<button class="sm ghost" onclick="duplicateBankTemplate(\'' + esc(tp.id) + '\')">📄 نسخ</button>' : '')
-    + (!builtin && canTrDelete() ? '<button class="sm ghost" onclick="deleteBankTemplate(\'' + esc(tp.id) + '\')">🗑️ حذف</button>' : '')
+    + (!builtin && canTrDelete() && !(tp.definition || {}).locked ? '<button class="sm ghost" onclick="deleteBankTemplate(\'' + esc(tp.id) + '\')">🗑️ حذف</button>' : '')
     + '</div></div>';
   }).join('') + '</div>'
     + '<div class="muted" style="font-size:12px;margin-top:6px">أضف قالب بنكك من ملفه Excel أو PDF بالزر أعلاه (يمكن أكثر من ملف مرة واحدة) — تُكتشف الخانات أو تضعها بنفسك على صورة الصفحة، ثم تُعبَّأ ببيانات الشركة والتحويل وتُراجَع قبل الإرسال كالقوالب العامة.</div>';
@@ -17028,7 +17432,7 @@ function openBankForm(templateId, transferId) {
   state._bfCtx = { template: tp, transferId, bankNotes: notes };
   state._bfCompanyDismissed = false;
   $('bfTitle').textContent = '🏦 ' + tp.name + (tp.bank_name ? ' — ' + tp.bank_name : '');
-  $('bfSub').textContent = t ? ('تحويل: ' + (t.supplier_name || '') + ' — ' + fmt(t.amount) + ' ' + (t.currency || '') + ' — بنك ' + (t.bank_name || '') + '.') : 'مملوء من الفاتورة/الورق المرفوع — راجع كل خانة قبل الطباعة.';
+  $('bfSub').textContent = t ? ('تحويل: ' + (t.supplier_name || '') + ' — ' + fmt(t.amount) + ' ' + (t.currency || '') + ' — بنك ' + (t.bank_name || '') + '.') : (Object.values(state._afValues || {}).some(Boolean) ? 'مملوء من الفاتورة/الورق المرفوع — راجع كل خانة قبل الطباعة.' : 'املأ الخانات وبعدها اطبع. بيانات الشركة الثابتة مكتوبة لوحدها.');
   const fields = ((tp.definition || {}).fields || []);
   $('bfFields').innerHTML = '<div class="grid2">' + fields.map(f => {
     const afv=(state._afValues||{})[f.k]; const val = f.type === 'words' ? tafqeet(num((state._afValues||{}).amount || (t&&t.amount)), (state._afValues||{}).currency || (t&&t.currency)) : (afv !== undefined && afv !== '' ? afv : (f.bind ? trBindValue(f.bind, t) : (f.value ?? '')));
@@ -17055,6 +17459,7 @@ function openBankForm(templateId, transferId) {
     ? '📘 قالب Word/صورة من نموذج البنك: الطباعة تضع القيم فوق صورة النموذج بمواضعها — جرّب طباعة تجريبية وقارنها بالنموذج الأصلي لضبط المواضع قبل الإرسال للبنك، فدقة المحاذاة وقبول البنك يحتاجان تجربتك.'
     : '';
   if (_xb) _xb.classList.toggle('hide', _kind !== 'excel');
+  tplPrintBar(tp, _kind);
   $('bankFormModal').classList.add('show');
 }
 function bfSyncWords() {
@@ -17161,7 +17566,7 @@ async function tplPrintCurrent() {
   if (tplKind(tp) === 'pdf' || tplKind(tp) === 'image') {
     let imgs = [];
     try { imgs = await tplFetchPageImages(tp); } catch (e) { logErr('tplPrintImages', e); }
-    html = imgs.length ? tplOverlayHtml(tp, bfCollectValues(), imgs) : bankFormPrintHtml();
+    html = imgs.length ? tplOverlayHtml(tp, bfCollectValues(), imgs, tplPrintOpts(tp)) : bankFormPrintHtml();
     if (!imgs.length) toast('تعذّر تحميل صورة النموذج — طُبع بتخطيط جدول بدلاً من ذلك.');
   } else html = bankFormPrintHtml();
   const w = window.open('', '_blank');
@@ -17329,6 +17734,7 @@ async function importTransfersXlsx(e) {
         const v = r[keyOf[f]];
         if (f === 'epay_amount') rec[f] = String(v ?? '').trim() === '' ? null : num(v);
         else if (f === 'stage') rec[f] = trParseStage(v);
+        else if (/date$|^eta$/.test(f)) rec[f] = parseSheetDate(v); /* v5.102: كان بيتخزن رقم الخلية بدل التاريخ */
         else rec[f] = String(v ?? '').trim() || null;
       });
       if (!rec.currency) rec.currency = 'USD';
@@ -17764,13 +18170,15 @@ function tplPdfTextFields(pages) {
   return tplAssignKeys(fields.slice(0, 120));
 }
 /* HTML طباعة قالب PDF: صورة الصفحة خلفية والقيم فوقها بمواضعها النسبية */
-function tplOverlayHtml(template, values, pageImages) {
+function tplOverlayHtml(template, values, pageImages, po) {
+  po = po || {};
   const def = template.definition || {};
   const fields = def.fields || [];
   const pages = Math.max(def.pageCount || 1, pageImages ? pageImages.length : 0, ...fields.map(f => f.page || 1), 1);
   const isImage = def.kind === 'image' || def.kind === 'scan' || def.source === 'scan';
   const letter = def.pageSize === 'letter';
-  const pageWmm = def.pageWmm || (letter ? 216 : 194), pageHmm = def.pageHmm || (letter ? 279 : 281);
+  const full = def.source === 'scan' || def.kind === 'scan'; /* v5.102: السكان بيتطبع بمقاس الورقة الكامل من غير تصغير ولا مط */
+  const pageWmm = full ? (letter ? 216 : 210) + 16 : def.pageWmm || (letter ? 216 : 194), pageHmm = full ? (letter ? 279 : 297) + 16 : def.pageHmm || (letter ? 279 : 281);
   let body = '';
   for (let p = 1; p <= pages; p++) {
     const rect = (def.bgRects || [])[p - 1];
@@ -17780,7 +18188,7 @@ function tplOverlayHtml(template, values, pageImages) {
         : '<img src="' + pageImages[p - 1] + '" />')
       : '';
     const spans = fields.filter(f => (f.page || 1) === p).map(f => {
-      const v = f.type === 'checkbox' ? (isImage ? (values[f.k] ? '√' : '') : (values[f.k] ? '☑' : '☐')) : (f.k === 'amount' ? fmt(values[f.k]) : values[f.k]);
+      const v = f.type === 'checkbox' ? (isImage ? (values[f.k] ? '√' : '') : (values[f.k] ? '☑' : '☐')) : (f.k === 'amount' ? (values[f.k] === '' || values[f.k] == null ? '' : fmt(values[f.k])) : f.type === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(values[f.k] || '') ? values[f.k].split('-').reverse().join('/') : values[f.k]);
       if (v === undefined || v === null || v === '') return '';
       const wStyle = f.w ? 'width:' + num(f.w) + '%;white-space:normal;' : '';
       const dirStyle = 'direction:' + (f.dir === 'ltr' ? 'ltr' : 'rtl') + ';text-align:' + (f.align || 'right') + ';';
@@ -17790,11 +18198,53 @@ function tplOverlayHtml(template, values, pageImages) {
       '<div class="whiteout" style="left:' + num(f.whiteout.x) + '%;top:' + num(f.whiteout.y) + '%;width:' + num(f.whiteout.w) + '%;height:' + num(f.whiteout.h) + '%"></div>').join('')
       + (def.scanWhiten || []).filter(r => (r.page || 1) === p).map(r =>
       '<div class="whiteout" style="left:' + num(r.x) + '%;top:' + num(r.y) + '%;width:' + num(r.w) + '%;height:' + num(r.h) + '%;transform:none"></div>').join('');
-    body += '<div class="page">' + img + whites + spans + '</div>';
+    const fit = full && (po.fit || [])[p - 1]; const inner = (po.only ? '' : img + whites) + '<div style="position:absolute;inset:0;transform:translate(' + num(po.dx) + 'mm,' + num(po.dy) + 'mm)">' + spans + '</div>';
+    body += '<div class="page">' + (fit ? '<div style="position:absolute;left:' + fit.x + 'mm;top:' + fit.y + 'mm;width:' + fit.w + 'mm;height:' + fit.h + 'mm">' + inner + '</div>' : inner) + '</div>';
   }
   return '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>' + esc(template.name) + '</title>'
-    + '<style>@page{size:' + (letter ? 'Letter' : 'A4') + ';margin:8mm}body{margin:0;font-family:Tahoma,Arial,sans-serif}.page{position:relative;width:' + Math.max(100, pageWmm - (isImage ? 16 : 16)) + 'mm;height:' + Math.max(100, pageHmm - 16) + 'mm;page-break-after:always;overflow:hidden}.page:last-child{page-break-after:auto}.page img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.whiteout{position:absolute;transform:translateY(-50%);background:#fff}.fv{position:absolute;transform:translateY(-50%);color:#111;font-weight:bold;white-space:nowrap;direction:rtl}</style></head><body>'
+    + '<style>@page{size:' + (letter ? 'Letter' : 'A4') + ';margin:' + (full ? 0 : '8mm') + '}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font-family:Tahoma,Arial,sans-serif}.page{position:relative;width:' + Math.max(100, pageWmm - (isImage ? 16 : 16)) + 'mm;height:' + Math.max(100, pageHmm - 16) + 'mm;page-break-after:always;overflow:hidden}.page:last-child{page-break-after:auto}.page img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.whiteout{position:absolute;transform:translateY(-50%);background:#fff}.fv{position:absolute;transform:translateY(-50%);color:#111;font-weight:bold;white-space:nowrap;direction:rtl}</style></head><body>'
     + body + '<script>window.onload=function(){window.print()}<\/script></body></html>';
+}
+
+/* ---------- v5.102: تعبئة النموذج مباشرة، تثبيته، وضبط الطباعة ---------- */
+function tplFill(id) { state._afValues = {}; openBankForm(id, null); }
+async function tplLock(id) {
+  if (!guardTrWrite()) return;
+  const tp = (state.bankTemplates || []).find(x => String(x.id) === String(id)); if (!tp) return;
+  const def = { ...(tp.definition || {}), locked: !(tp.definition || {}).locked };
+  if (!state.demo) {
+    const { error } = await db.from('bank_form_templates').update({ definition: def }).eq('id', tp.id).eq('org_id', state.org);
+    if (error) { logErr('tplLock', error); toast('تعذّر حفظ التثبيت. حاول تاني.'); return; }
+  }
+  tp.definition = def; toast(def.locked ? 'النموذج اتثبّت. محدش هيغيّر خاناته بالغلط.' : 'النموذج مفتوح للتعديل.'); renderTransfers();
+}
+function tplBoxCell(f, i) {
+  const n = (k, v, l, st) => '<label class="muted" style="font-size:12px;display:inline-flex;gap:4px;align-items:center">' + l + '<input type="number" step="' + st + '" value="' + num(v) + '" style="width:64px" onchange="tplFieldSet(' + i + ',\'' + k + '\',num(this.value));renderTplDraft()" /></label>';
+  return '<div style="display:flex;gap:6px;flex-wrap:wrap">' + n('w', f.w || 0, 'العرض %', 1) + n('fontSize', f.fontSize || 11, 'الخط', 1)
+    + '<select style="width:auto" onchange="tplFieldSet(' + i + ',\'align\',this.value);tplFieldSet(' + i + ',\'dir\',this.value===\'left\'?\'ltr\':\'rtl\')">' + [['right', 'يمين'], ['center', 'وسط'], ['left', 'شمال']].map(o => '<option value="' + o[0] + '"' + ((f.align || 'right') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>';
+}
+function tplBoxes(fields, pg) { return fields.filter(f => (f.page || 1) === pg && num(f.w) > 0).map(f => '<div class="tpl-box" style="left:' + num(f.x) + '%;top:' + num(f.y) + '%;width:' + num(f.w) + '%"></div>').join(''); }
+/* الورقة المصوّرة مش دايمًا بنسبة A4: بتتحط بنسبتها الحقيقية في نص الصفحة */
+function tplFit(img, letter) {
+  return new Promise(ok => { const im = new Image(); im.onload = () => { const W = letter ? 216 : 210, H = letter ? 279 : 297, r = im.naturalWidth / im.naturalHeight; if (!r || Math.abs(r / (W / H) - 1) < 0.03) return ok(null);
+    const w = r > W / H ? W : H * r, h = r > W / H ? W / r : H; ok({ x: Math.round((W - w) * 5) / 10, y: Math.round((H - h) * 5) / 10, w: Math.round(w * 10) / 10, h: Math.round(h * 10) / 10 }); }; im.onerror = () => ok(null); im.src = img; });
+}
+async function tplPrepFit(tp, imgs) { const L = (tp.definition || {}).pageSize === 'letter'; state._tplFit = { id: tp.id, v: await Promise.all((imgs || []).map(x => tplFit(x, L))) }; }
+function tplShift(id) { try { return JSON.parse(localStorage.getItem('sigma_tpl_shift_' + id)) || {}; } catch (e) { return {}; } }
+function tplPrintBar(tp, kind) {
+  const b = $('bfPrintBar'); if (!b) return; const on = kind === 'pdf' || kind === 'image'; b.classList.toggle('hide', !on); state._tplFit = null; if (!on) { b.innerHTML = ''; return; }
+  const s = tplShift(tp.id), f = (k, l) => '<label class="muted">' + l + ' <input type="number" step="0.5" id="bfShift_' + k + '" value="' + num(s[k]) + '" style="width:76px" onchange="tplShiftSave()" /></label>';
+  b.innerHTML = '<label style="display:flex;gap:8px;align-items:center;min-height:40px;cursor:pointer"><input type="checkbox" id="bfOnly" /> اطبع الكلام بس على الورقة الأصلية</label>' + f('dx', 'حرّك يمين (مم)') + f('dy', 'حرّك تحت (مم)') + '<span class="muted" style="font-size:12px">في شاشة الطباعة: مقاس A4 وتكبير 100% ومن غير هوامش.</span>';
+  tplFetchPageImages(tp).then(imgs => tplPrepFit(tp, imgs)).catch(e => logErr('tplFit', e));
+}
+function tplShiftSave() { const c = state._bfCtx; if (!c) return; try { localStorage.setItem('sigma_tpl_shift_' + c.template.id, JSON.stringify({ dx: num($('bfShift_dx').value), dy: num($('bfShift_dy').value) })); } catch (e) {} }
+function tplPrintOpts(tp) { const s = tplShift(tp.id); return { only: !!($('bfOnly') && $('bfOnly').checked), dx: num(s.dx), dy: num(s.dy), fit: state._tplFit && state._tplFit.id === tp.id ? state._tplFit.v : [] }; }
+async function tplTestPrint() {
+  const d = tplDraft(); if (!d) return; if (!(d.definition.fields || []).length) { toast('حط خانة واحدة على الأقل.'); return; }
+  const w = window.open('', '_blank'); if (!w) { toast('المتصفح منع نافذة الطباعة. اسمح بالنوافذ المنبثقة وحاول تاني.'); return; }
+  const v = {}; d.definition.fields.forEach(f => { v[f.k] = f.type === 'checkbox' ? true : f.type === 'number' ? '12345.67' : f.type === 'date' ? today() : f.label; });
+  const L = d.definition.pageSize === 'letter', fit = await Promise.all((d.pageImages || []).map(x => tplFit(x, L)));
+  w.document.write(tplOverlayHtml({ name: d.name || 'تجربة', definition: { ...d.definition, scanWhiten: d.definition.scanWhiten } }, v, d.pageImages, { fit })); w.document.close();
 }
 
 /* ---------- رفع ملفات القوالب (متعدد) ---------- */
@@ -18168,7 +18618,7 @@ async function tplUploadFiles(inp) {
       if (file.size > 15 * 1024 * 1024) throw new Error('الملف أكبر من 15 ميجا.');
       if (draft.kind === 'excel') {
         if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت.');
-        const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+        const wb = sfRead(await file.arrayBuffer());
         const sn = wb.SheetNames[0];
         const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '' });
         draft.definition = { kind: 'excel', sheet: sn, fields: tplDetectExcelFields(aoa) };
@@ -18225,7 +18675,7 @@ function renderTplDraft() {
     + '<td><input value="' + esc(f.label) + '" onchange="tplFieldSet(' + i + ',\'label\',this.value)" />' + (f.placeholder ? '<div class="muted" style="font-size:11px">' + esc(f.placeholder) + '</div>' : '') + '</td>'
     + '<td>' + (d.kind === 'excel'
         ? '<input value="' + esc(f.cell || '') + '" style="direction:ltr" onchange="tplFieldSet(' + i + ',\'cell\',this.value.toUpperCase())" />'
-        : '<span class="muted" style="font-size:12px">صفحة ' + (f.page || 1) + ' — ' + fmt(f.x, 1) + '%، ' + fmt(f.y, 1) + '%</span>') + '</td>'
+        : tplBoxCell(f, i)) + '</td>'
     + '<td><select onchange="tplFieldSet(' + i + ',\'bind\',this.value)">' + tplBindOptions(f.bind || '') + '</select></td>'
     + '<td><select onchange="tplFieldSet(' + i + ',\'type\',this.value)">'
     + ['text', 'number', 'date', 'textarea', 'checkbox', 'words'].map(t => '<option value="' + t + '"' + (f.type === t ? ' selected' : '') + '>' + ({ text: 'نص', number: 'رقم', date: 'تاريخ', textarea: 'نص طويل', checkbox: 'علامة صح', words: 'مبلغ بالحروف' }[t]) + '</option>').join('') + '</select></td>'
@@ -18249,13 +18699,13 @@ function renderTplDraft() {
       + (d.pageImages.length > 1 ? '<label>الصفحة <select onchange="tplDraft()._page=Number(this.value);renderTplDraft()">'
           + d.pageImages.map((_, i) => '<option value="' + (i + 1) + '"' + (pg === i + 1 ? ' selected' : '') + '>' + (i + 1) + '</option>').join('') + '</select></label>' : '')
       + '<span class="muted" style="font-size:12px">انقر على الصفحة لوضع خانة جديدة، واسحب أي خانة لضبط مكانها. دقة المواضع تعتمد على جودة النموذج — جرّب طباعة تجريبية قبل الإرسال للبنك.</span></div>'
-      + '<div class="tpl-page" id="tplPageBox" onclick="tplPageClick(event)" onpointerdown="scanPageDown(event)"><img src="' + d.pageImages[pg - 1] + '" alt="صفحة النموذج"' + scanFilter + ' />' + scanOver + markers + '</div>';
+      + '<div class="tpl-page" id="tplPageBox" onclick="tplPageClick(event)" onpointerdown="scanPageDown(event)"><img src="' + d.pageImages[pg - 1] + '" alt="صفحة النموذج"' + scanFilter + ' />' + scanOver + tplBoxes(fields, pg) + markers + '</div>';
   }
   body.innerHTML =
     (d.error ? '<div class="msg" style="background:#fffbeb">⚠️ ' + esc(d.error) + '</div>' : '')
     + '<div class="grid2">'
     + '<div><label>اسم القالب *</label><input id="tplName" value="' + esc(d.name) + '" style="width:100%" onchange="tplDraft().name=this.value" /></div>'
-    + '<div><label>البنك *</label><input id="tplBank" list="trBankList" value="' + esc(d.bank_name) + '" style="width:100%" onchange="tplDraft().bank_name=this.value" /></div>'
+    + '<div><label>البنك أو الجهة (اختياري)</label><input id="tplBank" list="trBankList" value="' + esc(d.bank_name) + '" style="width:100%" onchange="tplDraft().bank_name=this.value" /></div>'
     + '<div><label>نوع النموذج</label><select id="tplType" style="width:100%" onchange="tplDraft().form_type=this.value">'
     + Object.entries(TPL_TYPE_LBL).map(([k, v]) => '<option value="' + k + '"' + (d.form_type === k ? ' selected' : '') + '>' + v + '</option>').join('') + '</select></div>'
     + '<div><label>الملف</label><div class="muted">' + (d.kind === 'pdf' ? '📕 PDF' : d.kind === 'image' ? '📘 Word/صورة' : '📗 Excel') + ' — ' + esc(d.fileName) + ' — ' + fmt(fields.length, 0) + ' خانة' + ((d.kind === 'image' || d.kind === 'pdf') ? ' — ' + fmt((d.definition.pageCount || 1), 0) + ' صفحة' : '') + '</div></div>'
@@ -18263,7 +18713,7 @@ function renderTplDraft() {
     + pdfEditor
     + '<div class="tblwrap" style="margin-top:10px;max-height:320px;overflow:auto"><table class="tpl-fields-tbl"><thead><tr><th>عنوان الخانة</th><th>' + (d.kind === 'excel' ? 'خلية القيمة' : 'الموضع') + '</th><th>تُملأ من</th><th>النوع</th><th>إلزامية</th><th></th></tr></thead><tbody>'
     + (rows || '<tr><td colspan="6" class="muted">لا خانات بعد — أضف خانة أو انقر على صورة الصفحة.</td></tr>') + '</tbody></table></div>'
-    + '<div class="row" style="margin-top:8px"><button class="sm sec" onclick="tplFieldAdd()">➕ خانة يدوية</button>'
+    + '<div class="row" style="margin-top:8px"><button class="sm sec" onclick="tplFieldAdd()">➕ خانة يدوية</button>' + (d.pageImages && d.pageImages.length ? '<button class="sm sec" onclick="tplTestPrint()">جرّب الطباعة</button>' : '')
     + '<span class="muted" style="font-size:12px">الخانات المرتبطة ببيانات الشركة/التحويل تُملأ تلقائياً عند التعبئة، واليدوية تدخلها أنت. المراجعة قبل الإرسال وملاحظات البنك تعمل على هذا القالب كالمدمج.</span></div>';
 }
 function tplFieldSet(i, k, v) { const d = tplDraft(); if (!d || !d.definition.fields[i]) return; d.definition.fields[i][k] = v; tplAssignKeys(d.definition.fields); }
@@ -18281,8 +18731,9 @@ function tplPageClick(e) {
   const r = box.getBoundingClientRect();
   const x = Math.round((e.clientX - r.left) / r.width * 1000) / 10;
   const y = Math.round((e.clientY - r.top) / r.height * 1000) / 10;
-  d.definition.fields.push({ label: 'خانة جديدة', bind: '', type: 'text', required: false, page: d._page || 1, x, y, fontSize: 11 });
+  d.definition.fields.push({ label: 'خانة ' + (d.definition.fields.length + 1), bind: '', type: 'text', required: false, page: d._page || 1, x: Math.max(0, Math.round((x - 30) * 10) / 10), y, w: Math.min(30, x), fontSize: 11 });
   tplAssignKeys(d.definition.fields); renderTplDraft();
+  setTimeout(() => { const L = document.querySelectorAll('.tpl-fields-tbl tbody tr'), el = L.length && L[L.length - 1].querySelector('input'); if (el) { el.focus(); el.select(); } }, 30);
 }
 function tplMarkerDrag(e, i) {
   e.preventDefault(); e.stopPropagation();
@@ -18308,7 +18759,8 @@ async function saveTplDraft() {
   const d = tplDraft(); if (!d || !guardTrWrite()) return;
   d.name = ($('tplName') ? $('tplName').value : d.name).trim();
   d.bank_name = ($('tplBank') ? $('tplBank').value : d.bank_name).trim();
-  if (!d.name || !d.bank_name) { toast('اكتب اسم القالب واسم البنك أولاً.'); return; }
+  if (!d.name) { toast('اكتب اسم القالب أولاً.'); return; }
+  if (!d.bank_name) d.bank_name = 'عام';
   if (d._reject) { toast(d.error || 'هذا الملف مرفوض — تخطَّ هذه المسودة.'); return; }
   if (!(d.definition.fields || []).length) { toast('القالب بلا خانات — أضف خانة واحدة على الأقل.'); return; }
   if (scanIsDraft(d)) {
@@ -18468,7 +18920,7 @@ async function downloadFilledExcelTemplate() {
     } else if (tp.file_path && !state.demo) {
       const { data, error } = await db.storage.from('transfer-docs').createSignedUrl(tp.file_path, 3600);
       if (error || !data) throw new Error('signed');
-      wb = XLSX.read(await (await fetch(data.signedUrl)).arrayBuffer(), { type: 'array' });
+      wb = XLSX.read(await (await fetch(data.signedUrl)).arrayBuffer(), { type: 'array' }) /*أصل*/;
     } else { toast('ملف القالب الأصلي غير متاح للتنزيل المعبأ — استخدم الطباعة.'); return; }
     const n = tplFillExcelWorkbook(wb, tp.definition || {}, values);
     XLSX.writeFile(wb, (tp.name || 'bank-form') + '-معبأ.xlsx');
@@ -18531,7 +18983,7 @@ function bulkParseExcelRows(aoa, mappingOverride, bankName) {
   let headIdx = -1, best = 0;
   for (let r = 0; r < Math.min(aoa.length, 12); r++) {
     const head = (aoa[r] || []).map(v => String(v ?? ''));
-    const score = Object.values(BULK_FIELDS).filter(al => head.some(h => al.map(normImportHeader).includes(normImportHeader(h)))).length;
+    const score = Object.values(BULK_FIELDS).filter(al => head.some(h => al.map(sfLoose).includes(sfLoose(h)))).length;
     if (score > best) { best = score; headIdx = r; }
   }
   if ((headIdx < 0 || best < 2) && !mappingOverride) return { head: [], mapping: {}, rows: [], error: 'لم أجد صف عناوين واضحاً (المورد/المبلغ/التاريخ...) في أول الشيت.' };
@@ -18539,7 +18991,7 @@ function bulkParseExcelRows(aoa, mappingOverride, bankName) {
   const head = (aoa[headIdx] || []).map(v => String(v ?? '').trim());
   const mapping = {};
   Object.entries(BULK_FIELDS).forEach(([f, al]) => {
-    const idx = head.findIndex(h => al.map(normImportHeader).includes(normImportHeader(h)));
+    const idx = head.findIndex(h => al.map(sfLoose).includes(sfLoose(h)));
     mapping[f] = idx >= 0 ? idx : -1;
   });
   if (mappingOverride) Object.assign(mapping, mappingOverride);
@@ -18622,7 +19074,7 @@ async function bulkUploadFiles(inp) {
         if (!bf.rows.length) bf.error = 'لم أجد حركات في ملف PDF (سطور بتاريخ ومبلغ).';
       } else {
         if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت.');
-        const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+        const wb = sfRead(await file.arrayBuffer());
         const aoa = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
         bf._aoa = aoa;
         if (!bf.bank_name) bf.bank_name = bulkSuggestBank('', aoa.slice(0, 5).flat().join(' '));
@@ -19141,7 +19593,7 @@ function stmtDetectExcel(aoa, fileName) {
     const head = (aoa[r] || []).map(v => String(v ?? '').trim());
     const m = {};
     Object.entries(STMT_HDR).forEach(([f, al]) => {
-      const i = head.findIndex(h => al.map(normImportHeader).includes(normImportHeader(h)));
+      const i = head.findIndex(h => al.map(sfLoose).includes(sfLoose(h)));
       if (i >= 0) m[f] = i;
     });
     const score = Object.keys(m).length + (m.date !== undefined ? 2 : 0) + ((m.debit !== undefined || m.amount !== undefined) ? 2 : 0);
@@ -19220,7 +19672,7 @@ async function stmtParseFile(file) {
     return { det, lines: stmtLinesFromPdf(lines), aoa: null, pdfLines: lines };
   }
   if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت.');
-  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+  const wb = sfRead(await file.arrayBuffer());
   const aoa = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
   const det = stmtDetectExcel(aoa, file.name);
   return { det, lines: det.found ? stmtLinesFromExcel(aoa, det) : [], aoa, pdfLines: null };
@@ -20008,8 +20460,8 @@ const DAILY_KIND_LBL = {
   'cae-pdf': 'ملخص أرصدة كريدي أجريكول (PDF)', 'list-accounts': 'قائمة حسابات وفا',
   'pdf-statement': 'كشف PDF', 'excel-statement': 'كشف Excel', unknown: 'صيغة غير معروفة'
 };
-function parseCsvText(text) {
-  const rows = []; let row = [], cell = '', inQ = false;
+function parseCsvText(text, blanks) {
+  const rows = []; let row = [], cell = '', inQ = false; const DL = sfDelim(text);
   const s = String(text || '').replace(/^\ufeff/, '');
   for (let i = 0; i < s.length; i++) {
     const c = s[i];
@@ -20017,11 +20469,11 @@ function parseCsvText(text) {
       if (c === '"') { if (s[i + 1] === '"') { cell += '"'; i++; } else inQ = false; }
       else cell += c;
     } else if (c === '"') inQ = true;
-    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === DL) { row.push(cell); cell = ''; }
     else if (c === '\n' || c === '\r') {
       if (c === '\r' && s[i + 1] === '\n') i++;
       row.push(cell); cell = '';
-      if (row.some(v => String(v).trim() !== '')) rows.push(row);
+      if (blanks || row.some(v => String(v).trim() !== '')) rows.push(row);
       row = [];
     } else cell += c;
   }
@@ -20085,7 +20537,7 @@ function linesFromTable(aoa, headIdx, col) {
 function headCols(head, spec) {
   const col = {};
   Object.entries(spec).forEach(([f, al]) => {
-    const i = head.findIndex(h => al.map(normImportHeader).includes(normImportHeader(h)));
+    const i = head.findIndex(h => al.map(sfLoose).includes(sfLoose(h)));
     if (i >= 0) col[f] = i;
   });
   return col;
@@ -20119,7 +20571,7 @@ async function dailyClassifyFile(file) {
   }
   if (isXlsx || /\.(xlsx|xls)$/i.test(file.name)) {
     if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت.');
-    const wb = XLSX.read(buf, { type: 'array' });
+    const wb = sfRead(buf);
     const aoa = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
     item._aoa = aoa;
     const flat = aoa.slice(0, 16).flat().join(' ');
@@ -20161,7 +20613,7 @@ async function dailyClassifyFile(file) {
     return item;
   }
   /* نص/CSV */
-  const text = new TextDecoder('utf-8').decode(u8);
+  const text = sfDecode(u8);
   if (/Account Activity/i.test(text.slice(0, 2000))) {
     item.kind = 'activity';
     const acctM = text.match(/Account Number:\s*,?\s*"?([\d\-]+)"?/i);
@@ -24058,7 +24510,7 @@ function eiStmtMatchAccount(det) {
 }
 async function eiStmtParseFile(file) {
   if (/\.csv$/i.test(file.name)) {
-    const aoa = parseCsvText(await file.text());
+    const aoa = parseCsvText(await sfText(file));
     const det = stmtDetectExcel(aoa, file.name);
     let lines = det.found ? stmtLinesFromExcel(aoa, det) : [];
     const fmtProfile = typeof stmtMatchFormat === 'function' ? stmtMatchFormat(det, file.name) : null;
@@ -25499,7 +25951,7 @@ function poRowsFromAoa(aoa) {
   let hr = -1;
   for (let i = 0; i < Math.min(rows.length, 10); i++) {
     const cells = (rows[i] || []).map(c => normH(c));
-    if (cells.includes('رقم أمر الشراء') || cells.includes('رقم امر الشراء')
+    if (cells.some(c => sfLoose(c) === 'رقم امر الشراء') || cells.includes('رقم امر الشراء')
       || cells.includes('po no') || cells.includes('purchase order')) { hr = i; break; }
   }
   if (hr < 0) return null;
@@ -25515,12 +25967,12 @@ function poRowsFromAoa(aoa) {
 }
 async function readForeignPoSheet(file) {
   if (!window.XLSX) throw new Error('تعذّر تجهيز ملف Excel — تأكد من الاتصال بالإنترنت وحاول مجدداً.');
-  const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
+  const wb = sfRead(await file.arrayBuffer());
   const names = [...wb.SheetNames].sort((a, b) =>
     (/^data$/i.test(b) ? 1 : 0) - (/^data$/i.test(a) ? 1 : 0));
   for (const sn of names) {
     const aoa = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '' });
-    const got = poRowsFromAoa(aoa);
+    const got = poRowsFromAoa(aoa); sfOn();
     if (got) return { ...got, sheetName: sn };
   }
   throw new Error('لم أجد صف عناوين فيه «رقم أمر الشراء» — قارن بملف السيستم أو نزّل القالب.');
@@ -26616,7 +27068,7 @@ async function taxImportEInvoice(input) {
   if (typeof XLSX === 'undefined') { toast('مكتبة Excel لم تُحمَّل بعد.'); return; }
   try {
     const buf = await f.arrayBuffer();
-    const wb = XLSX.read(buf, { type: 'array' });
+    const wb = sfRead(buf);
     const raw = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
     const pick = (r, keys) => { const k = Object.keys(r).find(x => keys.some(t => x.toLowerCase().includes(t))); return k ? r[k] : ''; };
     const rows = raw.map(r => ({ uuid_electronic: String(pick(r, ['uuid', 'الرقم الإلكتروني', 'الكود']) || '').trim(),
@@ -27344,33 +27796,105 @@ function wfEnsureSearchModal(){
  m.onclick=e=>{if(e.target===m)closeV5Modal('wfSearchModal');};
  document.body.appendChild(m);return m;
 }
-function wfOpenSearch(){
- wfEnsureSearchModal();openV5Modal('wfSearchModal');wfRenderSearch('');
+function wfOpenSearch(q){
+ wfEnsureSearchModal();openV5Modal('wfSearchModal');$('wfSearchInput').value=q||'';wfRenderSearch(q||'');
  setTimeout(()=>{const i=$('wfSearchInput');if(i)i.focus();},80);return true;
 }
 function wfNorm(t){return String(t||'').toLowerCase().replace(/[إأآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');}
-function wfSearch(q){
- q=wfNorm(q).trim();const out=[];
- const hit=(...vals)=>!q||vals.some(v=>wfNorm(v).includes(q));
- navPermittedScreens().forEach(k=>{const m=navScreenMeta(k);const h=wfHubOf(k);
-  if(hit(m.label,m.full,h.title,k))out.push({icon:m.icon,title:m.full||m.label,sub:'شاشة · '+h.title,go:"closeV5Modal('wfSearchModal');switchTab('"+k+"')"});});
- if(q.length>=2){
-  if(canView('lctrack'))(state.lcs||[]).filter(r=>hit(r.lc_number,r.supplier,r.invoice_no)).slice(0,6).forEach(r=>out.push({icon:'📑',title:'اعتماد '+(r.lc_number||''),sub:(r.supplier||'')+' · الاعتمادات والشحن',go:"closeV5Modal('wfSearchModal');openLcStory("+JSON.stringify(String(r.lc_number||''))+")"}));
-  if(canView('customers'))(state.customers||[]).filter(r=>hit(r.name,r.code)).slice(0,6).forEach(r=>out.push({icon:'👥',title:r.name||'عميل',sub:'عميل · العملاء والموردون',go:"closeV5Modal('wfSearchModal');switchTab('customers');openCustomerDetail('"+r.id+"')"}));
-  if(canView('partners'))(state.suppliers||[]).filter(r=>hit(r.name,r.account_code)).slice(0,6).forEach(r=>out.push({icon:'🤝',title:r.name||'مورد',sub:'مورد · العملاء والموردون',go:"closeV5Modal('wfSearchModal');switchTab('partners')"}));
-  if(canView('items')||canView('stock'))(state.items||[]).filter(r=>hit(r.name,r.sku,r.code)).slice(0,6).forEach(r=>out.push({icon:'🏷️',title:r.name||'صنف',sub:'صنف · المخازن',go:"closeV5Modal('wfSearchModal');switchTab('"+(canView('items')?'items':'stock')+"')"}));
-  if(canView('transfers'))(state.transfers||[]).filter(r=>hit(r.lc_number,r.supplier_name,r.bl_no,r.form4_no)).slice(0,6).forEach(r=>out.push({icon:'💸',title:'تحويل '+(r.lc_number||r.supplier_name||''),sub:'تحويل خارجي · البنوك والتحويلات',go:"closeV5Modal('wfSearchModal');switchTab('transfers')"}));
-  if(canView('emailinbox'))(state.emailInbox||[]).filter(r=>hit(r.subject,r.from_addr)).slice(0,6).forEach(r=>out.push({icon:'📥',title:r.subject||'بريد',sub:'بريد بنوك · البنوك والتحويلات',go:"closeV5Modal('wfSearchModal');switchTab('emailinbox')"}));
- }
- return out.slice(0,30);
+/* ============ v5.102: اقتراحات البحث وانت بتكتب ============ */
+/* كلمات قريبة من اللي بيتكتب، كل كلمة ليها شاشات مرتبطة بيها */
+const WF_REL = [
+  [['اعتماد', 'اعتمادات', 'lc', 'شحنه', 'شحنات', 'استيراد'], ['متابعة الاعتمادات', 'أوامر الشراء الخارجية', 'التحويلات الخارجية'], 'lctrack'],
+  [['شحن', 'بوليصه', 'تامين', 'جمارك', 'تخليص', 'مركب'], ['متابعة الاعتمادات', 'التحويلات الخارجية'], 'lctrack'],
+  [['مخزن', 'مخازن', 'مخزون', 'رصيد', 'ارصده', 'جرد', 'راكد'], ['أرصدة المخازن', 'حركة الأصناف', 'دليل الأصناف'], 'stock'],
+  [['عميل', 'عملاء', 'مديونيه', 'تحصيل', 'متاخر', 'فاتوره', 'فواتير', 'ضمان', 'امر بيع'], ['العملاء'], 'customers'],
+  [['مورد', 'موردين', 'ميزان'], ['الموردين والمخازن', 'تحليل القوائم المالية'], 'partners'],
+  [['استاذ', 'قوائم', 'ارباح', 'ميزانيه', 'تحليل'], ['تحليل القوائم المالية', 'تحليل وتوصيات'], 'finstmt'],
+  [['بنك', 'بنوك', 'كشف', 'تسويه', 'حساب', 'شيك'], ['التسوية البنكية', 'بريد الاعتمادات والبنوك', 'التحويلات الخارجية'], 'bankrec'],
+  [['تحويل', 'تحويلات', 'نموذج', 'نماذج', 'سكان', 'form'], ['التحويلات الخارجية'], 'transfers'],
+  [['ضريبه', 'ضرايب', 'قيمه مضافه', 'فاتوره الكترونيه'], ['الجاهزية الضريبية'], 'taxready'],
+  [['تشغيل', 'انتاج'], ['مراجعة مخزن تحت التشغيل'], 'wipreview'],
+  [['صلاحيه', 'صلاحيات', 'مستخدم', 'مستخدمين', 'ادمن'], ['لوحة الأدمن'], 'control'],
+  [['شيت', 'اكسل', 'excel', 'رفع'], ['استيراد من Excel'], 'import']
+];
+function wfTokens(q) { return sfLoose(q).split(' ').filter(Boolean); }
+function wfNear(a, b) { /* غلطة حرف واحد في كلمة 4 حروف أو أكتر */
+  if (a.length < 4 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, e = 0;
+  while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++e > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+  return e + (a.length - i) + (b.length - j) <= 1;
 }
-function wfRenderSearch(q){
- const box=$('wfSearchResults');if(!box)return false;
- const rows=wfSearch(q);
- box.innerHTML=rows.length?rows.map((r,i)=>'<button type="button" class="wf-result" data-wf-result="'+i+'" onclick="'+esc(r.go)+'"><span style="font-size:19px">'+r.icon+'</span><span><b>'+esc(r.title)+'</b><small>'+esc(r.sub)+'</small></span></button>').join('')
-  :'<div class="wf-empty">مفيش نتيجة مطابقة — جرّب جزء أقصر من الاسم أو الرقم.</div>';
- return true;
+/* درجة التطابق: 0 = مفيش. أول الاسم أعلى من أول كلمة أعلى من نص الكلمة */
+function wfScore(T, text) {
+  const s = sfLoose(text), w = s.split(' '); let sc = 0;
+  for (const t of T) {
+    const bare = t.replace(/^ال(?=.{3})/, '');
+    if (s.startsWith(t)) sc += 40; else if (w.some(x => x.startsWith(t) || x.replace(/^ال(?=.{3})/, '').startsWith(bare))) sc += 25; else if (s.includes(t) || s.replace(/[ /-]/g, '').includes(t)) sc += 12;
+    else if (w.some(x => wfNear(t, x) || (x.length > t.length && t.length > 3 && wfNear(t, x.slice(0, t.length))))) sc += 5; else return 0;
+  }
+  return sc;
 }
+function wfIndex() {
+  const o = [], add = (icon, title, sub, go, extra, w) => { if (String(title || '').trim()) o.push({ icon, title: String(title).trim(), sub, go: "closeV5Modal('wfSearchModal');" + go, text: title + ' ' + (extra || ''), w: w || 0 }); };
+  const tab = (t, id) => "switchTab('" + t + "');" + (id ? 'wfFilterTo(' + JSON.stringify(id[0]) + ',' + JSON.stringify(String(id[1] || '')) + ');' : '');
+  navPermittedScreens().forEach(k => { const m = navScreenMeta(k), h = wfHubOf(k); add(m.icon, m.full || m.label, 'شاشة، ' + h.title, tab(k), (m.label || '') + ' ' + h.title, 6); });
+  if (canView('lctrack')) { (state.lcs || []).forEach(r => add('📑', 'اعتماد ' + (r.lc_number || ''), r.supplier || 'الاعتمادات', 'openLcStory(' + JSON.stringify(String(r.lc_number || '')) + ')', [r.lc_number, r.supplier, r.invoice_no, r.release_cert_no, r.po_numbers].filter(Boolean).join(' ')));
+    (state.foreignPOs || []).forEach(r => add('📑', 'أمر شراء ' + (r.po_no || ''), [r.supplier_name, r.item_name].filter(Boolean).join('، '), tab('lctrack'), [r.po_no, r.supplier_name, r.item_name, r.bl_no].filter(Boolean).join(' '))); }
+  if (canView('customers')) { (state.customers || []).forEach(r => add('👥', r.name, 'عميل' + (r.code ? '، ' + r.code : ''), "switchTab('customers');openCustomerDetail(" + JSON.stringify(String(r.id)) + ')', (r.code || '') + ' ' + (r.phone || ''), 3));
+    (state.customerInvoices || []).forEach(r => { if (r.invoice_no) add('🧾', 'فاتورة ' + r.invoice_no, custNameOf(r.customer_id) + '، ' + fmt(r.amount) + ' ج.م', "switchTab('customers');openCustomerDetail(" + JSON.stringify(String(r.customer_id)) + ')', r.invoice_no + ' ' + custNameOf(r.customer_id)); });
+    (state.salesOrders || []).forEach(r => add('🧾', 'أمر بيع ' + (r.order_no || ''), custNameOf(r.customer_id), tab('customers'), r.order_no));
+    (state.guaranteeLetters || []).forEach(r => add('🧾', 'خطاب ضمان ' + (r.letter_no || ''), r.bank_name || '', tab('customers'), (r.letter_no || '') + ' ' + (r.bank_name || ''))); }
+  if (canView('partners')) (state.suppliers || []).forEach(r => add('🤝', r.name, 'مورد' + (r.account_code || r.code ? '، ' + (r.account_code || r.code) : ''), tab('partners', ['ptSearch', r.name]), (r.account_code || '') + ' ' + (r.code || ''), 2));
+  if (canView('items') || canView('stock')) (state.items || []).forEach(r => add('🏷️', r.name, 'صنف' + (r.code ? '، ' + r.code : ''), tab(canView('stock') ? 'stock' : 'items', canView('stock') ? ['stSearch', r.code || r.name] : null), (r.code || '') + ' ' + (r.sku || ''), 2));
+  if (canView('transfers')) { (state.transfers || []).forEach(r => add('💸', 'تحويل ' + (r.supplier_name || r.lc_number || ''), [r.bank_name, r.lc_number].filter(Boolean).join('، '), tab('transfers'), [r.lc_number, r.supplier_name, r.bl_no, r.form4_no, r.invoice_no, r.bank_name].filter(Boolean).join(' ')));
+    trAllTemplates().forEach(t => add('🧾', t.name, 'نموذج للتعبئة والطباعة', "switchTab('transfers');tplFill(" + JSON.stringify(String(t.id)) + ')', (t.bank_name || '') + ' نموذج')); }
+  if (canView('bankrec')) (state.bankAccounts || []).forEach(a => { const b = bankById(a.bank_id) || {}; add('🏦', (b.name || 'بنك') + '، ' + (a.name || ''), 'حساب بنك ' + maskAcctNo(a.account_no), "switchTab('bankrec');openHubAccount(" + JSON.stringify(String(a.id)) + ')', a.account_no); });
+  if (canView('emailinbox')) (state.emailInbox || []).forEach(r => add('📥', r.subject || 'بريد', 'بريد بنوك', tab('emailinbox'), r.from_addr));
+  return o;
+}
+function wfFilterTo(id, v) { setTimeout(() => { const el = $(id); if (!el) return; el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, 80); }
+function wfSearch(q, idx) {
+  const T = wfTokens(q), all = idx || wfIndex();
+  if (!T.length) return all.filter(r => /^شاشة/.test(r.sub)).slice(0, 30);
+  let L = all.map((r, i) => ({ r, i, s: wfScore(T, r.text) })).filter(x => x.s).sort((a, b) => b.s + b.r.w - a.s - a.r.w || a.i - b.i);
+  if (T.join('').length < 2) L = L.slice(0, 12);
+  const rel = new Set(); WF_REL.forEach(([w, , k]) => { if (T.some(t => t.length > 1 && w.some(x => x.startsWith(t.replace(/^ال(?=.{3})/, ''))))) rel.add(k); });
+  const out = L.map(x => x.r); all.forEach(r => { if (/^شاشة/.test(r.sub) && [...rel].some(k => r.go.includes("switchTab('" + k + "')")) && !out.includes(r)) out.push(r); });
+  return out.slice(0, 30);
+}
+/* الكلمات المقترحة: تكملة اللي بيتكتب من الأسماء الموجودة، وبعدها الكلمات المرتبطة */
+function wfWords(q, idx) {
+  const T = wfTokens(q); if (!T.length) return [];
+  const last = T[T.length - 1], me = sfLoose(q), out = new Map(), put = (w, s) => { const k = sfLoose(w); if (k && k !== me && w.length < 45 && !out.has(k)) out.set(k, { w, s }); };
+  idx.forEach(r => { const s = wfScore(T, r.title); if (s >= 25 * T.length) put(r.title, s + 10); });
+  const cnt = new Map(); idx.forEach(r => String(r.title).split(/[\s،,()]+/).forEach(w => { const l = sfLoose(w); if (l.length > 2 && !/^[\d/ ]+$/.test(l) && l !== last && (l.startsWith(last) || l.replace(/^ال(?=.{3})/, '').startsWith(last))) cnt.set(w, (cnt.get(w) || 0) + 1); }));
+  const base = String(q).trim().split(/\s+/).slice(0, -1).join(' '); [...cnt].sort((a, b) => b[1] - a[1]).slice(0, 4).forEach(([w, n]) => put((base ? base + ' ' : '') + w, 60 + n));
+  WF_REL.forEach(([w, full]) => { if (last.length > 1 && w.some(x => x.startsWith(last.replace(/^ال(?=.{3})/, '')))) full.forEach(f => put(f, 20)); });
+  return [...out.values()].sort((a, b) => b.s - a.s).slice(0, 7).map(x => x.w);
+}
+function wfMark(text, T) { /* نظلّل الجزء المطابق من غير ما نغيّر النص */
+  const s = String(text); if (!T.length) return esc(s);
+  const map = [], low = []; [...s].forEach((ch, i) => { const n = sfLoose(ch) || (/\s/.test(ch) ? ' ' : ''); for (const c of n) { low.push(c); map.push(i); } });
+  const L = low.join(''), on = new Set(); T.forEach(t => { const p = L.indexOf(t); if (p >= 0) for (let i = p; i < p + t.length; i++) on.add(map[i]); });
+  let h = '', open = false; [...s].forEach((ch, i) => { if (on.has(i) !== open) { h += open ? '</mark>' : '<mark class="wf-m">'; open = !open; } h += esc(ch); }); return h + (open ? '</mark>' : '');
+}
+let _wfSel = -1;
+function wfRenderSearch(q) {
+  const box = $('wfSearchResults'); if (!box) return false;
+  const idx = wfIndex(), rows = wfSearch(q, idx), W = wfWords(q, idx), T = wfTokens(q); _wfSel = -1; state._wfWords = W;
+  box.innerHTML = (W.length ? '<div class="wf-words" aria-label="كلمات مقترحة">' + W.map((w, i) => '<button type="button" onclick="wfPickWord(' + i + ')">' + wfMark(w, T) + '</button>').join('') + '</div>' : '')
+    + (rows.length ? rows.map((r, i) => '<button type="button" class="wf-result" data-wf-result="' + i + '" onclick="' + esc(r.go) + '"><span style="font-size:19px">' + r.icon + '</span><span><b>' + wfMark(r.title, T) + '</b><small>' + esc(r.sub) + '</small></span></button>').join('')
+      : '<div class="wf-empty">مفيش نتيجة مطابقة. جرّب جزء أقصر من الاسم أو الرقم.</div>');
+  return true;
+}
+function wfPickWord(i) { const w = (state._wfWords || [])[i], inp = $('wfSearchInput'); if (!w || !inp) return; inp.value = w; wfRenderSearch(w); inp.focus(); }
+document.addEventListener('keydown', e => {
+  if (!e.target || e.target.id !== 'wfSearchInput' || !['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return;
+  const L = [...document.querySelectorAll('#wfSearchResults .wf-result')]; if (!L.length) return; e.preventDefault();
+  if (e.key === 'Enter') { L[Math.max(0, _wfSel)].click(); return; }
+  _wfSel = e.key === 'ArrowDown' ? Math.min(L.length - 1, _wfSel + 1) : Math.max(0, _wfSel - 1);
+  L.forEach((x, i) => x.classList.toggle('on', i === _wfSel)); L[_wfSel].scrollIntoView({ block: 'nearest' });
+});
 document.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()==='k'){e.preventDefault();wfOpenSearch();}
 });
@@ -27791,7 +28315,7 @@ async function cmReadFile(file) {
     buf = file.arrayBuffer ? await file.arrayBuffer() : await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(new Error('read')); fr.readAsArrayBuffer(file); });
   } catch (e) { throw new Error('المتصفح ما قدرش يقرأ الملف من الجهاز — جرّب تنزّله على الجهاز الأول وبعدين ارفعه من الملفات.'); }
   let wb;
-  try { wb = XLSX.read(new Uint8Array(buf), { type: 'array', cellDates: true }); }
+  try { wb = sfRead(new Uint8Array(buf), { cellDates: true }); }
   catch (e) { throw new Error('الملف مش Excel سليم أو محمي بكلمة سر — افتحه في Excel واحفظه نسخة .xlsx من غير حماية وارفعه تاني.'); }
   const sheets = wb.SheetNames.map(name => {
     const ws = wb.Sheets[name];
